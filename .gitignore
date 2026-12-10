@@ -9,3 +9,4 @@ src-tauri/target/
 keys/
 *.key
 *.pem
+e2e/test-results/

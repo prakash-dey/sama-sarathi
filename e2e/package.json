@@ -1,0 +1,14 @@
+{
+  "name": "@saarthi/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test --trace off",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@saarthi/content": "workspace:*",
+    "@saarthi/core": "workspace:*"
+  }
+}
