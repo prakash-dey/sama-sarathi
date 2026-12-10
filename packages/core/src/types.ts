@@ -289,7 +289,7 @@ export interface TaskRunState {
 }
 
 export type TaskEvent =
-  | { type: "confirmRisk"; proceed: boolean }
+  | { type: "confirmRisk"; proceed: boolean; at: number }
   | { type: "checkResult"; result: CheckResult; at: number }
   | { type: "system"; event: SystemEvent }
   | { type: "tick"; now: number }
