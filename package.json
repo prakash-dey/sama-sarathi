@@ -12,6 +12,7 @@
     "ci": "pnpm typecheck && pnpm test && pnpm validate:content && pnpm check:offline"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }

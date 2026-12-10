@@ -1,0 +1,47 @@
+{
+  "id": "files.delete-file",
+  "category": "files",
+  "title": { "en": "Delete a file", "hi": "फ़ाइल मिटाना" },
+  "aliases": {
+    "en": ["delete a file", "delete file", "remove a file", "remove file", "file kaise delete kare", "file delete karna hai"],
+    "hi": ["फ़ाइल मिटाना", "फाइल मिटाना", "फ़ाइल हटाना", "फ़ाइल डिलीट करना", "file delete karna hai", "file hatana hai"]
+  },
+  "risky": {
+    "tip": { "en": "Be careful. A deleted file goes to the Recycle Bin, so you can still get it back for a while. But check the file name before you delete.", "hi": "सावधान रहिए। मिटाई हुई फ़ाइल रिसाइकिल बिन में जाती है, इसलिए कुछ समय तक वापस मिल सकती है। फिर भी मिटाने से पहले फ़ाइल का नाम ज़रूर देख लीजिए।" }
+  },
+  "done": { "en": "Done. The file is in the Recycle Bin.", "hi": "हो गया। फ़ाइल रिसाइकिल बिन में है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "select-file",
+      "say": { "en": "Open File Explorer, then click once on the file you want to delete.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर जिस फ़ाइल को मिटाना है उस पर एक बार क्लिक कीजिए।" },
+      "hint": { "en": "Click only once, and read the file name carefully.", "hi": "बस एक बार क्लिक कीजिए, और फ़ाइल का नाम ध्यान से पढ़िए।" },
+      "check": { "kind": "appActive", "app": "file-explorer" },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" }, "app": "taskbar" }
+        }
+      }
+    },
+    {
+      "id": "click-delete",
+      "say": { "en": "Check the name once more. Then click the Delete button, the small picture of a bin, at the top.", "hi": "नाम एक बार फिर देख लीजिए। फिर ऊपर मिटाएँ बटन पर क्लिक कीजिए, यानी कूड़ेदान की छोटी तस्वीर।" },
+      "hint": { "en": "You can also press the Delete key on the keyboard.", "hi": "कीबोर्ड पर Delete की भी दबा सकते हैं।" },
+      "check": { "kind": "uiVisible", "target": { "role": "button", "name": { "en": "Delete", "hi": "मिटाएँ" }, "app": "file-explorer" } },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "button", "name": { "en": "Delete", "hi": "मिटाएँ" }, "app": "file-explorer" }
+        }
+      }
+    },
+    {
+      "id": "confirm-gone",
+      "say": { "en": "Look at the folder. Is the file gone from the list?", "hi": "फ़ोल्डर को देखिए। क्या फ़ाइल सूची से हट गई?" },
+      "hint": { "en": "If the file is still there, try the Delete button again.", "hi": "अगर फ़ाइल अभी भी है, तो मिटाएँ बटन फिर दबाइए।" },
+      "check": { "kind": "askLearner" },
+      "platforms": {
+        "windows11": { "target": null }
+      }
+    }
+  ]
+}

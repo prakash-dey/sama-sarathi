@@ -1,0 +1,66 @@
+{
+  "id": "files.create-folder",
+  "category": "files",
+  "title": { "en": "Create a folder", "hi": "फ़ोल्डर बनाना" },
+  "aliases": {
+    "en": ["create a folder", "make a folder", "new folder", "make new folder", "folder kaise banaye", "folder banana hai", "how to make a folder", "how do i create a folder"],
+    "hi": ["फ़ोल्डर बनाना", "फोल्डर बनाना", "नया फ़ोल्डर", "फ़ोल्डर कैसे बनाएँ", "फोल्डर कैसे बनाए", "folder kaise banaye", "naya folder banana hai"]
+  },
+  "done": { "en": "Well done! Your ${folderName} folder is ready in Documents.", "hi": "शाबाश! आपका ${folderName} फ़ोल्डर दस्तावेज़ में तैयार है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-file-explorer",
+      "say": { "en": "Click the yellow folder icon on the taskbar at the bottom of the screen. It is called File Explorer.", "hi": "स्क्रीन के नीचे टास्कबार पर पीले फ़ोल्डर के निशान पर क्लिक कीजिए। इसे फ़ाइल एक्सप्लोरर कहते हैं।" },
+      "hint": { "en": "Look at the bottom of the screen for the yellow folder.", "hi": "स्क्रीन के सबसे नीचे पीला फ़ोल्डर ढूँढिए।" },
+      "check": { "kind": "appActive", "app": "file-explorer" },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" }, "app": "taskbar" }
+        }
+      }
+    },
+    {
+      "id": "open-documents",
+      "say": { "en": "Now click Documents on the left side.", "hi": "अब बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।" },
+      "hint": { "en": "The list on the left side has Documents in it.", "hi": "बाईं तरफ़ की सूची में दस्तावेज़ लिखा है।" },
+      "check": { "kind": "folderShowing", "app": "file-explorer", "folder": "documents" },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "treeitem", "name": { "en": "Documents", "hi": "दस्तावेज़" }, "app": "file-explorer" }
+        }
+      }
+    },
+    {
+      "id": "click-new",
+      "say": { "en": "Click the New button at the top left.", "hi": "ऊपर बाईं तरफ़ नया बटन पर क्लिक कीजिए।" },
+      "hint": { "en": "It has a plus sign on it.", "hi": "उस पर प्लस का निशान है।" },
+      "check": { "kind": "uiVisible", "target": { "role": "menu", "name": { "en": "New", "hi": "नया" }, "app": "file-explorer" } },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "button", "name": { "en": "New", "hi": "नया" }, "app": "file-explorer" }
+        }
+      }
+    },
+    {
+      "id": "click-folder",
+      "say": { "en": "Click Folder.", "hi": "फ़ोल्डर पर क्लिक कीजिए।" },
+      "hint": { "en": "Folder is in the small list that opened.", "hi": "फ़ोल्डर उस छोटी सूची में है जो अभी खुली है।" },
+      "check": { "kind": "uiVisible", "target": { "role": "edit", "name": { "en": "Name", "hi": "नाम" }, "app": "file-explorer" } },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "menuitem", "name": { "en": "Folder", "hi": "फ़ोल्डर" }, "app": "file-explorer" }
+        }
+      }
+    },
+    {
+      "id": "type-name",
+      "say": { "en": "Type a name, like Photos, then press Enter.", "hi": "कोई नाम लिखिए, जैसे फ़ोटो, फिर Enter दबाइए।" },
+      "hint": { "en": "The name box is open. Just type, then press the Enter key.", "hi": "नाम वाला डिब्बा खुला है। बस लिखिए, फिर Enter की दबाइए।" },
+      "check": { "kind": "created", "in": "documents", "itemType": "folder", "captureAs": "folderName" },
+      "platforms": {
+        "windows11": { "target": null }
+      }
+    }
+  ]
+}

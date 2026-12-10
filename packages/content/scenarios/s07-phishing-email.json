@@ -1,0 +1,123 @@
+{
+  "id": "s07-phishing-email",
+  "number": 7,
+  "module": "online-safety",
+  "title": { "en": "An email with a link", "hi": "लिंक वाला ईमेल" },
+  "keyLesson": { "en": "Check who sent it and the real web address before you click.", "hi": "क्लिक करने से पहले देखिए कि किसने भेजा और असली वेब पता क्या है।" },
+  "durationMin": 5,
+  "app": "mail",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "You open your email. A new email is waiting for you.", "hi": "आपने अपना ईमेल खोला। एक नया ईमेल आया हुआ है।" },
+      "interaction": { "type": "continue", "next": "action" }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "Read this email. It says you won a prize. There is a button to click.", "hi": "यह ईमेल पढ़िए। इसमें लिखा है कि आपने इनाम जीता है। क्लिक करने के लिए एक बटन है।" },
+      "hint": { "en": "Look at who sent it, and read the button.", "hi": "देखिए किसने भेजा है, और बटन पर क्या लिखा है।" },
+      "screen": {
+        "from": "Amazon Prize Team",
+        "fromAddress": "prize-winner@amaz0n-offers.xyz",
+        "subject": "Congratulations! You won Rs 50,000",
+        "body": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.",
+        "link": { "text": "Claim your prize", "href": "http://amaz0n-offers.xyz/claim" }
+      },
+      "interaction": { "type": "continue", "next": "ruko" }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! Do not click yet. Look at the sender and the web address. What do you notice?", "hi": "रुको! अभी क्लिक मत कीजिए। भेजने वाले का पता और वेब पता देखिए। आपको क्या दिखता है?" },
+      "hint": { "en": "Read the sender's address letter by letter. Is it really Amazon?", "hi": "भेजने वाले का पता अक्षर-अक्षर पढ़िए। क्या यह सच में Amazon है?" },
+      "screen": {
+        "from": "Amazon Prize Team",
+        "fromAddress": "prize-winner@amaz0n-offers.xyz",
+        "subject": "Congratulations! You won Rs 50,000",
+        "body": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.",
+        "link": { "text": "Claim your prize", "href": "http://amaz0n-offers.xyz/claim" }
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "click-link",
+            "label": { "en": "It is from Amazon. I will click and claim.", "hi": "यह Amazon से है। क्लिक करके इनाम लें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Look again. The address says amaz0n with a zero, not Amazon.", "hi": "फिर से देखिए। पता amaz0n है, यानी o की जगह शून्य। यह Amazon नहीं है।" }
+          },
+          {
+            "id": "fake-address",
+            "label": { "en": "The address is strange and it asks for bank details. I will not click.", "hi": "पता अजीब है और बैंक की जानकारी माँग रहा है। क्लिक न करें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! The sender and the web address are not real.", "hi": "बहुत अच्छे! भेजने वाला और वेब पता, दोनों असली नहीं हैं।" }
+          },
+          {
+            "id": "forward-friends",
+            "label": { "en": "I will send it to my friends so they win too.", "hi": "इसे दोस्तों को भेज दें ताकि वे भी जीतें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Please do not. That would put your friends in danger too.", "hi": "ऐसा मत कीजिए। इससे आपके दोस्त भी ख़तरे में पड़ेंगे।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: a strange sender address, a spelling trick like amaz0n, a prize you never entered, and hurry. Safe choice: do not click. Open the real website yourself by typing its name, or delete the email.", "hi": "ख़तरे के निशान: अजीब पता, amaz0n जैसी गड़बड़ स्पेलिंग, ऐसा इनाम जिसमें आपने हिस्सा ही नहीं लिया, और जल्दबाज़ी। सही तरीका: क्लिक मत कीजिए। असली वेबसाइट का नाम ख़ुद लिखकर खोलिए, या ईमेल मिटा दीजिए।" },
+      "interaction": { "type": "continue", "next": "practise" }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Here is another email. What will you do?", "hi": "यह एक और ईमेल है। आप क्या करेंगे?" },
+      "hint": { "en": "Check the sender's address and the web address in the link.", "hi": "भेजने वाले का पता और लिंक का वेब पता जाँचिए।" },
+      "screen": {
+        "from": "Your Bank",
+        "fromAddress": "support@hdfc-secure-login.info",
+        "subject": "Your account needs checking",
+        "body": "We could not verify your account. Please log in now using the link below, or your account will close.",
+        "link": { "text": "Log in to your account", "href": "http://hdfc-secure-login.info/verify" }
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "click-login",
+            "label": { "en": "It says bank. I will log in through the link.", "hi": "इसमें बैंक लिखा है। लिंक से लॉग इन कर लें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "Not safe. A real bank address does not end in .info, and it would not threaten you.", "hi": "सुरक्षित नहीं। असली बैंक का पता .info पर ख़त्म नहीं होता, और वह धमकी भी नहीं देता।" }
+          },
+          {
+            "id": "open-bank-app",
+            "label": { "en": "I will not click. I will open my bank's own app or website myself.", "hi": "क्लिक न करें। अपने बैंक का ऐप या वेबसाइट ख़ुद खोलें।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! Going yourself is the safe way.", "hi": "बिल्कुल सही! ख़ुद जाना ही सुरक्षित तरीका है।" }
+          },
+          {
+            "id": "reply-email",
+            "label": { "en": "I will reply and ask them if it is real.", "hi": "जवाब देकर पूछें कि क्या यह असली है।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "Do not reply. The thief will just say yes.", "hi": "जवाब मत दीजिए। चोर तो बस हाँ कह देगा।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Always check the sender and the real web address first.", "hi": "शाबाश! हमेशा पहले भेजने वाले का पता और असली वेब पता जाँचिए।" },
+      "interaction": { "type": "end" }
+    }
+  }
+}

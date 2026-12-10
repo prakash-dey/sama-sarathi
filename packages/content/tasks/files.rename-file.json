@@ -1,0 +1,53 @@
+{
+  "id": "files.rename-file",
+  "category": "files",
+  "title": { "en": "Rename a file", "hi": "फ़ाइल का नाम बदलना" },
+  "aliases": {
+    "en": ["rename a file", "rename file", "change file name", "change the name of a file", "file ka naam kaise badle", "file rename karna hai"],
+    "hi": ["फ़ाइल का नाम बदलना", "फाइल का नाम बदलना", "नाम बदलना", "फ़ाइल का नाम कैसे बदलें", "file ka naam badalna hai"]
+  },
+  "done": { "en": "Well done! Your file has a new name.", "hi": "शाबाश! आपकी फ़ाइल का नया नाम हो गया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "select-file",
+      "say": { "en": "Open File Explorer, then click once on the file you want to rename.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर जिस फ़ाइल का नाम बदलना है उस पर एक बार क्लिक कीजिए।" },
+      "hint": { "en": "Click only once. The file will turn blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।" },
+      "check": { "kind": "appActive", "app": "file-explorer" },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" }, "app": "taskbar" }
+        }
+      }
+    },
+    {
+      "id": "start-rename",
+      "say": { "en": "Press the F2 key. Or right-click the file and choose Rename.", "hi": "कीबोर्ड पर F2 दबाइए। या फ़ाइल पर राइट-क्लिक करके नाम बदलें चुनिए।" },
+      "hint": { "en": "F2 is in the top row of the keyboard.", "hi": "F2 कीबोर्ड की सबसे ऊपर वाली पंक्ति में है।" },
+      "check": { "kind": "uiVisible", "target": { "role": "edit", "name": { "en": "Name", "hi": "नाम" }, "app": "file-explorer" } },
+      "platforms": {
+        "windows11": {
+          "target": { "role": "menuitem", "name": { "en": "Rename", "hi": "नाम बदलें" }, "app": "file-explorer" }
+        }
+      }
+    },
+    {
+      "id": "type-new-name",
+      "say": { "en": "Type the new name for the file.", "hi": "फ़ाइल का नया नाम लिखिए।" },
+      "hint": { "en": "The old name is highlighted. Just start typing and it will be replaced.", "hi": "पुराना नाम चुना हुआ है। बस लिखना शुरू कीजिए, वह बदल जाएगा।" },
+      "check": { "kind": "uiVisible", "target": { "role": "edit", "name": { "en": "Name", "hi": "नाम" }, "app": "file-explorer" } },
+      "platforms": {
+        "windows11": { "target": null }
+      }
+    },
+    {
+      "id": "confirm-rename",
+      "say": { "en": "Now press Enter. Does the file show its new name?", "hi": "अब Enter दबाइए। क्या फ़ाइल पर नया नाम दिख रहा है?" },
+      "hint": { "en": "Press the Enter key once.", "hi": "Enter की एक बार दबाइए।" },
+      "check": { "kind": "askLearner" },
+      "platforms": {
+        "windows11": { "target": null }
+      }
+    }
+  ]
+}

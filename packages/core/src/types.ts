@@ -190,8 +190,8 @@ export type CheckSpec =
 export interface StepPlatformDetail {
   /** Overrides TaskStep.say on this OS. */
   say?: LocalizedText;
-  /** Where the on-screen pointer goes (F26). */
-  target?: UiTarget;
+  /** Where the on-screen pointer goes (F26). null = no pointer for this step. */
+  target?: UiTarget | null;
   /** Overrides TaskStep.check on this OS. */
   check?: CheckSpec;
 }
