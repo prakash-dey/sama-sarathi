@@ -13,6 +13,7 @@ packages/core           Pure TS: contracts (types.ts), scenario engine, task-gui
 packages/platform       SystemAdapter implementations. v1: `MockAdapter` (dev + tests).
                         Windows 11 adapter later lives in Rust (Tauri commands) behind the same
                         TS interface (`TauriAdapter`), using UI Automation + ReadDirectoryChangesW.
+packages/updates        Signed update packs (content + app): verify, select, stage, commit, rollback.
 packages/content        Data, not code: scenarios/*.json, tasks/*.json, JSON Schemas, validator CLI.
 scripts/                Repo-wide checks (e.g. no-network guard).
 ```
@@ -35,6 +36,20 @@ Dependency rule: `apps → platform → core`, `apps → content`, `content → 
    The task matcher is keyword/alias based in v1; the local LLM (llama.cpp) slots in behind the same
    `matchTask` signature after the Phase 0 benchmark.
 
+## Updates (PRD F21)
+
+One signed **pack** format carries content updates and app updates (`packages/core/src/update-types.ts`).
+
+- A pack is a plain folder (`manifest.json`, `manifest.sig`, `files/…`) so it can be copied to a USB drive.
+- `manifest.sig` is an Ed25519 signature over the manifest bytes; the app pins trusted public keys
+  (several allowed, for key rotation). Every file is checked against its SHA-256 and size in the manifest.
+- Sources: **USB** (a mounted folder) and **online** (download done shell-side in Rust, only when the
+  facilitator turns on online updates). The TS side never makes network calls.
+- Install is staged then committed atomically, with one-step rollback for content. App packs are verified
+  in TS and handed to the shell, which runs the installer on the next restart.
+- Versions must go up (no downgrade, except explicit rollback) and respect `minAppVersion`.
+- `scripts/pack.mjs` generates keys, builds and signs packs. Private keys live outside the repo.
+
 ## Milestones
 
 | # | Milestone | Status |
@@ -43,4 +58,5 @@ Dependency rule: `apps → platform → core`, `apps → content`, `content → 
 | M2 | All 17 scenarios as content; simulated apps (mail, browser, chat, UPI, files, AI chat); quizzes | |
 | M3 | Tauri shell + encrypted SQLite store + Windows 11 adapter (Rust) + overlay pointer | |
 | M4 | Speech: Piper TTS, whisper.cpp STT, push-to-talk; local LLM matcher (post Phase 0 benchmark) | |
-| M5 | Facilitator view, export, demo mode, installer | |
+| M1u | Update system: pack format, verification, update manager, pack CLI | in progress |
+| M5 | Facilitator view, export, demo mode, installer; shell-side USB/online sources wired to M1u | |

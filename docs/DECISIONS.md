@@ -9,7 +9,9 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 | 2026-12-10 | Task matching in v1 = alias/keyword matcher; LLM later behind same function | PRD "scripted first, AI second"; Phase 0 gates the LLM | After Phase 0 |
 | 2026-12-10 | Sample scenario content is drafted by engineering as placeholders; titles/order to be matched to the demo's 17 stories | The demo repo (sama-learning-os) is not accessible from this session | Needs demo repo access |
 | 2026-12-10 | Hindi strings in sample content are engineering drafts, marked for review by the content team | PRD: content team owns Hindi review | Content team |
+| 2026-12-10 | Auto-update: one signed pack format (Ed25519 + SHA-256) for content and app, from USB or online; own format instead of Tauri's updater | Same flow works offline by USB (most centres); Tauri updater is online-only. Online download lives in the Rust shell | M3 |
 
 ## Open questions for the product owner
 - Access to the `sama-learning-os` demo repo, to port its 17 stories and HTML/CSS.
 - Code licence (PRD open question) — no LICENSE file added yet.
+- Who holds the production signing key, and where (hardware token / offline machine)?
