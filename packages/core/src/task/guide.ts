@@ -85,15 +85,24 @@ function runCheck(state: TaskRunState, check: CheckSpec): TaskEffect {
   };
 }
 
+/** Saved steps can be stale (the task was edited by a content update), so keep the index inside the task. */
+function clampStepIndex(task: TaskDef, stepIndex: number): number {
+  if (!Number.isFinite(stepIndex)) return 0;
+  return Math.min(Math.max(Math.trunc(stepIndex), 0), task.steps.length - 1);
+}
+
+/** `startStepIndex` resumes a saved task; a risky task still asks for confirmation before entering it. */
 export function startTask(
   task: TaskDef,
   os: OsId,
   now: number,
+  startStepIndex = 0,
 ): { state: TaskRunState; effects: TaskEffect[] } {
+  const firstStep = clampStepIndex(task, startStepIndex);
   const base: TaskRunState = {
     taskId: task.id,
     os,
-    stepIndex: 0,
+    stepIndex: firstStep,
     vars: {},
     stepStartedAt: now,
     lastActivityAt: now,
@@ -107,7 +116,7 @@ export function startTask(
       effects: [{ type: "speak", text: task.risky.tip }],
     };
   }
-  return enterStep(task, base, 0, now);
+  return enterStep(task, base, firstStep, now);
 }
 
 function cancelled(task: TaskDef, state: TaskRunState): { state: TaskRunState; effects: TaskEffect[] } {
@@ -176,7 +185,7 @@ export function stepTask(
 
   if (state.status === "confirming-risk") {
     if (event.type === "confirmRisk") {
-      return event.proceed ? enterStep(task, state, 0, event.at) : cancelled(task, state);
+      return event.proceed ? enterStep(task, state, state.stepIndex, event.at) : cancelled(task, state);
     }
     if (event.type === "cancel") return cancelled(task, state);
     return { state, effects: [] };

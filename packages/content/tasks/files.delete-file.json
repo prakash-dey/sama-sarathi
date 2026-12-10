@@ -9,14 +9,14 @@
   "risky": {
     "tip": { "en": "Be careful. A deleted file goes to the Recycle Bin, so you can still get it back for a while. But check the file name before you delete.", "hi": "सावधान रहिए। मिटाई हुई फ़ाइल रिसाइकिल बिन में जाती है, इसलिए कुछ समय तक वापस मिल सकती है। फिर भी मिटाने से पहले फ़ाइल का नाम ज़रूर देख लीजिए।" }
   },
-  "done": { "en": "Done. The file is in the Recycle Bin.", "hi": "हो गया। फ़ाइल रिसाइकिल बिन में है।" },
+  "done": { "en": "Done. ${fileName} is in the Recycle Bin.", "hi": "हो गया। ${fileName} रिसाइकिल बिन में है।" },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "select-file",
-      "say": { "en": "Open File Explorer, then click once on the file you want to delete.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर जिस फ़ाइल को मिटाना है उस पर एक बार क्लिक कीजिए।" },
+      "say": { "en": "Open File Explorer and Documents, then click once on the file you want to delete.", "hi": "फ़ाइल एक्सप्लोरर और दस्तावेज़ खोलिए, फिर जिस फ़ाइल को मिटाना है उस पर एक बार क्लिक कीजिए।" },
       "hint": { "en": "Click only once, and read the file name carefully.", "hi": "बस एक बार क्लिक कीजिए, और फ़ाइल का नाम ध्यान से पढ़िए।" },
-      "check": { "kind": "appActive", "app": "file-explorer" },
+      "check": { "kind": "selected", "in": "documents", "itemType": "file", "captureAs": "fileName" },
       "platforms": {
         "windows11": {
           "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" }, "app": "taskbar" }
@@ -36,9 +36,9 @@
     },
     {
       "id": "confirm-gone",
-      "say": { "en": "Look at the folder. Is the file gone from the list?", "hi": "फ़ोल्डर को देखिए। क्या फ़ाइल सूची से हट गई?" },
+      "say": { "en": "Look at the folder. Is ${fileName} gone from the list?", "hi": "फ़ोल्डर को देखिए। क्या ${fileName} सूची से हट गई?" },
       "hint": { "en": "If the file is still there, try the Delete button again.", "hi": "अगर फ़ाइल अभी भी है, तो मिटाएँ बटन फिर दबाइए।" },
-      "check": { "kind": "askLearner" },
+      "check": { "kind": "deleted", "in": "documents", "name": "${fileName}", "itemType": "file" },
       "platforms": {
         "windows11": { "target": null }
       }

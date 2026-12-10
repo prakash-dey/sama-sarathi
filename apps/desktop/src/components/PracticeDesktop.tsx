@@ -56,6 +56,12 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
   const entries = folder ? (files[folder] ?? []) : [];
   const label = (text: LocalizedText) => localize(text, lang);
 
+  /** The adapter must see the selection too, so "selected" checks can pass. */
+  const select = (name: string | null) => {
+    setSelected(name);
+    adapter.selectItem(EXPLORER_APP, name);
+  };
+
   const openExplorer = () => {
     setOpen(true);
     adapter.setActiveApp(EXPLORER_APP);
@@ -74,6 +80,7 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
     setMenu(null);
     setEditing(null);
     adapter.showFolder(EXPLORER_APP, target);
+    adapter.selectItem(EXPLORER_APP, null);
   };
 
   const uniqueName = (base: string): string => {
@@ -90,7 +97,7 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
       const name = uniqueName(value.trim() === "" ? label(uiText("newFolderDefault")) : value.trim());
       adapter.createItem(folder, name, "folder");
       setFiles((current) => ({ ...current, [folder]: [...(current[folder] ?? []), { name, type: "folder" }] }));
-      setSelected(name);
+      select(name);
     } else if (editing.old !== undefined) {
       const old = editing.old;
       const name = value.trim();
@@ -98,7 +105,7 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
         const unique = uniqueName(name);
         adapter.renameItem(folder, old, unique);
         setFiles((current) => ({ ...current, [folder]: (current[folder] ?? []).map((entry) => (entry.name === old ? { ...entry, name: unique } : entry)) }));
-        setSelected(unique);
+        setSelected(unique); // the adapter already moved its selection with the rename
       }
     }
     setEditing(null);
@@ -116,7 +123,7 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
     if (!folder || !selected) return;
     adapter.deleteItem(folder, selected);
     setFiles((current) => ({ ...current, [folder]: (current[folder] ?? []).filter((entry) => entry.name !== selected) }));
-    setSelected(null);
+    select(null);
     setMenu(null);
   };
 
@@ -133,7 +140,7 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
 
   const onContext = (event: ReactMouseEvent, name: string) => {
     event.preventDefault();
-    setSelected(name);
+    select(name);
     setMenu("item");
   };
 
@@ -219,7 +226,7 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
                         aria-pressed={selected === entry.name}
                         onClick={(event) => {
                           event.stopPropagation();
-                          setSelected(entry.name);
+                          select(entry.name);
                           setMenu(null);
                         }}
                         onContextMenu={(event) => onContext(event, entry.name)}

@@ -18,7 +18,8 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - Follow-up (reviewer): app packs should also be matched to the running platform's pack id (e.g. `saarthi-app-windows11-x64`) before install; add when the Tauri shell lands (M3).
 
 ## Review backlog (reviewer)
-- Resume a task at the saved step: `startTask` needs a start-step option; Home "Continue" currently restarts at step 1.
-- Task checks: rename/delete "select a file" steps only check Explorer is open; add a `selected` CheckSpec kind (contract change) and give rename's "type new name" a real check (`exists` with captured name).
+- DONE: resume at saved step. Follow-up: restore the practice-desktop state (Explorer open, folder, selection) on resume.
+- DONE: `selected`, `renamed`, `deleted` checks. Follow-up: delete task step 2 (Delete button visible) passes as soon as a file is selected; merge it into the final step.
+- DONE: practise retry from the result card (bug found by e2e).
 - Recorded audio (`AudioRef`) is ignored by the UI; TTS only until voice-over is recorded.
 - Questions the learner asks Saarthi are stored as `question` memory: allowed by the PRD memory table ("Questions asked"); the "never store typed text" rule covers text typed into other apps.

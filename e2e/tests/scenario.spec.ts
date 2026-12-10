@@ -38,7 +38,7 @@ test("bank OTP story: ruko, unsafe then safe, badge, progress persists", async (
   await expect(page.getByTestId("badge-missed")).toBeVisible();
   await expect(page.getByTestId(`badge-${scenario.id}`)).toBeHidden();
 
-  // The result card has no retry button (see the fixme test below), so play the story again from the list.
+  // Leaving the failed result without retrying remembers it; play the story again from the list.
   await page.getByTestId("back-scenarios").click();
   await expect(page.getByTestId(`slot-${scenario.number}`)).toHaveAttribute("data-status", "done");
   await playScenarioSafely(page, scenario);
@@ -61,9 +61,7 @@ test("bank OTP story: ruko, unsafe then safe, badge, progress persists", async (
   await expect(page.getByTestId("progress-text")).toHaveText(expectedProgress);
 });
 
-// APP BUG: after choosing unsafe at the practise step the result card says "Try this story again to win the
-// badge" but offers no retry control (the Player hides "Try this part again" once the story is finished).
-test.fixme("practise unsafe then 'Try this part again' then safe earns the badge", async ({ page }) => {
+test("practise unsafe then 'Try this part again' then safe earns the badge", async ({ page }) => {
   await startAs(page, { name: "Asha", language: "en" });
   await openStories(page);
   await playScenarioSafely(page, firstScenario);
@@ -76,7 +74,14 @@ test.fixme("practise unsafe then 'Try this part again' then safe earns the badge
   await page.getByTestId(`option-${choiceOptions(scenario, "ruko").safe.id}`).click();
   await page.getByTestId("next-button").click();
   await page.getByTestId(`option-${choiceOptions(scenario, "practise").unsafe.id}`).click();
-  await page.getByRole("button", { name: uiString("retry", "en") }).click();
+  await expect(page.getByTestId("badge-missed")).toBeVisible();
+  await page.getByTestId("retry-practise").click();
+  await expect(page.getByTestId("scenario-result")).toBeHidden();
   await page.getByTestId(`option-${choiceOptions(scenario, "practise").safe.id}`).click();
   await expect(page.getByTestId("badge-earned")).toBeVisible();
+  await expect(page.getByTestId("retry-practise")).toBeHidden();
+
+  // Only the final, passed completion is remembered: one scenario record, and the badge shows at home.
+  await page.getByTestId("go-home").click();
+  await expect(page.getByTestId(`badge-${scenario.id}`)).toBeVisible();
 });

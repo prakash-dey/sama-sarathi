@@ -119,6 +119,29 @@ describe("task validation", () => {
     expect(problemsOf(() => loadTask(bad)).join("\n")).toContain("task.steps[4].say");
   });
 
+  test("accepts selected / renamed / deleted and applies capture rules to their captureAs", () => {
+    const withKinds = mutate(createFolder, {
+      "steps.2.check": { kind: "selected", in: "documents", itemType: "file", captureAs: "fileName" },
+      "steps.3.check": { kind: "renamed", in: "documents", itemType: "file", captureAs: "newName" },
+      "steps.4.check": { kind: "deleted", in: "documents", name: "${fileName}", itemType: "file" },
+      "done.en": "Now called ${newName}",
+      "done.hi": "अब ${newName}",
+    });
+    expect(() => loadTask(withKinds)).not.toThrow();
+  });
+
+  test("rejects malformed selected / renamed / deleted specs", () => {
+    const bad = mutate(createFolder, {
+      "steps.2.check": { kind: "selected", in: "nowhere", itemType: "file" },
+      "steps.3.check": { kind: "renamed", in: "documents", itemType: "file", captureAs: "" },
+      "steps.4.check": { kind: "deleted", in: "documents", itemType: "file" },
+    });
+    const problems = problemsOf(() => loadTask(bad)).join("\n");
+    expect(problems).toContain("task.steps[2].check.in");
+    expect(problems).toContain("task.steps[3].check.captureAs");
+    expect(problems).toContain("task.steps[4].check.name");
+  });
+
   test("rejects bad task id and empty steps", () => {
     const bad = mutate(createFolder, { id: "Files_Create", steps: [] });
     const problems = problemsOf(() => loadTask(bad)).join("\n");

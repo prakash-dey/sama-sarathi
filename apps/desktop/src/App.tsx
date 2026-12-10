@@ -22,7 +22,7 @@ function Screen() {
     case "player":
       return <Player id={route.id} />;
     case "task":
-      return <Task id={route.id} />;
+      return <Task id={route.id} startStepIndex={route.startStepIndex} />;
     case "memory":
       return <Memory />;
     case "settings":

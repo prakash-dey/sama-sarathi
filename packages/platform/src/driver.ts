@@ -24,6 +24,8 @@ export interface DriverOptions {
   lexicon: GuideLexicon;
   now?: () => number;
   lang?: Lang;
+  /** Resume a saved task at this step (clamped by the engine). */
+  startStepIndex?: number;
 }
 
 interface CheckRequest {
@@ -50,6 +52,7 @@ export class TaskDriver {
   private readonly now: () => number;
   private readonly lang: Lang;
   private readonly lexicon: GuideLexicon;
+  private readonly startStepIndex: number;
 
   constructor(
     private readonly task: TaskDef,
@@ -60,6 +63,7 @@ export class TaskDriver {
     this.now = options.now ?? (() => Date.now());
     this.lang = options.lang ?? "en";
     this.lexicon = options.lexicon;
+    this.startStepIndex = options.startStepIndex ?? 0;
     // Placeholder until start(); replaced immediately there.
     this.current = {
       taskId: task.id,
@@ -80,7 +84,7 @@ export class TaskDriver {
 
   start(): void {
     if (this.unsubscribe || this.stopped) return;
-    const started = startTask(this.task, this.adapter.os, this.now());
+    const started = startTask(this.task, this.adapter.os, this.now(), this.startStepIndex);
     this.current = started.state;
     this.unsubscribe = this.adapter.subscribe((event) => this.onSystemEvent(event));
     this.handleEffects(started.effects);

@@ -2,10 +2,15 @@ import { startScenario, stepScenario, localize, type Scenario, type ScenarioEffe
 import { scenarios } from "@saarthi/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RUKO_DURATION_MS } from "../config";
-import { useApp } from "../app-context";
+import { useApp, type Route } from "../app-context";
 import { SimApp } from "../components/SimApps";
 import { playBeep } from "../services/beep";
 import { useT } from "../ui-strings";
+
+/** After a retry the learner hears the choice again, then its hint (spoken only: asking for it is not counted as help). */
+function hintEffects(effects: ScenarioEffect[]): ScenarioEffect[] {
+  return effects.flatMap((effect): ScenarioEffect[] => (effect.type === "showNode" && effect.node.hint ? [{ type: "speak", text: effect.node.hint }] : []));
+}
 
 export function Player({ id }: { id: string }) {
   const scenario = scenarios.find((candidate) => candidate.id === id);
@@ -33,9 +38,26 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
   const [ruko, setRuko] = useState(false);
   const [result, setResult] = useState<ScenarioResult | null>(null);
   const runRef = useRef<ScenarioRunState | null>(null);
-  const savedRef = useRef(false);
+  // A failed practise is only worth remembering if the learner leaves without trying again.
+  const unsavedResultRef = useRef<ScenarioResult | null>(null);
   const rukoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const audioOn = learner?.prefs.audio ?? true;
+
+  const saveResult = useCallback(() => {
+    const unsaved = unsavedResultRef.current;
+    if (!unsaved) return;
+    unsavedResultRef.current = null;
+    void app.remember({ kind: "scenario", result: unsaved });
+  }, [app.remember]);
+
+  // The unmount cleanup below is created once; it must call the latest saver, not the first render's.
+  const saveResultRef = useRef(saveResult);
+  saveResultRef.current = saveResult;
+
+  const leaveTo = (route: Route) => {
+    saveResult();
+    app.navigate(route);
+  };
 
   const apply = useCallback(
     (out: { state: ScenarioRunState; effects: ScenarioEffect[] }) => {
@@ -52,14 +74,12 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
           rukoTimer.current = setTimeout(() => setRuko(false), RUKO_DURATION_MS);
         } else if (effect.type === "completed") {
           setResult(effect.result);
-          if (!savedRef.current) {
-            savedRef.current = true;
-            void app.remember({ kind: "scenario", result: effect.result });
-          }
+          unsavedResultRef.current = effect.result;
+          if (effect.result.practisePassed || effect.result.skipped) saveResult();
         }
       }
     },
-    [app.say, app.remember, audioOn],
+    [app.say, saveResult, audioOn],
   );
 
   // Start once. attempt = 1 + previous scenario records for this id.
@@ -71,18 +91,20 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
     apply(startScenario(scenario, previous + 1));
     return () => {
       if (rukoTimer.current) clearTimeout(rukoTimer.current);
+      saveResultRef.current();
     };
   }, []);
 
   const send = (scenarioEvent: ScenarioEvent) => {
     const current = runRef.current;
     if (!current) return;
-    if (scenarioEvent.type === "retry") {
-      savedRef.current = false;
-      setResult(null);
-    }
     const out = stepScenario(scenario, current, scenarioEvent);
     if (out.effects.some((effect) => effect.type === "invalid")) return;
+    if (scenarioEvent.type === "retry") {
+      unsavedResultRef.current = null;
+      setResult(null);
+      out.effects.push(...hintEffects(out.effects));
+    }
     apply(out);
     if (scenarioEvent.type === "skip") app.navigate({ name: "scenarios" });
   };
@@ -97,7 +119,7 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
     <section className="screen player" data-testid="screen-player" data-scenario={scenario.id}>
       <div className="screen-head">
         <h1>{localize(scenario.title, lang)}</h1>
-        <button type="button" className="btn" data-testid="back-scenarios" onClick={() => app.navigate({ name: "scenarios" })}>
+        <button type="button" className="btn" data-testid="back-scenarios" onClick={() => leaveTo({ name: "scenarios" })}>
           ← {translate("allStories")}
         </button>
       </div>
@@ -148,12 +170,17 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
             {localize(scenario.keyLesson, lang)}
           </p>
           <div className="row">
+            {!result.practisePassed && (
+              <button type="button" className="btn primary big" data-testid="retry-practise" onClick={() => send({ type: "retry" })}>
+                ↩ {translate("retry")}
+              </button>
+            )}
             {nextScenario && (
-              <button type="button" className="btn primary big" data-testid="next-scenario" onClick={() => app.navigate({ name: "player", id: nextScenario.id })}>
+              <button type="button" className="btn primary big" data-testid="next-scenario" onClick={() => leaveTo({ name: "player", id: nextScenario.id })}>
                 {translate("nextScenario")} ▶
               </button>
             )}
-            <button type="button" className="btn big" data-testid="go-home" onClick={() => app.navigate({ name: "home" })}>
+            <button type="button" className="btn big" data-testid="go-home" onClick={() => leaveTo({ name: "home" })}>
               {translate("home")}
             </button>
           </div>

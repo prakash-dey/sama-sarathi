@@ -65,7 +65,7 @@ export function Home() {
       </div>
 
       {unfinished && unfinishedTask && (
-        <button type="button" className="btn primary big wide" data-testid="continue-task" onClick={() => app.navigate({ name: "task", id: unfinished.taskId })}>
+        <button type="button" className="btn primary big wide" data-testid="continue-task" onClick={() => app.navigate({ name: "task", id: unfinished.taskId, startStepIndex: unfinished.stepIndex })}>
           ▶ {translate("continueTask", { task: localize(unfinishedTask.title, lang) })}
         </button>
       )}

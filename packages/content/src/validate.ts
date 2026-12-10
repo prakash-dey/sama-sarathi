@@ -26,7 +26,7 @@ const CATEGORIES = ["files", "documents", "internet", "settings", "apps"];
 const OS_IDS = ["windows11", "linux", "macos"];
 const FOLDERS = ["documents", "desktop", "downloads", "pictures", "home"];
 const ITEM_TYPES = ["file", "folder"];
-const CHECK_KINDS = ["appActive", "folderShowing", "uiVisible", "created", "exists", "setting", "askLearner"];
+const CHECK_KINDS = ["appActive", "folderShowing", "uiVisible", "created", "selected", "renamed", "exists", "deleted", "setting", "askLearner"];
 
 const SCENARIO_ID = /^s\d{2}-[a-z0-9-]+$/;
 const TASK_ID = /^[a-z]+\.[a-z0-9-]+$/;
@@ -196,7 +196,7 @@ function checkTarget(collector: Collector, value: unknown, path: string): void {
   if (target["app"] !== undefined && !nonEmpty(target["app"])) collector.add(`${path}.app`, "expected a non-empty string");
 }
 
-/** Validates a CheckSpec; returns its `created.captureAs` name if any. */
+/** Validates a CheckSpec; returns the name it captures (`captureAs` of created / selected / renamed) if any. */
 function checkSpec(collector: Collector, value: unknown, path: string): string | undefined {
   const spec = collector.jsonObject(value, path);
   if (!spec) return undefined;
@@ -213,6 +213,8 @@ function checkSpec(collector: Collector, value: unknown, path: string): string |
       checkTarget(collector, spec["target"], `${path}.target`);
       break;
     case "created":
+    case "selected":
+    case "renamed":
       collector.enumOf(spec, "in", FOLDERS, path);
       collector.enumOf(spec, "itemType", ITEM_TYPES, path);
       if (spec["captureAs"] !== undefined) {
@@ -221,6 +223,7 @@ function checkSpec(collector: Collector, value: unknown, path: string): string |
       }
       break;
     case "exists":
+    case "deleted":
       collector.enumOf(spec, "in", FOLDERS, path);
       collector.enumOf(spec, "itemType", ITEM_TYPES, path);
       collector.nonEmptyString(spec, "name", path);
@@ -314,7 +317,7 @@ export function loadTask(json: unknown): TaskDef {
       }
 
       for (const [name, where] of used) {
-        if (!captured.has(name)) collector.add(where, `\${${name}} is not captured by an earlier step's created.captureAs`);
+        if (!captured.has(name)) collector.add(where, `\${${name}} is not captured by an earlier step's captureAs`);
       }
       for (const name of stepCaptures) {
         captured.add(name);
@@ -323,7 +326,7 @@ export function loadTask(json: unknown): TaskDef {
     });
   }
   for (const name of varsIn(done)) {
-    if (!allCaptured.has(name)) collector.add("task.done", `\${${name}} is not captured by any step's created.captureAs`);
+    if (!allCaptured.has(name)) collector.add("task.done", `\${${name}} is not captured by any step's captureAs`);
   }
 
   if (collector.problems.length > 0) throw new ContentError(`Invalid task${id ? ` "${id}"` : ""}`, collector.problems);

@@ -9,7 +9,8 @@ export type Route =
   | { name: "home" }
   | { name: "scenarios" }
   | { name: "player"; id: string }
-  | { name: "task"; id: string }
+  /** startStepIndex resumes a saved task (0-based). */
+  | { name: "task"; id: string; startStepIndex?: number }
   | { name: "memory" }
   | { name: "settings" };
 

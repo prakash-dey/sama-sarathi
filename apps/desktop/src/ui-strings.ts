@@ -47,6 +47,7 @@ export const STRINGS = {
   hello: { en: "Namaste ${name}!", hi: "नमस्ते ${name}!" },
   lastMadeFolder: { en: "Last time you made a folder called ${name}.", hi: "पिछली बार आपने ${name} नाम का फ़ोल्डर बनाया था।" },
   lastDid: { en: "Last time you did: ${task}.", hi: "पिछली बार आपने किया: ${task}।" },
+  resumeFromStep: { en: "Let's continue from step ${step}.", hi: "चलिए, कदम ${step} से जारी रखते हैं।" },
   continueTask: { en: "Continue: ${task}", hi: "जारी रखें: ${task}" },
   whatToDo: { en: "What do you want to do?", hi: "आप क्या करना चाहते हैं?" },
   typeHere: { en: "Type here, like: make a folder", hi: "यहाँ लिखिए, जैसे: फ़ोल्डर बनाना" },

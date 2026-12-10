@@ -46,7 +46,7 @@ export const SEED_FILES: Partial<Record<KnownFolder, SeedEntry[]>> = {
     { name: "notes.txt", type: "file" },
     { name: "photo.jpg", type: "file" },
   ],
-  desktop: [],
+  desktop: [{ name: "todo.txt", type: "file" }],
   downloads: [],
   pictures: [],
 };

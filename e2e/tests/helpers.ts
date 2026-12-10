@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { guideLexicon, scenarios, tasks } from "@saarthi/content";
 import { fill, localize, type Lang, type LocalizedText, type Scenario, type TaskDef } from "@saarthi/core";
 // UI chrome strings live in the app; reading them keeps the tests from retyping them.
+import { SEED_FILES } from "../../apps/desktop/src/config";
 import { STRINGS, type UiKey } from "../../apps/desktop/src/ui-strings";
 
 export const FOLDER_NAME = "Photos";
@@ -9,6 +10,14 @@ export const SCENARIO_BANK_OTP = "s06-bank-otp";
 export const SCENARIO_PHISHING_EMAIL = "s07-phishing-email";
 export const TASK_CREATE_FOLDER = "files.create-folder";
 export const TASK_DELETE_FILE = "files.delete-file";
+export const TASK_RENAME_FILE = "files.rename-file";
+
+/** Name of the n-th file the practice desktop starts with in a folder (read from the app's seed data). */
+export function seedFileName(folder: keyof typeof SEED_FILES, index: number): string {
+  const entry = SEED_FILES[folder]?.[index];
+  if (!entry) throw new Error(`No seed file ${index} in ${folder}`);
+  return entry.name;
+}
 
 export function findScenario(id: string): Scenario {
   const scenario = scenarios.find((candidate) => candidate.id === id);
@@ -213,4 +222,14 @@ export async function completeCreateFolderTask(page: Page, folderName: string): 
   await doStepsUpToNameBox(page, task);
   await typeFolderName(page, folderName);
   await expect(page.getByTestId("task-finished")).toBeVisible();
+}
+
+export async function selectFile(page: Page, name: string): Promise<void> {
+  await page.getByTestId(`item-${name}`).click();
+}
+
+/** Starts renaming the selected file with F2, as the task tells the learner to. */
+export async function startRenameWithKeyboard(page: Page): Promise<void> {
+  await page.keyboard.press("F2");
+  await expect(page.getByTestId("name-edit")).toBeVisible();
 }

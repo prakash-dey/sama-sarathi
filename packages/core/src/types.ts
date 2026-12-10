@@ -182,6 +182,12 @@ export type CheckSpec =
   /** A new file/folder appeared in `in`. Its name is captured into `captureAs` if given. */
   | { kind: "created"; in: KnownFolder; itemType: "file" | "folder"; captureAs?: string }
   | { kind: "exists"; in: KnownFolder; name: string; itemType: "file" | "folder" }
+  /** An item is selected in the app's current folder view. Its name is captured into `captureAs` if given. */
+  | { kind: "selected"; in: KnownFolder; itemType: "file" | "folder"; captureAs?: string }
+  /** An item in `in` was renamed after the step started. The new name is captured into `captureAs` if given. */
+  | { kind: "renamed"; in: KnownFolder; itemType: "file" | "folder"; captureAs?: string }
+  /** An item named `name` (may use ${var}) no longer exists in `in`. */
+  | { kind: "deleted"; in: KnownFolder; name: string; itemType: "file" | "folder" }
   | { kind: "setting"; key: string; equals: string | number | boolean }
   /** No system check possible: ask the learner (PRD: "only asks if no check is possible"). */
   | { kind: "askLearner" };

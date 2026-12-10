@@ -6,9 +6,9 @@ import { useApp } from "../app-context";
 import { POINTER_POLL_MS, TICK_INTERVAL_MS } from "../config";
 import { PracticeDesktop, createPracticeAdapter } from "../components/PracticeDesktop";
 import { PausableAdapter } from "../services/pausable";
-import { useT } from "../ui-strings";
+import { uiText, useT } from "../ui-strings";
 
-export function Task({ id }: { id: string }) {
+export function Task({ id, startStepIndex = 0 }: { id: string; startStepIndex?: number }) {
   const task = tasks.find((x) => x.id === id);
   const translate = useT();
   const app = useApp();
@@ -22,10 +22,10 @@ export function Task({ id }: { id: string }) {
       </section>
     );
   }
-  return <TaskInner key={task.id} task={task} />;
+  return <TaskInner key={task.id} task={task} startStepIndex={startStepIndex} />;
 }
 
-function TaskInner({ task }: { task: TaskDef }) {
+function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: number }) {
   const app = useApp();
   const translate = useT();
   const { lang } = app;
@@ -42,6 +42,8 @@ function TaskInner({ task }: { task: TaskDef }) {
   const [target, setTarget] = useState<UiTarget | null>(null);
   const [rect, setRect] = useState<ScreenRect | null>(null);
   const savedStep = useRef(-1);
+  // A resumed task says so once, just before its first step is spoken.
+  const resumePending = useRef(startStepIndex > 0);
 
   // Run the task: driver + 1 s tick.
   useEffect(() => {
@@ -57,10 +59,18 @@ function TaskInner({ task }: { task: TaskDef }) {
         void appRef.current.rememberLastSession(task.id, runState.stepIndex);
       }
     };
+    const speakStep = (text: LocalizedText) => {
+      const running = driverRef.current?.state.status === "running";
+      if (resumePending.current && running) {
+        resumePending.current = false;
+        const step = String((driverRef.current?.state.stepIndex ?? 0) + 1);
+        appRef.current.say([uiText("resumeFromStep", { step }), text]);
+      } else appRef.current.say(text);
+    };
     const onEffect = (effect: TaskEffect) => {
       switch (effect.type) {
         case "speak":
-          appRef.current.say(effect.text);
+          speakStep(effect.text);
           break;
         case "point":
           setTarget(effect.target);
@@ -81,7 +91,7 @@ function TaskInner({ task }: { task: TaskDef }) {
       }
       syncSnap();
     };
-    const driver = new TaskDriver(task, pausable, { onEffect }, { lang, lexicon: guideLexicon });
+    const driver = new TaskDriver(task, pausable, { onEffect }, { lang, lexicon: guideLexicon, startStepIndex });
     driverRef.current = driver;
     driver.start();
     syncSnap();

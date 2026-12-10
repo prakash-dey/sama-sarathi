@@ -129,6 +129,30 @@ describe("startTask", () => {
   });
 });
 
+describe("startTask resume", () => {
+  const riskyTask: TaskDef = { ...folderTask, risky: { tip: localized("Careful.") } };
+
+  test("enters the saved step and speaks it", () => {
+    const { state, effects } = startTask(folderTask, "windows11", START_TIME, 2);
+    expect(state).toMatchObject({ status: "running", stepIndex: 2 });
+    expect(effects.map((effect) => effect.type)).toEqual(["speak", "point", "runCheck"]);
+    expect(effects[0]).toMatchObject({ type: "speak", text: { en: "Click New." } });
+  });
+
+  test("clamps the start step into the valid range", () => {
+    expect(startTask(folderTask, "windows11", START_TIME, 99).state.stepIndex).toBe(folderTask.steps.length - 1);
+    expect(startTask(folderTask, "windows11", START_TIME, -3).state.stepIndex).toBe(0);
+    expect(startTask(folderTask, "windows11", START_TIME, Number.NaN).state.stepIndex).toBe(0);
+  });
+
+  test("a risky task confirms first, then enters the saved step", () => {
+    const started = startTask(riskyTask, "windows11", START_TIME, 2);
+    expect(started.state.status).toBe("confirming-risk");
+    const confirmed = stepTask(riskyTask, started.state, { type: "confirmRisk", proceed: true, at: START_TIME + 500 }, testGuideLexicon);
+    expect(confirmed.state).toMatchObject({ status: "running", stepIndex: 2 });
+  });
+});
+
 describe("check results", () => {
   test("fail just re-runs the check without speaking or counting", () => {
     const state = startTask(folderTask, "windows11", START_TIME).state;

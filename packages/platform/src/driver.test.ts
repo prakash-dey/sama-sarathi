@@ -108,6 +108,21 @@ describe("TaskDriver with MockAdapter", () => {
     expect(evaluate.mock.calls.length).toBeLessThanOrEqual(10);
   });
 
+  test("resumes at the saved step", async () => {
+    const { adapter, effects, driver } = setup();
+    const resumed = new TaskDriver(task, adapter, { onEffect: (effect) => effects.push(effect) }, { lexicon, startStepIndex: 1 });
+    resumed.start();
+    await flush();
+    expect(resumed.state.stepIndex).toBe(1);
+    expect(effects[0]).toMatchObject({ type: "speak", text: { en: "Go to Documents" } });
+    adapter.setActiveApp("file-explorer");
+    adapter.showFolder("file-explorer", "documents");
+    await flush();
+    expect(resumed.state.stepIndex).toBe(2);
+    resumed.stop();
+    driver.stop();
+  });
+
   test("reports off-track when the folder is created in the wrong place", async () => {
     const { adapter, effects, driver } = setup();
     driver.start();
