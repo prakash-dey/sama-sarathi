@@ -47,9 +47,9 @@ export class MockAdapter implements SystemAdapter {
   private readonly settings = new Map<string, string | number | boolean>();
   private readonly listeners = new Set<(event: SystemEvent) => void>();
 
-  constructor(opts: { os?: OsId; now?: () => number } = {}) {
-    this.os = opts.os ?? "windows11";
-    this.now = opts.now ?? (() => Date.now());
+  constructor(options: { os?: OsId; now?: () => number } = {}) {
+    this.os = options.os ?? "windows11";
+    this.now = options.now ?? (() => Date.now());
   }
 
   // --- simulation controls -------------------------------------------------
@@ -81,9 +81,9 @@ export class MockAdapter implements SystemAdapter {
   }
 
   deleteItem(inFolder: Place, name: string): void {
-    const idx = this.items.findIndex((item) => item.inFolder === inFolder && item.name === name);
-    if (idx < 0) return;
-    const [item] = this.items.splice(idx, 1);
+    const index = this.items.findIndex((item) => item.inFolder === inFolder && item.name === name);
+    if (index < 0) return;
+    const [item] = this.items.splice(index, 1);
     if (!item) return;
     this.emit({ type: "fs", change: "deleted", itemType: item.itemType, in: inFolder, name, at: this.now() });
   }
@@ -105,7 +105,7 @@ export class MockAdapter implements SystemAdapter {
 
   // --- SystemAdapter -------------------------------------------------------
 
-  async evaluate(check: CheckSpec, ctx: CheckContext): Promise<CheckResult> {
+  async evaluate(check: CheckSpec, checkContext: CheckContext): Promise<CheckResult> {
     switch (check.kind) {
       case "appActive":
         return this.activeApp === check.app
@@ -118,11 +118,11 @@ export class MockAdapter implements SystemAdapter {
           : { status: "fail", observed: `${check.app} showing ${showing ?? "nothing"}` };
       }
       case "uiVisible": {
-        const rect = this.findElement(check.target, ctx.lang);
+        const rect = this.findElement(check.target, checkContext.lang);
         return rect ? { status: "pass" } : { status: "fail", observed: "element not visible" };
       }
       case "created": {
-        const fresh = this.items.filter((item) => item.itemType === check.itemType && item.createdAt >= ctx.stepStartedAt);
+        const fresh = this.items.filter((item) => item.itemType === check.itemType && item.createdAt >= checkContext.stepStartedAt);
         const here = fresh.filter((item) => item.inFolder === check.in);
         const latest = here[here.length - 1];
         if (latest) {
@@ -137,7 +137,7 @@ export class MockAdapter implements SystemAdapter {
         return { status: "fail", observed: "nothing created" };
       }
       case "exists": {
-        const name = substitute(check.name, ctx.vars);
+        const name = substitute(check.name, checkContext.vars);
         const found = this.items.some((item) => item.inFolder === check.in && item.itemType === check.itemType && item.name === name);
         return found ? { status: "pass" } : { status: "fail", observed: `${name} not found in ${check.in}` };
       }

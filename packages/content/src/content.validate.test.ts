@@ -10,15 +10,15 @@ import { loadGuideLexicon, loadMatcherLexicon, loadScenario, loadTask } from "./
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
-function files(dir: string): string[] {
-  return readdirSync(join(root, dir)).filter((file) => file.endsWith(".json")).sort();
+function files(directory: string): string[] {
+  return readdirSync(join(root, directory)).filter((file) => file.endsWith(".json")).sort();
 }
 
-function run(dir: string, load: (json: unknown) => unknown): void {
-  describe(dir, () => {
-    for (const file of files(dir)) {
-      test(`${dir}/${file}`, () => {
-        const json: unknown = JSON.parse(readFileSync(join(root, dir, file), "utf8"));
+function run(directory: string, load: (json: unknown) => unknown): void {
+  describe(directory, () => {
+    for (const file of files(directory)) {
+      test(`${directory}/${file}`, () => {
+        const json: unknown = JSON.parse(readFileSync(join(root, directory, file), "utf8"));
         load(json); // throws ContentError listing all problems
         const id = typeof json === "object" && json !== null ? (json as { id?: unknown }).id : undefined;
         expect(id, "id must equal the file name").toBe(file.slice(0, -".json".length));

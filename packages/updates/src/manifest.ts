@@ -4,36 +4,36 @@ import { parseSemver } from "./semver";
 export type ManifestResult = { ok: true; manifest: PackManifest } | { ok: false; reason: string };
 
 const fail = (reason: string): ManifestResult => ({ ok: false, reason });
-const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+const isJsonObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
 export function isSafePath(path: string): boolean {
   if (path.length === 0 || path.startsWith("/") || path.includes("\\") || path.includes("\0")) return false;
-  return path.split("/").every((seg) => seg !== "" && seg !== "." && seg !== "..");
+  return path.split("/").every((segment) => segment !== "" && segment !== "." && segment !== "..");
 }
 
 
 export function parseManifest(bytes: Uint8Array): ManifestResult {
-  let raw: unknown;
+  let parsed: unknown;
   try {
-    raw = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   } catch {
     return fail("manifest is not valid UTF-8 JSON");
   }
-  if (!isObj(raw)) return fail("manifest must be a JSON object");
-  if (raw.format !== 1) return fail("unsupported manifest format");
-  const kind = raw.kind;
+  if (!isJsonObject(parsed)) return fail("manifest must be a JSON object");
+  if (parsed.format !== 1) return fail("unsupported manifest format");
+  const kind = parsed.kind;
   if (kind !== "content" && kind !== "app") return fail("kind must be 'content' or 'app'");
-  const { id, version, minAppVersion, keyId, createdAt } = raw;
+  const { id, version, minAppVersion, keyId, createdAt } = parsed;
   if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)) return fail("invalid id");
   if (typeof version !== "string" || !parseSemver(version)) return fail("invalid version");
   if (typeof minAppVersion !== "string" || !parseSemver(minAppVersion)) return fail("invalid minAppVersion");
   if (typeof keyId !== "string" || keyId.length === 0) return fail("invalid keyId");
   if (typeof createdAt !== "string" || createdAt.length === 0) return fail("invalid createdAt");
-  if (!Array.isArray(raw.files) || raw.files.length === 0) return fail("files must be a non-empty array");
+  if (!Array.isArray(parsed.files) || parsed.files.length === 0) return fail("files must be a non-empty array");
   const files: PackFile[] = [];
   const seen = new Set<string>();
-  for (const file of raw.files) {
-    if (!isObj(file)) return fail("file entry must be an object");
+  for (const file of parsed.files) {
+    if (!isJsonObject(file)) return fail("file entry must be an object");
     const { path, sha256, size } = file;
     if (typeof path !== "string" || !isSafePath(path)) return fail(`unsafe file path: ${String(path)}`);
     if (seen.has(path)) return fail(`duplicate file path: ${path}`);
@@ -43,15 +43,15 @@ export function parseManifest(bytes: Uint8Array): ManifestResult {
     files.push({ path, sha256, size });
   }
   const manifest: PackManifest = { format: 1, kind, id, version, minAppVersion, keyId, createdAt, files };
-  if (raw.notes !== undefined) {
-    const notes = raw.notes;
-    if (!isObj(notes) || typeof notes.en !== "string" || typeof notes.hi !== "string") return fail("invalid notes");
+  if (parsed.notes !== undefined) {
+    const notes = parsed.notes;
+    if (!isJsonObject(notes) || typeof notes.en !== "string" || typeof notes.hi !== "string") return fail("invalid notes");
     manifest.notes = { en: notes.en, hi: notes.hi };
   }
   if (kind === "app") {
-    if (typeof raw.installer !== "string" || !seen.has(raw.installer)) return fail("app pack needs an installer listed in files");
-    manifest.installer = raw.installer;
-  } else if (raw.installer !== undefined) {
+    if (typeof parsed.installer !== "string" || !seen.has(parsed.installer)) return fail("app pack needs an installer listed in files");
+    manifest.installer = parsed.installer;
+  } else if (parsed.installer !== undefined) {
     return fail("installer is only allowed for app packs");
   }
   return { ok: true, manifest };

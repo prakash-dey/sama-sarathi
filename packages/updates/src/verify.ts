@@ -17,12 +17,12 @@ export async function verifyPack(source: UpdateSource, packRef: string, trustedK
   if (!parsed.ok) return bad(`invalid manifest: ${parsed.reason}`);
   const key = trustedKeys.find((key) => key.keyId === parsed.manifest.keyId);
   if (!key) return bad(`unknown signing key: ${parsed.manifest.keyId}`);
-  let sig: Uint8Array;
+  let signature: Uint8Array;
   try {
-    sig = base64ToBytes(sigText);
+    signature = base64ToBytes(sigText);
   } catch {
     return bad("signature is not valid base64");
   }
-  if (!(await verifyEd25519(key.publicKey, sig, manifestBytes))) return bad("signature verification failed");
+  if (!(await verifyEd25519(key.publicKey, signature, manifestBytes))) return bad("signature verification failed");
   return { ok: true, manifest: parsed.manifest, source, packRef };
 }

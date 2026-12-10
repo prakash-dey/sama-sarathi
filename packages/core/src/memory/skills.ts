@@ -57,9 +57,9 @@ export function scenarioProgress(records: MemoryRecord[]): {
   const passed = new Set<string>();
   for (const record of records) {
     if (record.item.kind !== "scenario") continue;
-    const res = record.item.result;
-    if (!res.skipped) completed.add(res.scenarioId);
-    if (res.practisePassed) passed.add(res.scenarioId);
+    const result = record.item.result;
+    if (!result.skipped) completed.add(result.scenarioId);
+    if (result.practisePassed) passed.add(result.scenarioId);
   }
   return { completed: [...completed], passed: [...passed] };
 }
@@ -72,8 +72,8 @@ export function isScenarioUnlocked(
   const target = scenarios.find((scenario) => scenario.id === scenarioId);
   if (!target) return false;
   if (target.number <= 1) return true;
-  const prev = scenarios.find((scenario) => scenario.number === target.number - 1);
-  return prev !== undefined && passedIds.includes(prev.id);
+  const previous = scenarios.find((scenario) => scenario.number === target.number - 1);
+  return previous !== undefined && passedIds.includes(previous.id);
 }
 
 export function forgetOlderThan(records: MemoryRecord[], now: Date, days: number): MemoryRecord[] {

@@ -50,8 +50,8 @@ export function bytesToBase64(bytes: Uint8Array): string {
 export function base64ToBytes(text: string): Uint8Array {
   const cleaned = text.trim();
   if (cleaned.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned)) throw new Error("invalid base64");
-  const pad = cleaned.endsWith("==") ? 2 : cleaned.endsWith("=") ? 1 : 0;
-  const out = new Uint8Array((cleaned.length / 4) * 3 - pad);
+  const padding = cleaned.endsWith("==") ? 2 : cleaned.endsWith("=") ? 1 : 0;
+  const out = new Uint8Array((cleaned.length / 4) * 3 - padding);
   let outIndex = 0;
   for (let index = 0; index < cleaned.length; index += 4) {
     let triple = 0;

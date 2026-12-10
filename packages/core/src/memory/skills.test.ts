@@ -9,7 +9,7 @@ import {
 } from "./skills";
 
 let counter = 0;
-function rec(at: string, item: MemoryItem): MemoryRecord {
+function makeRecord(at: string, item: MemoryItem): MemoryRecord {
   return { id: `r${counter++}`, learnerId: "L", at, item };
 }
 const done = (taskId: string, unaided: boolean): MemoryItem => ({
@@ -18,7 +18,7 @@ const done = (taskId: string, unaided: boolean): MemoryItem => ({
   vars: {},
   unaided,
 });
-function res(scenarioId: string, overrides: Partial<ScenarioResult> = {}): ScenarioResult {
+function makeResult(scenarioId: string, overrides: Partial<ScenarioResult> = {}): ScenarioResult {
   return {
     scenarioId,
     attempt: 1,
@@ -37,10 +37,10 @@ describe("summariseSkills", () => {
   });
   test("counts trailing unaided streak ordered by time, not array order", () => {
     const records = [
-      rec("2026-01-03", done("b", true)),
-      rec("2026-01-01", done("b", true)),
-      rec("2026-01-02", done("b", false)),
-      rec("2026-01-04", done("b", true)),
+      makeRecord("2026-01-03", done("b", true)),
+      makeRecord("2026-01-01", done("b", true)),
+      makeRecord("2026-01-02", done("b", false)),
+      makeRecord("2026-01-04", done("b", true)),
     ];
     // chronological: true,false,true,true -> streak 2
     expect(summariseSkills(records)).toEqual([
@@ -49,11 +49,11 @@ describe("summariseSkills", () => {
   });
   test("marks learned at 3 unaided in a row and sorts by taskId", () => {
     const records = [
-      rec("2026-01-01", done("z", true)),
-      rec("2026-01-02", done("a", true)),
-      rec("2026-01-03", done("a", true)),
-      rec("2026-01-04", done("a", true)),
-      rec("2026-01-05", { kind: "question", text: "q" }),
+      makeRecord("2026-01-01", done("z", true)),
+      makeRecord("2026-01-02", done("a", true)),
+      makeRecord("2026-01-03", done("a", true)),
+      makeRecord("2026-01-04", done("a", true)),
+      makeRecord("2026-01-05", { kind: "question", text: "q" }),
     ];
     const out = summariseSkills(records);
     expect(out.map((skill) => skill.taskId)).toEqual(["a", "z"]);
@@ -62,10 +62,10 @@ describe("summariseSkills", () => {
   });
   test("a trailing aided run resets the streak to 0", () => {
     const records = [
-      rec("2026-01-01", done("a", true)),
-      rec("2026-01-02", done("a", true)),
-      rec("2026-01-03", done("a", true)),
-      rec("2026-01-04", done("a", false)),
+      makeRecord("2026-01-01", done("a", true)),
+      makeRecord("2026-01-02", done("a", true)),
+      makeRecord("2026-01-03", done("a", true)),
+      makeRecord("2026-01-04", done("a", false)),
     ];
     expect(summariseSkills(records)[0]).toMatchObject({ unaidedStreak: 0, learned: false });
   });
@@ -77,10 +77,10 @@ describe("lastUnfinished", () => {
   });
   test("returns the latest lastSession with task and step", () => {
     const records = [
-      rec("2026-01-01", { kind: "lastSession", taskId: "a", stepIndex: 1 }),
-      rec("2026-01-03", { kind: "lastSession", taskId: "b", stepIndex: 4 }),
-      rec("2026-01-02", { kind: "lastSession", taskId: "c", stepIndex: 2 }),
-      rec("2026-01-04", { kind: "lastSession", scenarioId: "s1" }),
+      makeRecord("2026-01-01", { kind: "lastSession", taskId: "a", stepIndex: 1 }),
+      makeRecord("2026-01-03", { kind: "lastSession", taskId: "b", stepIndex: 4 }),
+      makeRecord("2026-01-02", { kind: "lastSession", taskId: "c", stepIndex: 2 }),
+      makeRecord("2026-01-04", { kind: "lastSession", scenarioId: "s1" }),
     ];
     expect(lastUnfinished(records)).toEqual({ taskId: "b", stepIndex: 4 });
   });
@@ -88,16 +88,16 @@ describe("lastUnfinished", () => {
     const at = "2026-01-03";
     expect(
       lastUnfinished([
-        rec(at, { kind: "lastSession", taskId: "b", stepIndex: 4 }),
-        rec(at, done("b", true)),
+        makeRecord(at, { kind: "lastSession", taskId: "b", stepIndex: 4 }),
+        makeRecord(at, done("b", true)),
       ]),
     ).toBeNull();
   });
   test("still returned if the taskDone was earlier", () => {
     expect(
       lastUnfinished([
-        rec("2026-01-01", done("b", true)),
-        rec("2026-01-02", { kind: "lastSession", taskId: "b", stepIndex: 0 }),
+        makeRecord("2026-01-01", done("b", true)),
+        makeRecord("2026-01-02", { kind: "lastSession", taskId: "b", stepIndex: 0 }),
       ]),
     ).toEqual({ taskId: "b", stepIndex: 0 });
   });
@@ -106,10 +106,10 @@ describe("lastUnfinished", () => {
 describe("scenarioProgress", () => {
   test("separates completed and passed, ignoring skipped for completed", () => {
     const records = [
-      rec("2026-01-01", { kind: "scenario", result: res("s1", { practisePassed: true }) }),
-      rec("2026-01-02", { kind: "scenario", result: res("s2") }),
-      rec("2026-01-03", { kind: "scenario", result: res("s3", { skipped: true }) }),
-      rec("2026-01-04", { kind: "scenario", result: res("s1") }),
+      makeRecord("2026-01-01", { kind: "scenario", result: makeResult("s1", { practisePassed: true }) }),
+      makeRecord("2026-01-02", { kind: "scenario", result: makeResult("s2") }),
+      makeRecord("2026-01-03", { kind: "scenario", result: makeResult("s3", { skipped: true }) }),
+      makeRecord("2026-01-04", { kind: "scenario", result: makeResult("s1") }),
     ];
     const progress = scenarioProgress(records);
     expect(progress.completed.sort()).toEqual(["s1", "s2"]);
@@ -143,25 +143,25 @@ describe("forgetOlderThan", () => {
     const old = "2026-01-01T00:00:00Z";
     const fresh = "2026-05-30T00:00:00Z";
     const records = [
-      rec(old, { kind: "question", text: "q" }),
-      rec(old, { kind: "struggle", taskId: "a", stepId: "s" }),
-      rec(old, { kind: "lastSession", taskId: "a", stepIndex: 1 }),
-      rec(old, { kind: "taskDone", taskId: "a", vars: { name: "secret" }, unaided: true }),
-      rec(old, { kind: "scenario", result: res("s1") }),
-      rec(old, { kind: "quiz", quizId: "pre", score: 1, total: 2 }),
-      rec(fresh, { kind: "question", text: "q2" }),
+      makeRecord(old, { kind: "question", text: "q" }),
+      makeRecord(old, { kind: "struggle", taskId: "a", stepId: "s" }),
+      makeRecord(old, { kind: "lastSession", taskId: "a", stepIndex: 1 }),
+      makeRecord(old, { kind: "taskDone", taskId: "a", vars: { name: "secret" }, unaided: true }),
+      makeRecord(old, { kind: "scenario", result: makeResult("s1") }),
+      makeRecord(old, { kind: "quiz", quizId: "pre", score: 1, total: 2 }),
+      makeRecord(fresh, { kind: "question", text: "q2" }),
     ];
     const kept = forgetOlderThan(records, now, 30).map((record) => record.item.kind);
     expect(kept).toEqual(["taskDone", "scenario", "quiz", "question"]);
   });
   test("strips vars from old taskDone without mutating input; keeps recent vars", () => {
-    const oldRec = rec("2026-01-01T00:00:00Z", {
+    const oldRec = makeRecord("2026-01-01T00:00:00Z", {
       kind: "taskDone",
       taskId: "a",
       vars: { name: "secret" },
       unaided: true,
     });
-    const freshRec = rec("2026-05-30T00:00:00Z", {
+    const freshRec = makeRecord("2026-05-30T00:00:00Z", {
       kind: "taskDone",
       taskId: "a",
       vars: { name: "keep" },
@@ -174,7 +174,7 @@ describe("forgetOlderThan", () => {
     expect(oldRec.item).toMatchObject({ vars: { name: "secret" } });
   });
   test("does not mutate the input", () => {
-    const records = [rec("2020-01-01T00:00:00Z", { kind: "question", text: "q" })];
+    const records = [makeRecord("2020-01-01T00:00:00Z", { kind: "question", text: "q" })];
     forgetOlderThan(records, now, 1);
     expect(records).toHaveLength(1);
   });

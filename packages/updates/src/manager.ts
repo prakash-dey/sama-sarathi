@@ -13,21 +13,21 @@ export interface UpdateManagerOptions {
 type OkCheck = PackCheck & { ok: true };
 
 export class UpdateManager {
-  constructor(private readonly opts: UpdateManagerOptions) {}
+  constructor(private readonly options: UpdateManagerOptions) {}
 
   async check(sources: UpdateSource[]): Promise<{ checks: PackCheck[]; content?: OkCheck; app?: OkCheck }> {
-    const allowOnline = this.opts.policy().onlineUpdatesEnabled;
-    const installed = await this.opts.store.versions();
+    const allowOnline = this.options.policy().onlineUpdatesEnabled;
+    const installed = await this.options.store.versions();
     const checks: PackCheck[] = [];
     for (const source of sources) {
       if (source.kind === "online" && !allowOnline) continue;
-      let refs: string[];
+      let packRefs: string[];
       try {
-        refs = await source.listPacks();
+        packRefs = await source.listPacks();
       } catch {
         continue; // unreadable source (e.g. USB removed): nothing to offer
       }
-      for (const ref of refs) checks.push(await verifyPack(source, ref, this.opts.trustedKeys));
+      for (const packRef of packRefs) checks.push(await verifyPack(source, packRef, this.options.trustedKeys));
     }
     const best: Partial<Record<PackKind, OkCheck>> = {};
     for (const check of checks) {
@@ -35,9 +35,9 @@ export class UpdateManager {
       const manifest = check.manifest;
       const current = manifest.kind === "content" ? installed.content : installed.app;
       if (compareSemver(manifest.version, current) <= 0) continue;
-      if (compareSemver(manifest.minAppVersion, this.opts.appVersion) > 0) continue;
-      const prev = best[manifest.kind];
-      if (!prev || compareSemver(manifest.version, prev.manifest.version) > 0) best[manifest.kind] = check;
+      if (compareSemver(manifest.minAppVersion, this.options.appVersion) > 0) continue;
+      const previous = best[manifest.kind];
+      if (!previous || compareSemver(manifest.version, previous.manifest.version) > 0) best[manifest.kind] = check;
     }
     const result: { checks: PackCheck[]; content?: OkCheck; app?: OkCheck } = { checks };
     if (best.content) result.content = best.content;
@@ -46,7 +46,7 @@ export class UpdateManager {
   }
 
   async install(candidate: OkCheck): Promise<UpdateOutcome> {
-    const { store, trustedKeys, policy } = this.opts;
+    const { store, trustedKeys, policy } = this.options;
     const { source, packRef } = candidate;
     if (source.kind === "online" && !policy().onlineUpdatesEnabled) {
       return { status: "failed", reason: "online updates are disabled" };
@@ -60,7 +60,7 @@ export class UpdateManager {
     if (compareSemver(manifest.version, current) <= 0) {
       return { status: "failed", reason: `version ${manifest.version} is not newer than installed ${current}` };
     }
-    if (compareSemver(manifest.minAppVersion, this.opts.appVersion) > 0) {
+    if (compareSemver(manifest.minAppVersion, this.options.appVersion) > 0) {
       return { status: "failed", reason: `pack needs app ${manifest.minAppVersion} or newer` };
     }
     let staging = false;
@@ -103,7 +103,7 @@ export class UpdateManager {
   }
 
   async rollbackContent(): Promise<UpdateOutcome> {
-    const store = this.opts.store;
+    const store = this.options.store;
     const versions = await store.versions();
     if (!versions.previousContent) return { status: "failed", reason: "no previous content version to roll back to" };
     try {

@@ -2,7 +2,7 @@ import type { PackManifest, TrustedKey } from "@saarthi/core";
 import { bytesToBase64, sha256Hex } from "./crypto";
 import { MemorySource } from "./memory";
 
-const enc = new TextEncoder();
+const encoder = new TextEncoder();
 
 export interface TestKey { keyId: string; privateKey: CryptoKey; trusted: TrustedKey }
 
@@ -28,7 +28,7 @@ export async function addPack(source: MemorySource, options: BuildOpts): Promise
   const kind = options.kind ?? "content";
   const files = options.files ?? (kind === "app" ? { "setup.exe": "installer-bytes" } : { "a.json": '{"a":1}', "dir/b.json": '{"b":2}' });
   const entries = await Promise.all(
-    Object.entries(files).map(async ([path, text]) => ({ path, sha256: await sha256Hex(enc.encode(text)), size: enc.encode(text).length })),
+    Object.entries(files).map(async ([path, text]) => ({ path, sha256: await sha256Hex(encoder.encode(text)), size: encoder.encode(text).length })),
   );
   const manifest: Record<string, unknown> = {
     format: 1, kind, id: kind === "app" ? "saarthi-app" : "saarthi-content", version: options.version,
@@ -36,13 +36,13 @@ export async function addPack(source: MemorySource, options: BuildOpts): Promise
   };
   if (kind === "app") manifest.installer = Object.keys(files)[0];
   options.tweak?.(manifest);
-  const bytes = enc.encode(JSON.stringify(manifest));
-  const sig = new Uint8Array(await crypto.subtle.sign("Ed25519", options.key.privateKey, bytes));
-  const ref = options.packRef ?? `${manifest.id as string}-${options.version}`;
-  const packFiles = new Map<string, Uint8Array>([["manifest.json", bytes], ["manifest.sig", enc.encode(bytesToBase64(sig))]]);
-  for (const [path, content] of Object.entries(files)) packFiles.set(`files/${path}`, enc.encode(content));
-  source.packs.set(ref, packFiles);
-  return ref;
+  const bytes = encoder.encode(JSON.stringify(manifest));
+  const signature = new Uint8Array(await crypto.subtle.sign("Ed25519", options.key.privateKey, bytes));
+  const packRef = options.packRef ?? `${manifest.id as string}-${options.version}`;
+  const packFiles = new Map<string, Uint8Array>([["manifest.json", bytes], ["manifest.sig", encoder.encode(bytesToBase64(signature))]]);
+  for (const [path, content] of Object.entries(files)) packFiles.set(`files/${path}`, encoder.encode(content));
+  source.packs.set(packRef, packFiles);
+  return packRef;
 }
 
 export type { PackManifest };

@@ -29,14 +29,14 @@ function mutate(source: unknown, changes: Record<string, unknown>): unknown {
   for (const [path, value] of Object.entries(changes)) {
     const keys = path.split(".");
     const last = keys.pop() ?? "";
-    let cur: unknown = copy;
+    let current: unknown = copy;
     for (const key of keys) {
-      if (typeof cur !== "object" || cur === null) throw new Error(`bad path ${path}`);
-      cur = (cur as Record<string, unknown>)[key];
+      if (typeof current !== "object" || current === null) throw new Error(`bad path ${path}`);
+      current = (current as Record<string, unknown>)[key];
     }
-    if (typeof cur !== "object" || cur === null) throw new Error(`bad path ${path}`);
-    if (value === undefined) delete (cur as Record<string, unknown>)[last];
-    else (cur as Record<string, unknown>)[last] = value;
+    if (typeof current !== "object" || current === null) throw new Error(`bad path ${path}`);
+    if (value === undefined) delete (current as Record<string, unknown>)[last];
+    else (current as Record<string, unknown>)[last] = value;
   }
   return copy;
 }

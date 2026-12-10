@@ -18,10 +18,10 @@ describe("crypto", () => {
   test("verifies good signature, rejects bad and malformed without throwing", async () => {
     const key = await makeKey("k");
     const data = new TextEncoder().encode("hello");
-    const sig = new Uint8Array(await crypto.subtle.sign("Ed25519", key.privateKey, data));
-    expect(await verifyEd25519(key.trusted.publicKey, sig, data)).toBe(true);
-    expect(await verifyEd25519(key.trusted.publicKey, sig, new TextEncoder().encode("hellp"))).toBe(false);
-    expect(await verifyEd25519(new Uint8Array(5), sig, data)).toBe(false);
+    const signature = new Uint8Array(await crypto.subtle.sign("Ed25519", key.privateKey, data));
+    expect(await verifyEd25519(key.trusted.publicKey, signature, data)).toBe(true);
+    expect(await verifyEd25519(key.trusted.publicKey, signature, new TextEncoder().encode("hellp"))).toBe(false);
+    expect(await verifyEd25519(new Uint8Array(5), signature, data)).toBe(false);
     expect(await verifyEd25519(key.trusted.publicKey, new Uint8Array(3), data)).toBe(false);
     expect(await verifyEd25519(new Uint8Array(32), new Uint8Array(64), data)).toBe(false);
   });

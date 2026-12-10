@@ -28,7 +28,7 @@ export interface DriverOptions {
 
 interface CheckRequest {
   check: CheckSpec;
-  ctx: CheckContext;
+  checkContext: CheckContext;
 }
 
 /**
@@ -123,7 +123,7 @@ export class TaskDriver {
 
   private handleEffects(effects: TaskEffect[]): void {
     for (const effect of effects) {
-      if (effect.type === "runCheck") this.requestCheck({ check: effect.check, ctx: { ...effect.ctx, lang: this.lang } });
+      if (effect.type === "runCheck") this.requestCheck({ check: effect.check, checkContext: { ...effect.ctx, lang: this.lang } });
       else this.hooks.onEffect(effect);
     }
   }
@@ -137,8 +137,8 @@ export class TaskDriver {
     if (!this.inFlight && this.lastRequest) this.requestCheck(this.lastRequest);
   }
 
-  private requestCheck(req: CheckRequest): void {
-    this.lastRequest = req;
+  private requestCheck(request: CheckRequest): void {
+    this.lastRequest = request;
     if (this.inFlight) {
       this.dirty = true;
       return;
@@ -147,7 +147,7 @@ export class TaskDriver {
     this.inFlight = true;
     this.dirty = false;
     const stepIndex = this.current.stepIndex;
-    this.adapter.evaluate(req.check, req.ctx).then(
+    this.adapter.evaluate(request.check, request.checkContext).then(
       (result) => this.onResult(stepIndex, result),
       () => this.onResult(stepIndex, { status: "unknown", observed: "adapter error" }),
     );

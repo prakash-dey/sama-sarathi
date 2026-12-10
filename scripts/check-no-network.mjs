@@ -8,10 +8,10 @@ const BANNED = [/\bfetch\s*\(/, /XMLHttpRequest/, /\bnew\s+WebSocket\b/, /\bEven
 const isSource = (file) => /\.(ts|tsx|js|jsx|mjs)$/.test(file) && !/\.test\.(ts|tsx)$/.test(file);
 
 const hits = [];
-function walk(dir) {
-  for (const name of readdirSync(dir)) {
+function walk(directory) {
+  for (const name of readdirSync(directory)) {
     if (SKIP.has(name)) continue;
-    const entryPath = join(dir, name);
+    const entryPath = join(directory, name);
     if (statSync(entryPath).isDirectory()) walk(entryPath);
     else if (isSource(name)) {
       readFileSync(entryPath, "utf8").split("\n").forEach((line, index) => {

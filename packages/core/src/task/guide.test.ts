@@ -201,8 +201,8 @@ describe("off-track", () => {
       type: "system",
       event: { type: "fs", change: "created", itemType: "folder", in: "other", name: "Y", at: START_TIME + 5000 },
     }, testGuideLexicon);
-    const fin = advanceTo(wrong.state, 5).state;
-    expect(fin.status).toBe("completed");
+    const finalState = advanceTo(wrong.state, 5).state;
+    expect(finalState.status).toBe("completed");
   });
   test("unaided is false after off-track", () => {
     let current = advanceTo(startTask(folderTask, "windows11", START_TIME).state, 3).state;
@@ -267,13 +267,13 @@ describe("terminal states", () => {
     const completed = advanceTo(startTask(folderTask, "windows11", START_TIME).state, 5).state;
     expect(completed.status).toBe("completed");
     for (const finalState of [cancelled, completed]) {
-      const evs: TaskEvent[] = [
+      const events: TaskEvent[] = [
         { type: "tick", now: START_TIME + 999_999 },
         { type: "hint", at: START_TIME },
         { type: "cancel" },
         pass(START_TIME),
       ];
-      for (const event of evs) {
+      for (const event of events) {
         const result = stepTask(folderTask, finalState, event, testGuideLexicon);
         expect(result.state).toBe(finalState);
         expect(result.effects).toEqual([]);

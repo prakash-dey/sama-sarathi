@@ -198,7 +198,7 @@ function isBlank(text: LocalizedText): boolean {
 
 export function validateScenarioGraph(scenario: Scenario): string[] {
   const problems: string[] = [];
-  const ids = Object.keys(scenario.nodes);
+  const nodeIds = Object.keys(scenario.nodes);
 
   if (isBlank(scenario.title)) problems.push("scenario title has empty en or hi text");
   if (isBlank(scenario.keyLesson)) problems.push("scenario keyLesson has empty en or hi text");
@@ -206,7 +206,7 @@ export function validateScenarioGraph(scenario: Scenario): string[] {
   const startNode = getNode(scenario, scenario.start);
   if (!startNode) problems.push(`start node "${scenario.start}" is missing`);
 
-  for (const key of ids) {
+  for (const key of nodeIds) {
     const node = scenario.nodes[key];
     if (!node) continue;
     const where = `node "${key}"`;
@@ -249,7 +249,7 @@ export function validateScenarioGraph(scenario: Scenario): string[] {
       if (interaction.type === "continue") stack.push(interaction.next);
       else if (interaction.type === "choice") for (const option of interaction.options) stack.push(option.next);
     }
-    for (const key of ids) {
+    for (const key of nodeIds) {
       if (!reachable.has(key)) problems.push(`node "${key}" is unreachable`);
     }
     const endReachable = [...reachable].some((id) => getNode(scenario, id)?.interaction.type === "end");

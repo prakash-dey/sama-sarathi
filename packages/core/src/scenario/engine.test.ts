@@ -73,9 +73,9 @@ function run(scenario: Scenario, steps: Parameters<typeof stepScenario>[2][]): {
   state: ScenarioRunState;
   effects: ScenarioEffect[];
 } {
-  let cur = startScenario(scenario, 1);
-  for (const event of steps) cur = stepScenario(scenario, cur.state, event);
-  return cur;
+  let current = startScenario(scenario, 1);
+  for (const event of steps) current = stepScenario(scenario, current.state, event);
+  return current;
 }
 
 const toRuko = [{ type: "continue" }, { type: "continue" }] as const;
@@ -424,8 +424,8 @@ describe("validateScenarioGraph", () => {
       ...scenario.nodes["practise"]!,
       interaction: { type: "continue", next: "setup" },
     };
-    const msgs = validateScenarioGraph(scenario).join("\n");
-    expect(msgs).toMatch(/no end node is reachable/);
+    const messages = validateScenarioGraph(scenario).join("\n");
+    expect(messages).toMatch(/no end node is reachable/);
   });
   test("flags choice with <2 options and no safe option", () => {
     const scenario = fixture();
@@ -436,9 +436,9 @@ describe("validateScenarioGraph", () => {
         options: [{ id: "only", label: localized("o"), next: "end", safe: false }],
       },
     };
-    const msgs = validateScenarioGraph(scenario).join("\n");
-    expect(msgs).toMatch(/fewer than 2 options/);
-    expect(msgs).toMatch(/no safe option/);
+    const messages = validateScenarioGraph(scenario).join("\n");
+    expect(messages).toMatch(/fewer than 2 options/);
+    expect(messages).toMatch(/no safe option/);
   });
   test("flags duplicate option ids", () => {
     const scenario = fixture();
@@ -472,7 +472,7 @@ describe("validateScenarioGraph", () => {
         ],
       },
     };
-    const msgs = validateScenarioGraph(scenario);
-    expect(msgs.filter((message) => /empty en or hi/.test(message))).toHaveLength(6);
+    const messages = validateScenarioGraph(scenario);
+    expect(messages.filter((message) => /empty en or hi/.test(message))).toHaveLength(6);
   });
 });

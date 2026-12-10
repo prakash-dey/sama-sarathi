@@ -31,12 +31,12 @@ const CHECK_KINDS = ["appActive", "folderShowing", "uiVisible", "created", "exis
 const SCENARIO_ID = /^s\d{2}-[a-z0-9-]+$/;
 const TASK_ID = /^[a-z]+\.[a-z0-9-]+$/;
 
-type Obj = Record<string, unknown>;
+type JsonObject = Record<string, unknown>;
 
-function isObj(value: unknown): value is Obj {
+function isJsonObject(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-function isStr(value: unknown): value is string {
+function isString(value: unknown): value is string {
   return typeof value === "string";
 }
 function nonEmpty(value: unknown): value is string {
@@ -45,33 +45,33 @@ function nonEmpty(value: unknown): value is string {
 
 class Collector {
   readonly problems: string[] = [];
-  add(path: string, msg: string): void {
-    this.problems.push(`${path}: ${msg}`);
+  add(path: string, message: string): void {
+    this.problems.push(`${path}: ${message}`);
   }
 
-  obj(value: unknown, path: string): Obj | undefined {
-    if (isObj(value)) return value;
+  jsonObject(value: unknown, path: string): JsonObject | undefined {
+    if (isJsonObject(value)) return value;
     this.add(path, "expected an object");
     return undefined;
   }
-  str(record: Obj, key: string, path: string): string | undefined {
+  nonEmptyString(record: JsonObject, key: string, path: string): string | undefined {
     const value = record[key];
     if (nonEmpty(value)) return value;
     this.add(`${path}.${key}`, "expected a non-empty string");
     return undefined;
   }
-  enumOf(record: Obj, key: string, allowed: readonly string[], path: string): string | undefined {
+  enumOf(record: JsonObject, key: string, allowed: readonly string[], path: string): string | undefined {
     const value = record[key];
-    if (isStr(value) && allowed.includes(value)) return value;
+    if (isString(value) && allowed.includes(value)) return value;
     this.add(`${path}.${key}`, `expected one of ${allowed.join(" | ")}, got ${JSON.stringify(value)}`);
     return undefined;
   }
-  bool(record: Obj, key: string, path: string): void {
+  booleanField(record: JsonObject, key: string, path: string): void {
     if (typeof record[key] !== "boolean") this.add(`${path}.${key}`, "expected a boolean");
   }
   /** LocalizedText with non-empty en AND hi. Returns it when valid. */
-  loc(value: unknown, path: string): LocalizedText | undefined {
-    if (!isObj(value)) {
+  localizedText(value: unknown, path: string): LocalizedText | undefined {
+    if (!isJsonObject(value)) {
       this.add(path, "expected { en, hi }");
       return undefined;
     }
@@ -84,8 +84,8 @@ class Collector {
     }
     return ok ? { en: value["en"] as string, hi: value["hi"] as string } : undefined;
   }
-  locOpt(record: Obj, key: string, path: string): void {
-    if (record[key] !== undefined) this.loc(record[key], `${path}.${key}`);
+  optionalLocalizedText(record: JsonObject, key: string, path: string): void {
+    if (record[key] !== undefined) this.localizedText(record[key], `${path}.${key}`);
   }
 }
 
@@ -94,34 +94,34 @@ class Collector {
 // ---------------------------------------------------------------------------
 
 function checkScenarioInteraction(collector: Collector, value: unknown, path: string): void {
-  const interaction = collector.obj(value, path);
+  const interaction = collector.jsonObject(value, path);
   if (!interaction) return;
   const type = interaction["type"];
   if (type === "continue") {
-    collector.str(interaction, "next", path);
+    collector.nonEmptyString(interaction, "next", path);
   } else if (type === "end") {
     // nothing else
   } else if (type === "choice") {
     if (interaction["ruko"] !== undefined && typeof interaction["ruko"] !== "boolean") collector.add(`${path}.ruko`, "expected a boolean");
-    const opts = interaction["options"];
-    if (!Array.isArray(opts)) {
+    const options = interaction["options"];
+    if (!Array.isArray(options)) {
       collector.add(`${path}.options`, "expected an array");
       return;
     }
-    if (opts.length < 2 || opts.length > 3) collector.add(`${path}.options`, `expected 2-3 options, got ${opts.length}`);
+    if (options.length < 2 || options.length > 3) collector.add(`${path}.options`, `expected 2-3 options, got ${options.length}`);
     let safeCount = 0;
-    opts.forEach((raw: unknown, index: number) => {
+    options.forEach((rawOption: unknown, index: number) => {
       const optionPath = `${path}.options[${index}]`;
-      const option = collector.obj(raw, optionPath);
+      const option = collector.jsonObject(rawOption, optionPath);
       if (!option) return;
-      collector.str(option, "id", optionPath);
-      collector.loc(option["label"], `${optionPath}.label`);
-      collector.str(option, "next", optionPath);
-      collector.bool(option, "safe", optionPath);
+      collector.nonEmptyString(option, "id", optionPath);
+      collector.localizedText(option["label"], `${optionPath}.label`);
+      collector.nonEmptyString(option, "next", optionPath);
+      collector.booleanField(option, "safe", optionPath);
       if (option["safe"] === true) safeCount++;
-      collector.locOpt(option, "feedback", optionPath);
+      collector.optionalLocalizedText(option, "feedback", optionPath);
     });
-    if (opts.length > 0 && safeCount === 0) collector.add(path, "no option is marked safe: true");
+    if (options.length > 0 && safeCount === 0) collector.add(path, "no option is marked safe: true");
   } else {
     collector.add(`${path}.type`, `expected continue | choice | end, got ${JSON.stringify(type)}`);
   }
@@ -129,27 +129,27 @@ function checkScenarioInteraction(collector: Collector, value: unknown, path: st
 
 export function loadScenario(json: unknown): Scenario {
   const collector = new Collector();
-  const scenario = collector.obj(json, "scenario");
+  const scenario = collector.jsonObject(json, "scenario");
   if (!scenario) throw new ContentError("Invalid scenario", collector.problems);
 
-  const id = collector.str(scenario, "id", "scenario");
+  const id = collector.nonEmptyString(scenario, "id", "scenario");
   if (id !== undefined && !SCENARIO_ID.test(id)) collector.add("scenario.id", `must match ${SCENARIO_ID} (got "${id}")`);
-  const num = scenario["number"];
-  if (typeof num !== "number" || !Number.isInteger(num) || num < 1 || num > 17) {
+  const scenarioNumber = scenario["number"];
+  if (typeof scenarioNumber !== "number" || !Number.isInteger(scenarioNumber) || scenarioNumber < 1 || scenarioNumber > 17) {
     collector.add("scenario.number", "expected an integer 1..17");
-  } else if (id !== undefined && SCENARIO_ID.test(id) && Number(id.slice(1, 3)) !== num) {
-    collector.add("scenario.number", `${num} does not match the number in id "${id}"`);
+  } else if (id !== undefined && SCENARIO_ID.test(id) && Number(id.slice(1, 3)) !== scenarioNumber) {
+    collector.add("scenario.number", `${scenarioNumber} does not match the number in id "${id}"`);
   }
   collector.enumOf(scenario, "module", MODULES, "scenario");
-  collector.loc(scenario["title"], "scenario.title");
-  collector.loc(scenario["keyLesson"], "scenario.keyLesson");
-  const dur = scenario["durationMin"];
-  if (typeof dur !== "number" || !Number.isFinite(dur) || dur < 3 || dur > 7) collector.add("scenario.durationMin", "expected a number 3..7");
+  collector.localizedText(scenario["title"], "scenario.title");
+  collector.localizedText(scenario["keyLesson"], "scenario.keyLesson");
+  const durationMinutes = scenario["durationMin"];
+  if (typeof durationMinutes !== "number" || !Number.isFinite(durationMinutes) || durationMinutes < 3 || durationMinutes > 7) collector.add("scenario.durationMin", "expected a number 3..7");
   collector.enumOf(scenario, "app", APPS, "scenario");
-  const start = collector.str(scenario, "start", "scenario");
+  const start = collector.nonEmptyString(scenario, "start", "scenario");
 
   const nodes = scenario["nodes"];
-  if (!isObj(nodes)) {
+  if (!isJsonObject(nodes)) {
     collector.add("scenario.nodes", "expected an object keyed by node id");
   } else {
     const keys = Object.keys(nodes);
@@ -157,18 +157,18 @@ export function loadScenario(json: unknown): Scenario {
     if (start !== undefined && !(start in nodes)) collector.add("scenario.start", `"${start}" is not a node id`);
     for (const key of keys) {
       const nodePath = `scenario.nodes.${key}`;
-      const node = collector.obj(nodes[key], nodePath);
+      const node = collector.jsonObject(nodes[key], nodePath);
       if (!node) continue;
-      const nid = collector.str(node, "id", nodePath);
-      if (nid !== undefined && nid !== key) collector.add(`${nodePath}.id`, `"${nid}" does not match its key "${key}"`);
+      const nodeId = collector.nonEmptyString(node, "id", nodePath);
+      if (nodeId !== undefined && nodeId !== key) collector.add(`${nodePath}.id`, `"${nodeId}" does not match its key "${key}"`);
       collector.enumOf(node, "phase", PHASES, nodePath);
-      collector.loc(node["say"], `${nodePath}.say`);
-      collector.locOpt(node, "hint", nodePath);
+      collector.localizedText(node["say"], `${nodePath}.say`);
+      collector.optionalLocalizedText(node, "hint", nodePath);
       if (node["audio"] !== undefined) {
-        const audio = collector.obj(node["audio"], `${nodePath}.audio`);
+        const audio = collector.jsonObject(node["audio"], `${nodePath}.audio`);
         if (audio) for (const lang of ["en", "hi"]) if (audio[lang] !== undefined && !nonEmpty(audio[lang])) collector.add(`${nodePath}.audio.${lang}`, "expected a non-empty string");
       }
-      if (node["screen"] !== undefined) collector.obj(node["screen"], `${nodePath}.screen`);
+      if (node["screen"] !== undefined) collector.jsonObject(node["screen"], `${nodePath}.screen`);
       checkScenarioInteraction(collector, node["interaction"], `${nodePath}.interaction`);
     }
   }
@@ -189,24 +189,24 @@ export function loadScenario(json: unknown): Scenario {
 // ---------------------------------------------------------------------------
 
 function checkTarget(collector: Collector, value: unknown, path: string): void {
-  const target = collector.obj(value, path);
+  const target = collector.jsonObject(value, path);
   if (!target) return;
-  collector.str(target, "role", path);
-  collector.loc(target["name"], `${path}.name`);
+  collector.nonEmptyString(target, "role", path);
+  collector.localizedText(target["name"], `${path}.name`);
   if (target["app"] !== undefined && !nonEmpty(target["app"])) collector.add(`${path}.app`, "expected a non-empty string");
 }
 
 /** Validates a CheckSpec; returns its `created.captureAs` name if any. */
 function checkSpec(collector: Collector, value: unknown, path: string): string | undefined {
-  const spec = collector.obj(value, path);
+  const spec = collector.jsonObject(value, path);
   if (!spec) return undefined;
   const kind = collector.enumOf(spec, "kind", CHECK_KINDS, path);
   switch (kind) {
     case "appActive":
-      collector.str(spec, "app", path);
+      collector.nonEmptyString(spec, "app", path);
       break;
     case "folderShowing":
-      collector.str(spec, "app", path);
+      collector.nonEmptyString(spec, "app", path);
       collector.enumOf(spec, "folder", FOLDERS, path);
       break;
     case "uiVisible":
@@ -223,12 +223,12 @@ function checkSpec(collector: Collector, value: unknown, path: string): string |
     case "exists":
       collector.enumOf(spec, "in", FOLDERS, path);
       collector.enumOf(spec, "itemType", ITEM_TYPES, path);
-      collector.str(spec, "name", path);
+      collector.nonEmptyString(spec, "name", path);
       break;
     case "setting": {
-      collector.str(spec, "key", path);
+      collector.nonEmptyString(spec, "key", path);
       const expected = spec["equals"];
-      if (!(isStr(expected) || typeof expected === "number" || typeof expected === "boolean")) collector.add(`${path}.equals`, "expected string | number | boolean");
+      if (!(isString(expected) || typeof expected === "number" || typeof expected === "boolean")) collector.add(`${path}.equals`, "expected string | number | boolean");
       break;
     }
     default:
@@ -243,37 +243,37 @@ function varsIn(text: LocalizedText | undefined): string[] {
 
 export function loadTask(json: unknown): TaskDef {
   const collector = new Collector();
-  const task = collector.obj(json, "task");
+  const task = collector.jsonObject(json, "task");
   if (!task) throw new ContentError("Invalid task", collector.problems);
 
-  const id = collector.str(task, "id", "task");
+  const id = collector.nonEmptyString(task, "id", "task");
   if (id !== undefined && !TASK_ID.test(id)) collector.add("task.id", `must match ${TASK_ID} (got "${id}")`);
   collector.enumOf(task, "category", CATEGORIES, "task");
-  collector.loc(task["title"], "task.title");
+  collector.localizedText(task["title"], "task.title");
 
-  const aliases = collector.obj(task["aliases"], "task.aliases");
+  const aliases = collector.jsonObject(task["aliases"], "task.aliases");
   if (aliases) {
     for (const lang of ["en", "hi"]) {
-      const arr = aliases[lang];
-      if (!Array.isArray(arr) || arr.length === 0) collector.add(`task.aliases.${lang}`, "expected a non-empty array of strings");
-      else arr.forEach((alias: unknown, index: number) => { if (!nonEmpty(alias)) collector.add(`task.aliases.${lang}[${index}]`, "expected a non-empty string"); });
+      const aliasList = aliases[lang];
+      if (!Array.isArray(aliasList) || aliasList.length === 0) collector.add(`task.aliases.${lang}`, "expected a non-empty array of strings");
+      else aliasList.forEach((alias: unknown, index: number) => { if (!nonEmpty(alias)) collector.add(`task.aliases.${lang}[${index}]`, "expected a non-empty string"); });
     }
   }
 
   if (task["risky"] !== undefined) {
-    const risky = collector.obj(task["risky"], "task.risky");
-    if (risky) collector.loc(risky["tip"], "task.risky.tip");
+    const risky = collector.jsonObject(task["risky"], "task.risky");
+    if (risky) collector.localizedText(risky["tip"], "task.risky.tip");
   }
 
-  const done = collector.loc(task["done"], "task.done");
+  const done = collector.localizedText(task["done"], "task.done");
 
-  const osRaw = task["supportedOs"];
+  const rawSupportedOs = task["supportedOs"];
   const supportedOs: string[] = [];
-  if (!Array.isArray(osRaw) || osRaw.length === 0) {
+  if (!Array.isArray(rawSupportedOs) || rawSupportedOs.length === 0) {
     collector.add("task.supportedOs", "expected a non-empty array of OS ids");
   } else {
-    osRaw.forEach((osId: unknown, index: number) => {
-      if (isStr(osId) && OS_IDS.includes(osId)) supportedOs.push(osId);
+    rawSupportedOs.forEach((osId: unknown, index: number) => {
+      if (isString(osId) && OS_IDS.includes(osId)) supportedOs.push(osId);
       else collector.add(`task.supportedOs[${index}]`, `expected one of ${OS_IDS.join(" | ")}, got ${JSON.stringify(osId)}`);
     });
   }
@@ -284,25 +284,25 @@ export function loadTask(json: unknown): TaskDef {
   if (!Array.isArray(steps) || steps.length === 0) {
     collector.add("task.steps", "expected a non-empty array");
   } else {
-    steps.forEach((raw: unknown, index: number) => {
+    steps.forEach((rawStep: unknown, index: number) => {
       const stepPath = `task.steps[${index}]`;
-      const step = collector.obj(raw, stepPath);
+      const step = collector.jsonObject(rawStep, stepPath);
       if (!step) return;
-      collector.str(step, "id", stepPath);
-      const say = collector.loc(step["say"], `${stepPath}.say`);
-      collector.locOpt(step, "hint", stepPath);
+      collector.nonEmptyString(step, "id", stepPath);
+      const say = collector.localizedText(step["say"], `${stepPath}.say`);
+      collector.optionalLocalizedText(step, "hint", stepPath);
       const used: Array<[string, string]> = varsIn(say).map((name) => [name, `${stepPath}.say`]);
       const own = checkSpec(collector, step["check"], `${stepPath}.check`);
 
-      const plats = collector.obj(step["platforms"], `${stepPath}.platforms`);
+      const platforms = collector.jsonObject(step["platforms"], `${stepPath}.platforms`);
       const stepCaptures: string[] = own ? [own] : [];
-      if (plats) {
-        for (const key of Object.keys(plats)) {
+      if (platforms) {
+        for (const key of Object.keys(platforms)) {
           const platformPath = `${stepPath}.platforms.${key}`;
           if (!OS_IDS.includes(key)) collector.add(platformPath, `unknown OS id (expected ${OS_IDS.join(" | ")})`);
-          const platformEntry = collector.obj(plats[key], platformPath);
+          const platformEntry = collector.jsonObject(platforms[key], platformPath);
           if (!platformEntry) continue;
-          if (platformEntry["say"] !== undefined) used.push(...varsIn(collector.loc(platformEntry["say"], `${platformPath}.say`)).map((name): [string, string] => [name, `${platformPath}.say`]));
+          if (platformEntry["say"] !== undefined) used.push(...varsIn(collector.localizedText(platformEntry["say"], `${platformPath}.say`)).map((name): [string, string] => [name, `${platformPath}.say`]));
           // null = "no on-screen element to point at"
           if (platformEntry["target"] !== undefined && platformEntry["target"] !== null) checkTarget(collector, platformEntry["target"], `${platformPath}.target`);
           if (platformEntry["check"] !== undefined) {
@@ -310,7 +310,7 @@ export function loadTask(json: unknown): TaskDef {
             if (cap) stepCaptures.push(cap);
           }
         }
-        for (const os of supportedOs) if (!(os in plats)) collector.add(`${stepPath}.platforms`, `missing entry for supported OS "${os}"`);
+        for (const os of supportedOs) if (!(os in platforms)) collector.add(`${stepPath}.platforms`, `missing entry for supported OS "${os}"`);
       }
 
       for (const [name, where] of used) {
@@ -339,9 +339,9 @@ const GUIDE_TEMPLATE_VARS = ["itemType", "name", "wrongPlace", "rightPlace"];
 
 /** Every key of `allowed` must be present, each holding a valid { en, hi }. */
 function checkLocalizedMap(collector: Collector, value: unknown, path: string, allowed: readonly string[]): void {
-  const record = collector.obj(value, path);
+  const record = collector.jsonObject(value, path);
   if (!record) return;
-  for (const key of allowed) collector.loc(record[key], `${path}.${key}`);
+  for (const key of allowed) collector.localizedText(record[key], `${path}.${key}`);
   for (const key of Object.keys(record)) {
     if (!allowed.includes(key)) collector.add(`${path}.${key}`, `unknown key (expected ${allowed.join(" | ")})`);
   }
@@ -349,11 +349,11 @@ function checkLocalizedMap(collector: Collector, value: unknown, path: string, a
 
 export function loadGuideLexicon(json: unknown): GuideLexicon {
   const collector = new Collector();
-  const lexicon = collector.obj(json, "guideLexicon");
+  const lexicon = collector.jsonObject(json, "guideLexicon");
   if (!lexicon) throw new ContentError("Invalid guide lexicon", collector.problems);
   checkLocalizedMap(collector, lexicon["places"], "guideLexicon.places", PLACE_KEYS);
   checkLocalizedMap(collector, lexicon["itemTypes"], "guideLexicon.itemTypes", ITEM_TYPES);
-  const template = collector.loc(lexicon["offTrackCreated"], "guideLexicon.offTrackCreated");
+  const template = collector.localizedText(lexicon["offTrackCreated"], "guideLexicon.offTrackCreated");
   for (const name of varsIn(template)) {
     if (!GUIDE_TEMPLATE_VARS.includes(name)) {
       collector.add("guideLexicon.offTrackCreated", `unknown variable \${${name}} (expected ${GUIDE_TEMPLATE_VARS.join(", ")})`);
@@ -365,7 +365,7 @@ export function loadGuideLexicon(json: unknown): GuideLexicon {
 
 export function loadMatcherLexicon(json: unknown): MatcherLexicon {
   const collector = new Collector();
-  const lexicon = collector.obj(json, "matcherLexicon");
+  const lexicon = collector.jsonObject(json, "matcherLexicon");
   if (!lexicon) throw new ContentError("Invalid matcher lexicon", collector.problems);
 
   const stopwords = lexicon["stopwords"];
@@ -377,7 +377,7 @@ export function loadMatcherLexicon(json: unknown): MatcherLexicon {
     });
   }
 
-  const synonyms = collector.obj(lexicon["synonyms"], "matcherLexicon.synonyms");
+  const synonyms = collector.jsonObject(lexicon["synonyms"], "matcherLexicon.synonyms");
   if (synonyms) {
     if (Object.keys(synonyms).length === 0) collector.add("matcherLexicon.synonyms", "must not be empty");
     for (const [variant, canonical] of Object.entries(synonyms)) {
