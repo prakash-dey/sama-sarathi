@@ -10,7 +10,7 @@
     "validate:content": "pnpm --filter @saarthi/content validate",
     "check:offline": "node scripts/check-no-network.mjs",
     "ci": "pnpm typecheck && pnpm lint && pnpm test && pnpm validate:content && pnpm check:offline",
-    "lint": "eslint packages scripts"
+    "lint": "eslint packages apps scripts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

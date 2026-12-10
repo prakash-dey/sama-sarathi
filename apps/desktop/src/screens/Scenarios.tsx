@@ -1,0 +1,71 @@
+import { scenarioProgress, localize } from "@saarthi/core";
+import { scenarios } from "@saarthi/content";
+import { useEffect, useMemo } from "react";
+import { useApp } from "../app-context";
+import { CURRICULUM, unlockedIds } from "../curriculum";
+import { uiText, useT } from "../ui-strings";
+
+export function Scenarios() {
+  const app = useApp();
+  const translate = useT();
+  const { lang, memory } = app;
+  const { completed, passed } = useMemo(() => scenarioProgress(memory), [memory]);
+  const unlocked = useMemo(() => unlockedIds(scenarios, passed), [passed]);
+
+  useEffect(() => {
+    app.say(uiText("scenariosSay"));
+  }, []);
+
+  return (
+    <section className="screen" data-testid="screen-scenarios">
+      <div className="screen-head">
+        <h1>{translate("scenariosTitle")}</h1>
+        <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
+          ← {translate("home")}
+        </button>
+      </div>
+      <ol className="scenario-list">
+        {CURRICULUM.map((slot) => {
+          const content = scenarios.find((scenario) => scenario.number === slot.number);
+          if (!content) {
+            return (
+              <li key={slot.number} className="scenario-row soon" data-testid={`slot-${slot.number}`} data-status="soon">
+                <span className="slot-num">{slot.number}</span>
+                <span className="slot-title">
+                  <strong>{translate("comingSoon")}</strong>
+                  <small>{localize(slot.title, lang)}</small>
+                </span>
+              </li>
+            );
+          }
+          const isPassed = passed.includes(content.id);
+          const isUnlocked = unlocked.has(content.id);
+          const status = isPassed ? "passed" : completed.includes(content.id) ? "done" : isUnlocked ? "new" : "locked";
+          const label = { passed: translate("statusPassed"), done: translate("statusDone"), new: translate("statusNew"), locked: translate("statusLocked") }[status];
+          const icon = { passed: "🏅", done: "✔️", new: "▶", locked: "🔒" }[status];
+          return (
+            <li key={content.id} className={`scenario-row ${status}`} data-testid={`slot-${slot.number}`} data-status={status}>
+              <span className="slot-num">{content.number}</span>
+              <span className="slot-title">
+                <strong>{localize(content.title, lang)}</strong>
+                <small>
+                  {label} · {translate("minutes", { n: String(content.durationMin) })}
+                </small>
+              </span>
+              <button
+                type="button"
+                className="btn primary"
+                data-testid={`play-${content.id}`}
+                disabled={status === "locked"}
+                aria-label={`${translate("storyNumber", { n: String(content.number) })}: ${localize(content.title, lang)}. ${label}`}
+                onClick={() => app.navigate({ name: "player", id: content.id })}
+              >
+                <span aria-hidden="true">{icon}</span> {status === "locked" ? translate("statusLocked") : translate("start")}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

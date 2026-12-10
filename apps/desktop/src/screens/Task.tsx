@@ -1,0 +1,231 @@
+import { resolveStep, localize, type LocalizedText, type ScreenRect, type TaskDef, type TaskEffect, type TaskRunResult, type TaskRunState, type UiTarget } from "@saarthi/core";
+import { guideLexicon, tasks } from "@saarthi/content";
+import { TaskDriver } from "@saarthi/platform";
+import { useEffect, useRef, useState } from "react";
+import { useApp } from "../app-context";
+import { POINTER_POLL_MS, TICK_INTERVAL_MS } from "../config";
+import { PracticeDesktop, createPracticeAdapter } from "../components/PracticeDesktop";
+import { PausableAdapter } from "../services/pausable";
+import { useT } from "../ui-strings";
+
+export function Task({ id }: { id: string }) {
+  const task = tasks.find((x) => x.id === id);
+  const translate = useT();
+  const app = useApp();
+  if (!task) {
+    return (
+      <section className="screen" data-testid="screen-task-missing">
+        <p className="notice">{translate("dontKnowTask")}</p>
+        <button type="button" className="btn" onClick={() => app.navigate({ name: "home" })}>
+          {translate("home")}
+        </button>
+      </section>
+    );
+  }
+  return <TaskInner key={task.id} task={task} />;
+}
+
+function TaskInner({ task }: { task: TaskDef }) {
+  const app = useApp();
+  const translate = useT();
+  const { lang } = app;
+  const appRef = useRef(app);
+  appRef.current = app;
+
+  const [mock] = useState(() => createPracticeAdapter());
+  const [pausable] = useState(() => new PausableAdapter(mock));
+  const driverRef = useRef<TaskDriver | null>(null);
+  const [snap, setSnap] = useState<Pick<TaskRunState, "stepIndex" | "status">>({ stepIndex: 0, status: "running" });
+  const [offTrack, setOffTrack] = useState<LocalizedText | null>(null);
+  const [finished, setFinished] = useState<TaskRunResult | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [target, setTarget] = useState<UiTarget | null>(null);
+  const [rect, setRect] = useState<ScreenRect | null>(null);
+  const savedStep = useRef(-1);
+
+  // Run the task: driver + 1 s tick.
+  useEffect(() => {
+    const syncSnap = () => {
+      const current = driverRef.current;
+      if (!current) return;
+      const runState = current.state;
+      setSnap((previous) =>
+        previous.stepIndex === runState.stepIndex && previous.status === runState.status ? previous : { stepIndex: runState.stepIndex, status: runState.status },
+      );
+      if (runState.status === "running" && savedStep.current !== runState.stepIndex) {
+        savedStep.current = runState.stepIndex;
+        void appRef.current.rememberLastSession(task.id, runState.stepIndex);
+      }
+    };
+    const onEffect = (effect: TaskEffect) => {
+      switch (effect.type) {
+        case "speak":
+          appRef.current.say(effect.text);
+          break;
+        case "point":
+          setTarget(effect.target);
+          break;
+        case "offTrack":
+          setOffTrack(effect.say);
+          appRef.current.say(effect.say);
+          break;
+        case "completed":
+          setFinished(effect.result);
+          setTarget(null);
+          if (!effect.result.cancelled) {
+            void appRef.current.remember({ kind: "taskDone", taskId: effect.result.taskId, vars: effect.result.vars, unaided: effect.result.unaided });
+          }
+          break;
+        case "runCheck":
+          break;
+      }
+      syncSnap();
+    };
+    const driver = new TaskDriver(task, pausable, { onEffect }, { lang, lexicon: guideLexicon });
+    driverRef.current = driver;
+    driver.start();
+    syncSnap();
+    const timer = setInterval(() => {
+      if (!pausable.paused) driver.tick();
+      syncSnap();
+    }, TICK_INTERVAL_MS);
+    return () => {
+      clearInterval(timer);
+      driver.stop();
+    };
+  }, [task, pausable]);
+
+  // Pointer: re-locate the target a few times a second (the desktop re-renders under it).
+  useEffect(() => {
+    if (!target) {
+      setRect(null);
+      return;
+    }
+    let live = true;
+    const locate = () => {
+      void pausable.locate(target, lang).then((found) => {
+        if (live) setRect(found);
+      });
+    };
+    locate();
+    const id = setInterval(locate, POINTER_POLL_MS);
+    return () => {
+      live = false;
+      clearInterval(id);
+    };
+  }, [target, paused, lang, pausable]);
+
+  const togglePause = () => {
+    const next = !paused;
+    pausable.paused = next;
+    setPaused(next);
+    if (next) setRect(null);
+  };
+
+  const driver = driverRef.current;
+  const running = snap.status === "running" && !finished;
+  const check = running ? resolveStep(task, pausable.os, Math.min(snap.stepIndex, task.steps.length - 1)).check : null;
+  const needsAsk = check?.kind === "askLearner";
+
+  return (
+    <section className="screen task" data-testid="screen-task" data-task={task.id}>
+      <div className="screen-head">
+        <h1>{localize(task.title, lang)}</h1>
+        <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
+          ← {translate("home")}
+        </button>
+      </div>
+
+      <div className="status-row">
+        {running && (
+          <strong className="step-counter" data-testid="step-counter">
+            {translate("stepOf", { a: String(snap.stepIndex + 1), b: String(task.steps.length) })}
+          </strong>
+        )}
+        <div className="watch">
+          {!paused ? (
+            <span className="eye" data-testid="eye-icon" role="img" aria-label={translate("watching")} title={translate("watching")}>
+              👁️
+            </span>
+          ) : (
+            <span className="eye off" data-testid="eye-off-icon" role="img" aria-label={translate("notWatching")} title={translate("notWatching")}>
+              🙈
+            </span>
+          )}
+          <button type="button" className="btn small" data-testid="pause-toggle" aria-pressed={paused} onClick={togglePause}>
+            {paused ? `▶ ${translate("resume")}` : `⏸ ${translate("pause")}`}
+          </button>
+        </div>
+        {running && (
+          <button type="button" className="btn small" data-testid="task-help" onClick={() => driver?.send({ type: "hint", at: Date.now() })}>
+            💡 {translate("help")}
+          </button>
+        )}
+      </div>
+
+      {snap.status === "confirming-risk" && task.risky && !finished && (
+        <div className="panel risk" data-testid="risk-panel" role="alertdialog" aria-label={translate("riskTitle")}>
+          <h2>⚠️ {translate("riskTitle")}</h2>
+          <p>{localize(task.risky.tip, lang)}</p>
+          <p className="lead">{translate("areYouSure")}</p>
+          <div className="row">
+            <button type="button" className="btn primary big" data-testid="confirm-yes" onClick={() => driver?.send({ type: "confirmRisk", proceed: true, at: Date.now() })}>
+              {translate("yes")}
+            </button>
+            <button type="button" className="btn big" data-testid="confirm-no" onClick={() => driver?.send({ type: "confirmRisk", proceed: false, at: Date.now() })}>
+              {translate("no")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {offTrack && running && (
+        <div className="panel warn" data-testid="off-track" role="status">
+          <p>{localize(offTrack, lang)}</p>
+          <button
+            type="button"
+            className="btn primary"
+            data-testid="try-again"
+            onClick={() => {
+              setOffTrack(null);
+              if (driver) app.say(resolveStep(task, pausable.os, driver.state.stepIndex).say);
+            }}
+          >
+            {translate("tryAgain")}
+          </button>
+        </div>
+      )}
+
+      {needsAsk && (
+        <button type="button" className="btn primary huge" data-testid="i-did-it" onClick={() => driver?.send({ type: "checkResult", result: { status: "pass" }, at: Date.now() })}>
+          ✔ {translate("iDidIt")}
+        </button>
+      )}
+
+      {finished && (
+        <div className="panel done" data-testid="task-finished" role="status">
+          <h2>{finished.cancelled ? translate("taskCancelled") : `🎉 ${translate("taskFinished")}`}</h2>
+          <div className="row">
+            <button type="button" className="btn primary big" data-testid="go-home" onClick={() => app.navigate({ name: "home" })}>
+              {translate("home")}
+            </button>
+            <button type="button" className="btn big" onClick={() => app.navigate({ name: "home" })}>
+              {translate("anotherTask")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} />
+
+      {rect && !paused && (
+        <div
+          className="pointer"
+          data-testid="pointer"
+          aria-hidden="true"
+          style={{ left: rect.x - 8, top: rect.y - 8, width: rect.width + 16, height: rect.height + 16 }}
+        />
+      )}
+    </section>
+  );
+}

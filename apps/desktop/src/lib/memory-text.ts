@@ -1,0 +1,40 @@
+import type { LocalizedText, MemoryRecord } from "@saarthi/core";
+import { scenarios, tasks } from "@saarthi/content";
+import { uiText } from "../ui-strings";
+
+function taskTitle(taskId: string | undefined): LocalizedText {
+  return tasks.find((task) => task.id === taskId)?.title ?? uiText("memUnknownTask");
+}
+
+function withTitle(key: Parameters<typeof uiText>[0], title: LocalizedText, extra: Record<string, string> = {}): LocalizedText {
+  return {
+    en: uiText(key, { ...extra, task: title.en, title: title.en }).en,
+    hi: uiText(key, { ...extra, task: title.hi, title: title.hi }).hi,
+  };
+}
+
+/** One remembered record in plain language (both languages). Never shows anything that is not stored. */
+export function describeMemory(record: MemoryRecord): LocalizedText {
+  const item = record.item;
+  switch (item.kind) {
+    case "lastSession":
+      return item.scenarioId
+        ? withTitle("memLastSessionStory", scenarios.find((scenario) => scenario.id === item.scenarioId)?.title ?? uiText("memUnknownTask"))
+        : withTitle("memLastSession", taskTitle(item.taskId));
+    case "taskDone": {
+      const detail = Object.values(item.vars)[0];
+      return detail ? withTitle("memTaskDoneWith", taskTitle(item.taskId), { name: detail }) : withTitle("memTaskDone", taskTitle(item.taskId));
+    }
+    case "struggle":
+      return withTitle("memStruggle", taskTitle(item.taskId));
+    case "question":
+      return uiText("memQuestion", { text: item.text });
+    case "scenario": {
+      const title = scenarios.find((scenario) => scenario.id === item.result.scenarioId)?.title ?? uiText("memUnknownTask");
+      const key = item.result.skipped ? "memScenarioSkipped" : item.result.practisePassed ? "memScenarioPassed" : "memScenarioDone";
+      return withTitle(key, title);
+    }
+    case "quiz":
+      return uiText("memQuiz", { score: String(item.score), total: String(item.total) });
+  }
+}
