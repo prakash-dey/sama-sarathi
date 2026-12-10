@@ -384,3 +384,28 @@ export interface LearnerStore {
   deleteMemory(learnerId: string, recordId: string): Promise<void>;
   deleteAllMemory(learnerId: string): Promise<void>;
 }
+
+// ---------------------------------------------------------------------------
+// Language data passed into engines (lives in @saarthi/content, never hardcoded in core)
+// ---------------------------------------------------------------------------
+
+/** Words the task guide needs to describe what happened on the computer. */
+export interface GuideLexicon {
+  /** Display names of known folders, plus "other" for anywhere else. */
+  places: Record<KnownFolder | "other", LocalizedText>;
+  itemTypes: Record<"file" | "folder", LocalizedText>;
+  /** Spoken when an item was created in the wrong place. Vars: ${itemType} ${name} ${wrongPlace} ${rightPlace}. */
+  offTrackCreated: LocalizedText;
+}
+
+/** Language data for the task matcher (Hinglish-aware). */
+export interface MatcherLexicon {
+  /** Words ignored when comparing (already normalised). */
+  stopwords: string[];
+  /** Variant word (normalised) → canonical word. Keep small; only words aliases use. */
+  synonyms: Record<string, string>;
+  /** Matches below this score are dropped (0–1). */
+  minScore: number;
+  /** Maximum matches returned. */
+  maxResults: number;
+}
