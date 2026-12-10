@@ -1,0 +1,91 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, describe, expect, it } from "vitest";
+import type { UpdateSource } from "@saarthi/core";
+import { base64ToBytes } from "./crypto";
+import { UpdateManager } from "./manager";
+import { MemoryPackStore } from "./memory";
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const script = join(repoRoot, "scripts/pack.mjs");
+const tmp = mkdtempSync(join(tmpdir(), "saarthi-pack-"));
+afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+
+const run = (...args: string[]) => execFileSync("node", [script, ...args], { encoding: "utf8" });
+
+/** Small fs-backed UpdateSource: every subfolder of `root` is a pack. */
+function fsSource(root: string): UpdateSource {
+  return {
+    kind: "usb",
+    label: "fs",
+    async listPacks() { return readdirSync(root).filter((n) => statSync(join(root, n)).isDirectory()); },
+    async readFile(ref, rel) { return new Uint8Array(readFileSync(join(root, ref, ...rel.split("/")))); },
+  };
+}
+
+describe("pack.mjs CLI <-> runtime", () => {
+  const input = join(tmp, "in");
+  mkdirSync(join(input, "scenarios"), { recursive: true });
+  mkdirSync(join(input, "tasks"), { recursive: true });
+  writeFileSync(join(input, "scenarios/one.json"), '{"id":"one"}');
+  writeFileSync(join(input, "tasks/t.json"), '{"id":"t"}');
+  writeFileSync(join(input, "ignored.txt"), "not included");
+
+  const out = run("keygen", "--out", join(tmp, "keys/dev"));
+  const keyId = /keyId: ([0-9a-f]{16})/.exec(out)?.[1] ?? "";
+  const publicKey = base64ToBytes(readFileSync(join(tmp, "keys/dev.pub"), "utf8"));
+  const packs = join(tmp, "dist/packs");
+  run("build", "--kind", "content", "--id", "saarthi-content", "--version", "1.1.0", "--min-app", "0.1.0",
+    "--in", input, "--include", "scenarios,tasks", "--key", join(tmp, "keys/dev.key"), "--out", packs);
+
+  const mgr = (store: MemoryPackStore, key = publicKey) =>
+    new UpdateManager({ trustedKeys: [{ keyId, publicKey: key }], store, policy: () => ({ onlineUpdatesEnabled: false }), appVersion: "0.1.0" });
+
+  it("keygen prints a 16-hex keyId used in the manifest", () => {
+    expect(keyId).toHaveLength(16);
+    expect(JSON.parse(readFileSync(join(packs, "saarthi-content-1.1.0/manifest.json"), "utf8")).keyId).toBe(keyId);
+  });
+
+  it("CLI verify passes on the fresh pack", () => {
+    expect(run("verify", join(packs, "saarthi-content-1.1.0"), "--pub", join(tmp, "keys/dev.pub"))).toMatch(/^OK/);
+  });
+
+  it("runtime installs the CLI-built pack", async () => {
+    const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
+    const outcomes = await mgr(store).updateAll([fsSource(packs)]);
+    expect(outcomes).toEqual([{ status: "installed", kind: "content", version: "1.1.0" }]);
+    expect([...store.contentFiles.keys()].sort()).toEqual(["scenarios/one.json", "tasks/t.json"]);
+  });
+
+  it("runtime rejects a pack signed by a different key", async () => {
+    const other = join(tmp, "keys/other");
+    run("keygen", "--out", other);
+    const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
+    const otherPub = base64ToBytes(readFileSync(`${other}.pub`, "utf8"));
+    const r = await mgr(store, otherPub).check([fsSource(packs)]);
+    expect(r.content).toBeUndefined();
+  });
+
+  it("CLI builds an app pack that the runtime schedules", async () => {
+    const installer = join(tmp, "setup.exe");
+    writeFileSync(installer, "fake-installer");
+    run("build", "--kind", "app", "--id", "saarthi-app-windows11-x64", "--version", "0.2.0", "--min-app", "0.1.0",
+      "--in", input, "--include", "tasks", "--installer", installer, "--key", join(tmp, "keys/dev.key"), "--out", join(tmp, "apppacks"));
+    const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
+    expect(await mgr(store).updateAll([fsSource(join(tmp, "apppacks"))])).toEqual([{ status: "installed", kind: "app", version: "0.2.0" }]);
+    expect(store.scheduledApps[0]?.installer).toBe("installer/setup.exe");
+  });
+
+  it("tampered file: CLI verify exits 1 and runtime refuses", async () => {
+    const dir = join(packs, "saarthi-content-1.1.0");
+    writeFileSync(join(dir, "files/tasks/t.json"), '{"id":"evil"}');
+    const r = spawnSync("node", [script, "verify", dir, "--pub", join(tmp, "keys/dev.pub")], { encoding: "utf8" });
+    expect(r.status).toBe(1);
+    const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
+    expect((await mgr(store).updateAll([fsSource(packs)]))[0]?.status).toBe("failed");
+    expect((await store.versions()).content).toBe("1.0.0");
+  });
+});

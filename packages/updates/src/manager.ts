@@ -1,0 +1,117 @@
+import type { PackCheck, PackKind, PackStore, TrustedKey, UpdateOutcome, UpdatePolicy, UpdateSource } from "@saarthi/core";
+import { sha256Hex } from "./crypto";
+import { compareSemver } from "./semver";
+import { verifyPack } from "./verify";
+
+export interface UpdateManagerOptions {
+  trustedKeys: TrustedKey[];
+  store: PackStore;
+  policy: () => UpdatePolicy;
+  appVersion: string;
+}
+
+type OkCheck = PackCheck & { ok: true };
+
+export class UpdateManager {
+  constructor(private readonly opts: UpdateManagerOptions) {}
+
+  async check(sources: UpdateSource[]): Promise<{ checks: PackCheck[]; content?: OkCheck; app?: OkCheck }> {
+    const allowOnline = this.opts.policy().onlineUpdatesEnabled;
+    const installed = await this.opts.store.versions();
+    const checks: PackCheck[] = [];
+    for (const source of sources) {
+      if (source.kind === "online" && !allowOnline) continue;
+      let refs: string[];
+      try {
+        refs = await source.listPacks();
+      } catch {
+        continue; // unreadable source (e.g. USB removed): nothing to offer
+      }
+      for (const ref of refs) checks.push(await verifyPack(source, ref, this.opts.trustedKeys));
+    }
+    const best: Partial<Record<PackKind, OkCheck>> = {};
+    for (const c of checks) {
+      if (!c.ok) continue;
+      const m = c.manifest;
+      const current = m.kind === "content" ? installed.content : installed.app;
+      if (compareSemver(m.version, current) <= 0) continue;
+      if (compareSemver(m.minAppVersion, this.opts.appVersion) > 0) continue;
+      const prev = best[m.kind];
+      if (!prev || compareSemver(m.version, prev.manifest.version) > 0) best[m.kind] = c;
+    }
+    const result: { checks: PackCheck[]; content?: OkCheck; app?: OkCheck } = { checks };
+    if (best.content) result.content = best.content;
+    if (best.app) result.app = best.app;
+    return result;
+  }
+
+  async install(candidate: OkCheck): Promise<UpdateOutcome> {
+    const { store, trustedKeys, policy } = this.opts;
+    const { source, packRef } = candidate;
+    if (source.kind === "online" && !policy().onlineUpdatesEnabled) {
+      return { status: "failed", reason: "online updates are disabled" };
+    }
+    // Re-verify: never trust a check object that may be stale or forged.
+    const fresh = await verifyPack(source, packRef, trustedKeys);
+    if (!fresh.ok) return { status: "failed", reason: fresh.reason };
+    const manifest = fresh.manifest;
+    const installed = await store.versions();
+    const current = manifest.kind === "content" ? installed.content : installed.app;
+    if (compareSemver(manifest.version, current) <= 0) {
+      return { status: "failed", reason: `version ${manifest.version} is not newer than installed ${current}` };
+    }
+    if (compareSemver(manifest.minAppVersion, this.opts.appVersion) > 0) {
+      return { status: "failed", reason: `pack needs app ${manifest.minAppVersion} or newer` };
+    }
+    let staging = false;
+    try {
+      await store.beginStaging(manifest);
+      staging = true;
+      for (const f of manifest.files) {
+        const bytes = await source.readFile(packRef, `files/${f.path}`);
+        if (bytes.length !== f.size) throw new Error(`size mismatch: ${f.path}`);
+        if ((await sha256Hex(bytes)) !== f.sha256) throw new Error(`checksum mismatch: ${f.path}`);
+        await store.writeStaged(f.path, bytes);
+      }
+      if (manifest.kind === "content") {
+        await store.commitContent();
+      } else {
+        // The store takes ownership of the staged installer files here (the shell needs them on restart).
+        await store.scheduleAppInstall(manifest);
+      }
+      staging = false;
+      return { status: "installed", kind: manifest.kind, version: manifest.version };
+    } catch (e) {
+      if (staging) {
+        try {
+          await store.discardStaging();
+        } catch {
+          /* best effort */
+        }
+      }
+      return { status: "failed", reason: e instanceof Error ? e.message : String(e) };
+    }
+  }
+
+  async updateAll(sources: UpdateSource[]): Promise<UpdateOutcome[]> {
+    const { content, app } = await this.check(sources);
+    const outcomes: UpdateOutcome[] = [];
+    if (content) outcomes.push(await this.install(content));
+    if (app) outcomes.push(await this.install(app));
+    if (outcomes.length === 0) outcomes.push({ status: "up-to-date" });
+    return outcomes;
+  }
+
+  async rollbackContent(): Promise<UpdateOutcome> {
+    const store = this.opts.store;
+    const v = await store.versions();
+    if (!v.previousContent) return { status: "failed", reason: "no previous content version to roll back to" };
+    try {
+      await store.rollbackContent();
+      const after = await store.versions();
+      return { status: "installed", kind: "content", version: after.content };
+    } catch (e) {
+      return { status: "failed", reason: e instanceof Error ? e.message : String(e) };
+    }
+  }
+}

@@ -84,7 +84,10 @@ export interface PackStore {
   discardStaging(): Promise<void>;
   /** Re-activate previousContent. */
   rollbackContent(): Promise<void>;
-  /** Hand a verified app installer to the shell; the shell runs it on next restart. */
+  /**
+   * Hand a verified app installer to the shell; the shell runs it on next restart.
+   * Takes ownership of the staged files: they must NOT be cleaned up before that restart.
+   */
   scheduleAppInstall(manifest: PackManifest): Promise<void>;
 }
 

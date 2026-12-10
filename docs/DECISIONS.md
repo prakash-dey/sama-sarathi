@@ -15,3 +15,4 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - Access to the `sama-learning-os` demo repo, to port its 17 stories and HTML/CSS.
 - Code licence (PRD open question) — no LICENSE file added yet.
 - Who holds the production signing key, and where (hardware token / offline machine)?
+- Follow-up (reviewer): app packs should also be matched to the running platform's pack id (e.g. `saarthi-app-windows11-x64`) before install; add when the Tauri shell lands (M3).
