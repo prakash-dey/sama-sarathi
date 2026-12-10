@@ -6,9 +6,12 @@
  * `hintsUsed` as well as `failuresThisStep`. `unaided` is therefore simply
  * `hintsUsed === 0`.
  */
+import { fillLocalized } from "../i18n";
 import {
   STUCK_AFTER_MS,
   type CheckSpec,
+  type GuideLexicon,
+  type KnownFolder,
   type LocalizedText,
   type OsId,
   type TaskDef,
@@ -18,15 +21,6 @@ import {
   type UiTarget,
 } from "../types";
 
-type Vars = Record<string, string>;
-
-/** Private ${var} substitution (unknown vars are left untouched). */
-function fill(text: LocalizedText, vars: Vars): LocalizedText {
-  const sub = (s: string): string =>
-    s.replace(/\$\{([A-Za-z0-9_]+)\}/g, (m, k: string) => (k in vars ? (vars[k] ?? m) : m));
-  return { en: sub(text.en), hi: sub(text.hi) };
-}
-
 export function resolveStep(
   task: TaskDef,
   os: OsId,
@@ -34,14 +28,14 @@ export function resolveStep(
 ): { say: LocalizedText; target: UiTarget | null; check: CheckSpec; hint?: LocalizedText } {
   const step = task.steps[stepIndex];
   if (!step) throw new Error(`Task ${task.id} has no step ${stepIndex}`);
-  const p = step.platforms[os];
-  const out: { say: LocalizedText; target: UiTarget | null; check: CheckSpec; hint?: LocalizedText } = {
-    say: p?.say ?? step.say,
-    target: p?.target ?? null,
-    check: p?.check ?? step.check,
+  const platformStep = step.platforms[os];
+  const resolved: { say: LocalizedText; target: UiTarget | null; check: CheckSpec; hint?: LocalizedText } = {
+    say: platformStep?.say ?? step.say,
+    target: platformStep?.target ?? null,
+    check: platformStep?.check ?? step.check,
   };
-  if (step.hint) out.hint = step.hint;
-  return out;
+  if (step.hint) resolved.hint = step.hint;
+  return resolved;
 }
 
 function enterStep(
@@ -55,7 +49,7 @@ function enterStep(
     return {
       state,
       effects: [
-        { type: "speak", text: fill(task.done, state.vars) },
+        { type: "speak", text: fillLocalized(task.done, state.vars) },
         { type: "point", target: null },
         {
           type: "completed",
@@ -72,13 +66,13 @@ function enterStep(
     lastActivityAt: at,
     failuresThisStep: 0,
   };
-  const r = resolveStep(task, state.os, stepIndex);
+  const resolved = resolveStep(task, state.os, stepIndex);
   return {
     state,
     effects: [
-      { type: "speak", text: fill(r.say, state.vars) },
-      { type: "point", target: r.target },
-      runCheck(state, r.check),
+      { type: "speak", text: fillLocalized(resolved.say, state.vars) },
+      { type: "point", target: resolved.target },
+      runCheck(state, resolved.check),
     ],
   };
 }
@@ -132,7 +126,7 @@ function help(
   state: TaskRunState,
   at: number,
 ): { state: TaskRunState; effects: TaskEffect[] } {
-  const r = resolveStep(task, state.os, state.stepIndex);
+  const resolved = resolveStep(task, state.os, state.stepIndex);
   const next: TaskRunState = {
     ...state,
     hintsUsed: state.hintsUsed + 1,
@@ -142,82 +136,90 @@ function help(
   return {
     state: next,
     effects: [
-      { type: "speak", text: fill(r.hint ?? r.say, next.vars) },
-      { type: "point", target: r.target },
+      { type: "speak", text: fillLocalized(resolved.hint ?? resolved.say, next.vars) },
+      { type: "point", target: resolved.target },
     ],
   };
 }
 
 
-const PLACE: Record<string, LocalizedText> = {
-  documents: { en: "Documents", hi: "डॉक्यूमेंट्स" },
-  desktop: { en: "Desktop", hi: "डेस्कटॉप" },
-  downloads: { en: "Downloads", hi: "डाउनलोड्स" },
-  pictures: { en: "Pictures", hi: "पिक्चर्स" },
-  home: { en: "your home folder", hi: "होम फ़ोल्डर" },
-  other: { en: "another place", hi: "किसी और जगह" },
-};
+/** Unknown folders arrive as "other", which the lexicon describes generically. */
+function placeName(lexicon: GuideLexicon, folder: KnownFolder | "other"): LocalizedText {
+  return lexicon.places[folder];
+}
 
-function place(k: string): LocalizedText {
-  return PLACE[k] ?? PLACE["other"] ?? { en: k, hi: k };
+/** Spoken when the learner created the right kind of item in the wrong folder. Each language is filled with its own words. */
+function offTrackSpeech(
+  lexicon: GuideLexicon,
+  created: { itemType: "file" | "folder"; name: string; wrongFolder: KnownFolder | "other"; rightFolder: KnownFolder | "other" },
+): LocalizedText {
+  const wrongPlace = placeName(lexicon, created.wrongFolder);
+  const rightPlace = placeName(lexicon, created.rightFolder);
+  const itemType = lexicon.itemTypes[created.itemType];
+  const perLanguage = (lang: "en" | "hi"): string =>
+    fillLocalized(lexicon.offTrackCreated, {
+      itemType: itemType[lang],
+      name: created.name,
+      wrongPlace: wrongPlace[lang],
+      rightPlace: rightPlace[lang],
+    })[lang];
+  return { en: perLanguage("en"), hi: perLanguage("hi") };
 }
 
 export function stepTask(
   task: TaskDef,
   state: TaskRunState,
-  ev: TaskEvent,
+  event: TaskEvent,
+  lexicon: GuideLexicon,
 ): { state: TaskRunState; effects: TaskEffect[] } {
   if (state.status === "completed" || state.status === "cancelled") return { state, effects: [] };
 
   if (state.status === "confirming-risk") {
-    if (ev.type === "confirmRisk") {
-      return ev.proceed ? enterStep(task, state, 0, ev.at) : cancelled(task, state);
+    if (event.type === "confirmRisk") {
+      return event.proceed ? enterStep(task, state, 0, event.at) : cancelled(task, state);
     }
-    if (ev.type === "cancel") return cancelled(task, state);
+    if (event.type === "cancel") return cancelled(task, state);
     return { state, effects: [] };
   }
 
   // status === "running"
-  switch (ev.type) {
+  switch (event.type) {
     case "confirmRisk":
       return { state, effects: [] };
     case "cancel":
       return cancelled(task, state);
     case "hint":
-      return help(task, state, ev.at);
+      return help(task, state, event.at);
     case "tick": {
-      const r = resolveStep(task, state.os, state.stepIndex);
-      if (ev.now - state.lastActivityAt >= STUCK_AFTER_MS) {
-        const h = help(task, state, ev.now);
-        return { state: h.state, effects: [...h.effects, runCheck(h.state, r.check)] };
+      const resolved = resolveStep(task, state.os, state.stepIndex);
+      if (event.now - state.lastActivityAt >= STUCK_AFTER_MS) {
+        const helped = help(task, state, event.now);
+        return { state: helped.state, effects: [...helped.effects, runCheck(helped.state, resolved.check)] };
       }
-      return { state, effects: [runCheck(state, r.check)] };
+      return { state, effects: [runCheck(state, resolved.check)] };
     }
     case "checkResult": {
-      const r = resolveStep(task, state.os, state.stepIndex);
-      const status = ev.result.status;
+      const resolved = resolveStep(task, state.os, state.stepIndex);
+      const status = event.result.status;
       if (status === "pass") {
-        const vars = { ...state.vars, ...(ev.result.captured ?? {}) };
-        return enterStep(task, { ...state, vars, lastActivityAt: ev.at }, state.stepIndex + 1, ev.at);
+        const vars = { ...state.vars, ...(event.result.captured ?? {}) };
+        return enterStep(task, { ...state, vars, lastActivityAt: event.at }, state.stepIndex + 1, event.at);
       }
-      if (status === "unknown" && r.check.kind === "askLearner") return { state, effects: [] };
+      if (status === "unknown" && resolved.check.kind === "askLearner") return { state, effects: [] };
       // fail, or unknown for a system check: not a mistake, just not done yet.
-      return { state, effects: [runCheck(state, r.check)] };
+      return { state, effects: [runCheck(state, resolved.check)] };
     }
     case "system": {
-      const e = ev.event;
-      const touched: TaskRunState = { ...state, lastActivityAt: e.at };
-      const r = resolveStep(task, state.os, state.stepIndex);
+      const observed = event.event;
+      const touched: TaskRunState = { ...state, lastActivityAt: observed.at };
+      const resolved = resolveStep(task, state.os, state.stepIndex);
       if (
-        e.type === "fs" &&
-        e.change === "created" &&
-        r.check.kind === "created" &&
-        r.check.itemType === e.itemType &&
-        r.check.in !== e.in
+        observed.type === "fs" &&
+        observed.change === "created" &&
+        resolved.check.kind === "created" &&
+        resolved.check.itemType === observed.itemType &&
+        resolved.check.in !== observed.in
       ) {
-        const wrong = place(e.in);
-        const right = place(r.check.in);
-        const noun = e.itemType === "folder" ? { en: "folder", hi: "फ़ोल्डर" } : { en: "file", hi: "फ़ाइल" };
         const next: TaskRunState = {
           ...touched,
           failuresThisStep: touched.failuresThisStep + 1,
@@ -228,11 +230,13 @@ export function stepTask(
           effects: [
             {
               type: "offTrack",
-              observed: `${e.itemType} "${e.name}" created in ${e.in}`,
-              say: {
-                en: `Your ${noun.en} "${e.name}" was made in ${wrong.en} instead of ${right.en}. Let's move it — or try again in ${right.en}.`,
-                hi: `आपका ${noun.hi} "${e.name}" ${right.hi} की जगह ${wrong.hi} में बन गया है। चलिए इसे ${right.hi} में ले चलें, या ${right.hi} में फिर से बनाइए।`,
-              },
+              observed: `${observed.itemType} "${observed.name}" created in ${observed.in}`,
+              say: offTrackSpeech(lexicon, {
+                itemType: observed.itemType,
+                name: observed.name,
+                wrongFolder: observed.in,
+                rightFolder: resolved.check.in,
+              }),
             },
           ],
         };

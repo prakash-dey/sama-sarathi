@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { MemoryItem, MemoryRecord, ScenarioResult } from "../types";
 import {
   forgetOlderThan,
@@ -8,9 +8,9 @@ import {
   summariseSkills,
 } from "./skills";
 
-let n = 0;
+let counter = 0;
 function rec(at: string, item: MemoryItem): MemoryRecord {
-  return { id: `r${n++}`, learnerId: "L", at, item };
+  return { id: `r${counter++}`, learnerId: "L", at, item };
 }
 const done = (taskId: string, unaided: boolean): MemoryItem => ({
   kind: "taskDone",
@@ -18,7 +18,7 @@ const done = (taskId: string, unaided: boolean): MemoryItem => ({
   vars: {},
   unaided,
 });
-function res(scenarioId: string, o: Partial<ScenarioResult> = {}): ScenarioResult {
+function res(scenarioId: string, overrides: Partial<ScenarioResult> = {}): ScenarioResult {
   return {
     scenarioId,
     attempt: 1,
@@ -27,15 +27,15 @@ function res(scenarioId: string, o: Partial<ScenarioResult> = {}): ScenarioResul
     firstTryTotal: 0,
     hintsUsed: 0,
     skipped: false,
-    ...o,
+    ...overrides,
   };
 }
 
 describe("summariseSkills", () => {
-  it("returns empty for no records", () => {
+  test("returns empty for no records", () => {
     expect(summariseSkills([])).toEqual([]);
   });
-  it("counts trailing unaided streak ordered by time, not array order", () => {
+  test("counts trailing unaided streak ordered by time, not array order", () => {
     const records = [
       rec("2026-01-03", done("b", true)),
       rec("2026-01-01", done("b", true)),
@@ -47,7 +47,7 @@ describe("summariseSkills", () => {
       { taskId: "b", timesDone: 4, unaidedStreak: 2, learned: false },
     ]);
   });
-  it("marks learned at 3 unaided in a row and sorts by taskId", () => {
+  test("marks learned at 3 unaided in a row and sorts by taskId", () => {
     const records = [
       rec("2026-01-01", done("z", true)),
       rec("2026-01-02", done("a", true)),
@@ -56,11 +56,11 @@ describe("summariseSkills", () => {
       rec("2026-01-05", { kind: "question", text: "q" }),
     ];
     const out = summariseSkills(records);
-    expect(out.map((s) => s.taskId)).toEqual(["a", "z"]);
+    expect(out.map((skill) => skill.taskId)).toEqual(["a", "z"]);
     expect(out[0]).toEqual({ taskId: "a", timesDone: 3, unaidedStreak: 3, learned: true });
     expect(out[1]?.learned).toBe(false);
   });
-  it("a trailing aided run resets the streak to 0", () => {
+  test("a trailing aided run resets the streak to 0", () => {
     const records = [
       rec("2026-01-01", done("a", true)),
       rec("2026-01-02", done("a", true)),
@@ -72,10 +72,10 @@ describe("summariseSkills", () => {
 });
 
 describe("lastUnfinished", () => {
-  it("null when nothing", () => {
+  test("null when nothing", () => {
     expect(lastUnfinished([])).toBeNull();
   });
-  it("returns the latest lastSession with task and step", () => {
+  test("returns the latest lastSession with task and step", () => {
     const records = [
       rec("2026-01-01", { kind: "lastSession", taskId: "a", stepIndex: 1 }),
       rec("2026-01-03", { kind: "lastSession", taskId: "b", stepIndex: 4 }),
@@ -84,7 +84,7 @@ describe("lastUnfinished", () => {
     ];
     expect(lastUnfinished(records)).toEqual({ taskId: "b", stepIndex: 4 });
   });
-  it("null if the task was finished at or after that session", () => {
+  test("null if the task was finished at or after that session", () => {
     const at = "2026-01-03";
     expect(
       lastUnfinished([
@@ -93,7 +93,7 @@ describe("lastUnfinished", () => {
       ]),
     ).toBeNull();
   });
-  it("still returned if the taskDone was earlier", () => {
+  test("still returned if the taskDone was earlier", () => {
     expect(
       lastUnfinished([
         rec("2026-01-01", done("b", true)),
@@ -104,16 +104,16 @@ describe("lastUnfinished", () => {
 });
 
 describe("scenarioProgress", () => {
-  it("separates completed and passed, ignoring skipped for completed", () => {
+  test("separates completed and passed, ignoring skipped for completed", () => {
     const records = [
       rec("2026-01-01", { kind: "scenario", result: res("s1", { practisePassed: true }) }),
       rec("2026-01-02", { kind: "scenario", result: res("s2") }),
       rec("2026-01-03", { kind: "scenario", result: res("s3", { skipped: true }) }),
       rec("2026-01-04", { kind: "scenario", result: res("s1") }),
     ];
-    const p = scenarioProgress(records);
-    expect(p.completed.sort()).toEqual(["s1", "s2"]);
-    expect(p.passed).toEqual(["s1"]);
+    const progress = scenarioProgress(records);
+    expect(progress.completed.sort()).toEqual(["s1", "s2"]);
+    expect(progress.passed).toEqual(["s1"]);
   });
 });
 
@@ -123,23 +123,23 @@ describe("isScenarioUnlocked", () => {
     { id: "s2", number: 2 },
     { id: "s3", number: 3 },
   ];
-  it("number 1 always unlocked", () => {
+  test("number 1 always unlocked", () => {
     expect(isScenarioUnlocked(list, [], "s1")).toBe(true);
   });
-  it("n unlocked iff n-1 passed", () => {
+  test("n unlocked iff n-1 passed", () => {
     expect(isScenarioUnlocked(list, [], "s2")).toBe(false);
     expect(isScenarioUnlocked(list, ["s1"], "s2")).toBe(true);
     expect(isScenarioUnlocked(list, ["s1"], "s3")).toBe(false);
     expect(isScenarioUnlocked(list, ["s2"], "s3")).toBe(true);
   });
-  it("unknown scenario is locked", () => {
+  test("unknown scenario is locked", () => {
     expect(isScenarioUnlocked(list, ["s1"], "nope")).toBe(false);
   });
 });
 
 describe("forgetOlderThan", () => {
   const now = new Date("2026-06-01T00:00:00Z");
-  it("keeps recent records and old skill inputs, drops old transient ones", () => {
+  test("keeps recent records and old skill inputs, drops old transient ones", () => {
     const old = "2026-01-01T00:00:00Z";
     const fresh = "2026-05-30T00:00:00Z";
     const records = [
@@ -151,10 +151,10 @@ describe("forgetOlderThan", () => {
       rec(old, { kind: "quiz", quizId: "pre", score: 1, total: 2 }),
       rec(fresh, { kind: "question", text: "q2" }),
     ];
-    const kept = forgetOlderThan(records, now, 30).map((r) => r.item.kind);
+    const kept = forgetOlderThan(records, now, 30).map((record) => record.item.kind);
     expect(kept).toEqual(["taskDone", "scenario", "quiz", "question"]);
   });
-  it("strips vars from old taskDone without mutating input; keeps recent vars", () => {
+  test("strips vars from old taskDone without mutating input; keeps recent vars", () => {
     const oldRec = rec("2026-01-01T00:00:00Z", {
       kind: "taskDone",
       taskId: "a",
@@ -173,7 +173,7 @@ describe("forgetOlderThan", () => {
     expect(kept[1]).toBe(freshRec);
     expect(oldRec.item).toMatchObject({ vars: { name: "secret" } });
   });
-  it("does not mutate the input", () => {
+  test("does not mutate the input", () => {
     const records = [rec("2020-01-01T00:00:00Z", { kind: "question", text: "q" })];
     forgetOlderThan(records, now, 1);
     expect(records).toHaveLength(1);

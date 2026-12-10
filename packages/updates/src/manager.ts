@@ -30,14 +30,14 @@ export class UpdateManager {
       for (const ref of refs) checks.push(await verifyPack(source, ref, this.opts.trustedKeys));
     }
     const best: Partial<Record<PackKind, OkCheck>> = {};
-    for (const c of checks) {
-      if (!c.ok) continue;
-      const m = c.manifest;
-      const current = m.kind === "content" ? installed.content : installed.app;
-      if (compareSemver(m.version, current) <= 0) continue;
-      if (compareSemver(m.minAppVersion, this.opts.appVersion) > 0) continue;
-      const prev = best[m.kind];
-      if (!prev || compareSemver(m.version, prev.manifest.version) > 0) best[m.kind] = c;
+    for (const check of checks) {
+      if (!check.ok) continue;
+      const manifest = check.manifest;
+      const current = manifest.kind === "content" ? installed.content : installed.app;
+      if (compareSemver(manifest.version, current) <= 0) continue;
+      if (compareSemver(manifest.minAppVersion, this.opts.appVersion) > 0) continue;
+      const prev = best[manifest.kind];
+      if (!prev || compareSemver(manifest.version, prev.manifest.version) > 0) best[manifest.kind] = check;
     }
     const result: { checks: PackCheck[]; content?: OkCheck; app?: OkCheck } = { checks };
     if (best.content) result.content = best.content;
@@ -67,11 +67,11 @@ export class UpdateManager {
     try {
       await store.beginStaging(manifest);
       staging = true;
-      for (const f of manifest.files) {
-        const bytes = await source.readFile(packRef, `files/${f.path}`);
-        if (bytes.length !== f.size) throw new Error(`size mismatch: ${f.path}`);
-        if ((await sha256Hex(bytes)) !== f.sha256) throw new Error(`checksum mismatch: ${f.path}`);
-        await store.writeStaged(f.path, bytes);
+      for (const file of manifest.files) {
+        const bytes = await source.readFile(packRef, `files/${file.path}`);
+        if (bytes.length !== file.size) throw new Error(`size mismatch: ${file.path}`);
+        if ((await sha256Hex(bytes)) !== file.sha256) throw new Error(`checksum mismatch: ${file.path}`);
+        await store.writeStaged(file.path, bytes);
       }
       if (manifest.kind === "content") {
         await store.commitContent();
@@ -81,7 +81,7 @@ export class UpdateManager {
       }
       staging = false;
       return { status: "installed", kind: manifest.kind, version: manifest.version };
-    } catch (e) {
+    } catch (error) {
       if (staging) {
         try {
           await store.discardStaging();
@@ -89,7 +89,7 @@ export class UpdateManager {
           /* best effort */
         }
       }
-      return { status: "failed", reason: e instanceof Error ? e.message : String(e) };
+      return { status: "failed", reason: error instanceof Error ? error.message : String(error) };
     }
   }
 
@@ -104,14 +104,14 @@ export class UpdateManager {
 
   async rollbackContent(): Promise<UpdateOutcome> {
     const store = this.opts.store;
-    const v = await store.versions();
-    if (!v.previousContent) return { status: "failed", reason: "no previous content version to roll back to" };
+    const versions = await store.versions();
+    if (!versions.previousContent) return { status: "failed", reason: "no previous content version to roll back to" };
     try {
       await store.rollbackContent();
       const after = await store.versions();
       return { status: "installed", kind: "content", version: after.content };
-    } catch (e) {
-      return { status: "failed", reason: e instanceof Error ? e.message : String(e) };
+    } catch (error) {
+      return { status: "failed", reason: error instanceof Error ? error.message : String(error) };
     }
   }
 }

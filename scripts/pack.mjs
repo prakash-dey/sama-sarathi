@@ -1,25 +1,26 @@
 #!/usr/bin/env node
 // Saarthi pack tool (dev/ops only, not shipped): keygen | build | verify.
 // Pack format: see packages/core/src/update-types.ts and docs/UPDATES.md.
+import { Buffer } from "node:buffer";
 import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
 const die = (msg) => { console.error(`error: ${msg}`); process.exit(1); };
-const sha256 = (b) => createHash("sha256").update(b).digest("hex");
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 function parseArgs(argv) {
   const pos = [];
   const opt = {};
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a.startsWith("--")) {
-      const v = argv[i + 1];
-      if (v === undefined || v.startsWith("--")) die(`missing value for ${a}`);
-      opt[a.slice(2)] = v;
-      i++;
-    } else pos.push(a);
+  for (let index = 0; index < argv.length; index++) {
+    const arg = argv[index];
+    if (arg.startsWith("--")) {
+      const value = argv[index + 1];
+      if (value === undefined || value.startsWith("--")) die(`missing value for ${arg}`);
+      opt[arg.slice(2)] = value;
+      index++;
+    } else pos.push(arg);
   }
   return { pos, opt };
 }
@@ -43,15 +44,15 @@ function keygen(opt) {
 function walk(dir) {
   const out = [];
   for (const name of readdirSync(dir).sort()) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) out.push(...walk(p));
-    else out.push(p);
+    const entryPath = join(dir, name);
+    if (statSync(entryPath).isDirectory()) out.push(...walk(entryPath));
+    else out.push(entryPath);
   }
   return out;
 }
 
 function build(opt) {
-  for (const k of ["kind", "id", "version", "min-app", "in", "key", "out"]) if (!opt[k]) die(`--${k} required`);
+  for (const required of ["kind", "id", "version", "min-app", "in", "key", "out"]) if (!opt[required]) die(`--${required} required`);
   if (opt.kind !== "content" && opt.kind !== "app") die("--kind must be content or app");
   if (!/^[a-z0-9-]+$/.test(opt.id)) die("--id must match [a-z0-9-]+");
   if (!SEMVER.test(opt.version)) die("--version must be MAJOR.MINOR.PATCH");
@@ -63,10 +64,10 @@ function build(opt) {
   const picked = new Map();
   const addTree = (abs) => {
     const files = statSync(abs).isDirectory() ? walk(abs) : [abs];
-    for (const f of files) picked.set(relative(inDir, f).split(sep).join("/"), f);
+    for (const file of files) picked.set(relative(inDir, file).split(sep).join("/"), file);
   };
   if (opt.include) {
-    for (const part of opt.include.split(",").map((s) => s.trim()).filter(Boolean)) {
+    for (const part of opt.include.split(",").map((part) => part.trim()).filter(Boolean)) {
       const abs = resolve(inDir, part);
       if (!existsSync(abs)) die(`--include path not found: ${part}`);
       addTree(abs);
@@ -82,7 +83,7 @@ function build(opt) {
     picked.set(installerRel, inst);
   }
   if (picked.size === 0) die("no files selected");
-  for (const p of picked.keys()) if (p.startsWith("..") || p.startsWith("/")) die(`file outside --in: ${p}`);
+  for (const packedPath of picked.keys()) if (packedPath.startsWith("..") || packedPath.startsWith("/")) die(`file outside --in: ${packedPath}`);
 
   const priv = createPrivateKey(readFileSync(opt.key));
   const keyId = keyIdOf(rawPublic(priv));
@@ -96,10 +97,10 @@ function build(opt) {
 
   const packDir = resolve(opt.out, `${opt.id}-${opt.version}`);
   rmSync(packDir, { recursive: true, force: true });
-  for (const f of files) {
-    const dest = join(packDir, "files", ...f.path.split("/"));
+  for (const file of files) {
+    const dest = join(packDir, "files", ...file.path.split("/"));
     mkdirSync(dirname(dest), { recursive: true });
-    writeFileSync(dest, readFileSync(picked.get(f.path)));
+    writeFileSync(dest, readFileSync(picked.get(file.path)));
   }
   const manifestBytes = Buffer.from(JSON.stringify(manifest, null, 2) + "\n", "utf8");
   writeFileSync(join(packDir, "manifest.json"), manifestBytes);
@@ -123,12 +124,12 @@ function verifyPack(packDir, opt) {
   try { manifest = JSON.parse(manifestBytes.toString("utf8")); } catch { errors.push("manifest is not JSON"); }
   if (manifest) {
     if (manifest.keyId !== keyIdOf(raw)) errors.push(`keyId ${manifest.keyId} does not match public key ${keyIdOf(raw)}`);
-    for (const f of manifest.files ?? []) {
-      const p = join(dir, "files", ...String(f.path).split("/"));
-      if (!existsSync(p)) { errors.push(`missing: ${f.path}`); continue; }
-      const b = readFileSync(p);
-      if (b.length !== f.size) errors.push(`size mismatch: ${f.path}`);
-      else if (sha256(b) !== f.sha256) errors.push(`sha256 mismatch: ${f.path}`);
+    for (const file of manifest.files ?? []) {
+      const packedFile = join(dir, "files", ...String(file.path).split("/"));
+      if (!existsSync(packedFile)) { errors.push(`missing: ${file.path}`); continue; }
+      const bytes = readFileSync(packedFile);
+      if (bytes.length !== file.size) errors.push(`size mismatch: ${file.path}`);
+      else if (sha256(bytes) !== file.sha256) errors.push(`sha256 mismatch: ${file.path}`);
     }
   }
   if (errors.length) { console.error(`FAILED\n${errors.join("\n")}`); process.exit(1); }

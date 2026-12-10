@@ -10,12 +10,12 @@ export async function verifyPack(source: UpdateSource, packRef: string, trustedK
   try {
     manifestBytes = await source.readFile(packRef, "manifest.json");
     sigText = new TextDecoder().decode(await source.readFile(packRef, "manifest.sig"));
-  } catch (e) {
-    return bad(`cannot read manifest: ${e instanceof Error ? e.message : String(e)}`);
+  } catch (error) {
+    return bad(`cannot read manifest: ${error instanceof Error ? error.message : String(error)}`);
   }
   const parsed = parseManifest(manifestBytes);
   if (!parsed.ok) return bad(`invalid manifest: ${parsed.reason}`);
-  const key = trustedKeys.find((k) => k.keyId === parsed.manifest.keyId);
+  const key = trustedKeys.find((key) => key.keyId === parsed.manifest.keyId);
   if (!key) return bad(`unknown signing key: ${parsed.manifest.keyId}`);
   let sig: Uint8Array;
   try {

@@ -7,8 +7,8 @@
  * Scenario graph checks (reachability, dangling `next`, ruko/practise present...)
  * come from core's validateScenarioGraph and are merged into the problem list.
  */
-import type { Scenario, TaskDef } from "@saarthi/core";
-import { validateScenarioGraph } from "@saarthi/core";
+import type { GuideLexicon, LocalizedText, MatcherLexicon, Scenario, TaskDef } from "@saarthi/core";
+import { templateVars, validateScenarioGraph } from "@saarthi/core";
 
 export class ContentError extends Error {
   readonly problems: string[];
@@ -30,18 +30,17 @@ const CHECK_KINDS = ["appActive", "folderShowing", "uiVisible", "created", "exis
 
 const SCENARIO_ID = /^s\d{2}-[a-z0-9-]+$/;
 const TASK_ID = /^[a-z]+\.[a-z0-9-]+$/;
-const VAR_RE = /\$\{([^}]*)\}/g;
 
 type Obj = Record<string, unknown>;
 
-function isObj(v: unknown): v is Obj {
-  return typeof v === "object" && v !== null && !Array.isArray(v);
+function isObj(value: unknown): value is Obj {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-function isStr(v: unknown): v is string {
-  return typeof v === "string";
+function isStr(value: unknown): value is string {
+  return typeof value === "string";
 }
-function nonEmpty(v: unknown): v is string {
-  return typeof v === "string" && v.trim().length > 0;
+function nonEmpty(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 class Collector {
@@ -50,43 +49,43 @@ class Collector {
     this.problems.push(`${path}: ${msg}`);
   }
 
-  obj(v: unknown, path: string): Obj | undefined {
-    if (isObj(v)) return v;
+  obj(value: unknown, path: string): Obj | undefined {
+    if (isObj(value)) return value;
     this.add(path, "expected an object");
     return undefined;
   }
-  str(o: Obj, key: string, path: string): string | undefined {
-    const v = o[key];
-    if (nonEmpty(v)) return v;
+  str(record: Obj, key: string, path: string): string | undefined {
+    const value = record[key];
+    if (nonEmpty(value)) return value;
     this.add(`${path}.${key}`, "expected a non-empty string");
     return undefined;
   }
-  enumOf(o: Obj, key: string, allowed: readonly string[], path: string): string | undefined {
-    const v = o[key];
-    if (isStr(v) && allowed.includes(v)) return v;
-    this.add(`${path}.${key}`, `expected one of ${allowed.join(" | ")}, got ${JSON.stringify(v)}`);
+  enumOf(record: Obj, key: string, allowed: readonly string[], path: string): string | undefined {
+    const value = record[key];
+    if (isStr(value) && allowed.includes(value)) return value;
+    this.add(`${path}.${key}`, `expected one of ${allowed.join(" | ")}, got ${JSON.stringify(value)}`);
     return undefined;
   }
-  bool(o: Obj, key: string, path: string): void {
-    if (typeof o[key] !== "boolean") this.add(`${path}.${key}`, "expected a boolean");
+  bool(record: Obj, key: string, path: string): void {
+    if (typeof record[key] !== "boolean") this.add(`${path}.${key}`, "expected a boolean");
   }
   /** LocalizedText with non-empty en AND hi. Returns it when valid. */
-  loc(v: unknown, path: string): { en: string; hi: string } | undefined {
-    if (!isObj(v)) {
+  loc(value: unknown, path: string): LocalizedText | undefined {
+    if (!isObj(value)) {
       this.add(path, "expected { en, hi }");
       return undefined;
     }
     let ok = true;
     for (const lang of ["en", "hi"] as const) {
-      if (!nonEmpty(v[lang])) {
+      if (!nonEmpty(value[lang])) {
         this.add(`${path}.${lang}`, "missing or empty (both en and hi are required)");
         ok = false;
       }
     }
-    return ok ? { en: v["en"] as string, hi: v["hi"] as string } : undefined;
+    return ok ? { en: value["en"] as string, hi: value["hi"] as string } : undefined;
   }
-  locOpt(o: Obj, key: string, path: string): void {
-    if (o[key] !== undefined) this.loc(o[key], `${path}.${key}`);
+  locOpt(record: Obj, key: string, path: string): void {
+    if (record[key] !== undefined) this.loc(record[key], `${path}.${key}`);
   }
 }
 
@@ -94,94 +93,94 @@ class Collector {
 // Scenario
 // ---------------------------------------------------------------------------
 
-function checkScenarioInteraction(c: Collector, v: unknown, path: string): void {
-  const it = c.obj(v, path);
-  if (!it) return;
-  const type = it["type"];
+function checkScenarioInteraction(collector: Collector, value: unknown, path: string): void {
+  const interaction = collector.obj(value, path);
+  if (!interaction) return;
+  const type = interaction["type"];
   if (type === "continue") {
-    c.str(it, "next", path);
+    collector.str(interaction, "next", path);
   } else if (type === "end") {
     // nothing else
   } else if (type === "choice") {
-    if (it["ruko"] !== undefined && typeof it["ruko"] !== "boolean") c.add(`${path}.ruko`, "expected a boolean");
-    const opts = it["options"];
+    if (interaction["ruko"] !== undefined && typeof interaction["ruko"] !== "boolean") collector.add(`${path}.ruko`, "expected a boolean");
+    const opts = interaction["options"];
     if (!Array.isArray(opts)) {
-      c.add(`${path}.options`, "expected an array");
+      collector.add(`${path}.options`, "expected an array");
       return;
     }
-    if (opts.length < 2 || opts.length > 3) c.add(`${path}.options`, `expected 2-3 options, got ${opts.length}`);
+    if (opts.length < 2 || opts.length > 3) collector.add(`${path}.options`, `expected 2-3 options, got ${opts.length}`);
     let safeCount = 0;
-    opts.forEach((raw: unknown, i: number) => {
-      const p = `${path}.options[${i}]`;
-      const o = c.obj(raw, p);
-      if (!o) return;
-      c.str(o, "id", p);
-      c.loc(o["label"], `${p}.label`);
-      c.str(o, "next", p);
-      c.bool(o, "safe", p);
-      if (o["safe"] === true) safeCount++;
-      c.locOpt(o, "feedback", p);
+    opts.forEach((raw: unknown, index: number) => {
+      const optionPath = `${path}.options[${index}]`;
+      const option = collector.obj(raw, optionPath);
+      if (!option) return;
+      collector.str(option, "id", optionPath);
+      collector.loc(option["label"], `${optionPath}.label`);
+      collector.str(option, "next", optionPath);
+      collector.bool(option, "safe", optionPath);
+      if (option["safe"] === true) safeCount++;
+      collector.locOpt(option, "feedback", optionPath);
     });
-    if (opts.length > 0 && safeCount === 0) c.add(path, "no option is marked safe: true");
+    if (opts.length > 0 && safeCount === 0) collector.add(path, "no option is marked safe: true");
   } else {
-    c.add(`${path}.type`, `expected continue | choice | end, got ${JSON.stringify(type)}`);
+    collector.add(`${path}.type`, `expected continue | choice | end, got ${JSON.stringify(type)}`);
   }
 }
 
 export function loadScenario(json: unknown): Scenario {
-  const c = new Collector();
-  const s = c.obj(json, "scenario");
-  if (!s) throw new ContentError("Invalid scenario", c.problems);
+  const collector = new Collector();
+  const scenario = collector.obj(json, "scenario");
+  if (!scenario) throw new ContentError("Invalid scenario", collector.problems);
 
-  const id = c.str(s, "id", "scenario");
-  if (id !== undefined && !SCENARIO_ID.test(id)) c.add("scenario.id", `must match ${SCENARIO_ID} (got "${id}")`);
-  const num = s["number"];
+  const id = collector.str(scenario, "id", "scenario");
+  if (id !== undefined && !SCENARIO_ID.test(id)) collector.add("scenario.id", `must match ${SCENARIO_ID} (got "${id}")`);
+  const num = scenario["number"];
   if (typeof num !== "number" || !Number.isInteger(num) || num < 1 || num > 17) {
-    c.add("scenario.number", "expected an integer 1..17");
+    collector.add("scenario.number", "expected an integer 1..17");
   } else if (id !== undefined && SCENARIO_ID.test(id) && Number(id.slice(1, 3)) !== num) {
-    c.add("scenario.number", `${num} does not match the number in id "${id}"`);
+    collector.add("scenario.number", `${num} does not match the number in id "${id}"`);
   }
-  c.enumOf(s, "module", MODULES, "scenario");
-  c.loc(s["title"], "scenario.title");
-  c.loc(s["keyLesson"], "scenario.keyLesson");
-  const dur = s["durationMin"];
-  if (typeof dur !== "number" || !Number.isFinite(dur) || dur < 3 || dur > 7) c.add("scenario.durationMin", "expected a number 3..7");
-  c.enumOf(s, "app", APPS, "scenario");
-  const start = c.str(s, "start", "scenario");
+  collector.enumOf(scenario, "module", MODULES, "scenario");
+  collector.loc(scenario["title"], "scenario.title");
+  collector.loc(scenario["keyLesson"], "scenario.keyLesson");
+  const dur = scenario["durationMin"];
+  if (typeof dur !== "number" || !Number.isFinite(dur) || dur < 3 || dur > 7) collector.add("scenario.durationMin", "expected a number 3..7");
+  collector.enumOf(scenario, "app", APPS, "scenario");
+  const start = collector.str(scenario, "start", "scenario");
 
-  const nodes = s["nodes"];
+  const nodes = scenario["nodes"];
   if (!isObj(nodes)) {
-    c.add("scenario.nodes", "expected an object keyed by node id");
+    collector.add("scenario.nodes", "expected an object keyed by node id");
   } else {
     const keys = Object.keys(nodes);
-    if (keys.length === 0) c.add("scenario.nodes", "must not be empty");
-    if (start !== undefined && !(start in nodes)) c.add("scenario.start", `"${start}" is not a node id`);
+    if (keys.length === 0) collector.add("scenario.nodes", "must not be empty");
+    if (start !== undefined && !(start in nodes)) collector.add("scenario.start", `"${start}" is not a node id`);
     for (const key of keys) {
-      const p = `scenario.nodes.${key}`;
-      const n = c.obj(nodes[key], p);
-      if (!n) continue;
-      const nid = c.str(n, "id", p);
-      if (nid !== undefined && nid !== key) c.add(`${p}.id`, `"${nid}" does not match its key "${key}"`);
-      c.enumOf(n, "phase", PHASES, p);
-      c.loc(n["say"], `${p}.say`);
-      c.locOpt(n, "hint", p);
-      if (n["audio"] !== undefined) {
-        const a = c.obj(n["audio"], `${p}.audio`);
-        if (a) for (const l of ["en", "hi"]) if (a[l] !== undefined && !nonEmpty(a[l])) c.add(`${p}.audio.${l}`, "expected a non-empty string");
+      const nodePath = `scenario.nodes.${key}`;
+      const node = collector.obj(nodes[key], nodePath);
+      if (!node) continue;
+      const nid = collector.str(node, "id", nodePath);
+      if (nid !== undefined && nid !== key) collector.add(`${nodePath}.id`, `"${nid}" does not match its key "${key}"`);
+      collector.enumOf(node, "phase", PHASES, nodePath);
+      collector.loc(node["say"], `${nodePath}.say`);
+      collector.locOpt(node, "hint", nodePath);
+      if (node["audio"] !== undefined) {
+        const audio = collector.obj(node["audio"], `${nodePath}.audio`);
+        if (audio) for (const lang of ["en", "hi"]) if (audio[lang] !== undefined && !nonEmpty(audio[lang])) collector.add(`${nodePath}.audio.${lang}`, "expected a non-empty string");
       }
-      if (n["screen"] !== undefined) c.obj(n["screen"], `${p}.screen`);
-      checkScenarioInteraction(c, n["interaction"], `${p}.interaction`);
+      if (node["screen"] !== undefined) collector.obj(node["screen"], `${nodePath}.screen`);
+      checkScenarioInteraction(collector, node["interaction"], `${nodePath}.interaction`);
     }
   }
 
   // Structural problems found above mean the value may not be a Scenario at all,
   // so only run the graph validation on a structurally sound scenario.
-  if (c.problems.length === 0) {
+  if (collector.problems.length === 0) {
     // Safe: structure was validated field by field above.
-    c.problems.push(...validateScenarioGraph(json as Scenario).map((m) => `graph: ${m}`));
+    collector.problems.push(...validateScenarioGraph(json as Scenario).map((problem) => `graph: ${problem}`));
   }
 
-  if (c.problems.length > 0) throw new ContentError(`Invalid scenario${id ? ` "${id}"` : ""}`, c.problems);
+  if (collector.problems.length > 0) throw new ContentError(`Invalid scenario${id ? ` "${id}"` : ""}`, collector.problems);
   return json as Scenario;
 }
 
@@ -189,47 +188,47 @@ export function loadScenario(json: unknown): Scenario {
 // Task
 // ---------------------------------------------------------------------------
 
-function checkTarget(c: Collector, v: unknown, path: string): void {
-  const t = c.obj(v, path);
-  if (!t) return;
-  c.str(t, "role", path);
-  c.loc(t["name"], `${path}.name`);
-  if (t["app"] !== undefined && !nonEmpty(t["app"])) c.add(`${path}.app`, "expected a non-empty string");
+function checkTarget(collector: Collector, value: unknown, path: string): void {
+  const target = collector.obj(value, path);
+  if (!target) return;
+  collector.str(target, "role", path);
+  collector.loc(target["name"], `${path}.name`);
+  if (target["app"] !== undefined && !nonEmpty(target["app"])) collector.add(`${path}.app`, "expected a non-empty string");
 }
 
 /** Validates a CheckSpec; returns its `created.captureAs` name if any. */
-function checkSpec(c: Collector, v: unknown, path: string): string | undefined {
-  const k = c.obj(v, path);
-  if (!k) return undefined;
-  const kind = c.enumOf(k, "kind", CHECK_KINDS, path);
+function checkSpec(collector: Collector, value: unknown, path: string): string | undefined {
+  const spec = collector.obj(value, path);
+  if (!spec) return undefined;
+  const kind = collector.enumOf(spec, "kind", CHECK_KINDS, path);
   switch (kind) {
     case "appActive":
-      c.str(k, "app", path);
+      collector.str(spec, "app", path);
       break;
     case "folderShowing":
-      c.str(k, "app", path);
-      c.enumOf(k, "folder", FOLDERS, path);
+      collector.str(spec, "app", path);
+      collector.enumOf(spec, "folder", FOLDERS, path);
       break;
     case "uiVisible":
-      checkTarget(c, k["target"], `${path}.target`);
+      checkTarget(collector, spec["target"], `${path}.target`);
       break;
     case "created":
-      c.enumOf(k, "in", FOLDERS, path);
-      c.enumOf(k, "itemType", ITEM_TYPES, path);
-      if (k["captureAs"] !== undefined) {
-        if (!nonEmpty(k["captureAs"])) c.add(`${path}.captureAs`, "expected a non-empty string");
-        else return k["captureAs"];
+      collector.enumOf(spec, "in", FOLDERS, path);
+      collector.enumOf(spec, "itemType", ITEM_TYPES, path);
+      if (spec["captureAs"] !== undefined) {
+        if (!nonEmpty(spec["captureAs"])) collector.add(`${path}.captureAs`, "expected a non-empty string");
+        else return spec["captureAs"];
       }
       break;
     case "exists":
-      c.enumOf(k, "in", FOLDERS, path);
-      c.enumOf(k, "itemType", ITEM_TYPES, path);
-      c.str(k, "name", path);
+      collector.enumOf(spec, "in", FOLDERS, path);
+      collector.enumOf(spec, "itemType", ITEM_TYPES, path);
+      collector.str(spec, "name", path);
       break;
     case "setting": {
-      c.str(k, "key", path);
-      const e = k["equals"];
-      if (!(isStr(e) || typeof e === "number" || typeof e === "boolean")) c.add(`${path}.equals`, "expected string | number | boolean");
+      collector.str(spec, "key", path);
+      const expected = spec["equals"];
+      if (!(isStr(expected) || typeof expected === "number" || typeof expected === "boolean")) collector.add(`${path}.equals`, "expected string | number | boolean");
       break;
     }
     default:
@@ -238,87 +237,84 @@ function checkSpec(c: Collector, v: unknown, path: string): string | undefined {
   return undefined;
 }
 
-function varsIn(text: { en: string; hi: string } | undefined): string[] {
-  if (!text) return [];
-  const out: string[] = [];
-  for (const s of [text.en, text.hi]) for (const m of s.matchAll(VAR_RE)) out.push(m[1] ?? "");
-  return out;
+function varsIn(text: LocalizedText | undefined): string[] {
+  return text ? [...templateVars(text.en), ...templateVars(text.hi)] : [];
 }
 
 export function loadTask(json: unknown): TaskDef {
-  const c = new Collector();
-  const t = c.obj(json, "task");
-  if (!t) throw new ContentError("Invalid task", c.problems);
+  const collector = new Collector();
+  const task = collector.obj(json, "task");
+  if (!task) throw new ContentError("Invalid task", collector.problems);
 
-  const id = c.str(t, "id", "task");
-  if (id !== undefined && !TASK_ID.test(id)) c.add("task.id", `must match ${TASK_ID} (got "${id}")`);
-  c.enumOf(t, "category", CATEGORIES, "task");
-  c.loc(t["title"], "task.title");
+  const id = collector.str(task, "id", "task");
+  if (id !== undefined && !TASK_ID.test(id)) collector.add("task.id", `must match ${TASK_ID} (got "${id}")`);
+  collector.enumOf(task, "category", CATEGORIES, "task");
+  collector.loc(task["title"], "task.title");
 
-  const al = c.obj(t["aliases"], "task.aliases");
-  if (al) {
+  const aliases = collector.obj(task["aliases"], "task.aliases");
+  if (aliases) {
     for (const lang of ["en", "hi"]) {
-      const arr = al[lang];
-      if (!Array.isArray(arr) || arr.length === 0) c.add(`task.aliases.${lang}`, "expected a non-empty array of strings");
-      else arr.forEach((a: unknown, i: number) => { if (!nonEmpty(a)) c.add(`task.aliases.${lang}[${i}]`, "expected a non-empty string"); });
+      const arr = aliases[lang];
+      if (!Array.isArray(arr) || arr.length === 0) collector.add(`task.aliases.${lang}`, "expected a non-empty array of strings");
+      else arr.forEach((alias: unknown, index: number) => { if (!nonEmpty(alias)) collector.add(`task.aliases.${lang}[${index}]`, "expected a non-empty string"); });
     }
   }
 
-  if (t["risky"] !== undefined) {
-    const r = c.obj(t["risky"], "task.risky");
-    if (r) c.loc(r["tip"], "task.risky.tip");
+  if (task["risky"] !== undefined) {
+    const risky = collector.obj(task["risky"], "task.risky");
+    if (risky) collector.loc(risky["tip"], "task.risky.tip");
   }
 
-  const done = c.loc(t["done"], "task.done");
+  const done = collector.loc(task["done"], "task.done");
 
-  const osRaw = t["supportedOs"];
+  const osRaw = task["supportedOs"];
   const supportedOs: string[] = [];
   if (!Array.isArray(osRaw) || osRaw.length === 0) {
-    c.add("task.supportedOs", "expected a non-empty array of OS ids");
+    collector.add("task.supportedOs", "expected a non-empty array of OS ids");
   } else {
-    osRaw.forEach((o: unknown, i: number) => {
-      if (isStr(o) && OS_IDS.includes(o)) supportedOs.push(o);
-      else c.add(`task.supportedOs[${i}]`, `expected one of ${OS_IDS.join(" | ")}, got ${JSON.stringify(o)}`);
+    osRaw.forEach((osId: unknown, index: number) => {
+      if (isStr(osId) && OS_IDS.includes(osId)) supportedOs.push(osId);
+      else collector.add(`task.supportedOs[${index}]`, `expected one of ${OS_IDS.join(" | ")}, got ${JSON.stringify(osId)}`);
     });
   }
 
   const captured = new Set<string>();
   const allCaptured = new Set<string>();
-  const steps = t["steps"];
+  const steps = task["steps"];
   if (!Array.isArray(steps) || steps.length === 0) {
-    c.add("task.steps", "expected a non-empty array");
+    collector.add("task.steps", "expected a non-empty array");
   } else {
-    steps.forEach((raw: unknown, i: number) => {
-      const p = `task.steps[${i}]`;
-      const st = c.obj(raw, p);
-      if (!st) return;
-      c.str(st, "id", p);
-      const say = c.loc(st["say"], `${p}.say`);
-      c.locOpt(st, "hint", p);
-      const used: Array<[string, string]> = varsIn(say).map((v) => [v, `${p}.say`]);
-      const own = checkSpec(c, st["check"], `${p}.check`);
+    steps.forEach((raw: unknown, index: number) => {
+      const stepPath = `task.steps[${index}]`;
+      const step = collector.obj(raw, stepPath);
+      if (!step) return;
+      collector.str(step, "id", stepPath);
+      const say = collector.loc(step["say"], `${stepPath}.say`);
+      collector.locOpt(step, "hint", stepPath);
+      const used: Array<[string, string]> = varsIn(say).map((name) => [name, `${stepPath}.say`]);
+      const own = checkSpec(collector, step["check"], `${stepPath}.check`);
 
-      const plats = c.obj(st["platforms"], `${p}.platforms`);
+      const plats = collector.obj(step["platforms"], `${stepPath}.platforms`);
       const stepCaptures: string[] = own ? [own] : [];
       if (plats) {
         for (const key of Object.keys(plats)) {
-          const pp = `${p}.platforms.${key}`;
-          if (!OS_IDS.includes(key)) c.add(pp, `unknown OS id (expected ${OS_IDS.join(" | ")})`);
-          const d = c.obj(plats[key], pp);
-          if (!d) continue;
-          if (d["say"] !== undefined) used.push(...varsIn(c.loc(d["say"], `${pp}.say`)).map((v): [string, string] => [v, `${pp}.say`]));
+          const platformPath = `${stepPath}.platforms.${key}`;
+          if (!OS_IDS.includes(key)) collector.add(platformPath, `unknown OS id (expected ${OS_IDS.join(" | ")})`);
+          const platformEntry = collector.obj(plats[key], platformPath);
+          if (!platformEntry) continue;
+          if (platformEntry["say"] !== undefined) used.push(...varsIn(collector.loc(platformEntry["say"], `${platformPath}.say`)).map((name): [string, string] => [name, `${platformPath}.say`]));
           // null = "no on-screen element to point at"
-          if (d["target"] !== undefined && d["target"] !== null) checkTarget(c, d["target"], `${pp}.target`);
-          if (d["check"] !== undefined) {
-            const cap = checkSpec(c, d["check"], `${pp}.check`);
+          if (platformEntry["target"] !== undefined && platformEntry["target"] !== null) checkTarget(collector, platformEntry["target"], `${platformPath}.target`);
+          if (platformEntry["check"] !== undefined) {
+            const cap = checkSpec(collector, platformEntry["check"], `${platformPath}.check`);
             if (cap) stepCaptures.push(cap);
           }
         }
-        for (const os of supportedOs) if (!(os in plats)) c.add(`${p}.platforms`, `missing entry for supported OS "${os}"`);
+        for (const os of supportedOs) if (!(os in plats)) collector.add(`${stepPath}.platforms`, `missing entry for supported OS "${os}"`);
       }
 
       for (const [name, where] of used) {
-        if (!captured.has(name)) c.add(where, `\${${name}} is not captured by an earlier step's created.captureAs`);
+        if (!captured.has(name)) collector.add(where, `\${${name}} is not captured by an earlier step's created.captureAs`);
       }
       for (const name of stepCaptures) {
         captured.add(name);
@@ -327,9 +323,77 @@ export function loadTask(json: unknown): TaskDef {
     });
   }
   for (const name of varsIn(done)) {
-    if (!allCaptured.has(name)) c.add("task.done", `\${${name}} is not captured by any step's created.captureAs`);
+    if (!allCaptured.has(name)) collector.add("task.done", `\${${name}} is not captured by any step's created.captureAs`);
   }
 
-  if (c.problems.length > 0) throw new ContentError(`Invalid task${id ? ` "${id}"` : ""}`, c.problems);
+  if (collector.problems.length > 0) throw new ContentError(`Invalid task${id ? ` "${id}"` : ""}`, collector.problems);
   return json as TaskDef;
+}
+
+// ---------------------------------------------------------------------------
+// Lexicons (language data handed to the engines)
+// ---------------------------------------------------------------------------
+
+const PLACE_KEYS = [...FOLDERS, "other"];
+const GUIDE_TEMPLATE_VARS = ["itemType", "name", "wrongPlace", "rightPlace"];
+
+/** Every key of `allowed` must be present, each holding a valid { en, hi }. */
+function checkLocalizedMap(collector: Collector, value: unknown, path: string, allowed: readonly string[]): void {
+  const record = collector.obj(value, path);
+  if (!record) return;
+  for (const key of allowed) collector.loc(record[key], `${path}.${key}`);
+  for (const key of Object.keys(record)) {
+    if (!allowed.includes(key)) collector.add(`${path}.${key}`, `unknown key (expected ${allowed.join(" | ")})`);
+  }
+}
+
+export function loadGuideLexicon(json: unknown): GuideLexicon {
+  const collector = new Collector();
+  const lexicon = collector.obj(json, "guideLexicon");
+  if (!lexicon) throw new ContentError("Invalid guide lexicon", collector.problems);
+  checkLocalizedMap(collector, lexicon["places"], "guideLexicon.places", PLACE_KEYS);
+  checkLocalizedMap(collector, lexicon["itemTypes"], "guideLexicon.itemTypes", ITEM_TYPES);
+  const template = collector.loc(lexicon["offTrackCreated"], "guideLexicon.offTrackCreated");
+  for (const name of varsIn(template)) {
+    if (!GUIDE_TEMPLATE_VARS.includes(name)) {
+      collector.add("guideLexicon.offTrackCreated", `unknown variable \${${name}} (expected ${GUIDE_TEMPLATE_VARS.join(", ")})`);
+    }
+  }
+  if (collector.problems.length > 0) throw new ContentError("Invalid guide lexicon", collector.problems);
+  return json as GuideLexicon;
+}
+
+export function loadMatcherLexicon(json: unknown): MatcherLexicon {
+  const collector = new Collector();
+  const lexicon = collector.obj(json, "matcherLexicon");
+  if (!lexicon) throw new ContentError("Invalid matcher lexicon", collector.problems);
+
+  const stopwords = lexicon["stopwords"];
+  if (!Array.isArray(stopwords) || stopwords.length === 0) {
+    collector.add("matcherLexicon.stopwords", "expected a non-empty array of strings");
+  } else {
+    stopwords.forEach((word: unknown, index: number) => {
+      if (!nonEmpty(word)) collector.add(`matcherLexicon.stopwords[${index}]`, "expected a non-empty string");
+    });
+  }
+
+  const synonyms = collector.obj(lexicon["synonyms"], "matcherLexicon.synonyms");
+  if (synonyms) {
+    if (Object.keys(synonyms).length === 0) collector.add("matcherLexicon.synonyms", "must not be empty");
+    for (const [variant, canonical] of Object.entries(synonyms)) {
+      if (!nonEmpty(canonical)) collector.add(`matcherLexicon.synonyms.${variant}`, "expected a non-empty string");
+    }
+  }
+
+  const minScore = lexicon["minScore"];
+  if (typeof minScore !== "number" || !(minScore >= 0 && minScore <= 1)) {
+    collector.add("matcherLexicon.minScore", "expected a number 0..1");
+  }
+  const maxResults = lexicon["maxResults"];
+  if (typeof maxResults !== "number" || !Number.isInteger(maxResults) || maxResults < 1) {
+    collector.add("matcherLexicon.maxResults", "expected an integer >= 1");
+  }
+
+  if (collector.problems.length > 0) throw new ContentError("Invalid matcher lexicon", collector.problems);
+  return json as MatcherLexicon;
 }

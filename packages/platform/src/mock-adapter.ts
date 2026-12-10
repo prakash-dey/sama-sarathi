@@ -11,6 +11,7 @@ import type {
   SystemEvent,
   UiTarget,
 } from "@saarthi/core";
+import { fill, templateVars } from "@saarthi/core";
 
 export interface MockUiElement {
   role: string;
@@ -30,7 +31,9 @@ interface MockItem {
 }
 
 function substitute(text: string, vars: Record<string, string>): string {
-  return text.replace(/\$\{(\w+)\}/g, (_m, key: string) => vars[key] ?? "");
+  // Unlike core's fill, the mock resolves missing variables to "" so unfilled text never leaks a placeholder.
+  const blanks = Object.fromEntries(templateVars(text).map((name) => [name, ""]));
+  return fill(text, { ...blanks, ...vars });
 }
 
 /** In-memory simulated desktop. No timers; every method is synchronous except the async adapter API. */
@@ -42,7 +45,7 @@ export class MockAdapter implements SystemAdapter {
   private elements: MockUiElement[] = [];
   private items: MockItem[] = [];
   private readonly settings = new Map<string, string | number | boolean>();
-  private readonly listeners = new Set<(e: SystemEvent) => void>();
+  private readonly listeners = new Set<(event: SystemEvent) => void>();
 
   constructor(opts: { os?: OsId; now?: () => number } = {}) {
     this.os = opts.os ?? "windows11";
@@ -61,14 +64,14 @@ export class MockAdapter implements SystemAdapter {
     this.emit({ type: "appActive", app, at: this.now() });
   }
 
-  showElement(el: MockUiElement): void {
-    this.hideElement(el.role, el.name.en);
-    this.elements.push(el);
+  showElement(element: MockUiElement): void {
+    this.hideElement(element.role, element.name.en);
+    this.elements.push(element);
   }
 
   hideElement(role: string, nameEn: string): void {
-    const n = nameEn.toLowerCase();
-    this.elements = this.elements.filter((e) => !(e.role === role && e.name.en.toLowerCase() === n));
+    const lowered = nameEn.toLowerCase();
+    this.elements = this.elements.filter((element) => !(element.role === role && element.name.en.toLowerCase() === lowered));
   }
 
   createItem(inFolder: Place, name: string, itemType: ItemType): void {
@@ -78,7 +81,7 @@ export class MockAdapter implements SystemAdapter {
   }
 
   deleteItem(inFolder: Place, name: string): void {
-    const idx = this.items.findIndex((i) => i.inFolder === inFolder && i.name === name);
+    const idx = this.items.findIndex((item) => item.inFolder === inFolder && item.name === name);
     if (idx < 0) return;
     const [item] = this.items.splice(idx, 1);
     if (!item) return;
@@ -86,7 +89,7 @@ export class MockAdapter implements SystemAdapter {
   }
 
   renameItem(inFolder: Place, oldName: string, newName: string): void {
-    const item = this.items.find((i) => i.inFolder === inFolder && i.name === oldName);
+    const item = this.items.find((item) => item.inFolder === inFolder && item.name === oldName);
     if (!item) return;
     item.name = newName;
     this.emit({ type: "fs", change: "renamed", itemType: item.itemType, in: inFolder, name: newName, at: this.now() });
@@ -119,8 +122,8 @@ export class MockAdapter implements SystemAdapter {
         return rect ? { status: "pass" } : { status: "fail", observed: "element not visible" };
       }
       case "created": {
-        const fresh = this.items.filter((i) => i.itemType === check.itemType && i.createdAt >= ctx.stepStartedAt);
-        const here = fresh.filter((i) => i.inFolder === check.in);
+        const fresh = this.items.filter((item) => item.itemType === check.itemType && item.createdAt >= ctx.stepStartedAt);
+        const here = fresh.filter((item) => item.inFolder === check.in);
         const latest = here[here.length - 1];
         if (latest) {
           const result: CheckResult = { status: "pass" };
@@ -135,7 +138,7 @@ export class MockAdapter implements SystemAdapter {
       }
       case "exists": {
         const name = substitute(check.name, ctx.vars);
-        const found = this.items.some((i) => i.inFolder === check.in && i.itemType === check.itemType && i.name === name);
+        const found = this.items.some((item) => item.inFolder === check.in && item.itemType === check.itemType && item.name === name);
         return found ? { status: "pass" } : { status: "fail", observed: `${name} not found in ${check.in}` };
       }
       case "setting": {
@@ -153,7 +156,7 @@ export class MockAdapter implements SystemAdapter {
     return this.findElement(target, lang);
   }
 
-  subscribe(listener: (e: SystemEvent) => void): () => void {
+  subscribe(listener: (event: SystemEvent) => void): () => void {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
@@ -163,20 +166,21 @@ export class MockAdapter implements SystemAdapter {
   // --- internals -----------------------------------------------------------
 
   private findElement(target: UiTarget, lang: Lang): ScreenRect | null {
-    const wanted = [target.name[lang], target.name.en].map((s) => s.toLowerCase());
+    const wanted = [target.name[lang], target.name.en].map((name) => name.toLowerCase());
     for (const candidate of wanted) {
-      const el = this.elements.find(
-        (e) =>
-          e.role === target.role &&
-          (target.app === undefined || e.app === target.app) &&
-          (e.name[lang].toLowerCase() === candidate || (candidate === wanted[1] && e.name.en.toLowerCase() === candidate)),
+      const found = this.elements.find(
+        (element) =>
+          element.role === target.role &&
+          (target.app === undefined || element.app === target.app) &&
+          (element.name[lang].toLowerCase() === candidate ||
+            (candidate === wanted[1] && element.name.en.toLowerCase() === candidate)),
       );
-      if (el) return el.rect;
+      if (found) return found.rect;
     }
     return null;
   }
 
-  private emit(e: SystemEvent): void {
-    for (const l of [...this.listeners]) l(e);
+  private emit(event: SystemEvent): void {
+    for (const listener of [...this.listeners]) listener(event);
   }
 }

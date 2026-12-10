@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, wr
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, test } from "vitest";
 import type { UpdateSource } from "@saarthi/core";
 import { base64ToBytes } from "./crypto";
 import { UpdateManager } from "./manager";
@@ -21,7 +21,7 @@ function fsSource(root: string): UpdateSource {
   return {
     kind: "usb",
     label: "fs",
-    async listPacks() { return readdirSync(root).filter((n) => statSync(join(root, n)).isDirectory()); },
+    async listPacks() { return readdirSync(root).filter((entry) => statSync(join(root, entry)).isDirectory()); },
     async readFile(ref, rel) { return new Uint8Array(readFileSync(join(root, ref, ...rel.split("/")))); },
   };
 }
@@ -44,32 +44,32 @@ describe("pack.mjs CLI <-> runtime", () => {
   const mgr = (store: MemoryPackStore, key = publicKey) =>
     new UpdateManager({ trustedKeys: [{ keyId, publicKey: key }], store, policy: () => ({ onlineUpdatesEnabled: false }), appVersion: "0.1.0" });
 
-  it("keygen prints a 16-hex keyId used in the manifest", () => {
+  test("keygen prints a 16-hex keyId used in the manifest", () => {
     expect(keyId).toHaveLength(16);
     expect(JSON.parse(readFileSync(join(packs, "saarthi-content-1.1.0/manifest.json"), "utf8")).keyId).toBe(keyId);
   });
 
-  it("CLI verify passes on the fresh pack", () => {
+  test("CLI verify passes on the fresh pack", () => {
     expect(run("verify", join(packs, "saarthi-content-1.1.0"), "--pub", join(tmp, "keys/dev.pub"))).toMatch(/^OK/);
   });
 
-  it("runtime installs the CLI-built pack", async () => {
+  test("runtime installs the CLI-built pack", async () => {
     const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
     const outcomes = await mgr(store).updateAll([fsSource(packs)]);
     expect(outcomes).toEqual([{ status: "installed", kind: "content", version: "1.1.0" }]);
     expect([...store.contentFiles.keys()].sort()).toEqual(["scenarios/one.json", "tasks/t.json"]);
   });
 
-  it("runtime rejects a pack signed by a different key", async () => {
+  test("runtime rejects a pack signed by a different key", async () => {
     const other = join(tmp, "keys/other");
     run("keygen", "--out", other);
     const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
     const otherPub = base64ToBytes(readFileSync(`${other}.pub`, "utf8"));
-    const r = await mgr(store, otherPub).check([fsSource(packs)]);
-    expect(r.content).toBeUndefined();
+    const result = await mgr(store, otherPub).check([fsSource(packs)]);
+    expect(result.content).toBeUndefined();
   });
 
-  it("CLI builds an app pack that the runtime schedules", async () => {
+  test("CLI builds an app pack that the runtime schedules", async () => {
     const installer = join(tmp, "setup.exe");
     writeFileSync(installer, "fake-installer");
     run("build", "--kind", "app", "--id", "saarthi-app-windows11-x64", "--version", "0.2.0", "--min-app", "0.1.0",
@@ -79,11 +79,11 @@ describe("pack.mjs CLI <-> runtime", () => {
     expect(store.scheduledApps[0]?.installer).toBe("installer/setup.exe");
   });
 
-  it("tampered file: CLI verify exits 1 and runtime refuses", async () => {
+  test("tampered file: CLI verify exits 1 and runtime refuses", async () => {
     const dir = join(packs, "saarthi-content-1.1.0");
     writeFileSync(join(dir, "files/tasks/t.json"), '{"id":"evil"}');
-    const r = spawnSync("node", [script, "verify", dir, "--pub", join(tmp, "keys/dev.pub")], { encoding: "utf8" });
-    expect(r.status).toBe(1);
+    const result = spawnSync("node", [script, "verify", dir, "--pub", join(tmp, "keys/dev.pub")], { encoding: "utf8" });
+    expect(result.status).toBe(1);
     const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
     expect((await mgr(store).updateAll([fsSource(packs)]))[0]?.status).toBe("failed");
     expect((await store.versions()).content).toBe("1.0.0");

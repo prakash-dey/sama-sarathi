@@ -20,28 +20,28 @@ export interface BuildOpts {
   files?: Record<string, string>;
   packRef?: string;
   /** Mutate the manifest object before signing. */
-  tweak?: (m: Record<string, unknown>) => void;
+  tweak?: (manifest: Record<string, unknown>) => void;
 }
 
 /** Builds a signed pack into `source`; returns its ref. */
-export async function addPack(source: MemorySource, o: BuildOpts): Promise<string> {
-  const kind = o.kind ?? "content";
-  const files = o.files ?? (kind === "app" ? { "setup.exe": "installer-bytes" } : { "a.json": '{"a":1}', "dir/b.json": '{"b":2}' });
+export async function addPack(source: MemorySource, options: BuildOpts): Promise<string> {
+  const kind = options.kind ?? "content";
+  const files = options.files ?? (kind === "app" ? { "setup.exe": "installer-bytes" } : { "a.json": '{"a":1}', "dir/b.json": '{"b":2}' });
   const entries = await Promise.all(
     Object.entries(files).map(async ([path, text]) => ({ path, sha256: await sha256Hex(enc.encode(text)), size: enc.encode(text).length })),
   );
   const manifest: Record<string, unknown> = {
-    format: 1, kind, id: kind === "app" ? "saarthi-app" : "saarthi-content", version: o.version,
-    minAppVersion: o.minAppVersion ?? "0.1.0", keyId: o.key.keyId, createdAt: "2026-01-01T00:00:00Z", files: entries,
+    format: 1, kind, id: kind === "app" ? "saarthi-app" : "saarthi-content", version: options.version,
+    minAppVersion: options.minAppVersion ?? "0.1.0", keyId: options.key.keyId, createdAt: "2026-01-01T00:00:00Z", files: entries,
   };
   if (kind === "app") manifest.installer = Object.keys(files)[0];
-  o.tweak?.(manifest);
+  options.tweak?.(manifest);
   const bytes = enc.encode(JSON.stringify(manifest));
-  const sig = new Uint8Array(await crypto.subtle.sign("Ed25519", o.key.privateKey, bytes));
-  const ref = o.packRef ?? `${manifest.id as string}-${o.version}`;
-  const m = new Map<string, Uint8Array>([["manifest.json", bytes], ["manifest.sig", enc.encode(bytesToBase64(sig))]]);
-  for (const [p, t] of Object.entries(files)) m.set(`files/${p}`, enc.encode(t));
-  source.packs.set(ref, m);
+  const sig = new Uint8Array(await crypto.subtle.sign("Ed25519", options.key.privateKey, bytes));
+  const ref = options.packRef ?? `${manifest.id as string}-${options.version}`;
+  const packFiles = new Map<string, Uint8Array>([["manifest.json", bytes], ["manifest.sig", enc.encode(bytesToBase64(sig))]]);
+  for (const [path, content] of Object.entries(files)) packFiles.set(`files/${path}`, enc.encode(content));
+  source.packs.set(ref, packFiles);
   return ref;
 }
 

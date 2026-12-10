@@ -1,9 +1,17 @@
 export * from "./types";
 export * from "./update-types";
-export { t, fill } from "./i18n";
+export { compareText } from "./compare";
+export { localize, fill, fillLocalized, templateVars, TEMPLATE_VAR_PATTERN } from "./i18n";
 export { startScenario, stepScenario, scenarioResult, validateScenarioGraph } from "./scenario/engine";
 export { startTask, stepTask, resolveStep } from "./task/guide";
-export { matchTask, normalise, type TaskMatch } from "./task/matcher";
+export {
+  matchTask,
+  normalise,
+  type TaskMatch,
+  EXACT_MATCH_SCORE,
+  CONTAINED_MATCH_SCORE,
+  OVERLAP_MATCH_WEIGHT,
+} from "./task/matcher";
 export {
   summariseSkills,
   lastUnfinished,

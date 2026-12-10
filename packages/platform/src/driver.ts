@@ -4,6 +4,7 @@ import {
   type CheckSpec,
   type CheckContext,
   type CheckResult,
+  type GuideLexicon,
   type Lang,
   type SystemAdapter,
   type SystemEvent,
@@ -15,7 +16,14 @@ import {
 
 export interface DriverHooks {
   /** UI speaks / points / shows off-track / completion. runCheck effects are never forwarded. */
-  onEffect(e: TaskEffect): void;
+  onEffect(effect: TaskEffect): void;
+}
+
+export interface DriverOptions {
+  /** Language data the reducer needs to describe what happened (from @saarthi/content). */
+  lexicon: GuideLexicon;
+  now?: () => number;
+  lang?: Lang;
 }
 
 interface CheckRequest {
@@ -41,15 +49,17 @@ export class TaskDriver {
   private lastRequest: CheckRequest | null = null;
   private readonly now: () => number;
   private readonly lang: Lang;
+  private readonly lexicon: GuideLexicon;
 
   constructor(
     private readonly task: TaskDef,
     private readonly adapter: SystemAdapter,
     private readonly hooks: DriverHooks,
-    opts: { now?: () => number; lang?: Lang } = {},
+    options: DriverOptions,
   ) {
-    this.now = opts.now ?? (() => Date.now());
-    this.lang = opts.lang ?? "en";
+    this.now = options.now ?? (() => Date.now());
+    this.lang = options.lang ?? "en";
+    this.lexicon = options.lexicon;
     // Placeholder until start(); replaced immediately there.
     this.current = {
       taskId: task.id,
@@ -72,13 +82,13 @@ export class TaskDriver {
     if (this.unsubscribe || this.stopped) return;
     const started = startTask(this.task, this.adapter.os, this.now());
     this.current = started.state;
-    this.unsubscribe = this.adapter.subscribe((e) => this.onSystemEvent(e));
+    this.unsubscribe = this.adapter.subscribe((event) => this.onSystemEvent(event));
     this.handleEffects(started.effects);
     this.stopIfTerminal();
   }
 
-  send(ev: TaskEvent): void {
-    this.dispatch(ev);
+  send(event: TaskEvent): void {
+    this.dispatch(event);
   }
 
   tick(): void {
@@ -99,11 +109,11 @@ export class TaskDriver {
     return !this.stopped && this.current.status !== "completed" && this.current.status !== "cancelled";
   }
 
-  private dispatch(ev: TaskEvent): void {
+  private dispatch(event: TaskEvent): void {
     if (!this.active) return;
-    const out = stepTask(this.task, this.current, ev);
-    this.current = out.state;
-    this.handleEffects(out.effects);
+    const stepped = stepTask(this.task, this.current, event, this.lexicon);
+    this.current = stepped.state;
+    this.handleEffects(stepped.effects);
     this.stopIfTerminal();
   }
 
@@ -112,9 +122,9 @@ export class TaskDriver {
   }
 
   private handleEffects(effects: TaskEffect[]): void {
-    for (const e of effects) {
-      if (e.type === "runCheck") this.requestCheck({ check: e.check, ctx: { ...e.ctx, lang: this.lang } });
-      else this.hooks.onEffect(e);
+    for (const effect of effects) {
+      if (effect.type === "runCheck") this.requestCheck({ check: effect.check, ctx: { ...effect.ctx, lang: this.lang } });
+      else this.hooks.onEffect(effect);
     }
   }
 

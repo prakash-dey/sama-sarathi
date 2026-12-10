@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 import { UpdateManager } from "./manager";
 import { MemoryPackStore, MemorySource } from "./memory";
 import { verifyPack } from "./verify";
@@ -21,7 +21,7 @@ function setup(opts: { online?: boolean; content?: string; app?: string } = {}) 
 }
 
 describe("UpdateManager", () => {
-  it("installs a valid content pack, bumps version, sets previousContent", async () => {
+  test("installs a valid content pack, bumps version, sets previousContent", async () => {
     const { store, mgr, usb } = setup();
     await addPack(usb, { key, version: "1.1.0" });
     const out = await mgr.updateAll([usb]);
@@ -30,23 +30,23 @@ describe("UpdateManager", () => {
     expect([...store.contentFiles.keys()].sort()).toEqual(["a.json", "dir/b.json"]);
   });
 
-  it("reports up-to-date when nothing newer", async () => {
+  test("reports up-to-date when nothing newer", async () => {
     const { mgr, usb } = setup();
     await addPack(usb, { key, version: "1.0.0" });
     expect(await mgr.updateAll([usb])).toEqual([{ status: "up-to-date" }]);
   });
 
-  it("picks the highest eligible version", async () => {
+  test("picks the highest eligible version", async () => {
     const { mgr, usb } = setup();
     await addPack(usb, { key, version: "1.2.0" });
     await addPack(usb, { key, version: "1.10.0" });
     await addPack(usb, { key, version: "1.9.0" });
-    const r = await mgr.check([usb]);
-    expect(r.content?.manifest.version).toBe("1.10.0");
-    expect(r.checks).toHaveLength(3);
+    const report = await mgr.check([usb]);
+    expect(report.content?.manifest.version).toBe("1.10.0");
+    expect(report.checks).toHaveLength(3);
   });
 
-  it("rolls back content", async () => {
+  test("rolls back content", async () => {
     const { store, mgr, usb } = setup();
     await addPack(usb, { key, version: "1.1.0" });
     await mgr.updateAll([usb]);
@@ -55,7 +55,7 @@ describe("UpdateManager", () => {
     expect((await mgr.rollbackContent()).status).toBe("failed");
   });
 
-  it("tampered file: fails, staging discarded, version unchanged", async () => {
+  test("tampered file: fails, staging discarded, version unchanged", async () => {
     const { store, mgr, usb } = setup();
     const ref = await addPack(usb, { key, version: "1.1.0" });
     usb.packs.get(ref)?.set("files/dir/b.json", new TextEncoder().encode('{"b":9}'));
@@ -70,7 +70,7 @@ describe("UpdateManager", () => {
     expect(store.contentFiles.size).toBe(0);
   });
 
-  it("tampered file with different size fails too", async () => {
+  test("tampered file with different size fails too", async () => {
     const { store, mgr, usb } = setup();
     const ref = await addPack(usb, { key, version: "1.1.0" });
     usb.packs.get(ref)?.set("files/a.json", new TextEncoder().encode("short"));
@@ -79,102 +79,102 @@ describe("UpdateManager", () => {
     expect((await store.versions()).content).toBe("1.0.0");
   });
 
-  it("tampered manifest fails signature", async () => {
+  test("tampered manifest fails signature", async () => {
     const { mgr, usb } = setup();
     const ref = await addPack(usb, { key, version: "1.1.0" });
     const bytes = usb.packs.get(ref)?.get("manifest.json");
     if (!bytes) throw new Error("setup");
     const edited = new TextEncoder().encode(new TextDecoder().decode(bytes).replace("1.1.0", "9.9.9"));
     usb.packs.get(ref)?.set("manifest.json", edited);
-    const r = await mgr.check([usb]);
-    expect(r.content).toBeUndefined();
-    const c = r.checks[0];
-    expect(c?.ok).toBe(false);
-    expect(!c?.ok && c?.reason).toMatch(/signature/);
+    const report = await mgr.check([usb]);
+    expect(report.content).toBeUndefined();
+    const firstCheck = report.checks[0];
+    expect(firstCheck?.ok).toBe(false);
+    expect(!firstCheck?.ok && firstCheck?.reason).toMatch(/signature/);
   });
 
-  it("unknown keyId is rejected", async () => {
+  test("unknown keyId is rejected", async () => {
     const { usb } = setup();
     const ref = await addPack(usb, { key: stranger, version: "1.1.0" });
-    const c = await verifyPack(usb, ref, [key.trusted]);
-    expect(c.ok).toBe(false);
-    expect(!c.ok && c.reason).toMatch(/unknown signing key/);
+    const check = await verifyPack(usb, ref, [key.trusted]);
+    expect(check.ok).toBe(false);
+    expect(!check.ok && check.reason).toMatch(/unknown signing key/);
   });
 
-  it("known keyId but wrong key material is rejected", async () => {
+  test("known keyId but wrong key material is rejected", async () => {
     const { usb } = setup();
     const impostor = { ...stranger, keyId: "key-1" };
     const ref = await addPack(usb, { key: impostor, version: "1.1.0" });
-    const c = await verifyPack(usb, ref, [key.trusted]);
-    expect(!c.ok && c.reason).toMatch(/signature/);
+    const check = await verifyPack(usb, ref, [key.trusted]);
+    expect(!check.ok && check.reason).toMatch(/signature/);
   });
 
-  it("second trusted key (rotation) works", async () => {
+  test("second trusted key (rotation) works", async () => {
     const { store, mgr, usb } = setup();
     await addPack(usb, { key: key2, version: "1.1.0" });
     expect((await mgr.updateAll([usb]))[0]?.status).toBe("installed");
     expect((await store.versions()).content).toBe("1.1.0");
   });
 
-  it("missing signature file fails cleanly", async () => {
+  test("missing signature file fails cleanly", async () => {
     const { mgr, usb } = setup();
     const ref = await addPack(usb, { key, version: "1.1.0" });
     usb.packs.get(ref)?.delete("manifest.sig");
-    const r = await mgr.check([usb]);
-    expect(r.checks[0]?.ok).toBe(false);
+    const report = await mgr.check([usb]);
+    expect(report.checks[0]?.ok).toBe(false);
   });
 
-  it("refuses downgrade and equal version at install", async () => {
+  test("refuses downgrade and equal version at install", async () => {
     const { store, mgr, usb } = setup();
     const ok = await mgr.check([usb]);
     expect(ok.content).toBeUndefined();
-    for (const v of ["0.9.0", "1.0.0"]) {
-      const ref = await addPack(usb, { key, version: v, packRef: `p-${v}` });
-      const c = await verifyPack(usb, ref, [key.trusted]);
-      if (!c.ok) throw new Error("setup");
-      expect((await mgr.install(c)).status).toBe("failed");
+    for (const version of ["0.9.0", "1.0.0"]) {
+      const ref = await addPack(usb, { key, version: version, packRef: `p-${version}` });
+      const check = await verifyPack(usb, ref, [key.trusted]);
+      if (!check.ok) throw new Error("setup");
+      expect((await mgr.install(check)).status).toBe("failed");
     }
     expect((await store.versions()).content).toBe("1.0.0");
     expect((await mgr.check([usb])).content).toBeUndefined();
   });
 
-  it("skips packs whose minAppVersion is too high", async () => {
+  test("skips packs whose minAppVersion is too high", async () => {
     const { mgr, usb } = setup();
     await addPack(usb, { key, version: "1.1.0", minAppVersion: "0.3.0" });
     await addPack(usb, { key, version: "1.0.5", minAppVersion: "0.2.0" });
-    const r = await mgr.check([usb]);
-    expect(r.content?.manifest.version).toBe("1.0.5");
+    const report = await mgr.check([usb]);
+    expect(report.content?.manifest.version).toBe("1.0.5");
   });
 
-  it("never touches an online source when disabled; uses it when enabled", async () => {
+  test("never touches an online source when disabled; uses it when enabled", async () => {
     const { mgr, usb, policy } = setup({ online: false });
     const online = new MemorySource("online", "Online");
     await addPack(online, { key, version: "2.0.0" });
     await addPack(usb, { key, version: "1.1.0" });
-    const r = await mgr.check([online, usb]);
+    const report = await mgr.check([online, usb]);
     expect(online.listCalls).toBe(0);
     expect(online.readCalls).toBe(0);
-    expect(r.content?.manifest.version).toBe("1.1.0");
+    expect(report.content?.manifest.version).toBe("1.1.0");
     policy.onlineUpdatesEnabled = true;
-    const r2 = await mgr.check([online, usb]);
+    const secondReport = await mgr.check([online, usb]);
     expect(online.listCalls).toBe(1);
-    expect(r2.content?.manifest.version).toBe("2.0.0");
+    expect(secondReport.content?.manifest.version).toBe("2.0.0");
   });
 
-  it("install refuses an online candidate if policy was switched off", async () => {
+  test("install refuses an online candidate if policy was switched off", async () => {
     const { mgr, policy, store } = setup({ online: true });
     const online = new MemorySource("online", "Online");
     await addPack(online, { key, version: "2.0.0" });
-    const r = await mgr.check([online]);
+    const report = await mgr.check([online]);
     policy.onlineUpdatesEnabled = false;
-    if (!r.content) throw new Error("setup");
+    if (!report.content) throw new Error("setup");
     const reads = online.readCalls;
-    expect((await mgr.install(r.content)).status).toBe("failed");
+    expect((await mgr.install(report.content)).status).toBe("failed");
     expect(online.readCalls).toBe(reads);
     expect((await store.versions()).content).toBe("1.0.0");
   });
 
-  it("app pack schedules install with the manifest", async () => {
+  test("app pack schedules install with the manifest", async () => {
     const { store, mgr, usb } = setup();
     await addPack(usb, { key, kind: "app", version: "0.3.0", minAppVersion: "0.2.0" });
     const out = await mgr.updateAll([usb]);
@@ -184,15 +184,15 @@ describe("UpdateManager", () => {
     expect(store.stagedApps.get("0.3.0")?.has("setup.exe")).toBe(true);
   });
 
-  it("updateAll installs content before app", async () => {
+  test("updateAll installs content before app", async () => {
     const { mgr, usb } = setup();
     await addPack(usb, { key, kind: "app", version: "0.3.0" });
     await addPack(usb, { key, version: "1.1.0" });
     const out = await mgr.updateAll([usb]);
-    expect(out.map((o) => (o.status === "installed" ? o.kind : o.status))).toEqual(["content", "app"]);
+    expect(out.map((outcome) => (outcome.status === "installed" ? outcome.kind : outcome.status))).toEqual(["content", "app"]);
   });
 
-  it("a source that throws on listPacks is ignored", async () => {
+  test("a source that throws on listPacks is ignored", async () => {
     const { mgr, usb } = setup();
     const broken = new MemorySource("usb", "broken");
     broken.listPacks = () => Promise.reject(new Error("unplugged"));
@@ -200,14 +200,14 @@ describe("UpdateManager", () => {
     expect((await mgr.check([broken, usb])).content?.manifest.version).toBe("1.1.0");
   });
 
-  it("malformed manifest in pack yields failed check", async () => {
+  test("malformed manifest in pack yields failed check", async () => {
     const { mgr, usb } = setup();
-    await addPack(usb, { key, version: "1.1.0", tweak: (m) => { m.files = [{ path: "../x", sha256: "0".repeat(64), size: 1 }]; } });
-    await addPack(usb, { key, version: "1.2.0", packRef: "b", tweak: (m) => { m.files = [{ path: "a", sha256: "bad", size: 1 }]; } });
-    await addPack(usb, { key, kind: "app", version: "0.3.0", packRef: "c", tweak: (m) => { delete m.installer; } });
-    const r = await mgr.check([usb]);
-    expect(r.checks.every((c) => !c.ok)).toBe(true);
-    expect(r.content).toBeUndefined();
-    expect(r.app).toBeUndefined();
+    await addPack(usb, { key, version: "1.1.0", tweak: (manifest) => { manifest.files = [{ path: "../x", sha256: "0".repeat(64), size: 1 }]; } });
+    await addPack(usb, { key, version: "1.2.0", packRef: "b", tweak: (manifest) => { manifest.files = [{ path: "a", sha256: "bad", size: 1 }]; } });
+    await addPack(usb, { key, kind: "app", version: "0.3.0", packRef: "c", tweak: (manifest) => { delete manifest.installer; } });
+    const report = await mgr.check([usb]);
+    expect(report.checks.every((check) => !check.ok)).toBe(true);
+    expect(report.content).toBeUndefined();
+    expect(report.app).toBeUndefined();
   });
 });

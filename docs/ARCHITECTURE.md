@@ -10,11 +10,13 @@ apps/desktop            React + Vite UI. Later wrapped by Tauri (src-tauri/) for
   └─ uses
 packages/core           Pure TS: contracts (types.ts), scenario engine, task-guide engine,
                         task matcher, memory/skills logic, i18n helpers. No DOM, no Node, no I/O.
+                        Engines take language data as parameters (GuideLexicon, MatcherLexicon).
 packages/platform       SystemAdapter implementations. v1: `MockAdapter` (dev + tests).
                         Windows 11 adapter later lives in Rust (Tauri commands) behind the same
                         TS interface (`TauriAdapter`), using UI Automation + ReadDirectoryChangesW.
 packages/updates        Signed update packs (content + app): verify, select, stage, commit, rollback.
-packages/content        Data, not code: scenarios/*.json, tasks/*.json, JSON Schemas, validator CLI.
+packages/content        Data, not code: scenarios/*.json, tasks/*.json, lexicon/*.json (guide + matcher
+                        language data), JSON Schemas, validator CLI.
 scripts/                Repo-wide checks (e.g. no-network guard).
 ```
 

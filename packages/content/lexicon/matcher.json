@@ -1,0 +1,18 @@
+{
+  "stopwords": [
+    "how", "do", "i", "a", "the", "to", "can", "you", "please", "me", "my",
+    "kaise", "karu", "karun", "kare", "hai", "ka", "ki", "ke", "mujhe",
+    "कैसे", "करूँ", "करूं", "करें", "है", "का", "की", "के", "मुझे", "एक"
+  ],
+  "synonyms": {
+    "फोल्डर": "folder",
+    "फाइल": "file",
+    "make": "create", "new": "create", "banao": "create", "banana": "create", "banaye": "create",
+    "banaen": "create", "banaiye": "create", "banayein": "create", "bnao": "create",
+    "बनाओ": "create", "बनाना": "create", "बनाएं": "create", "बनाएँ": "create",
+    "बनाये": "create", "बनाइए": "create", "बनाऊं": "create", "बनाऊँ": "create",
+    "नाम": "name", "naam": "name"
+  },
+  "minScore": 0.5,
+  "maxResults": 3
+}

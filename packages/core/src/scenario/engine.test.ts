@@ -1,65 +1,65 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, test } from "vitest";
 import type { Scenario, ScenarioEffect, ScenarioNode, ScenarioRunState } from "../types";
 import { scenarioResult, startScenario, stepScenario, validateScenarioGraph } from "./engine";
 
-const L = (en: string) => ({ en, hi: `${en}-hi` });
+const localized = (en: string) => ({ en, hi: `${en}-hi` });
 
 function fixture(): Scenario {
   const nodes: Record<string, ScenarioNode> = {
     setup: {
       id: "setup",
       phase: "setup",
-      say: L("setup"),
+      say: localized("setup"),
       audio: { en: "a-setup" },
       interaction: { type: "continue", next: "action" },
     },
     action: {
       id: "action",
       phase: "action",
-      say: L("action"),
-      hint: L("action-hint"),
+      say: localized("action"),
+      hint: localized("action-hint"),
       interaction: { type: "continue", next: "ruko" },
     },
     ruko: {
       id: "ruko",
       phase: "ruko",
-      say: L("ruko"),
-      hint: L("ruko-hint"),
+      say: localized("ruko"),
+      hint: localized("ruko-hint"),
       interaction: {
         type: "choice",
         ruko: true,
         options: [
-          { id: "bad", label: L("bad"), next: "explain", safe: false, feedback: L("fb-bad") },
-          { id: "good", label: L("good"), next: "explain", safe: true },
+          { id: "bad", label: localized("bad"), next: "explain", safe: false, feedback: localized("fb-bad") },
+          { id: "good", label: localized("good"), next: "explain", safe: true },
         ],
       },
     },
     explain: {
       id: "explain",
       phase: "explain",
-      say: L("explain"),
+      say: localized("explain"),
       interaction: { type: "continue", next: "practise" },
     },
     practise: {
       id: "practise",
       phase: "practise",
-      say: L("practise"),
+      say: localized("practise"),
       interaction: {
         type: "choice",
         options: [
-          { id: "bad", label: L("bad"), next: "end", safe: false, feedback: L("fb-p-bad") },
-          { id: "good", label: L("good"), next: "end", safe: true },
+          { id: "bad", label: localized("bad"), next: "end", safe: false, feedback: localized("fb-p-bad") },
+          { id: "good", label: localized("good"), next: "end", safe: true },
         ],
       },
     },
-    end: { id: "end", phase: "done", say: L("end"), interaction: { type: "end" } },
+    end: { id: "end", phase: "done", say: localized("end"), interaction: { type: "end" } },
   };
   return {
     id: "s-test",
     number: 1,
     module: "online-safety",
-    title: L("title"),
-    keyLesson: L("lesson"),
+    title: localized("title"),
+    keyLesson: localized("lesson"),
     durationMin: 4,
     app: "mail",
     start: "setup",
@@ -67,23 +67,23 @@ function fixture(): Scenario {
   };
 }
 
-const types = (e: ScenarioEffect[]) => e.map((x) => x.type);
+const types = (effects: ScenarioEffect[]) => effects.map((x) => x.type);
 
-function run(s: Scenario, steps: Parameters<typeof stepScenario>[2][]): {
+function run(scenario: Scenario, steps: Parameters<typeof stepScenario>[2][]): {
   state: ScenarioRunState;
   effects: ScenarioEffect[];
 } {
-  let cur = startScenario(s, 1);
-  for (const ev of steps) cur = stepScenario(s, cur.state, ev);
+  let cur = startScenario(scenario, 1);
+  for (const event of steps) cur = stepScenario(scenario, cur.state, event);
   return cur;
 }
 
 const toRuko = [{ type: "continue" }, { type: "continue" }] as const;
 
 describe("startScenario", () => {
-  it("enters start node with showNode then speak (with audio)", () => {
-    const s = fixture();
-    const { state, effects } = startScenario(s, 2);
+  test("enters start node with showNode then speak (with audio)", () => {
+    const scenario = fixture();
+    const { state, effects } = startScenario(scenario, 2);
     expect(state).toMatchObject({
       scenarioId: "s-test",
       nodeId: "setup",
@@ -94,93 +94,93 @@ describe("startScenario", () => {
       status: "running",
     });
     expect(types(effects)).toEqual(["showNode", "speak"]);
-    expect(effects[1]).toEqual({ type: "speak", text: L("setup"), audio: { en: "a-setup" } });
+    expect(effects[1]).toEqual({ type: "speak", text: localized("setup"), audio: { en: "a-setup" } });
   });
-  it("reports invalid for missing start without throwing", () => {
-    const s = { ...fixture(), start: "nope" };
-    const { effects } = startScenario(s, 1);
+  test("reports invalid for missing start without throwing", () => {
+    const scenario = { ...fixture(), start: "nope" };
+    const { effects } = startScenario(scenario, 1);
     expect(types(effects)).toEqual(["invalid"]);
   });
 });
 
 describe("continue", () => {
-  it("moves to next node and extends history", () => {
-    const s = fixture();
-    const { state, effects } = run(s, [{ type: "continue" }]);
+  test("moves to next node and extends history", () => {
+    const scenario = fixture();
+    const { state, effects } = run(scenario, [{ type: "continue" }]);
     expect(state.nodeId).toBe("action");
     expect(state.history).toEqual(["setup", "action"]);
     expect(types(effects)).toEqual(["showNode", "speak"]);
   });
-  it("entering a ruko choice emits ruko, showNode, speak in order", () => {
-    const s = fixture();
-    const { effects } = run(s, [...toRuko]);
+  test("entering a ruko choice emits ruko, showNode, speak in order", () => {
+    const scenario = fixture();
+    const { effects } = run(scenario, [...toRuko]);
     expect(types(effects)).toEqual(["ruko", "showNode", "speak"]);
   });
-  it("a choice without ruko flag does not emit ruko", () => {
-    const s = fixture();
-    const { effects } = run(s, [...toRuko, { type: "choose", optionId: "good" }, { type: "continue" }]);
+  test("a choice without ruko flag does not emit ruko", () => {
+    const scenario = fixture();
+    const { effects } = run(scenario, [...toRuko, { type: "choose", optionId: "good" }, { type: "continue" }]);
     expect(types(effects)).toEqual(["showNode", "speak"]);
   });
-  it("is invalid on a choice node and returns the same state", () => {
-    const s = fixture();
-    const before = run(s, [...toRuko]).state;
-    const { state, effects } = stepScenario(s, before, { type: "continue" });
+  test("is invalid on a choice node and returns the same state", () => {
+    const scenario = fixture();
+    const before = run(scenario, [...toRuko]).state;
+    const { state, effects } = stepScenario(scenario, before, { type: "continue" });
     expect(state).toBe(before);
     expect(types(effects)).toEqual(["invalid"]);
   });
-  it("is invalid when next node is missing", () => {
-    const s = fixture();
-    s.nodes["setup"] = { ...s.nodes["setup"]!, interaction: { type: "continue", next: "ghost" } };
-    const st = startScenario(s, 1).state;
-    const out = stepScenario(s, st, { type: "continue" });
-    expect(out.state).toBe(st);
+  test("is invalid when next node is missing", () => {
+    const scenario = fixture();
+    scenario.nodes["setup"] = { ...scenario.nodes["setup"]!, interaction: { type: "continue", next: "ghost" } };
+    const started = startScenario(scenario, 1).state;
+    const out = stepScenario(scenario, started, { type: "continue" });
+    expect(out.state).toBe(started);
     expect(types(out.effects)).toEqual(["invalid"]);
   });
 });
 
 describe("choose", () => {
-  it("records a decision with phase and tryNumber 1, speaks feedback before entering next", () => {
-    const s = fixture();
-    const { state, effects } = run(s, [...toRuko, { type: "choose", optionId: "bad" }]);
+  test("records a decision with phase and tryNumber 1, speaks feedback before entering next", () => {
+    const scenario = fixture();
+    const { state, effects } = run(scenario, [...toRuko, { type: "choose", optionId: "bad" }]);
     expect(state.decisions).toEqual([
       { nodeId: "ruko", phase: "ruko", optionId: "bad", safe: false, tryNumber: 1 },
     ]);
     expect(state.nodeId).toBe("explain");
     expect(types(effects)).toEqual(["speak", "showNode", "speak"]);
-    expect(effects[0]).toEqual({ type: "speak", text: L("fb-bad") });
+    expect(effects[0]).toEqual({ type: "speak", text: localized("fb-bad") });
   });
-  it("no feedback effect when option has none", () => {
-    const s = fixture();
-    const { effects } = run(s, [...toRuko, { type: "choose", optionId: "good" }]);
+  test("no feedback effect when option has none", () => {
+    const scenario = fixture();
+    const { effects } = run(scenario, [...toRuko, { type: "choose", optionId: "good" }]);
     expect(types(effects)).toEqual(["showNode", "speak"]);
   });
-  it("is invalid for unknown option id", () => {
-    const s = fixture();
-    const before = run(s, [...toRuko]).state;
-    const out = stepScenario(s, before, { type: "choose", optionId: "zzz" });
+  test("is invalid for unknown option id", () => {
+    const scenario = fixture();
+    const before = run(scenario, [...toRuko]).state;
+    const out = stepScenario(scenario, before, { type: "choose", optionId: "zzz" });
     expect(out.state).toBe(before);
     expect(types(out.effects)).toEqual(["invalid"]);
   });
-  it("is invalid on a continue node", () => {
-    const s = fixture();
-    const before = startScenario(s, 1).state;
-    const out = stepScenario(s, before, { type: "choose", optionId: "good" });
+  test("is invalid on a continue node", () => {
+    const scenario = fixture();
+    const before = startScenario(scenario, 1).state;
+    const out = stepScenario(scenario, before, { type: "choose", optionId: "good" });
     expect(out.state).toBe(before);
     expect(types(out.effects)).toEqual(["invalid"]);
   });
-  it("is invalid when option target is missing", () => {
-    const s = fixture();
-    const ruko = s.nodes["ruko"]!;
+  test("is invalid when option target is missing", () => {
+    const scenario = fixture();
+    const ruko = scenario.nodes["ruko"]!;
     if (ruko.interaction.type !== "choice") throw new Error("fixture");
-    s.nodes["ruko"] = {
+    scenario.nodes["ruko"] = {
       ...ruko,
       interaction: {
         ...ruko.interaction,
-        options: [{ id: "bad", label: L("x"), next: "ghost", safe: false }],
+        options: [{ id: "bad", label: localized("x"), next: "ghost", safe: false }],
       },
     };
-    const before = run(s, [...toRuko]).state;
-    const out = stepScenario(s, before, { type: "choose", optionId: "bad" });
+    const before = run(scenario, [...toRuko]).state;
+    const out = stepScenario(scenario, before, { type: "choose", optionId: "bad" });
     expect(out.state).toBe(before);
     expect(types(out.effects)).toEqual(["invalid"]);
     expect(before.decisions).toEqual([]);
@@ -195,9 +195,9 @@ describe("end / completion", () => {
     { type: "choose", optionId: "good" },
   ] as const;
 
-  it("completes with effects showNode, speak, completed in order", () => {
-    const s = fixture();
-    const { state, effects } = run(s, [...full]);
+  test("completes with effects showNode, speak, completed in order", () => {
+    const scenario = fixture();
+    const { state, effects } = run(scenario, [...full]);
     expect(state.status).toBe("completed");
     expect(types(effects)).toEqual(["showNode", "speak", "completed"]);
     const last = effects[2];
@@ -214,16 +214,16 @@ describe("end / completion", () => {
       },
     });
   });
-  it("events after completion (except retry) are invalid and return same state", () => {
-    const s = fixture();
-    const done = run(s, [...full]).state;
-    for (const ev of [
+  test("events after completion (except retry) are invalid and return same state", () => {
+    const scenario = fixture();
+    const done = run(scenario, [...full]).state;
+    for (const event of [
       { type: "continue" },
       { type: "choose", optionId: "good" },
       { type: "hint" },
       { type: "skip" },
     ] as const) {
-      const out = stepScenario(s, done, ev);
+      const out = stepScenario(scenario, done, event);
       expect(out.state).toBe(done);
       expect(types(out.effects)).toEqual(["invalid"]);
     }
@@ -231,98 +231,98 @@ describe("end / completion", () => {
 });
 
 describe("hint", () => {
-  it("speaks the hint and increments hintsUsed", () => {
-    const s = fixture();
-    const st = startScenario(s, 1).state;
-    const at = stepScenario(s, st, { type: "continue" }).state; // action has hint
-    const out = stepScenario(s, at, { type: "hint" });
+  test("speaks the hint and increments hintsUsed", () => {
+    const scenario = fixture();
+    const started = startScenario(scenario, 1).state;
+    const at = stepScenario(scenario, started, { type: "continue" }).state; // action has hint
+    const out = stepScenario(scenario, at, { type: "hint" });
     expect(out.state.hintsUsed).toBe(1);
-    expect(out.effects).toEqual([{ type: "speak", text: L("action-hint") }]);
+    expect(out.effects).toEqual([{ type: "speak", text: localized("action-hint") }]);
   });
-  it("is invalid when node has no hint", () => {
-    const s = fixture();
-    const st = startScenario(s, 1).state;
-    const out = stepScenario(s, st, { type: "hint" });
-    expect(out.state).toBe(st);
+  test("is invalid when node has no hint", () => {
+    const scenario = fixture();
+    const started = startScenario(scenario, 1).state;
+    const out = stepScenario(scenario, started, { type: "hint" });
+    expect(out.state).toBe(started);
     expect(types(out.effects)).toEqual(["invalid"]);
   });
-  it("is reflected in the result", () => {
-    const s = fixture();
-    const { state } = run(s, [{ type: "continue" }, { type: "hint" }, { type: "hint" }]);
-    expect(scenarioResult(s, state).hintsUsed).toBe(2);
+  test("is reflected in the result", () => {
+    const scenario = fixture();
+    const { state } = run(scenario, [{ type: "continue" }, { type: "hint" }, { type: "hint" }]);
+    expect(scenarioResult(scenario, state).hintsUsed).toBe(2);
   });
 });
 
 describe("retry", () => {
-  it("on a choice node re-enters it, re-emitting effects incl. ruko", () => {
-    const s = fixture();
-    const before = run(s, [...toRuko]).state;
-    const out = stepScenario(s, before, { type: "retry" });
+  test("on a choice node re-enters it, re-emitting effects incl. ruko", () => {
+    const scenario = fixture();
+    const before = run(scenario, [...toRuko]).state;
+    const out = stepScenario(scenario, before, { type: "retry" });
     expect(out.state.nodeId).toBe("ruko");
     expect(out.state.history).toEqual(before.history);
     expect(types(out.effects)).toEqual(["ruko", "showNode", "speak"]);
   });
-  it("from a later node goes back to the most recent choice and truncates history", () => {
-    const s = fixture();
-    const before = run(s, [...toRuko, { type: "choose", optionId: "bad" }]).state; // at explain
-    const out = stepScenario(s, before, { type: "retry" });
+  test("from a later node goes back to the most recent choice and truncates history", () => {
+    const scenario = fixture();
+    const before = run(scenario, [...toRuko, { type: "choose", optionId: "bad" }]).state; // at explain
+    const out = stepScenario(scenario, before, { type: "retry" });
     expect(out.state.nodeId).toBe("ruko");
     expect(out.state.history).toEqual(["setup", "action", "ruko"]);
     expect(out.state.decisions).toHaveLength(1); // kept
     expect(types(out.effects)).toEqual(["ruko", "showNode", "speak"]);
   });
-  it("second answer at same node has tryNumber 2", () => {
-    const s = fixture();
-    const { state } = run(s, [
+  test("second answer at same node has tryNumber 2", () => {
+    const scenario = fixture();
+    const { state } = run(scenario, [
       ...toRuko,
       { type: "choose", optionId: "bad" },
       { type: "retry" },
       { type: "choose", optionId: "good" },
     ]);
-    expect(state.decisions.map((d) => d.tryNumber)).toEqual([1, 2]);
-    const r = scenarioResult(s, state);
-    expect(r.firstTryTotal).toBe(1);
-    expect(r.firstTrySafe).toBe(0);
+    expect(state.decisions.map((decision) => decision.tryNumber)).toEqual([1, 2]);
+    const result = scenarioResult(scenario, state);
+    expect(result.firstTryTotal).toBe(1);
+    expect(result.firstTrySafe).toBe(0);
   });
-  it("is invalid when there is no choice node in history", () => {
-    const s = fixture();
-    const st = startScenario(s, 1).state;
-    const out = stepScenario(s, st, { type: "retry" });
-    expect(out.state).toBe(st);
+  test("is invalid when there is no choice node in history", () => {
+    const scenario = fixture();
+    const started = startScenario(scenario, 1).state;
+    const out = stepScenario(scenario, started, { type: "retry" });
+    expect(out.state).toBe(started);
     expect(types(out.effects)).toEqual(["invalid"]);
   });
-  it("is allowed after completion and sets status back to running", () => {
-    const s = fixture();
-    const completed = run(s, [
+  test("is allowed after completion and sets status back to running", () => {
+    const scenario = fixture();
+    const completed = run(scenario, [
       ...toRuko,
       { type: "choose", optionId: "good" },
       { type: "continue" },
       { type: "choose", optionId: "bad" },
     ]);
     expect(completed.state.status).toBe("completed");
-    expect(scenarioResult(s, completed.state).practisePassed).toBe(false);
+    expect(scenarioResult(scenario, completed.state).practisePassed).toBe(false);
 
-    const out = stepScenario(s, completed.state, { type: "retry" });
+    const out = stepScenario(scenario, completed.state, { type: "retry" });
     expect(out.state.status).toBe("running");
     expect(out.state.nodeId).toBe("practise");
     expect(out.state.history).toEqual(["setup", "action", "ruko", "explain", "practise"]);
     expect(types(out.effects)).toEqual(["showNode", "speak"]);
 
-    const again = stepScenario(s, out.state, { type: "choose", optionId: "good" });
+    const again = stepScenario(scenario, out.state, { type: "choose", optionId: "good" });
     expect(again.state.status).toBe("completed");
     expect(again.state.decisions.at(-1)?.tryNumber).toBe(2);
     // Failed first try, safe on retry: passed; first-try metric unchanged.
-    const r = scenarioResult(s, again.state);
-    expect(r.practisePassed).toBe(true);
-    expect(r.firstTrySafe).toBe(1);
-    expect(r.firstTryTotal).toBe(2);
+    const result = scenarioResult(scenario, again.state);
+    expect(result.practisePassed).toBe(true);
+    expect(result.firstTrySafe).toBe(1);
+    expect(result.firstTryTotal).toBe(2);
   });
 });
 
 describe("skip", () => {
-  it("sets skipped and emits completed with skipped true, practisePassed false", () => {
-    const s = fixture();
-    const { state, effects } = run(s, [{ type: "skip" }]);
+  test("sets skipped and emits completed with skipped true, practisePassed false", () => {
+    const scenario = fixture();
+    const { state, effects } = run(scenario, [{ type: "skip" }]);
     expect(state.status).toBe("skipped");
     expect(effects).toHaveLength(1);
     expect(effects[0]).toMatchObject({
@@ -330,32 +330,32 @@ describe("skip", () => {
       result: { skipped: true, practisePassed: false },
     });
   });
-  it("further non-retry events are invalid", () => {
-    const s = fixture();
-    const sk = run(s, [{ type: "skip" }]).state;
-    const out = stepScenario(s, sk, { type: "continue" });
-    expect(out.state).toBe(sk);
+  test("further non-retry events are invalid", () => {
+    const scenario = fixture();
+    const skippedState = run(scenario, [{ type: "skip" }]).state;
+    const out = stepScenario(scenario, skippedState, { type: "continue" });
+    expect(out.state).toBe(skippedState);
     expect(types(out.effects)).toEqual(["invalid"]);
   });
 });
 
 describe("scenarioResult", () => {
-  it("passes when practise first try is safe even if an earlier ruko try was unsafe", () => {
-    const s = fixture();
-    const { state } = run(s, [
+  test("passes when practise first try is safe even if an earlier ruko try was unsafe", () => {
+    const scenario = fixture();
+    const { state } = run(scenario, [
       ...toRuko,
       { type: "choose", optionId: "bad" },
       { type: "continue" },
       { type: "choose", optionId: "good" },
     ]);
-    const r = scenarioResult(s, state);
-    expect(r.practisePassed).toBe(true);
-    expect(r.firstTrySafe).toBe(1);
-    expect(r.firstTryTotal).toBe(2);
+    const result = scenarioResult(scenario, state);
+    expect(result.practisePassed).toBe(true);
+    expect(result.firstTrySafe).toBe(1);
+    expect(result.firstTryTotal).toBe(2);
   });
-  it("fails if the latest practise decision is unsafe even after an earlier safe one", () => {
-    const s = fixture();
-    const { state } = run(s, [
+  test("fails if the latest practise decision is unsafe even after an earlier safe one", () => {
+    const scenario = fixture();
+    const { state } = run(scenario, [
       ...toRuko,
       { type: "choose", optionId: "good" },
       { type: "continue" },
@@ -363,116 +363,116 @@ describe("scenarioResult", () => {
       { type: "retry" },
       { type: "choose", optionId: "bad" },
     ]);
-    expect(scenarioResult(s, state).practisePassed).toBe(false);
+    expect(scenarioResult(scenario, state).practisePassed).toBe(false);
   });
-  it("is not passed when no practise decision has been made yet", () => {
-    const s = fixture();
-    const { state } = run(s, [...toRuko]);
-    expect(scenarioResult(s, state).practisePassed).toBe(false);
+  test("is not passed when no practise decision has been made yet", () => {
+    const scenario = fixture();
+    const { state } = run(scenario, [...toRuko]);
+    expect(scenarioResult(scenario, state).practisePassed).toBe(false);
   });
-  it("without practise choice nodes, passed = !skipped", () => {
-    const s = fixture();
-    s.nodes["practise"] = {
-      ...s.nodes["practise"]!,
+  test("without practise choice nodes, passed = !skipped", () => {
+    const scenario = fixture();
+    scenario.nodes["practise"] = {
+      ...scenario.nodes["practise"]!,
       interaction: { type: "continue", next: "end" },
     };
-    const st = startScenario(s, 1).state;
-    expect(scenarioResult(s, st).practisePassed).toBe(true);
-    expect(scenarioResult(s, { ...st, status: "skipped" }).practisePassed).toBe(false);
+    const started = startScenario(scenario, 1).state;
+    expect(scenarioResult(scenario, started).practisePassed).toBe(true);
+    expect(scenarioResult(scenario, { ...started, status: "skipped" }).practisePassed).toBe(false);
   });
 });
 
 describe("validateScenarioGraph", () => {
-  it("accepts the fixture", () => {
+  test("accepts the fixture", () => {
     expect(validateScenarioGraph(fixture())).toEqual([]);
   });
-  it("flags missing start", () => {
-    const s = { ...fixture(), start: "nope" };
-    expect(validateScenarioGraph(s).join("\n")).toMatch(/start node "nope" is missing/);
+  test("flags missing start", () => {
+    const scenario = { ...fixture(), start: "nope" };
+    expect(validateScenarioGraph(scenario).join("\n")).toMatch(/start node "nope" is missing/);
   });
-  it("flags next pointing at missing node", () => {
-    const s = fixture();
-    s.nodes["setup"] = { ...s.nodes["setup"]!, interaction: { type: "continue", next: "ghost" } };
-    expect(validateScenarioGraph(s).join("\n")).toMatch(/missing node "ghost"/);
+  test("flags next pointing at missing node", () => {
+    const scenario = fixture();
+    scenario.nodes["setup"] = { ...scenario.nodes["setup"]!, interaction: { type: "continue", next: "ghost" } };
+    expect(validateScenarioGraph(scenario).join("\n")).toMatch(/missing node "ghost"/);
   });
-  it("flags option pointing at missing node", () => {
-    const s = fixture();
-    const p = s.nodes["practise"]!;
-    if (p.interaction.type !== "choice") throw new Error("fixture");
-    s.nodes["practise"] = {
-      ...p,
+  test("flags option pointing at missing node", () => {
+    const scenario = fixture();
+    const practiseNode = scenario.nodes["practise"]!;
+    if (practiseNode.interaction.type !== "choice") throw new Error("fixture");
+    scenario.nodes["practise"] = {
+      ...practiseNode,
       interaction: {
         type: "choice",
-        options: [p.interaction.options[0]!, { id: "good", label: L("g"), next: "ghost", safe: true }],
+        options: [practiseNode.interaction.options[0]!, { id: "good", label: localized("g"), next: "ghost", safe: true }],
       },
     };
-    expect(validateScenarioGraph(s).join("\n")).toMatch(/option "good" points at missing node "ghost"/);
+    expect(validateScenarioGraph(scenario).join("\n")).toMatch(/option "good" points at missing node "ghost"/);
   });
-  it("flags id/key mismatch", () => {
-    const s = fixture();
-    s.nodes["explain"] = { ...s.nodes["explain"]!, id: "other" };
-    expect(validateScenarioGraph(s).join("\n")).toMatch(/mismatched id "other"/);
+  test("flags id/key mismatch", () => {
+    const scenario = fixture();
+    scenario.nodes["explain"] = { ...scenario.nodes["explain"]!, id: "other" };
+    expect(validateScenarioGraph(scenario).join("\n")).toMatch(/mismatched id "other"/);
   });
-  it("flags unreachable nodes", () => {
-    const s = fixture();
-    s.nodes["orphan"] = { id: "orphan", phase: "done", say: L("o"), interaction: { type: "end" } };
-    expect(validateScenarioGraph(s).join("\n")).toMatch(/"orphan" is unreachable/);
+  test("flags unreachable nodes", () => {
+    const scenario = fixture();
+    scenario.nodes["orphan"] = { id: "orphan", phase: "done", say: localized("o"), interaction: { type: "end" } };
+    expect(validateScenarioGraph(scenario).join("\n")).toMatch(/"orphan" is unreachable/);
   });
-  it("flags no reachable end node", () => {
-    const s = fixture();
-    s.nodes["practise"] = {
-      ...s.nodes["practise"]!,
+  test("flags no reachable end node", () => {
+    const scenario = fixture();
+    scenario.nodes["practise"] = {
+      ...scenario.nodes["practise"]!,
       interaction: { type: "continue", next: "setup" },
     };
-    const msgs = validateScenarioGraph(s).join("\n");
+    const msgs = validateScenarioGraph(scenario).join("\n");
     expect(msgs).toMatch(/no end node is reachable/);
   });
-  it("flags choice with <2 options and no safe option", () => {
-    const s = fixture();
-    s.nodes["practise"] = {
-      ...s.nodes["practise"]!,
+  test("flags choice with <2 options and no safe option", () => {
+    const scenario = fixture();
+    scenario.nodes["practise"] = {
+      ...scenario.nodes["practise"]!,
       interaction: {
         type: "choice",
-        options: [{ id: "only", label: L("o"), next: "end", safe: false }],
+        options: [{ id: "only", label: localized("o"), next: "end", safe: false }],
       },
     };
-    const msgs = validateScenarioGraph(s).join("\n");
+    const msgs = validateScenarioGraph(scenario).join("\n");
     expect(msgs).toMatch(/fewer than 2 options/);
     expect(msgs).toMatch(/no safe option/);
   });
-  it("flags duplicate option ids", () => {
-    const s = fixture();
-    s.nodes["practise"] = {
-      ...s.nodes["practise"]!,
+  test("flags duplicate option ids", () => {
+    const scenario = fixture();
+    scenario.nodes["practise"] = {
+      ...scenario.nodes["practise"]!,
       interaction: {
         type: "choice",
         options: [
-          { id: "a", label: L("a"), next: "end", safe: true },
-          { id: "a", label: L("b"), next: "end", safe: false },
+          { id: "a", label: localized("a"), next: "end", safe: true },
+          { id: "a", label: localized("b"), next: "end", safe: false },
         ],
       },
     };
-    expect(validateScenarioGraph(s).join("\n")).toMatch(/duplicate option id "a"/);
+    expect(validateScenarioGraph(scenario).join("\n")).toMatch(/duplicate option id "a"/);
   });
-  it("flags empty en or hi text in say, hint, label, feedback, title, keyLesson", () => {
-    const s = fixture();
-    s.title = { en: "t", hi: "" };
-    s.keyLesson = { en: " ", hi: "x" };
-    s.nodes["setup"] = { ...s.nodes["setup"]!, say: { en: "", hi: "x" } };
-    s.nodes["action"] = { ...s.nodes["action"]!, hint: { en: "h", hi: "" } };
-    const p = s.nodes["practise"]!;
-    if (p.interaction.type !== "choice") throw new Error("fixture");
-    s.nodes["practise"] = {
-      ...p,
+  test("flags empty en or hi text in say, hint, label, feedback, title, keyLesson", () => {
+    const scenario = fixture();
+    scenario.title = { en: "t", hi: "" };
+    scenario.keyLesson = { en: " ", hi: "x" };
+    scenario.nodes["setup"] = { ...scenario.nodes["setup"]!, say: { en: "", hi: "x" } };
+    scenario.nodes["action"] = { ...scenario.nodes["action"]!, hint: { en: "h", hi: "" } };
+    const practiseNode = scenario.nodes["practise"]!;
+    if (practiseNode.interaction.type !== "choice") throw new Error("fixture");
+    scenario.nodes["practise"] = {
+      ...practiseNode,
       interaction: {
         type: "choice",
         options: [
           { id: "a", label: { en: "", hi: "x" }, next: "end", safe: true },
-          { id: "b", label: L("b"), next: "end", safe: false, feedback: { en: "f", hi: "" } },
+          { id: "b", label: localized("b"), next: "end", safe: false, feedback: { en: "f", hi: "" } },
         ],
       },
     };
-    const msgs = validateScenarioGraph(s);
-    expect(msgs.filter((m) => /empty en or hi/.test(m))).toHaveLength(6);
+    const msgs = validateScenarioGraph(scenario);
+    expect(msgs.filter((message) => /empty en or hi/.test(message))).toHaveLength(6);
   });
 });

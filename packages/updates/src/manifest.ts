@@ -4,11 +4,11 @@ import { parseSemver } from "./semver";
 export type ManifestResult = { ok: true; manifest: PackManifest } | { ok: false; reason: string };
 
 const fail = (reason: string): ManifestResult => ({ ok: false, reason });
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
-export function isSafePath(p: string): boolean {
-  if (p.length === 0 || p.startsWith("/") || p.includes("\\") || p.includes("\0")) return false;
-  return p.split("/").every((seg) => seg !== "" && seg !== "." && seg !== "..");
+export function isSafePath(path: string): boolean {
+  if (path.length === 0 || path.startsWith("/") || path.includes("\\") || path.includes("\0")) return false;
+  return path.split("/").every((seg) => seg !== "" && seg !== "." && seg !== "..");
 }
 
 
@@ -32,9 +32,9 @@ export function parseManifest(bytes: Uint8Array): ManifestResult {
   if (!Array.isArray(raw.files) || raw.files.length === 0) return fail("files must be a non-empty array");
   const files: PackFile[] = [];
   const seen = new Set<string>();
-  for (const f of raw.files) {
-    if (!isObj(f)) return fail("file entry must be an object");
-    const { path, sha256, size } = f;
+  for (const file of raw.files) {
+    if (!isObj(file)) return fail("file entry must be an object");
+    const { path, sha256, size } = file;
     if (typeof path !== "string" || !isSafePath(path)) return fail(`unsafe file path: ${String(path)}`);
     if (seen.has(path)) return fail(`duplicate file path: ${path}`);
     seen.add(path);
@@ -44,9 +44,9 @@ export function parseManifest(bytes: Uint8Array): ManifestResult {
   }
   const manifest: PackManifest = { format: 1, kind, id, version, minAppVersion, keyId, createdAt, files };
   if (raw.notes !== undefined) {
-    const n = raw.notes;
-    if (!isObj(n) || typeof n.en !== "string" || typeof n.hi !== "string") return fail("invalid notes");
-    manifest.notes = { en: n.en, hi: n.hi };
+    const notes = raw.notes;
+    if (!isObj(notes) || typeof notes.en !== "string" || typeof notes.hi !== "string") return fail("invalid notes");
+    manifest.notes = { en: notes.en, hi: notes.hi };
   }
   if (kind === "app") {
     if (typeof raw.installer !== "string" || !seen.has(raw.installer)) return fail("app pack needs an installer listed in files");
