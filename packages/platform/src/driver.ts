@@ -1,0 +1,162 @@
+import {
+  startTask,
+  stepTask,
+  type CheckSpec,
+  type CheckContext,
+  type CheckResult,
+  type Lang,
+  type SystemAdapter,
+  type SystemEvent,
+  type TaskDef,
+  type TaskEffect,
+  type TaskEvent,
+  type TaskRunState,
+} from "@saarthi/core";
+
+export interface DriverHooks {
+  /** UI speaks / points / shows off-track / completion. runCheck effects are never forwarded. */
+  onEffect(e: TaskEffect): void;
+}
+
+interface CheckRequest {
+  check: CheckSpec;
+  ctx: CheckContext;
+}
+
+/**
+ * Glues the pure task reducer to a SystemAdapter.
+ *
+ * Check policy: at most one evaluate() in flight. A runCheck that arrives meanwhile, or an
+ * adapter event that arrives meanwhile, marks the run "dirty". A non-pass result only triggers
+ * another evaluate if dirty (the reducer re-emits runCheck after a failed result; without this
+ * rule that would spin). Polling is driven by tick().
+ */
+export class TaskDriver {
+  private current: TaskRunState;
+  private unsubscribe: (() => void) | null = null;
+  private stopped = false;
+  private inFlight = false;
+  private dirty = false;
+  private suppressRun = false;
+  private lastRequest: CheckRequest | null = null;
+  private readonly now: () => number;
+  private readonly lang: Lang;
+
+  constructor(
+    private readonly task: TaskDef,
+    private readonly adapter: SystemAdapter,
+    private readonly hooks: DriverHooks,
+    opts: { now?: () => number; lang?: Lang } = {},
+  ) {
+    this.now = opts.now ?? (() => Date.now());
+    this.lang = opts.lang ?? "en";
+    // Placeholder until start(); replaced immediately there.
+    this.current = {
+      taskId: task.id,
+      os: adapter.os,
+      stepIndex: 0,
+      vars: {},
+      stepStartedAt: 0,
+      lastActivityAt: 0,
+      failuresThisStep: 0,
+      hintsUsed: 0,
+      status: "running",
+    };
+  }
+
+  get state(): TaskRunState {
+    return this.current;
+  }
+
+  start(): void {
+    if (this.unsubscribe || this.stopped) return;
+    const started = startTask(this.task, this.adapter.os, this.now());
+    this.current = started.state;
+    this.unsubscribe = this.adapter.subscribe((e) => this.onSystemEvent(e));
+    this.handleEffects(started.effects);
+    this.stopIfTerminal();
+  }
+
+  send(ev: TaskEvent): void {
+    this.dispatch(ev);
+  }
+
+  tick(): void {
+    this.dispatch({ type: "tick", now: this.now() });
+  }
+
+  stop(): void {
+    this.stopped = true;
+    if (this.unsubscribe) {
+      this.unsubscribe();
+      this.unsubscribe = null;
+    }
+  }
+
+  // --- internals -----------------------------------------------------------
+
+  private get active(): boolean {
+    return !this.stopped && this.current.status !== "completed" && this.current.status !== "cancelled";
+  }
+
+  private dispatch(ev: TaskEvent): void {
+    if (!this.active) return;
+    const out = stepTask(this.task, this.current, ev);
+    this.current = out.state;
+    this.handleEffects(out.effects);
+    this.stopIfTerminal();
+  }
+
+  private stopIfTerminal(): void {
+    if (!this.active) this.stop();
+  }
+
+  private handleEffects(effects: TaskEffect[]): void {
+    for (const e of effects) {
+      if (e.type === "runCheck") this.requestCheck({ check: e.check, ctx: { ...e.ctx, lang: this.lang } });
+      else this.hooks.onEffect(e);
+    }
+  }
+
+  private onSystemEvent(event: SystemEvent): void {
+    if (!this.active) return;
+    this.dispatch({ type: "system", event });
+    if (event.type === "learnerInput" || !this.active) return;
+    // Something changed on the desktop: re-check (coalesced if one is already running).
+    this.dirty = true;
+    if (!this.inFlight && this.lastRequest) this.requestCheck(this.lastRequest);
+  }
+
+  private requestCheck(req: CheckRequest): void {
+    this.lastRequest = req;
+    if (this.inFlight) {
+      this.dirty = true;
+      return;
+    }
+    if (this.suppressRun) return;
+    this.inFlight = true;
+    this.dirty = false;
+    const stepIndex = this.current.stepIndex;
+    this.adapter.evaluate(req.check, req.ctx).then(
+      (result) => this.onResult(stepIndex, result),
+      () => this.onResult(stepIndex, { status: "unknown", observed: "adapter error" }),
+    );
+  }
+
+  private onResult(stepIndexAtDispatch: number, result: CheckResult): void {
+    this.inFlight = false;
+    if (!this.active) return;
+    if (stepIndexAtDispatch !== this.current.stepIndex) {
+      // Stale: the step moved on while we were asking. Re-check the current step if something is pending.
+      if (this.dirty && this.lastRequest) this.requestCheck(this.lastRequest);
+      return;
+    }
+    // After a non-pass, the reducer asks for a re-run; only honour it if something changed meanwhile.
+    this.suppressRun = result.status !== "pass" && !this.dirty;
+    try {
+      this.dispatch({ type: "checkResult", result, at: this.now() });
+    } finally {
+      this.suppressRun = false;
+    }
+  }
+}
