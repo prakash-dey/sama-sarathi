@@ -12,5 +12,5 @@ export default defineConfig({
     // Two pages: the app, and the transparent pointer overlay window the Tauri shell opens.
     rollupOptions: { input: { main: resolve(__dirname, "index.html"), pointer: resolve(__dirname, "pointer.html") } },
   },
-  test: { environment: "jsdom", globals: false, include: ["src/**/*.test.{ts,tsx}"] },
+  test: { environment: "jsdom", globals: false, setupFiles: ["src/test-setup.ts"], include: ["src/**/*.test.{ts,tsx}"] },
 });

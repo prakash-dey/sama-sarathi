@@ -1,7 +1,7 @@
 import type { LearnerProfile, MemoryRecord } from "@saarthi/core";
 import { beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_PREFS } from "../config";
-import { getActiveLearnerId, hashPin, LocalLearnerStore, setActiveLearnerId } from "./store";
+import { getActiveLearnerId, hashPin, LocalLearnerStore, migrateProfiles, setActiveLearnerId, type StoredProfile } from "./store";
 
 const profile = (id: string, name: string): LearnerProfile => ({
   id,
@@ -9,6 +9,8 @@ const profile = (id: string, name: string): LearnerProfile => ({
   avatar: "owl",
   prefs: DEFAULT_PREFS,
   createdAt: "2026-01-01T00:00:00.000Z",
+  code: `L-${id.toUpperCase().padEnd(4, "2")}`,
+  allowFacilitatorDetail: false,
 });
 const record = (id: string, learnerId: string): MemoryRecord => ({
   id,
@@ -54,5 +56,26 @@ describe("LocalLearnerStore", () => {
     expect(hash).not.toContain("1234");
     expect(await hashPin("1234")).toBe(hash);
     expect(await hashPin("4321")).not.toBe(hash);
+  });
+});
+
+describe("profile migration", () => {
+  beforeEach(() => window.localStorage.clear());
+  const legacy: StoredProfile = { id: "a", name: "Asha", avatar: "owl", prefs: DEFAULT_PREFS, createdAt: "2026-01-01T00:00:00.000Z" };
+
+  it("gives old profiles a unique code and detail off, and saves them back", async () => {
+    const other: StoredProfile = { ...legacy, id: "b", name: "Bela" };
+    window.localStorage.setItem("saarthi:v1:profiles", JSON.stringify([legacy, other]));
+    const store = new LocalLearnerStore();
+    const profiles = await store.listProfiles();
+    expect(profiles.map((entry) => entry.allowFacilitatorDetail)).toEqual([false, false]);
+    expect(new Set(profiles.map((entry) => entry.code)).size).toBe(2);
+    expect(profiles[0]?.code).toMatch(/^L-[A-Z2-9]{4}$/);
+    expect(JSON.parse(window.localStorage.getItem("saarthi:v1:profiles") ?? "[]")[0].code).toBe(profiles[0]?.code);
+  });
+
+  it("leaves current profiles untouched", () => {
+    const current = profile("a", "Asha");
+    expect(migrateProfiles([current])).toEqual({ profiles: [current], migrated: [] });
   });
 });

@@ -3,7 +3,7 @@ import { matcherLexicon, scenarios, tasks } from "@saarthi/content";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
-import { TOTAL_SCENARIOS } from "../curriculum";
+import { TOTAL_SCENARIOS, unlockedIds } from "../curriculum";
 import { uiText, useT } from "../ui-strings";
 
 /** Plain-language "last time" line from the most recent finished task. */
@@ -30,6 +30,13 @@ export function Home() {
   const last = useMemo(() => lastTimeLine(memory), [memory]);
   const { passed } = useMemo(() => scenarioProgress(memory), [memory]);
   const passedScenarios = scenarios.filter((scenario) => passed.includes(scenario.id));
+  // The story to do next: the first one that is open but not yet passed.
+  const unlocked = useMemo(() => unlockedIds(scenarios, passed), [passed]);
+  const suggested = scenarios.find((scenario) => unlocked.has(scenario.id) && !passed.includes(scenario.id));
+  const quizRecords = memory.flatMap((record) => (record.item.kind === "quiz" ? [{ at: record.at, item: record.item }] : []));
+  const hasPreCheck = quizRecords.some((record) => record.item.quizId === "pre");
+  const postCheck = quizRecords.filter((record) => record.item.quizId === "post").sort((first, second) => (first.at < second.at ? 1 : -1))[0]?.item;
+  const allPassed = passed.length >= TOTAL_SCENARIOS;
 
   const name = learner?.name ?? "";
   useEffect(() => {
@@ -70,6 +77,29 @@ export function Home() {
         </button>
       )}
 
+      {suggested && (
+        <button type="button" className="btn big wide suggested" data-testid="suggested-scenario" onClick={() => app.navigate({ name: "player", id: suggested.id })}>
+          🛡️ {translate("suggestedNext", { title: localize(suggested.title, lang) })}
+        </button>
+      )}
+
+      {!hasPreCheck && (
+        <button type="button" className="btn big wide" data-testid="go-precheck" onClick={() => app.navigate({ name: "quiz", quizId: "pre" })}>
+          📝 {translate("preCheckCta")}
+        </button>
+      )}
+
+      {allPassed && !postCheck && (
+        <button type="button" className="btn primary big wide" data-testid="go-postcheck" onClick={() => app.navigate({ name: "quiz", quizId: "post" })}>
+          🎓 {translate("postCheckCta")}
+        </button>
+      )}
+      {postCheck?.kind === "quiz" && (
+        <p className="notice" data-testid="postcheck-score">
+          🎓 {translate("postCheckDone", { score: String(postCheck.score), total: String(postCheck.total) })}
+        </p>
+      )}
+
       <form className="ask-form" onSubmit={submit}>
         <label className="label" htmlFor="ask-input">
           {translate("whatToDo")}
@@ -101,6 +131,9 @@ export function Home() {
         <button type="button" className="btn big home-btn" data-testid="go-scenarios" onClick={() => app.navigate({ name: "scenarios" })}>
           <span aria-hidden="true">🛡️</span> {translate("scenarios")}
         </button>
+        <button type="button" className="btn big home-btn" data-testid="go-learned" onClick={() => app.navigate({ name: "learned" })}>
+          <span aria-hidden="true">💡</span> {translate("learnedButton")}
+        </button>
         <button type="button" className="btn big home-btn" data-testid="go-memory" onClick={() => app.navigate({ name: "memory" })}>
           <span aria-hidden="true">🧠</span> {translate("memory")}
         </button>
@@ -124,7 +157,7 @@ export function Home() {
         <div className="badge-row" data-testid="badges">
           {passedScenarios.length === 0 && <span className="muted">{translate("noBadges")}</span>}
           {passedScenarios.map((scenario) => (
-            <span key={scenario.id} className="badge" data-testid={`badge-${scenario.id}`} title={localize(scenario.title, lang)} role="img" aria-label={translate("badgeFor", { title: localize(scenario.title, lang) })}>
+            <span key={scenario.id} className="badge" data-testid={`badge-${scenario.id}`} title={`${localize(scenario.title, lang)}: ${localize(scenario.keyLesson, lang)}`} role="img" aria-label={`${translate("badgeFor", { title: localize(scenario.title, lang) })}. ${localize(scenario.keyLesson, lang)}`}>
               <span aria-hidden="true">🏅</span>
               <b>{scenario.number}</b>
             </span>

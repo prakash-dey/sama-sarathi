@@ -1,10 +1,11 @@
-import type { KnownFolder, LocalizedText } from "@saarthi/core";
+import type { CheckSpec, KnownFolder, LocalizedText } from "@saarthi/core";
 import { localize } from "@saarthi/core";
 import { MockAdapter } from "@saarthi/platform";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { useApp } from "../app-context";
 import { EXPLORER_APP, SEED_FILES, TASKBAR_APP, type SeedEntry } from "../config";
 import { useElementRegistry } from "../lib/element-registry";
+import { prepareActions, type PrepareAction, type PrepareVocabulary } from "../lib/practice-prepare";
 import { uiText, useT, type UiKey } from "../ui-strings";
 
 type Folders = Partial<Record<KnownFolder, SeedEntry[]>>;
@@ -31,12 +32,26 @@ function uiAttrs(role: string, key: UiKey, app: string) {
   return { "data-ui-role": role, "data-ui-name-en": name.en, "data-ui-name-hi": name.hi, "data-ui-app": app };
 }
 
+/** The practice desktop's own names for its popup menus, so a task's checks can be mapped onto them. */
+const PREPARE_VOCABULARY: PrepareVocabulary = {
+  explorerApp: EXPLORER_APP,
+  menuNames: { new: [uiText("newBtn").en, uiText("folder").en], item: [uiText("rename").en, uiText("delete").en] },
+  editRole: "edit",
+};
+
 function iconFor(entry: SeedEntry): string {
   if (entry.type === "folder") return "📁";
   return /\.(jpe?g|png)$/i.test(entry.name) ? "🖼️" : "📄";
 }
 
-export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockAdapter; onElementsChanged: () => void }) {
+interface PracticeDesktopProps {
+  adapter: MockAdapter;
+  onElementsChanged: () => void;
+  /** Checks of the steps already done when a task resumes; the desktop is brought to the state the next step expects. */
+  resumeChecks?: CheckSpec[];
+}
+
+export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: PracticeDesktopProps) {
   const translate = useT();
   const { lang } = useApp();
   const rootRef = useElementRegistry(adapter, onElementsChanged);
@@ -52,6 +67,13 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
   useEffect(() => {
     if (editing) inputRef.current?.focus();
   }, [editing]);
+
+  // Resuming a task: replay what the finished steps left on screen (open app, folder, menu, ...).
+  useEffect(() => {
+    if (!resumeChecks) return;
+    replay(prepareActions(resumeChecks, PREPARE_VOCABULARY));
+    // Only once, when the desktop first appears.
+  }, []);
 
   const entries = folder ? (files[folder] ?? []) : [];
   const label = (text: LocalizedText) => localize(text, lang);
@@ -81,6 +103,36 @@ export function PracticeDesktop({ adapter, onElementsChanged }: { adapter: MockA
     setEditing(null);
     adapter.showFolder(EXPLORER_APP, target);
     adapter.selectItem(EXPLORER_APP, null);
+  };
+
+  const replay = (actions: PrepareAction[]) => {
+    let shownFolder: KnownFolder | null = null;
+    let chosen: string | null = null;
+    for (const action of actions) {
+      if (action.type === "openExplorer") openExplorer();
+      else if (action.type === "openFolder") {
+        openExplorer();
+        openFolder(action.folder);
+        shownFolder = action.folder;
+        chosen = null;
+      } else if (action.type === "select") {
+        const entry = (shownFolder ? (SEED_FILES[shownFolder] ?? []) : []).find((candidate) => candidate.type === action.itemType);
+        if (entry) {
+          select(entry.name);
+          chosen = entry.name;
+        }
+      } else if (action.type === "openMenu") setMenu(action.menu);
+      else {
+        setMenu(null);
+        if (action.mode === "rename" && chosen) {
+          setValue(chosen);
+          setEditing({ mode: "rename", old: chosen });
+        } else {
+          setValue("");
+          setEditing({ mode: "new" });
+        }
+      }
+    }
   };
 
   const uniqueName = (base: string): string => {

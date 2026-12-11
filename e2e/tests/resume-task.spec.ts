@@ -15,6 +15,9 @@ test("Continue on Home resumes an unfinished task at the saved step", async ({ p
   await page.getByTestId("continue-task").click();
   await expect(page.getByTestId("screen-task")).toHaveAttribute("data-task", task.id);
   await expectStep(page, RESUME_STEP_NUMBER, task);
+  // The practice desktop is brought back to where step 3 expects it: Explorer open on Documents.
+  await expect(page.getByTestId("explorer-window")).toBeVisible();
+  await expect(page.getByTestId("nav-documents")).toHaveClass(/active/);
   const resumeLine = uiString("resumeFromStep", "en", { step: String(RESUME_STEP_NUMBER) });
   await expectCaptionContains(page, resumeLine);
   await expectCaptionContains(page, content(task.steps[RESUME_STEP_NUMBER - 1]?.say ?? { en: "", hi: "" }, "en"));

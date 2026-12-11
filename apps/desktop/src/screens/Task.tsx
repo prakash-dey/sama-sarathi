@@ -1,4 +1,4 @@
-import { resolveStep, localize, type LocalizedText, type ScreenRect, type TaskDef, type TaskEffect, type TaskRunResult, type TaskRunState, type UiTarget } from "@saarthi/core";
+import { resolveStep, localize, type LocalizedText, type MemoryItem, type ScreenRect, type TaskDef, type TaskEffect, type TaskRunResult, type TaskRunState, type UiTarget } from "@saarthi/core";
 import { guideLexicon, tasks } from "@saarthi/content";
 import { TaskDriver } from "@saarthi/platform";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -46,6 +46,9 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   const [target, setTarget] = useState<UiTarget | null>(null);
   const [rect, setRect] = useState<ScreenRect | null>(null);
   const savedStep = useRef(-1);
+  // Every help moment (hint button, stuck for 20 s, off-track) is remembered as "stepHelp" for the facilitator's stuck points.
+  const helpCount = useRef(0);
+  const helpReason = useRef<Extract<MemoryItem, { kind: "stepHelp" }>["reason"]>("stuck");
   // A resumed task says so once, just before its first step is spoken.
   const resumePending = useRef(startStepIndex > 0);
 
@@ -55,6 +58,7 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
     setOffTrack(null);
     setTarget(null);
     savedStep.current = -1;
+    helpCount.current = 0;
     const syncSnap = () => {
       const current = driverRef.current;
       if (!current) return;
@@ -62,6 +66,11 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
       setSnap((previous) =>
         previous.stepIndex === runState.stepIndex && previous.status === runState.status ? previous : { stepIndex: runState.stepIndex, status: runState.status },
       );
+      if (runState.hintsUsed > helpCount.current) {
+        helpCount.current = runState.hintsUsed;
+        void appRef.current.remember({ kind: "stepHelp", taskId: task.id, stepIndex: runState.stepIndex, reason: helpReason.current });
+        helpReason.current = "stuck";
+      }
       if (runState.status === "running" && savedStep.current !== runState.stepIndex) {
         savedStep.current = runState.stepIndex;
         void appRef.current.rememberLastSession(task.id, runState.stepIndex);
@@ -84,6 +93,7 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
           setTarget(effect.target);
           break;
         case "offTrack":
+          helpReason.current = "offTrack";
           setOffTrack(effect.say);
           appRef.current.say(effect.say);
           break;
@@ -162,13 +172,25 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
     if (next) setRect(null);
   };
 
+  const askForHelp = () => {
+    helpReason.current = "hint";
+    driverRef.current?.send({ type: "hint", at: Date.now() });
+  };
+
+  // The steps already done, for bringing the practice desktop to where a resumed task left off.
+  const resumeChecks = useMemo(
+    () => (startStepIndex > 0 ? task.steps.slice(0, startStepIndex).map((_step, index) => resolveStep(task, mock.os, index).check) : undefined),
+    [task, startStepIndex, mock],
+  );
+
   const driver = driverRef.current;
+  const compact = runtime.guidesRealDesktop && !practice;
   const running = snap.status === "running" && !finished;
   const check = running ? resolveStep(task, pausable.os, Math.min(snap.stepIndex, task.steps.length - 1)).check : null;
   const needsAsk = check?.kind === "askLearner";
 
   return (
-    <section className="screen task" data-testid="screen-task" data-task={task.id}>
+    <section className={`screen task${compact ? " compact" : ""}`} data-testid="screen-task" data-task={task.id}>
       <div className="screen-head">
         <h1>{localize(task.title, lang)}</h1>
         <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
@@ -202,8 +224,13 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
           </button>
         )}
         {running && (
-          <button type="button" className="btn small" data-testid="task-help" onClick={() => driver?.send({ type: "hint", at: Date.now() })}>
+          <button type="button" className="btn small" data-testid="task-help" onClick={askForHelp}>
             💡 {translate("help")}
+          </button>
+        )}
+        {running && (
+          <button type="button" className="btn small" data-testid="task-stop" onClick={() => driver?.send({ type: "cancel" })}>
+            ⏹ {translate("stopTask")}
           </button>
         )}
       </div>
@@ -261,7 +288,7 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
         </div>
       )}
 
-      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} />}
+      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} {...(resumeChecks ? { resumeChecks } : {})} />}
 
       {practice && overlayRect && <PointerRing rect={overlayRect} />}
     </section>

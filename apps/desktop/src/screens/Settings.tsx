@@ -61,6 +61,13 @@ export function Settings() {
           {choice(translate("off"), !prefs.highContrast, "set-contrast-off", () => void app.updatePrefs({ highContrast: false }))}
         </div>
       </div>
+      <div className="setting">
+        <h2>{translate("consentSetting")}</h2>
+        <div className="row">
+          {choice(translate("on"), app.learner?.allowFacilitatorDetail === true, "set-consent-on", () => void app.updateProfile({ allowFacilitatorDetail: true }))}
+          {choice(translate("off"), app.learner?.allowFacilitatorDetail !== true, "set-consent-off", () => void app.updateProfile({ allowFacilitatorDetail: false }))}
+        </div>
+      </div>
     </section>
   );
 }

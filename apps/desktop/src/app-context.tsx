@@ -1,4 +1,4 @@
-import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord } from "@saarthi/core";
+import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord, type SpeechInput } from "@saarthi/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { uiText, type UiKey } from "./ui-strings";
 import { SPEAKING_MS_MAX, SPEAKING_MS_PADDING, SPEAKING_MS_PER_CHAR, DEFAULT_PREFS } from "./config";
@@ -16,7 +16,14 @@ export type Route =
   /** startStepIndex resumes a saved task (0-based). */
   | { name: "task"; id: string; startStepIndex?: number }
   | { name: "memory" }
-  | { name: "settings" };
+  | { name: "settings" }
+  /** First run, after the profile is made: the spoken explanation and consent choice. */
+  | { name: "intro" }
+  /** The 10-question check. `firstRun` continues into the first story afterwards. */
+  | { name: "quiz"; quizId: "pre" | "post"; firstRun?: boolean }
+  | { name: "learned" }
+  /** Demo mode (F19): works without a signed-in learner and saves nothing. */
+  | { name: "demo" };
 
 export interface Caption {
   text: string;
@@ -33,9 +40,14 @@ export interface AppApi {
   /** Language of the signed-in learner, or the welcome-screen choice. */
   lang: Lang;
   setGuestLang(lang: Lang): void;
-  signIn(profile: LearnerProfile): void;
+  /** Signs in and opens `next` (Home by default). */
+  signIn(profile: LearnerProfile, next?: Route): void;
   signOut(): void;
   updatePrefs(patch: Partial<LearnerPrefs>): Promise<void>;
+  /** Changes profile fields other than prefs (e.g. the facilitator-detail consent). */
+  updateProfile(patch: Partial<Pick<LearnerProfile, "allowFacilitatorDetail">>): Promise<void>;
+  /** Push-to-talk, when the speech layer provides it. */
+  speechInput: SpeechInput | undefined;
   memory: MemoryRecord[];
   remember(item: MemoryItem): Promise<void>;
   /** Replace the single lastSession record (keeps memory from growing). */
@@ -68,12 +80,13 @@ export interface AppProviderProps {
   /** Defaults to the browser runtime (practice desktop only). */
   runtime?: NativeRuntime;
   speaker: Speaker;
+  speechInput?: SpeechInput;
   initialRoute?: Route;
   initialLearner?: LearnerProfile;
   children: ReactNode;
 }
 
-export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute, initialLearner, children }: AppProviderProps) {
+export function AppProvider({ store, runtime: runtimeProp, speaker, speechInput, initialRoute, initialLearner, children }: AppProviderProps) {
   const [fallbackRuntime] = useState(() => createBrowserRuntime(store));
   const runtime = runtimeProp ?? fallbackRuntime;
   const [route, navigate] = useState<Route>(initialRoute ?? { name: "welcome" });
@@ -180,10 +193,10 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
     await reload();
   }, [store, learnerId, reload]);
 
-  const signIn = useCallback((profile: LearnerProfile) => {
+  const signIn = useCallback((profile: LearnerProfile, next: Route = { name: "home" }) => {
     setActiveLearnerId(profile.id);
     setLearner(profile);
-    navigate({ name: "home" });
+    navigate(next);
   }, []);
 
   const signOut = useCallback(() => {
@@ -199,6 +212,16 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
     async (patch: Partial<LearnerPrefs>) => {
       if (!learner) return;
       const next: LearnerProfile = { ...learner, prefs: { ...learner.prefs, ...patch } };
+      await store.saveProfile(next);
+      setLearner(next);
+    },
+    [learner, store],
+  );
+
+  const updateProfile = useCallback(
+    async (patch: Partial<Pick<LearnerProfile, "allowFacilitatorDetail">>) => {
+      if (!learner) return;
+      const next: LearnerProfile = { ...learner, ...patch };
       await store.saveProfile(next);
       setLearner(next);
     },
@@ -223,10 +246,10 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
 
   const api = useMemo<AppApi>(
     () => ({
-      route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, memory, remember,
+      route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, updateProfile, speechInput, memory, remember,
       rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker,
     }),
-    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker],
+    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, updateProfile, speechInput, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
