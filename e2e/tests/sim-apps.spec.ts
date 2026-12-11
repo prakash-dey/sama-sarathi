@@ -3,15 +3,20 @@ import { scenarios } from "@saarthi/content";
 import type { SimulatedAppKind } from "@saarthi/core";
 import { passedScenarioItem, reloadAs, seedMemory, startAs } from "./helpers";
 
-/** For each app shape: the test id of the sim app and of one element that proves its content rendered. */
+function testIdSelector(testId: string): string {
+  return `[data-testid="${testId}"]`;
+}
+
+/** For each app shape: the test id of the sim app and a CSS selector for an element that proves its content rendered. */
 const KEY_ELEMENTS: Record<SimulatedAppKind, { app: string; element: string }> = {
-  chat: { app: "sim-chat", element: "chat-message" },
-  mail: { app: "sim-mail", element: "mail-address" },
-  browser: { app: "sim-browser", element: "browser-lock" },
-  upi: { app: "sim-upi", element: "upi-amount" },
-  "ai-chat": { app: "sim-ai-chat", element: "ai-assistant-message" },
-  "file-manager": { app: "sim-files", element: "fm-item" },
-  desktop: { app: "sim-desktop", element: "sim-desktop" },
+  chat: { app: "sim-chat", element: testIdSelector("chat-message") },
+  mail: { app: "sim-mail", element: testIdSelector("mail-address") },
+  browser: { app: "sim-browser", element: testIdSelector("browser-lock") },
+  upi: { app: "sim-upi", element: testIdSelector("upi-amount") },
+  // The first ai-chat screen may hold only the learner's own message (s16), so either side counts.
+  "ai-chat": { app: "sim-ai-chat", element: `${testIdSelector("ai-assistant-message")}, ${testIdSelector("ai-learner-message")}` },
+  "file-manager": { app: "sim-files", element: testIdSelector("fm-item") },
+  desktop: { app: "sim-desktop", element: testIdSelector("sim-desktop") },
 };
 const MAX_STEPS = 12;
 
@@ -30,6 +35,6 @@ for (const scenario of scenarios) {
       await page.getByTestId("next-button").click();
     }
     await expect(page.getByTestId(app)).toBeVisible();
-    await expect(page.getByTestId(element).first()).toBeVisible();
+    await expect(page.locator(element).first()).toBeVisible();
   });
 }

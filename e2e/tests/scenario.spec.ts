@@ -1,20 +1,35 @@
 import { expect, test } from "@playwright/test";
 import { TOTAL_SCENARIOS } from "../../apps/desktop/src/curriculum";
-import { choiceOptions, content, expectCaptionContains, findScenario, openStories, playScenarioSafely, SCENARIO_BANK_OTP, SCENARIO_PHISHING_EMAIL, startAs, uiString } from "./helpers";
+import type { Page } from "@playwright/test";
+import { scenarios } from "@saarthi/content";
+import { choiceOptions, content, expectCaptionContains, findScenario, openStories, passedScenarioItem, playScenarioSafely, reloadAs, SCENARIO_BANK_OTP, SCENARIO_PHISHING_EMAIL, seedMemory, startAs, uiString } from "./helpers";
 
 const scenario = findScenario(SCENARIO_BANK_OTP);
 const nextScenario = findScenario(SCENARIO_PHISHING_EMAIL);
-const firstScenario = findScenario("s01-strong-password");
-// Stories unlock in order, so the first story is passed before the bank OTP one.
-const PASSED_BEFORE_OTP_STORY = 1;
+// Stories unlock in order: every story before the bank OTP one is passed first.
+const PASSED_BEFORE_OTP_STORY = scenario.number - 1;
+const storyBefore = scenarios.find((candidate) => candidate.number === scenario.number - 1);
+if (!storyBefore) throw new Error(`No story before ${scenario.id}`);
+const previousStory = storyBefore;
+
+/**
+ * Seeds the stories two or more places before the target as passed, checks the target is still locked,
+ * then really plays the story just before it, so the unlock path itself is exercised.
+ */
+async function unlockByPlayingPreviousStory(page: Page): Promise<void> {
+  const earlierIds = scenarios.filter((candidate) => candidate.number < previousStory.number).map((candidate) => candidate.id);
+  await seedMemory(page, earlierIds.map(passedScenarioItem));
+  await reloadAs(page, "Asha");
+  await openStories(page);
+  await expect(page.getByTestId(`slot-${scenario.number}`)).toHaveAttribute("data-status", "locked");
+  await playScenarioSafely(page, previousStory);
+  await page.getByTestId("go-home").click();
+  await openStories(page);
+}
 
 test("bank OTP story: ruko, unsafe then safe, badge, progress persists", async ({ page }) => {
   await startAs(page, { name: "Asha", language: "en" });
-  await openStories(page);
-  await expect(page.getByTestId(`slot-${scenario.number}`)).toHaveAttribute("data-status", "locked");
-  await playScenarioSafely(page, firstScenario);
-  await page.getByTestId("go-home").click();
-  await openStories(page);
+  await unlockByPlayingPreviousStory(page);
 
   await page.getByTestId(`play-${scenario.id}`).click();
   await expect(page.getByTestId("screen-player")).toHaveAttribute("data-scenario", scenario.id);
@@ -63,10 +78,7 @@ test("bank OTP story: ruko, unsafe then safe, badge, progress persists", async (
 
 test("practise unsafe then 'Try this part again' then safe earns the badge", async ({ page }) => {
   await startAs(page, { name: "Asha", language: "en" });
-  await openStories(page);
-  await playScenarioSafely(page, firstScenario);
-  await page.getByTestId("go-home").click();
-  await openStories(page);
+  await unlockByPlayingPreviousStory(page);
   await page.getByTestId(`play-${scenario.id}`).click();
   await page.getByTestId("next-button").click();
   await page.getByTestId("next-button").click();
