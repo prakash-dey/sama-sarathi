@@ -48,7 +48,7 @@
     {
       "id": "read-name",
       "say": { "en": "Read the address letter by letter. Is it the name you expected?", "hi": "पता अक्षर-अक्षर पढ़िए। क्या यह वही नाम है जो आप सोच रहे थे?" },
-      "hint": { "en": "Tricks like amaz0n with a zero are a warning sign.", "hi": "amaz0n जैसी शून्य वाली चालें ख़तरे का निशान हैं।" },
+      "hint": { "en": "Tricks like sh0pkart with a zero are a warning sign.", "hi": "sh0pkart जैसी शून्य वाली चालें ख़तरे का निशान हैं।" },
       "check": {
         "kind": "askLearner"
       },

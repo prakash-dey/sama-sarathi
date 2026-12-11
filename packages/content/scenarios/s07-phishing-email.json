@@ -23,13 +23,13 @@
       "say": { "en": "Read this email. It says you won a prize. There is a button to click.", "hi": "यह ईमेल पढ़िए। इसमें लिखा है कि आपने इनाम जीता है। क्लिक करने के लिए एक बटन है।" },
       "hint": { "en": "Look at who sent it, and read the button.", "hi": "देखिए किसने भेजा है, और बटन पर क्या लिखा है।" },
       "screen": {
-        "from": "Amazon Prize Team",
-        "fromAddress": "prize-winner@amaz0n-offers.xyz",
+        "from": "ShopKart Prize Team",
+        "fromAddress": "prize-winner@sh0pkart-offers.xyz",
         "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते" },
         "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।" },
         "link": {
           "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए" },
-          "href": "http://amaz0n-offers.xyz/claim"
+          "href": "http://sh0pkart-offers.xyz/claim"
         }
       },
       "interaction": {
@@ -41,15 +41,15 @@
       "id": "ruko",
       "phase": "ruko",
       "say": { "en": "Ruko! Do not click yet. Look at the sender and the web address. What do you notice?", "hi": "रुको! अभी क्लिक मत कीजिए। भेजने वाले का पता और वेब पता देखिए। आपको क्या दिखता है?" },
-      "hint": { "en": "Read the sender's address letter by letter. Is it really Amazon?", "hi": "भेजने वाले का पता अक्षर-अक्षर पढ़िए। क्या यह सच में Amazon है?" },
+      "hint": { "en": "Read the sender's address letter by letter. Is it really ShopKart?", "hi": "भेजने वाले का पता अक्षर-अक्षर पढ़िए। क्या यह सच में ShopKart है?" },
       "screen": {
-        "from": "Amazon Prize Team",
-        "fromAddress": "prize-winner@amaz0n-offers.xyz",
+        "from": "ShopKart Prize Team",
+        "fromAddress": "prize-winner@sh0pkart-offers.xyz",
         "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते" },
         "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।" },
         "link": {
           "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए" },
-          "href": "http://amaz0n-offers.xyz/claim"
+          "href": "http://sh0pkart-offers.xyz/claim"
         }
       },
       "interaction": {
@@ -58,10 +58,10 @@
         "options": [
           {
             "id": "click-link",
-            "label": { "en": "It is from Amazon. I will click and claim.", "hi": "यह Amazon से है। क्लिक करके इनाम लें।" },
+            "label": { "en": "It is from ShopKart. I will click and claim.", "hi": "यह ShopKart से है। क्लिक करके इनाम लें।" },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Look again. The address says amaz0n with a zero, not Amazon.", "hi": "फिर से देखिए। पता amaz0n है, यानी o की जगह शून्य। यह Amazon नहीं है।" }
+            "feedback": { "en": "Look again. The address says sh0pkart with a zero, not ShopKart.", "hi": "फिर से देखिए। पता sh0pkart है, यानी o की जगह शून्य। यह ShopKart नहीं है।" }
           },
           {
             "id": "fake-address",
@@ -83,7 +83,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: a strange sender address, a spelling trick like amaz0n, a prize you never entered, and hurry. Safe choice: do not click. Open the real website yourself by typing its name, or delete the email.", "hi": "ख़तरे के निशान: अजीब पता, amaz0n जैसी गड़बड़ स्पेलिंग, ऐसा इनाम जिसमें आपने हिस्सा ही नहीं लिया, और जल्दबाज़ी। सही तरीका: क्लिक मत कीजिए। असली वेबसाइट का नाम ख़ुद लिखकर खोलिए, या ईमेल मिटा दीजिए।" },
+      "say": { "en": "Warning signs: a strange sender address, a spelling trick like sh0pkart, a prize you never entered, and hurry. Safe choice: do not click. Open the real website yourself by typing its name, or delete the email.", "hi": "ख़तरे के निशान: अजीब पता, sh0pkart जैसी गड़बड़ स्पेलिंग, ऐसा इनाम जिसमें आपने हिस्सा ही नहीं लिया, और जल्दबाज़ी। सही तरीका: क्लिक मत कीजिए। असली वेबसाइट का नाम ख़ुद लिखकर खोलिए, या ईमेल मिटा दीजिए।" },
       "interaction": {
         "type": "continue",
         "next": "practise"

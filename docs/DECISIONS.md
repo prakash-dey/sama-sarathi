@@ -39,3 +39,5 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - Backlog (reviewer, M3): style the Task screen's compact companion panel (400x560) for real-desktop guiding.
 - Backlog (reviewer, M3): content is still bundled at build time; load scenarios/tasks from FsPackStore.active_content_dir() so installed content packs take effect (needed before the first content update ships).
 - Pilot gate (reviewer, M3): run crates/saarthi-system/WINDOWS-TESTING.md on a real Windows 11 laptop in English and Hindi; build the NSIS installer per docs/BUILDING.md.
+- Backlog (reviewer, M2): files.copy-file / files.move-file final checks are weak (move should also check the original is gone: split into two steps — deleted from source + exists in target).
+- Backlog (reviewer, M2): add a `store` app id (Microsoft Store) to crates/saarthi-system/data/windows11-apps.json for apps.install-from-store.
