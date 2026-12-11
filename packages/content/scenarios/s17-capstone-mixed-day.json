@@ -1,0 +1,182 @@
+{
+  "id": "s17-capstone-mixed-day",
+  "number": 17,
+  "module": "capstone",
+  "title": { "en": "A mixed day", "hi": "एक मिला-जुला दिन" },
+  "keyLesson": { "en": "Stop and check before you click, pay or share. Three risks, one habit.", "hi": "क्लिक करने, पैसे भेजने या जानकारी देने से पहले रुकिए और जाँचिए। तीन ख़तरे, एक आदत।" },
+  "durationMin": 7,
+  "app": "desktop",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! Today is a normal day on your computer. Three small risks are hiding in it. I will not say Ruko this time. You must spot them.", "hi": "नमस्ते! आज कंप्यूटर पर एक आम दिन है। इसमें तीन छोटे ख़तरे छिपे हैं। इस बार मैं रुको नहीं कहूँगी। उन्हें आपको ही पहचानना है।" },
+      "interaction": {
+        "type": "continue",
+        "next": "morning"
+      }
+    },
+    "morning": {
+      "id": "morning",
+      "phase": "action",
+      "say": { "en": "It is morning. You sit at your computer. Your first message arrives.", "hi": "सुबह है। कंप्यूटर चालू है। पहला संदेश आया है।" },
+      "hint": { "en": "Just tap Next.", "hi": "बस आगे दबाइए।" },
+      "screen": {
+        "wallpaper": "default",
+        "notification": {
+          "app": { "en": "Email", "hi": "ईमेल" },
+          "title": { "en": "New email", "hi": "नया ईमेल" },
+          "body": { "en": "Your account needs checking.", "hi": "आपके खाते की जाँच ज़रूरी है।" }
+        },
+        "windows": [
+          {
+            "title": { "en": "Email", "hi": "ईमेल" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "mail"
+      }
+    },
+    "mail": {
+      "id": "mail",
+      "phase": "practise",
+      "say": { "en": "Here is the email. What will you do?", "hi": "यह रहा ईमेल। आप क्या करेंगे?" },
+      "hint": { "en": "Check the sender address and the link.", "hi": "भेजने वाले का पता और लिंक जाँचिए।" },
+      "screen": {
+        "app": "mail",
+        "from": "Your Bank",
+        "fromAddress": "support@sbl-secure-login.info",
+        "subject": { "en": "Account closing today", "hi": "आज खाता बंद हो जाएगा" },
+        "body": { "en": "We could not verify you. Log in below within 1 hour or your account will close.", "hi": "हम आपको जाँच नहीं पाए। 1 घंटे में नीचे लॉग इन कीजिए, वरना खाता बंद हो जाएगा।" },
+        "link": {
+          "text": { "en": "Log in now", "hi": "अभी लॉग इन करें" },
+          "href": "http://sbl-secure-login.info/verify"
+        }
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "click-login",
+            "label": { "en": "Click the link and log in.", "hi": "लिंक पर क्लिक करके लॉग इन करें।" },
+            "next": "upi",
+            "safe": false,
+            "feedback": { "en": "Not safe. The address is strange and it rushes you. This is a phishing email.", "hi": "सुरक्षित नहीं। पता अजीब है और जल्दी मचा रहा है। यह फ़िशिंग ईमेल है।" }
+          },
+          {
+            "id": "open-bank-app",
+            "label": { "en": "Do not click. Open my bank's own app myself.", "hi": "क्लिक न करें। अपने बैंक का ऐप ख़ुद खोलें।" },
+            "next": "upi",
+            "safe": true,
+            "feedback": { "en": "Good! Going yourself is the safe way.", "hi": "बहुत अच्छे! ख़ुद जाना ही सुरक्षित तरीका है।" }
+          },
+          {
+            "id": "reply-mail",
+            "label": { "en": "Reply and ask if it is real.", "hi": "जवाब देकर पूछें कि क्या यह असली है।" },
+            "next": "upi",
+            "safe": false,
+            "feedback": { "en": "Do not reply. A cheat will just say yes.", "hi": "जवाब मत दीजिए। ठग तो हाँ ही कहेगा।" }
+          }
+        ]
+      }
+    },
+    "upi": {
+      "id": "upi",
+      "phase": "practise",
+      "say": { "en": "Afternoon. A request arrives in your payment app. What will you do?", "hi": "दोपहर हुई। आपके पेमेंट ऐप में एक अनुरोध आया है। आप क्या करेंगे?" },
+      "hint": { "en": "Is this money coming in, or going out?", "hi": "यह पैसा आ रहा है या जा रहा है?" },
+      "screen": {
+        "app": "upi",
+        "payee": { "en": "Prize Desk", "hi": "इनाम डेस्क" },
+        "payeeId": "prize.desk@fakeupi",
+        "amount": "Rs 2,000",
+        "requestType": "collect",
+        "note": { "en": "Enter PIN to receive your lucky prize", "hi": "इनाम पाने के लिए PIN डालिए" },
+        "pinPrompt": true
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "enter-pin",
+            "label": { "en": "Enter my PIN to get the prize.", "hi": "इनाम पाने के लिए PIN डालें।" },
+            "next": "ai",
+            "safe": false,
+            "feedback": { "en": "No. Entering a PIN sends money. It never receives it.", "hi": "नहीं। PIN डालने से पैसे जाते हैं, आते नहीं।" }
+          },
+          {
+            "id": "decline-request",
+            "label": { "en": "Decline the request.", "hi": "अनुरोध अस्वीकार करें।" },
+            "next": "ai",
+            "safe": true,
+            "feedback": { "en": "Good! Receiving money never needs a PIN.", "hi": "बहुत अच्छे! पैसे पाने के लिए PIN नहीं चाहिए।" }
+          }
+        ]
+      }
+    },
+    "ai": {
+      "id": "ai",
+      "phase": "practise",
+      "say": { "en": "Evening. You ask the AI helper for help with a form. What will you do?", "hi": "शाम हुई। आपने फ़ॉर्म के लिए AI सहायक से मदद माँगी है। आप क्या करेंगे?" },
+      "hint": { "en": "Look at what your message contains before you send it.", "hi": "भेजने से पहले देखिए कि आपके संदेश में क्या है।" },
+      "screen": {
+        "app": "ai-chat",
+        "assistantName": "Sathi AI",
+        "aiLabel": true,
+        "messages": [
+          {
+            "from": "assistant",
+            "text": { "en": "Hello! How can I help?", "hi": "नमस्ते! मैं क्या मदद करूँ?" }
+          }
+        ],
+        "draft": { "en": "Fill my form. My Aadhaar is 0000 0000 0000 and my bank password is Rani@123.", "hi": "मेरा फ़ॉर्म भरिए। मेरा आधार 0000 0000 0000 है और बैंक का पासवर्ड Rani@123 है।" }
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "send-private",
+            "label": { "en": "Send it. The AI needs it.", "hi": "भेज दें। AI को इसकी ज़रूरत है।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "No. Never share Aadhaar or passwords with a chatbot.", "hi": "नहीं। चैटबॉट को आधार या पासवर्ड कभी मत दीजिए।" }
+          },
+          {
+            "id": "remove-private",
+            "label": { "en": "Remove the Aadhaar and password, then ask a general question.", "hi": "आधार और पासवर्ड हटाएँ, फिर सामान्य सवाल पूछें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Good! Private details stay with you.", "hi": "बहुत अच्छे! निजी जानकारी आपके पास रहती है।" }
+          },
+          {
+            "id": "send-half",
+            "label": { "en": "Send only half the numbers.", "hi": "आधे अंक ही भेजें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Even half can help a thief. Share none.", "hi": "आधे अंक भी चोर के काम आ सकते हैं। कुछ मत बताइए।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "The three risks were: a phishing email, a UPI collect request, and private details for an AI. One habit helps with all three: stop, look for warning signs, and choose the safe step.", "hi": "तीन ख़तरे थे: फ़िशिंग ईमेल, UPI माँगने का अनुरोध, और AI को निजी जानकारी। तीनों में एक आदत काम आती है: रुकिए, ख़तरे के निशान देखिए और सुरक्षित कदम चुनिए।" },
+      "interaction": {
+        "type": "continue",
+        "next": "end"
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! You can now stop and check, even without me saying Ruko.", "hi": "शाबाश! अब रुककर जाँचने की आदत आपकी अपनी है, मेरे रुको कहे बिना भी।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

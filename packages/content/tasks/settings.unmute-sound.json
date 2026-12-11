@@ -1,0 +1,54 @@
+{
+  "id": "settings.unmute-sound",
+  "category": "settings",
+  "title": { "en": "Turn the sound back on", "hi": "आवाज़ फिर चालू करना" },
+  "aliases": {
+    "en": ["unmute the sound", "turn on sound", "unmute volume", "there is no sound", "awaaz chalu karni hai"],
+    "hi": ["आवाज़ फिर चालू करना", "आवाज़ अनम्यूट करना", "आवाज़ नहीं आ रही", "awaaz chalu karni hai", "sound nahi aa raha"]
+  },
+  "done": { "en": "Done! The sound is on.", "hi": "हो गया! आवाज़ चालू है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-speaker",
+      "say": { "en": "Click the small speaker picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे स्पीकर के निशान पर क्लिक कीजिए।" },
+      "hint": { "en": "It is next to the clock.", "hi": "यह घड़ी के पास है।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "slider",
+          "name": { "en": "Volume", "hi": "वॉल्यूम" },
+          "app": "taskbar"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Volume", "hi": "वॉल्यूम" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "click-unmute",
+      "say": { "en": "Click the speaker picture that has a line on it, next to the dot.", "hi": "बिंदु के पास आड़ी रेखा वाले स्पीकर के निशान पर क्लिक कीजिए।" },
+      "hint": { "en": "After you click, the line goes away.", "hi": "क्लिक करने पर रेखा हट जाती है।" },
+      "check": {
+        "kind": "setting",
+        "key": "audio.muted",
+        "equals": false
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Unmute", "hi": "अनम्यूट करें" },
+            "app": "taskbar"
+          }
+        }
+      }
+    }
+  ]
+}

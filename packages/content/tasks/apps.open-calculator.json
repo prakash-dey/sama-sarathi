@@ -1,0 +1,51 @@
+{
+  "id": "apps.open-calculator",
+  "category": "apps",
+  "title": { "en": "Open the Calculator", "hi": "कैलकुलेटर खोलना" },
+  "aliases": {
+    "en": ["open calculator", "start calculator", "i want to add numbers", "calculate something", "calculator kholo"],
+    "hi": ["कैलकुलेटर खोलना", "हिसाब लगाना", "जोड़-घटाव करना", "calculator kholna hai", "calculator kaise khole"]
+  },
+  "done": { "en": "Done! The Calculator is open.", "hi": "हो गया! कैलकुलेटर खुल गया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-start",
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Search", "hi": "खोजें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "type-app-name",
+      "say": { "en": "Type Calculator and press the Enter key.", "hi": "Calculator लिखिए और Enter की दबाइए।" },
+      "hint": { "en": "Just type the name. The list will show it.", "hi": "बस नाम लिखिए। सूची में वह दिख जाएगा।" },
+      "check": {
+        "kind": "appActive",
+        "app": "calculator"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Search", "hi": "खोजें" }
+          }
+        }
+      }
+    }
+  ]
+}

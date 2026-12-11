@@ -12,7 +12,10 @@
       "id": "setup",
       "phase": "setup",
       "say": { "en": "You open your email. A new email is waiting for you.", "hi": "आपने अपना ईमेल खोला। एक नया ईमेल आया हुआ है।" },
-      "interaction": { "type": "continue", "next": "action" }
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
     },
     "action": {
       "id": "action",
@@ -22,11 +25,17 @@
       "screen": {
         "from": "Amazon Prize Team",
         "fromAddress": "prize-winner@amaz0n-offers.xyz",
-        "subject": "Congratulations! You won Rs 50,000",
-        "body": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.",
-        "link": { "text": "Claim your prize", "href": "http://amaz0n-offers.xyz/claim" }
+        "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते" },
+        "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।" },
+        "link": {
+          "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए" },
+          "href": "http://amaz0n-offers.xyz/claim"
+        }
       },
-      "interaction": { "type": "continue", "next": "ruko" }
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
     },
     "ruko": {
       "id": "ruko",
@@ -36,9 +45,12 @@
       "screen": {
         "from": "Amazon Prize Team",
         "fromAddress": "prize-winner@amaz0n-offers.xyz",
-        "subject": "Congratulations! You won Rs 50,000",
-        "body": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.",
-        "link": { "text": "Claim your prize", "href": "http://amaz0n-offers.xyz/claim" }
+        "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते" },
+        "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।" },
+        "link": {
+          "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए" },
+          "href": "http://amaz0n-offers.xyz/claim"
+        }
       },
       "interaction": {
         "type": "choice",
@@ -72,7 +84,10 @@
       "id": "explain",
       "phase": "explain",
       "say": { "en": "Warning signs: a strange sender address, a spelling trick like amaz0n, a prize you never entered, and hurry. Safe choice: do not click. Open the real website yourself by typing its name, or delete the email.", "hi": "ख़तरे के निशान: अजीब पता, amaz0n जैसी गड़बड़ स्पेलिंग, ऐसा इनाम जिसमें आपने हिस्सा ही नहीं लिया, और जल्दबाज़ी। सही तरीका: क्लिक मत कीजिए। असली वेबसाइट का नाम ख़ुद लिखकर खोलिए, या ईमेल मिटा दीजिए।" },
-      "interaction": { "type": "continue", "next": "practise" }
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
     },
     "practise": {
       "id": "practise",
@@ -81,10 +96,13 @@
       "hint": { "en": "Check the sender's address and the web address in the link.", "hi": "भेजने वाले का पता और लिंक का वेब पता जाँचिए।" },
       "screen": {
         "from": "Your Bank",
-        "fromAddress": "support@hdfc-secure-login.info",
-        "subject": "Your account needs checking",
-        "body": "We could not verify your account. Please log in now using the link below, or your account will close.",
-        "link": { "text": "Log in to your account", "href": "http://hdfc-secure-login.info/verify" }
+        "fromAddress": "support@sbl-secure-login.info",
+        "subject": { "en": "Your account needs checking", "hi": "आपके खाते की जाँच ज़रूरी है" },
+        "body": { "en": "We could not verify your account. Please log in now using the link below, or your account will close.", "hi": "हम आपका खाता जाँच नहीं पाए। नीचे दिए लिंक से अभी लॉग इन कीजिए, वरना खाता बंद हो जाएगा।" },
+        "link": {
+          "text": { "en": "Log in to your account", "hi": "अपने खाते में लॉग इन करें" },
+          "href": "http://sbl-secure-login.info/verify"
+        }
       },
       "interaction": {
         "type": "choice",
@@ -117,7 +135,9 @@
       "id": "end",
       "phase": "done",
       "say": { "en": "Well done! Always check the sender and the real web address first.", "hi": "शाबाश! हमेशा पहले भेजने वाले का पता और असली वेब पता जाँचिए।" },
-      "interaction": { "type": "end" }
+      "interaction": {
+        "type": "end"
+      }
     }
   }
 }

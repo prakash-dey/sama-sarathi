@@ -1,0 +1,172 @@
+{
+  "id": "s13-ai-wrong-answer",
+  "number": 13,
+  "module": "ai-wisely",
+  "title": { "en": "When AI gives a wrong answer", "hi": "जब AI ग़लत जवाब दे" },
+  "keyLesson": { "en": "Check important facts with a second source.", "hi": "ज़रूरी बातें किसी दूसरे स्रोत से जाँचिए।" },
+  "durationMin": 5,
+  "app": "ai-chat",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! A scholarship form is important for your family. You ask the AI helper about the date.", "hi": "नमस्ते! छात्रवृत्ति का फ़ॉर्म आपके परिवार के लिए ज़रूरी है। आपने AI सहायक से तारीख़ पूछी।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "The AI gives a date very confidently.", "hi": "AI बड़े भरोसे से एक तारीख़ बताता है।" },
+      "hint": { "en": "Does the AI say where it got the date?", "hi": "क्या AI बताता है कि तारीख़ कहाँ से मिली?" },
+      "screen": {
+        "assistantName": "Sathi AI",
+        "messages": [
+          {
+            "from": "learner",
+            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?" }
+          },
+          {
+            "from": "assistant",
+            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।" }
+          }
+        ],
+        "aiLabel": true
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "You remember your teacher said the date may have changed. The AI did not show any official page.", "hi": "आपको याद है कि शिक्षक ने कहा था कि तारीख़ बदल सकती है। AI ने कोई सरकारी पन्ना नहीं दिखाया।" },
+      "hint": { "en": "A wrong date could mean a lost scholarship.", "hi": "ग़लत तारीख़ का मतलब छात्रवृत्ति खोना हो सकता है।" },
+      "screen": {
+        "assistantName": "Sathi AI",
+        "messages": [
+          {
+            "from": "learner",
+            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?" }
+          },
+          {
+            "from": "assistant",
+            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।" }
+          }
+        ],
+        "aiLabel": true
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! This date matters a lot. What will you do?", "hi": "रुको! यह तारीख़ बहुत ज़रूरी है। आप क्या करेंगे?" },
+      "hint": { "en": "Where can you find the true date? Think of the official website or the school office.", "hi": "सही तारीख़ कहाँ मिलेगी? आधिकारिक वेबसाइट या स्कूल का दफ़्तर सोचिए।" },
+      "screen": {
+        "assistantName": "Sathi AI",
+        "messages": [
+          {
+            "from": "learner",
+            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?" }
+          },
+          {
+            "from": "assistant",
+            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।" }
+          }
+        ],
+        "aiLabel": true
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "trust-ai",
+            "label": { "en": "The AI sounded sure. I will note the date.", "hi": "AI पक्का लग रहा था। तारीख़ लिख लें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. If the date is wrong you may miss the last day.", "hi": "सावधान! अगर तारीख़ ग़लत हुई तो आख़िरी दिन छूट सकता है।" }
+          },
+          {
+            "id": "second-source",
+            "label": { "en": "It is important. I will check the official website or ask the school office.", "hi": "यह ज़रूरी है। आधिकारिक वेबसाइट देखें या स्कूल के दफ़्तर से पूछें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! A second source keeps you safe.", "hi": "बहुत अच्छे! दूसरा स्रोत आपको सुरक्षित रखता है।" }
+          },
+          {
+            "id": "ask-ai-again",
+            "label": { "en": "I will ask the same AI again to confirm.", "hi": "उसी AI से दोबारा पूछकर पक्का करें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "The same AI can repeat the same mistake. Use a different source.", "hi": "वही AI वही ग़लती दोहरा सकता है। कोई दूसरा स्रोत देखिए।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: dates, money, health or rules from AI, and no official source shown. Safe choice: for anything important, check a second source you trust, like the official website, a teacher, or an office.", "hi": "ख़तरे के निशान: AI से मिली तारीख़, पैसा, सेहत या नियम की बात, और कोई आधिकारिक स्रोत नहीं। सही तरीका: ज़रूरी बात के लिए कोई दूसरा भरोसेमंद स्रोत देखिए, जैसे आधिकारिक वेबसाइट, शिक्षक या दफ़्तर।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Another question. You must catch a train tomorrow. What will you do?", "hi": "एक और सवाल। आपको कल ट्रेन पकड़नी है। आप क्या करेंगे?" },
+      "hint": { "en": "Train times change. Where is the official time shown?", "hi": "ट्रेन का समय बदलता है। आधिकारिक समय कहाँ दिखता है?" },
+      "screen": {
+        "assistantName": "Sathi AI",
+        "messages": [
+          {
+            "from": "learner",
+            "text": { "en": "When does the morning train to Patna leave?", "hi": "पटना की सुबह वाली ट्रेन कब चलती है?" }
+          },
+          {
+            "from": "assistant",
+            "text": { "en": "It leaves at 6:10 am from platform 2.", "hi": "वह सुबह 6:10 बजे प्लेटफ़ॉर्म 2 से चलती है।" }
+          }
+        ],
+        "aiLabel": true
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "go-by-ai",
+            "label": { "en": "Reach the station at 6:10 as the AI said.", "hi": "AI के बताए अनुसार 6:10 पर स्टेशन पहुँचें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. The time may be old or wrong. You could miss the train.", "hi": "नहीं। समय पुराना या ग़लत हो सकता है। ट्रेन छूट सकती है।" }
+          },
+          {
+            "id": "check-railway",
+            "label": { "en": "Check the time on the railway's own app or enquiry counter.", "hi": "रेलवे के अपने ऐप या पूछताछ खिड़की पर समय जाँचें।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! A second source saved your journey.", "hi": "बिल्कुल सही! दूसरे स्रोत ने आपकी यात्रा बचा ली।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Check important facts with a second source.", "hi": "शाबाश! ज़रूरी बातें किसी दूसरे स्रोत से जाँचिए।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

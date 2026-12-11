@@ -1,0 +1,51 @@
+{
+  "id": "documents.open-notepad",
+  "category": "documents",
+  "title": { "en": "Open Notepad", "hi": "नोटपैड खोलना" },
+  "aliases": {
+    "en": ["open notepad", "start notepad", "i want to write a note", "write a note on computer", "notepad kholo"],
+    "hi": ["नोटपैड खोलना", "नोटपैड चालू करना", "कंप्यूटर पर नोट लिखना", "notepad kholna hai", "notepad kaise khole"]
+  },
+  "done": { "en": "Done! Notepad is open. You can type now.", "hi": "हो गया! नोटपैड खुल गया। अब आप लिख सकते हैं।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-start",
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Search", "hi": "खोजें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "type-app-name",
+      "say": { "en": "Type Notepad and press the Enter key.", "hi": "Notepad लिखिए और Enter की दबाइए।" },
+      "hint": { "en": "Just type the name. The list will show it.", "hi": "बस नाम लिखिए। सूची में वह दिख जाएगा।" },
+      "check": {
+        "kind": "appActive",
+        "app": "notepad"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Search", "hi": "खोजें" }
+          }
+        }
+      }
+    }
+  ]
+}

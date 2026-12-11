@@ -1,0 +1,164 @@
+{
+  "id": "s08-fake-job-fee",
+  "number": 8,
+  "module": "online-safety",
+  "title": { "en": "A job that asks for money", "hi": "पैसे माँगने वाली नौकरी" },
+  "keyLesson": { "en": "A real job never asks you to pay first.", "hi": "असली नौकरी में पहले पैसे नहीं माँगे जाते।" },
+  "durationMin": 4,
+  "app": "chat",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! You need work. A message about a job comes on your phone.", "hi": "नमस्ते! आपको काम की ज़रूरत है। फ़ोन पर नौकरी का एक संदेश आया है।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "Read this message. It offers a work-from-home job.", "hi": "यह संदेश पढ़िए। इसमें घर बैठे नौकरी का प्रस्ताव है।" },
+      "hint": { "en": "Read what they promise.", "hi": "पढ़िए कि वे क्या वादा कर रहे हैं।" },
+      "screen": {
+        "contact": "Job-HR-Team",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "Hello! Work from home. Earn Rs 800 every day by just liking videos. No degree needed.", "hi": "नमस्ते! घर बैठे काम। सिर्फ़ वीडियो लाइक करके हर दिन 800 रुपये कमाइए। डिग्री ज़रूरी नहीं।" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "Now they send more. They want money before you start.", "hi": "अब उन्होंने और लिखा। वे काम शुरू होने से पहले पैसे माँग रहे हैं।" },
+      "hint": { "en": "Who is paying whom here?", "hi": "यहाँ कौन किसे पैसे दे रहा है?" },
+      "screen": {
+        "contact": "Job-HR-Team",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "Hello! Work from home. Earn Rs 800 every day by just liking videos. No degree needed.", "hi": "नमस्ते! घर बैठे काम। सिर्फ़ वीडियो लाइक करके हर दिन 800 रुपये कमाइए। डिग्री ज़रूरी नहीं।" }
+          },
+          {
+            "from": "contact",
+            "text": { "en": "To start, pay Rs 1,500 registration fee by UPI today. Only 3 seats left!", "hi": "शुरू करने के लिए आज UPI से 1,500 रुपये पंजीकरण फ़ीस भेजिए। सिर्फ़ 3 सीटें बची हैं!" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! Before you pay, what do you notice?", "hi": "रुको! पैसे भेजने से पहले, आपको क्या दिखता है?" },
+      "hint": { "en": "Think: does a real company take money from a new worker?", "hi": "सोचिए: क्या असली कंपनी नए कर्मचारी से पैसे लेती है?" },
+      "screen": {
+        "contact": "Job-HR-Team",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "To start, pay Rs 1,500 registration fee by UPI today. Only 3 seats left!", "hi": "शुरू करने के लिए आज UPI से 1,500 रुपये पंजीकरण फ़ीस भेजिए। सिर्फ़ 3 सीटें बची हैं!" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "pay-fee",
+            "label": { "en": "It is a good job. I will pay the fee.", "hi": "अच्छी नौकरी है। फ़ीस भेज दें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. Once you pay, they will ask for more money and then vanish.", "hi": "सावधान! एक बार पैसे दिए तो वे और माँगेंगे और फिर ग़ायब हो जाएँगे।" }
+          },
+          {
+            "id": "no-fee",
+            "label": { "en": "A real job pays me. It does not take money first. I will not pay.", "hi": "असली नौकरी मुझे पैसे देती है, पहले पैसे नहीं लेती। फ़ीस नहीं भेजनी।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! Asking for a fee first is the sign of a fake job.", "hi": "बहुत अच्छे! पहले फ़ीस माँगना नक़ली नौकरी की पहचान है।" }
+          },
+          {
+            "id": "pay-half",
+            "label": { "en": "I will pay only half to be safe.", "hi": "सुरक्षा के लिए सिर्फ़ आधी फ़ीस भेजें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Half is still money gone. Do not pay anything.", "hi": "आधी भी गई तो पैसे गए। कुछ भी मत भेजिए।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: easy money, a fee before the job, and hurry like only 3 seats. Safe choice: never pay for a job. Do not reply. Ask a trusted person, and block the number.", "hi": "ख़तरे के निशान: आसान कमाई, नौकरी से पहले फ़ीस, और जल्दबाज़ी जैसे सिर्फ़ 3 सीटें। सही तरीका: नौकरी के लिए कभी पैसे मत दीजिए। जवाब मत दीजिए। किसी भरोसेमंद से पूछिए और नंबर ब्लॉक कीजिए।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Another message: you are selected for a data entry job. What will you do?", "hi": "एक और संदेश: डेटा एंट्री की नौकरी के लिए आपका चयन हो गया है। आप क्या करेंगे?" },
+      "hint": { "en": "Look for the word fee or deposit.", "hi": "फ़ीस या जमा शब्द ढूँढिए।" },
+      "screen": {
+        "contact": "Data-Entry-Jobs",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "Congratulations! You are selected. Pay Rs 2,000 for the laptop kit. It will be refunded in your first salary.", "hi": "बधाई! आपका चयन हो गया। लैपटॉप किट के लिए 2,000 रुपये भेजिए। पहली तनख़्वाह में वापस मिल जाएँगे।" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "pay-refundable",
+            "label": { "en": "It will be refunded. I will pay.", "hi": "वापस मिल जाएँगे। भेज दें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. Refund promises are part of the trick.", "hi": "नहीं। वापसी का वादा भी चाल का हिस्सा है।" }
+          },
+          {
+            "id": "block-tell",
+            "label": { "en": "Do not pay. Block the number and tell someone at home.", "hi": "पैसे न भेजें। नंबर ब्लॉक करें और घर में किसी को बताएँ।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! You stopped a fake job.", "hi": "बिल्कुल सही! आपने नक़ली नौकरी को रोक दिया।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! A real job never asks you to pay first.", "hi": "शाबाश! असली नौकरी कभी पहले पैसे नहीं माँगती।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

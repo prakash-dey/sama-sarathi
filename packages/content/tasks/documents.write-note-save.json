@@ -1,0 +1,93 @@
+{
+  "id": "documents.write-note-save",
+  "category": "documents",
+  "title": { "en": "Write a note and save it", "hi": "नोट लिखकर सहेजना" },
+  "aliases": {
+    "en": ["write and save a note", "save a note", "type a note and save it", "save my notepad file", "note save karna hai"],
+    "hi": ["नोट लिखकर सहेजना", "नोटपैड फ़ाइल सहेजना", "लिखा हुआ सहेजना", "note save karna hai", "notepad file save kaise kare"]
+  },
+  "done": { "en": "Well done! Your note ${noteName} is saved in Documents.", "hi": "शाबाश! आपका नोट ${noteName} दस्तावेज़ में सहेज लिया गया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-start",
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Search", "hi": "खोजें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "type-app-name",
+      "say": { "en": "Type Notepad and press the Enter key.", "hi": "Notepad लिखिए और Enter की दबाइए।" },
+      "hint": { "en": "Just type the name. The list will show it.", "hi": "बस नाम लिखिए। सूची में वह दिख जाएगा।" },
+      "check": {
+        "kind": "appActive",
+        "app": "notepad"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Search", "hi": "खोजें" }
+          }
+        }
+      }
+    },
+    {
+      "id": "type-and-save",
+      "say": { "en": "Click in the white space and type a few words. Then press the Ctrl key and the S key together.", "hi": "सफ़ेद जगह पर क्लिक करके कुछ शब्द लिखिए। फिर Ctrl और S की एक साथ दबाइए।" },
+      "hint": { "en": "Hold Ctrl, then press S once.", "hi": "Ctrl दबाए रखिए, फिर S एक बार दबाइए।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "window",
+          "name": { "en": "Save As", "hi": "इस रूप में सहेजें" },
+          "app": "notepad"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Text editor", "hi": "टेक्स्ट संपादक" },
+            "app": "notepad"
+          }
+        }
+      }
+    },
+    {
+      "id": "name-and-save",
+      "say": { "en": "Type a name for the note and click Save.", "hi": "नोट के लिए एक नाम लिखिए और सहेजें पर क्लिक कीजिए।" },
+      "hint": { "en": "Make sure the folder says Documents.", "hi": "देख लीजिए कि फ़ोल्डर में दस्तावेज़ लिखा है।" },
+      "check": {
+        "kind": "created",
+        "in": "documents",
+        "itemType": "file",
+        "captureAs": "noteName"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Save", "hi": "सहेजें" },
+            "app": "notepad"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,12 +6,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-import { loadGuideLexicon, loadMatcherLexicon, loadScenario, loadTask } from "./validate.ts";
+import { loadGuideLexicon, loadMatcherLexicon, loadQuiz, loadScenario, loadTask } from "./validate.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
+/** Data files in a content directory that are not themselves a scenario or task. */
+const SUPPORT_FILES = ["practice-support.json"];
+
 function files(directory: string): string[] {
-  return readdirSync(join(root, directory)).filter((file) => file.endsWith(".json")).sort();
+  return readdirSync(join(root, directory)).filter((file) => file.endsWith(".json") && !SUPPORT_FILES.includes(file)).sort();
 }
 
 function run(directory: string, load: (json: unknown) => unknown): void {
@@ -29,6 +32,12 @@ function run(directory: string, load: (json: unknown) => unknown): void {
 
 run("scenarios", loadScenario);
 run("tasks", loadTask);
+
+describe("quiz", () => {
+  test("quiz/pre-post.json", () => {
+    loadQuiz(JSON.parse(readFileSync(join(root, "quiz", "pre-post.json"), "utf8")));
+  });
+});
 
 describe("lexicon", () => {
   const read = (file: string): unknown => JSON.parse(readFileSync(join(root, "lexicon", file), "utf8"));

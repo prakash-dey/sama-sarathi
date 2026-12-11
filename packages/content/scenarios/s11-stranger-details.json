@@ -1,0 +1,168 @@
+{
+  "id": "s11-stranger-details",
+  "number": 11,
+  "module": "online-safety",
+  "title": { "en": "A stranger asks about you", "hi": "अजनबी आपके बारे में पूछता है" },
+  "keyLesson": { "en": "Do not share details with strangers. Tell a trusted adult.", "hi": "अजनबी को जानकारी मत दीजिए। किसी भरोसेमंद बड़े को बताइए।" },
+  "durationMin": 4,
+  "app": "chat",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! You play an online game. Someone you do not know sends you a message.", "hi": "नमस्ते! आपको एक ऑनलाइन खेल पसंद है। कोई अनजान व्यक्ति आपको संदेश भेजता है।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "He says he is your friend from the game. He is very friendly.", "hi": "वह कहता है कि वह खेल का आपका दोस्त है। वह बहुत मीठा बोल रहा है।" },
+      "hint": { "en": "Have you ever met this person?", "hi": "क्या आप इस व्यक्ति से कभी मिले हैं?" },
+      "screen": {
+        "contact": "Rahul (game friend)",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "Hi! I am Rahul from the game. You play so well!", "hi": "नमस्ते! मैं राहुल हूँ, खेल से। आपका खेल बहुत बढ़िया है!" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "Now he asks questions about you and your home.", "hi": "अब वह आपके और आपके घर के बारे में सवाल पूछ रहा है।" },
+      "hint": { "en": "Notice what he wants to know.", "hi": "देखिए कि वह क्या जानना चाहता है।" },
+      "screen": {
+        "contact": "Rahul (game friend)",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "Which school are you in? Send me your home address and a photo of you.", "hi": "आप किस स्कूल में हैं? मुझे अपने घर का पता और अपनी एक फ़ोटो भेजिए।" }
+          },
+          {
+            "from": "contact",
+            "text": { "en": "Do not tell your parents. It is our secret.", "hi": "अपने माता-पिता को मत बताना। यह हमारा राज़ है।" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! Do not reply yet. What do you notice?", "hi": "रुको! अभी जवाब मत दीजिए। आपको क्या दिखता है?" },
+      "hint": { "en": "A real friend does not ask you to keep secrets from your family.", "hi": "सच्चा दोस्त आपसे घरवालों से राज़ छिपाने को नहीं कहता।" },
+      "screen": {
+        "contact": "Rahul (game friend)",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "Which school are you in? Send me your home address and a photo of you.", "hi": "आप किस स्कूल में हैं? मुझे अपने घर का पता और अपनी एक फ़ोटो भेजिए।" }
+          },
+          {
+            "from": "contact",
+            "text": { "en": "Do not tell your parents. It is our secret.", "hi": "अपने माता-पिता को मत बताना। यह हमारा राज़ है।" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "send-details",
+            "label": { "en": "He seems nice. I will send the details.", "hi": "वह अच्छा लगता है। जानकारी भेज दें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. A stranger can misuse your address and photo.", "hi": "सावधान! अजनबी आपके पते और फ़ोटो का ग़लत इस्तेमाल कर सकता है।" }
+          },
+          {
+            "id": "tell-adult",
+            "label": { "en": "I do not know him and he wants a secret. I will not share and I will tell a trusted adult.", "hi": "वह अजनबी है और राज़ रखने को कह रहा है। कुछ न भेजें और किसी भरोसेमंद बड़े को बताएँ।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! Telling a trusted adult is the bravest step.", "hi": "बहुत अच्छे! किसी भरोसेमंद बड़े को बताना सबसे समझदारी का कदम है।" }
+          },
+          {
+            "id": "send-school-only",
+            "label": { "en": "I will send only my school name.", "hi": "सिर्फ़ स्कूल का नाम भेज दें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Even a small detail helps a stranger find you. Share nothing.", "hi": "छोटी जानकारी से भी अजनबी आपको ढूँढ सकता है। कुछ भी मत बताइए।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: a stranger asking for your address, school or photo, and asking you to keep a secret. Safe choice: share nothing, do not reply, tell a trusted adult like a parent or teacher, and block the person.", "hi": "ख़तरे के निशान: अजनबी का पता, स्कूल या फ़ोटो माँगना, और राज़ रखने को कहना। सही तरीका: कुछ मत बताइए, जवाब मत दीजिए, माता-पिता या शिक्षक जैसे किसी भरोसेमंद बड़े को बताइए, और उस व्यक्ति को ब्लॉक कीजिए।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Another message from a different stranger. What will you do?", "hi": "एक और अजनबी का संदेश है। आप क्या करेंगे?" },
+      "hint": { "en": "Free gifts and secrets are warning signs.", "hi": "मुफ़्त तोहफ़े और राज़ ख़तरे के निशान हैं।" },
+      "screen": {
+        "contact": "Game-Gifts-4U",
+        "contactNumber": "+91 90000 0xxxx",
+        "verified": false,
+        "messages": [
+          {
+            "from": "contact",
+            "text": { "en": "I can give you free game coins! Send your phone number and your family's bank card photo.", "hi": "मैं आपको मुफ़्त गेम सिक्के दे सकता हूँ! अपना फ़ोन नंबर और घरवालों के बैंक कार्ड की फ़ोटो भेजिए।" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "send-card",
+            "label": { "en": "Free coins! I will send them.", "hi": "मुफ़्त सिक्के! भेज दें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. That gives a thief your family's money.", "hi": "नहीं। इससे चोर को आपके परिवार का पैसा मिल जाएगा।" }
+          },
+          {
+            "id": "stop-tell",
+            "label": { "en": "Do not reply. Show the message to a trusted adult.", "hi": "जवाब न दें। संदेश किसी भरोसेमंद बड़े को दिखाएँ।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! You stayed safe.", "hi": "बिल्कुल सही! आप सुरक्षित रहे।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Do not share details with strangers. Tell a trusted adult.", "hi": "शाबाश! अजनबी को जानकारी मत दीजिए। किसी भरोसेमंद बड़े को बताइए।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

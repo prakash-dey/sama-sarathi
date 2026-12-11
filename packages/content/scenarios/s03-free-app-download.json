@@ -1,0 +1,147 @@
+{
+  "id": "s03-free-app-download",
+  "number": 3,
+  "module": "computer-basics",
+  "title": { "en": "A free app on the internet", "hi": "इंटरनेट पर मुफ़्त ऐप" },
+  "keyLesson": { "en": "Install apps only from trusted sources.", "hi": "ऐप सिर्फ़ भरोसेमंद जगह से इंस्टॉल कीजिए।" },
+  "durationMin": 5,
+  "app": "browser",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! You want a free app to edit photos. You search and open a website.", "hi": "नमस्ते! आपको फ़ोटो सुधारने का मुफ़्त ऐप चाहिए। आपने खोजा और एक वेबसाइट खोली।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "This website says the photo app is free. There is a big Download button.", "hi": "इस वेबसाइट पर लिखा है कि फ़ोटो ऐप मुफ़्त है। एक बड़ा डाउनलोड बटन है।" },
+      "hint": { "en": "Look at the web address at the top.", "hi": "ऊपर वेब पता देखिए।" },
+      "screen": {
+        "url": "http://free-photo-editor-download.xyz",
+        "title": { "en": "Free Photo Editor - 100% FREE!", "hi": "फ़्री फ़ोटो एडिटर - 100% मुफ़्त!" },
+        "secure": false,
+        "body": { "en": "Download now. Works on every computer. No payment.", "hi": "अभी डाउनलोड कीजिए। हर कंप्यूटर पर चलता है। कोई पैसा नहीं।" },
+        "button": { "en": "Download", "hi": "डाउनलोड" }
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "Now it also says: install our Super Booster to make your computer fast. Also free.", "hi": "अब यह भी लिखा है: कंप्यूटर तेज़ करने के लिए हमारा सुपर बूस्टर भी इंस्टॉल कीजिए। यह भी मुफ़्त है।" },
+      "hint": { "en": "Does a photo app need to speed up your computer?", "hi": "क्या फ़ोटो ऐप को कंप्यूटर तेज़ करने की ज़रूरत है?" },
+      "screen": {
+        "url": "http://free-photo-editor-download.xyz",
+        "title": { "en": "Free Photo Editor - 100% FREE!", "hi": "फ़्री फ़ोटो एडिटर - 100% मुफ़्त!" },
+        "secure": false,
+        "body": { "en": "Also install Super Booster. Makes your computer 10x faster! Free.", "hi": "सुपर बूस्टर भी इंस्टॉल कीजिए। कंप्यूटर 10 गुना तेज़! मुफ़्त।" },
+        "button": { "en": "Download", "hi": "डाउनलोड" }
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! Do not click Download yet. What do you notice about this website?", "hi": "रुको! अभी डाउनलोड मत दबाइए। इस वेबसाइट में आपको क्या अजीब लगता है?" },
+      "hint": { "en": "Look for the padlock and the name of the website. Do you know it?", "hi": "ताला का निशान और वेबसाइट का नाम देखिए। क्या आप इसे जानते हैं?" },
+      "screen": {
+        "url": "http://free-photo-editor-download.xyz",
+        "title": { "en": "Free Photo Editor - 100% FREE!", "hi": "फ़्री फ़ोटो एडिटर - 100% मुफ़्त!" },
+        "secure": false,
+        "body": { "en": "Also install Super Booster. Makes your computer 10x faster! Free.", "hi": "सुपर बूस्टर भी इंस्टॉल कीजिए। कंप्यूटर 10 गुना तेज़! मुफ़्त।" },
+        "button": { "en": "Download", "hi": "डाउनलोड" }
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "click-download",
+            "label": { "en": "It is free and useful. I will download it.", "hi": "मुफ़्त है और काम का है। डाउनलोड कर लें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. Free apps from strange websites can hide harmful software.", "hi": "सावधान! अनजान वेबसाइट के मुफ़्त ऐप में नुकसान करने वाला सॉफ़्टवेयर छिपा हो सकता है।" }
+          },
+          {
+            "id": "trusted-source",
+            "label": { "en": "I do not know this website and it has no padlock. I will use the official store.", "hi": "यह वेबसाइट अनजान है और इसमें ताला नहीं है। आधिकारिक स्टोर से लें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! The official store checks apps for safety.", "hi": "बहुत अच्छे! आधिकारिक स्टोर ऐप को सुरक्षा के लिए जाँचता है।" }
+          },
+          {
+            "id": "download-scan-later",
+            "label": { "en": "Download now and check it later.", "hi": "अभी डाउनलोड कर लें, बाद में जाँच लेंगे।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Too late. Harmful software can start working as soon as you open it.", "hi": "देर हो जाएगी। खोलते ही नुकसान करने वाला सॉफ़्टवेयर चलना शुरू हो सकता है।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: a strange website name, no padlock, too many free promises, and extra programs you did not ask for. Safe choice: install apps only from the official store or the maker's own website.", "hi": "ख़तरे के निशान: अजीब वेबसाइट नाम, ताला नहीं, बहुत सारे मुफ़्त के वादे, और ऐसे अतिरिक्त प्रोग्राम जो आपने माँगे ही नहीं। सही तरीका: ऐप सिर्फ़ आधिकारिक स्टोर या बनाने वाले की अपनी वेबसाइट से लीजिए।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Now you want to watch a movie on another website. A box appears. What will you do?", "hi": "अब किसी दूसरी वेबसाइट पर आपको फ़िल्म देखनी है। एक डिब्बा खुलता है। आप क्या करेंगे?" },
+      "hint": { "en": "A website telling you to install a player is a warning sign.", "hi": "वेबसाइट का प्लेयर इंस्टॉल करने को कहना ख़तरे का निशान है।" },
+      "screen": {
+        "url": "http://movie-play-now.xyz/watch",
+        "title": { "en": "Watch the movie free", "hi": "फ़िल्म मुफ़्त देखिए" },
+        "secure": false,
+        "popup": {
+          "title": { "en": "Player update needed", "hi": "प्लेयर अपडेट चाहिए" },
+          "body": { "en": "Install this player to watch the movie.", "hi": "फ़िल्म देखने के लिए यह प्लेयर इंस्टॉल कीजिए।" },
+          "button": { "en": "Install now", "hi": "अभी इंस्टॉल करें" }
+        }
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "install-player",
+            "label": { "en": "Click Install now to see the movie.", "hi": "फ़िल्म देखने के लिए अभी इंस्टॉल दबा दें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. This is a trick to put harmful software on your computer.", "hi": "नहीं। यह आपके कंप्यूटर में नुकसान वाला सॉफ़्टवेयर डालने की चाल है।" }
+          },
+          {
+            "id": "close-and-official",
+            "label": { "en": "Close the box. Use an official app or site for movies.", "hi": "डिब्बा बंद करें। फ़िल्मों के लिए आधिकारिक ऐप या साइट इस्तेमाल करें।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! You trusted the right source.", "hi": "बिल्कुल सही! आपने सही जगह पर भरोसा किया।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Install apps only from the official store or maker's website.", "hi": "शाबाश! ऐप सिर्फ़ आधिकारिक स्टोर या बनाने वाले की वेबसाइट से इंस्टॉल कीजिए।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

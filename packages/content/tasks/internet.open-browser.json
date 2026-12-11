@@ -1,0 +1,53 @@
+{
+  "id": "internet.open-browser",
+  "category": "internet",
+  "title": { "en": "Open the internet", "hi": "इंटरनेट खोलना" },
+  "aliases": {
+    "en": ["open the internet", "open browser", "open edge", "start internet", "internet kholo"],
+    "hi": ["इंटरनेट खोलना", "ब्राउज़र खोलना", "एज खोलना", "internet kholna hai", "browser kaise khole"]
+  },
+  "done": { "en": "Done! The internet is open.", "hi": "हो गया! इंटरनेट खुल गया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-edge",
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "edge"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "see-address-bar",
+      "say": { "en": "Look at the long white box at the top. It is the address bar.", "hi": "ऊपर लंबे सफ़ेद डिब्बे को देखिए। यह पता लिखने की पट्टी है।" },
+      "hint": { "en": "It is at the top of the window.", "hi": "यह खिड़की के सबसे ऊपर है।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+          "app": "edge"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+            "app": "edge"
+          }
+        }
+      }
+    }
+  ]
+}

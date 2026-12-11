@@ -1,0 +1,69 @@
+{
+  "id": "documents.save-word-document",
+  "category": "documents",
+  "title": { "en": "Save a Word document", "hi": "Word दस्तावेज़ सहेजना" },
+  "aliases": {
+    "en": ["save a word document", "save my word file", "save document", "save my letter", "word file save karna hai"],
+    "hi": ["Word दस्तावेज़ सहेजना", "वर्ड फ़ाइल सहेजना", "चिट्ठी सहेजना", "word file save karna hai", "document save kaise kare"]
+  },
+  "done": { "en": "Well done! Your document ${docName} is saved in Documents.", "hi": "शाबाश! आपका दस्तावेज़ ${docName} दस्तावेज़ फ़ोल्डर में सहेज लिया गया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "word-ready",
+      "say": { "en": "Make sure Word is open with the page you wrote.", "hi": "देख लीजिए कि आपका लिखा पन्ना Word में खुला है।" },
+      "hint": { "en": "If Word is not open, first open it.", "hi": "अगर Word खुला नहीं है तो पहले उसे खोलिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "word"
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "press-save",
+      "say": { "en": "Press the Ctrl key and the S key together.", "hi": "Ctrl और S की एक साथ दबाइए।" },
+      "hint": { "en": "You can also click the small floppy disk picture at the top left.", "hi": "ऊपर बाईं तरफ़ छोटी फ़्लॉपी डिस्क की तस्वीर पर भी क्लिक कर सकते हैं।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "window",
+          "name": { "en": "Save As", "hi": "इस रूप में सहेजें" },
+          "app": "word"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Save", "hi": "सहेजें" },
+            "app": "word"
+          }
+        }
+      }
+    },
+    {
+      "id": "name-and-save",
+      "say": { "en": "Type a name and click Save.", "hi": "एक नाम लिखिए और सहेजें पर क्लिक कीजिए।" },
+      "hint": { "en": "Make sure the folder says Documents.", "hi": "देख लीजिए कि फ़ोल्डर में दस्तावेज़ लिखा है।" },
+      "check": {
+        "kind": "created",
+        "in": "documents",
+        "itemType": "file",
+        "captureAs": "docName"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Save", "hi": "सहेजें" },
+            "app": "word"
+          }
+        }
+      }
+    }
+  ]
+}

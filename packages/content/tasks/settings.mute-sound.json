@@ -1,0 +1,54 @@
+{
+  "id": "settings.mute-sound",
+  "category": "settings",
+  "title": { "en": "Turn the sound off", "hi": "आवाज़ बंद करना" },
+  "aliases": {
+    "en": ["mute the sound", "turn off sound", "mute volume", "make it silent", "awaaz band karni hai"],
+    "hi": ["आवाज़ बंद करना", "आवाज़ म्यूट करना", "कंप्यूटर शांत करना", "awaaz band karni hai", "sound mute kaise kare"]
+  },
+  "done": { "en": "Done! The sound is off.", "hi": "हो गया! आवाज़ बंद है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-speaker",
+      "say": { "en": "Click the small speaker picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे स्पीकर के निशान पर क्लिक कीजिए।" },
+      "hint": { "en": "It is next to the clock.", "hi": "यह घड़ी के पास है।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "slider",
+          "name": { "en": "Volume", "hi": "वॉल्यूम" },
+          "app": "taskbar"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Volume", "hi": "वॉल्यूम" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "click-mute",
+      "say": { "en": "Click the speaker picture next to the dot. A line will appear on it.", "hi": "बिंदु के पास स्पीकर के निशान पर क्लिक कीजिए। उस पर एक आड़ी रेखा आ जाएगी।" },
+      "hint": { "en": "The picture is on the left of the sliding bar.", "hi": "निशान स्लाइड वाली पट्टी के बाईं तरफ़ है।" },
+      "check": {
+        "kind": "setting",
+        "key": "audio.muted",
+        "equals": true
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Mute", "hi": "म्यूट करें" },
+            "app": "taskbar"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "internet.bookmark-page",
+  "category": "internet",
+  "title": { "en": "Save a page to find it later", "hi": "पन्ने को बाद के लिए सहेजना" },
+  "aliases": {
+    "en": ["bookmark this page", "save a page for later", "add to favorites", "save website", "page ko favourite me add karna hai"],
+    "hi": ["पन्ने को पसंदीदा में जोड़ना", "वेबसाइट सहेजना", "पन्ना बाद के लिए रखना", "page ko favourite karna hai", "website save kaise kare"]
+  },
+  "done": { "en": "Done! You can find this page in Favorites.", "hi": "हो गया! यह पन्ना आपको पसंदीदा में मिल जाएगा।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "page-open",
+      "say": { "en": "Open the page you want to keep.", "hi": "जो पन्ना रखना है उसे खोलिए।" },
+      "hint": { "en": "Open the internet first if it is not open.", "hi": "इंटरनेट खुला न हो तो पहले उसे खोलिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "edge"
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "click-star",
+      "say": { "en": "Click the star picture at the right end of the address bar.", "hi": "पता वाली पट्टी के दाएँ सिरे पर तारे के निशान पर क्लिक कीजिए।" },
+      "hint": { "en": "You can also press Ctrl and D together.", "hi": "Ctrl और D एक साथ भी दबा सकते हैं।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "button",
+          "name": { "en": "Done", "hi": "पूर्ण" },
+          "app": "edge"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Add this page to favorites", "hi": "इस पेज को पसंदीदा में जोड़ें" },
+            "app": "edge"
+          }
+        }
+      }
+    },
+    {
+      "id": "click-done",
+      "say": { "en": "Click Done. Is the star now filled with blue?", "hi": "पूर्ण पर क्लिक कीजिए। क्या तारा अब नीला भर गया है?" },
+      "hint": { "en": "The Done button is in the small box below the star.", "hi": "पूर्ण बटन तारे के नीचे वाले छोटे डिब्बे में है।" },
+      "check": {
+        "kind": "askLearner"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Done", "hi": "पूर्ण" },
+            "app": "edge"
+          }
+        }
+      }
+    }
+  ]
+}

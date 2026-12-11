@@ -1,0 +1,188 @@
+{
+  "id": "s04-pen-drive",
+  "number": 4,
+  "module": "computer-basics",
+  "title": { "en": "A pen drive from a friend", "hi": "दोस्त का पेन ड्राइव" },
+  "keyLesson": { "en": "Scan unknown files before you open them.", "hi": "अनजान फ़ाइल खोलने से पहले उसे स्कैन कीजिए।" },
+  "durationMin": 4,
+  "app": "file-manager",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! A friend gives you a pen drive with some photos. You plug it into your computer.", "hi": "नमस्ते! एक दोस्त ने आपको कुछ तस्वीरों वाला पेन ड्राइव दिया। आपने उसे कंप्यूटर में लगाया।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "The pen drive opens. Look at the names of the things inside.", "hi": "पेन ड्राइव खुल गया। अंदर की चीज़ों के नाम देखिए।" },
+      "hint": { "en": "Read each name slowly, including the end of the name.", "hi": "हर नाम धीरे-धीरे पढ़िए, नाम के आख़िर तक।" },
+      "screen": {
+        "location": { "en": "This PC > Pen drive (E:)", "hi": "यह पीसी > पेन ड्राइव (E:)" },
+        "items": [
+          {
+            "name": "Family photos",
+            "kind": "folder"
+          },
+          {
+            "name": "Song.mp3",
+            "kind": "file"
+          },
+          {
+            "name": "Holiday-photo.jpg.exe",
+            "kind": "app",
+            "warning": true
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "One item is called Holiday-photo.jpg.exe. It looks like a photo, but it ends with dot exe.", "hi": "एक चीज़ का नाम Holiday-photo.jpg.exe है। यह तस्वीर जैसी दिखती है, पर इसके आख़िर में dot exe है।" },
+      "hint": { "en": "A real photo ends with .jpg. A program ends with .exe.", "hi": "असली तस्वीर .jpg पर ख़त्म होती है। प्रोग्राम .exe पर ख़त्म होता है।" },
+      "screen": {
+        "location": { "en": "This PC > Pen drive (E:)", "hi": "यह पीसी > पेन ड्राइव (E:)" },
+        "items": [
+          {
+            "name": "Family photos",
+            "kind": "folder"
+          },
+          {
+            "name": "Song.mp3",
+            "kind": "file"
+          },
+          {
+            "name": "Holiday-photo.jpg.exe",
+            "kind": "app",
+            "warning": true
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! Before you open anything, what do you notice?", "hi": "रुको! कुछ भी खोलने से पहले, आपको क्या दिखता है?" },
+      "hint": { "en": "Your friend may not know there is a hidden program on the pen drive.", "hi": "आपके दोस्त को शायद पता ही न हो कि पेन ड्राइव में एक छिपा प्रोग्राम है।" },
+      "screen": {
+        "location": { "en": "This PC > Pen drive (E:)", "hi": "यह पीसी > पेन ड्राइव (E:)" },
+        "items": [
+          {
+            "name": "Family photos",
+            "kind": "folder"
+          },
+          {
+            "name": "Song.mp3",
+            "kind": "file"
+          },
+          {
+            "name": "Holiday-photo.jpg.exe",
+            "kind": "app",
+            "warning": true
+          }
+        ],
+        "dialog": {
+          "title": { "en": "Open file?", "hi": "फ़ाइल खोलें?" },
+          "body": { "en": "Holiday-photo.jpg.exe is a program.", "hi": "Holiday-photo.jpg.exe एक प्रोग्राम है।" }
+        }
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "open-it",
+            "label": { "en": "It is from my friend. I will open it.", "hi": "यह दोस्त का है। खोल लें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. A friend's pen drive can carry a virus without them knowing.", "hi": "सावधान! दोस्त के पेन ड्राइव में भी, उन्हें बिना पता चले, वायरस हो सकता है।" }
+          },
+          {
+            "id": "scan-first",
+            "label": { "en": "It ends with .exe. I will scan the pen drive first.", "hi": "यह .exe पर ख़त्म होता है। पहले पेन ड्राइव को स्कैन करें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! Scanning checks for hidden harm before you open.", "hi": "बहुत अच्छे! स्कैन से खोलने से पहले ही छिपा नुकसान पकड़ में आ जाता है।" }
+          },
+          {
+            "id": "copy-all",
+            "label": { "en": "Copy everything to my computer first.", "hi": "पहले सब कुछ अपने कंप्यूटर में कॉपी कर लें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "No. That brings the harmful file onto your computer.", "hi": "नहीं। इससे नुकसान वाली फ़ाइल आपके कंप्यूटर में आ जाएगी।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: a name like photo.jpg.exe, a program among photos, and a pen drive you did not check. Safe choice: scan the pen drive with your antivirus first. Open only files you know are safe.", "hi": "ख़तरे के निशान: photo.jpg.exe जैसा नाम, तस्वीरों के बीच प्रोग्राम, और बिना जाँचा पेन ड्राइव। सही तरीका: पहले एंटीवायरस से पेन ड्राइव स्कैन कीजिए। सिर्फ़ वही फ़ाइल खोलिए जिसके सुरक्षित होने का भरोसा हो।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Now a different pen drive, from a shop. It has a file called Start.exe. What will you do?", "hi": "अब एक और पेन ड्राइव, जो दुकान से मिला है। उसमें Start.exe नाम की फ़ाइल है। आप क्या करेंगे?" },
+      "hint": { "en": "Scan first, then open only what you know.", "hi": "पहले स्कैन कीजिए, फिर सिर्फ़ वही खोलिए जो आप जानते हैं।" },
+      "screen": {
+        "location": { "en": "This PC > Pen drive (F:)", "hi": "यह पीसी > पेन ड्राइव (F:)" },
+        "items": [
+          {
+            "name": "Start.exe",
+            "kind": "app",
+            "warning": true
+          },
+          {
+            "name": "Notes.docx",
+            "kind": "file"
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "double-click",
+            "label": { "en": "Double-click Start.exe to see what it does.", "hi": "देखने के लिए Start.exe पर दो बार क्लिक करें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. Never run a program you do not know.", "hi": "नहीं। जो प्रोग्राम आप नहीं जानते, उसे कभी न चलाइए।" }
+          },
+          {
+            "id": "scan-then-open",
+            "label": { "en": "Scan the pen drive first. Do not open Start.exe.", "hi": "पहले पेन ड्राइव स्कैन करें। Start.exe न खोलें।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! Scan first is the safe habit.", "hi": "बिल्कुल सही! पहले स्कैन करना ही सुरक्षित आदत है।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Scan a pen drive before you open its files.", "hi": "शाबाश! पेन ड्राइव की फ़ाइलें खोलने से पहले उसे स्कैन कीजिए।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

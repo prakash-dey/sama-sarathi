@@ -1,0 +1,147 @@
+{
+  "id": "s09-upi-collect-refund",
+  "number": 9,
+  "module": "online-safety",
+  "title": { "en": "A request to get your refund", "hi": "रिफ़ंड पाने का अनुरोध" },
+  "keyLesson": { "en": "Entering your PIN sends money. It never receives money.", "hi": "PIN डालने से पैसे जाते हैं, आते नहीं।" },
+  "durationMin": 5,
+  "app": "upi",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! You sold an old fan on a website. The buyer says: I will send the money now.", "hi": "नमस्ते! आपने एक वेबसाइट पर पुराना पंखा बेचा। ख़रीदार कहता है: मैं अभी पैसे भेजता हूँ।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "A UPI request arrives in your payment app. Look at it carefully.", "hi": "आपके पेमेंट ऐप में एक UPI अनुरोध आया है। ध्यान से देखिए।" },
+      "hint": { "en": "Read the amount and the words collect and pay.", "hi": "रक़म और माँगें या भेजें शब्द पढ़िए।" },
+      "screen": {
+        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क" },
+        "payeeId": "sunita.refund@fakeupi",
+        "amount": "Rs 4,500",
+        "requestType": "collect",
+        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड" }
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "The buyer says: tap Approve and enter your PIN to receive your money.", "hi": "ख़रीदार कहता है: अपना पैसा पाने के लिए मंज़ूर करें दबाइए और PIN डालिए।" },
+      "hint": { "en": "Does the screen say you will receive or you will pay?", "hi": "स्क्रीन पर लिखा है कि आपको मिलेगा या आप देंगे?" },
+      "screen": {
+        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क" },
+        "payeeId": "sunita.refund@fakeupi",
+        "amount": "Rs 4,500",
+        "requestType": "collect",
+        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड" },
+        "pinPrompt": true
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! Do not enter the PIN yet. What do you notice?", "hi": "रुको! अभी PIN मत डालिए। आपको क्या दिखता है?" },
+      "hint": { "en": "This is a collect request. A collect request takes money out of your account.", "hi": "यह माँगने का अनुरोध है। माँगने का अनुरोध आपके खाते से पैसे निकालता है।" },
+      "screen": {
+        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क" },
+        "payeeId": "sunita.refund@fakeupi",
+        "amount": "Rs 4,500",
+        "requestType": "collect",
+        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड" },
+        "pinPrompt": true
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "enter-pin",
+            "label": { "en": "I will enter my PIN to receive the money.", "hi": "पैसे पाने के लिए PIN डाल दें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. Entering the PIN would send Rs 4,500 out of your account.", "hi": "सावधान! PIN डालने से आपके खाते से 4,500 रुपये चले जाएँगे।" }
+          },
+          {
+            "id": "decline",
+            "label": { "en": "The PIN is only for sending money. I will decline the request.", "hi": "PIN सिर्फ़ पैसे भेजने के लिए होता है। अनुरोध अस्वीकार करें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! Receiving money never needs your PIN.", "hi": "बहुत अच्छे! पैसे पाने के लिए PIN कभी नहीं चाहिए।" }
+          },
+          {
+            "id": "enter-once",
+            "label": { "en": "I will enter the PIN just once to check.", "hi": "जाँचने के लिए एक बार PIN डालें।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Once is enough to lose the money.", "hi": "एक बार भी काफ़ी है पैसे गँवाने के लिए।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Remember: you never need a PIN to receive money. Warning signs: a collect request, a PIN prompt, and someone pushing you. Safe choice: decline the request. Money you receive simply arrives.", "hi": "याद रखिए: पैसे पाने के लिए PIN की ज़रूरत नहीं होती। ख़तरे के निशान: माँगने का अनुरोध, PIN की माँग, और कोई जल्दी मचा रहा हो। सही तरीका: अनुरोध अस्वीकार कीजिए। पाने वाले पैसे अपने आप आ जाते हैं।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Another request. A courier company says it will refund you. What will you do?", "hi": "एक और अनुरोध। एक कूरियर कंपनी कहती है कि वह आपको रिफ़ंड देगी। आप क्या करेंगे?" },
+      "hint": { "en": "Look at the words collect and Rs 10. Why would you pay to get a refund?", "hi": "माँगें और 10 रुपये पढ़िए। रिफ़ंड पाने के लिए आप पैसे क्यों देंगे?" },
+      "screen": {
+        "payee": { "en": "Courier Care Refund", "hi": "कूरियर केयर रिफ़ंड" },
+        "payeeId": "courier.care@fakeupi",
+        "amount": "Rs 10",
+        "requestType": "collect",
+        "note": { "en": "Approve Rs 10 to get your refund of Rs 600", "hi": "600 रुपये का रिफ़ंड पाने के लिए 10 रुपये मंज़ूर कीजिए" },
+        "pinPrompt": true
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "approve-small",
+            "label": { "en": "It is only Rs 10. I will approve it.", "hi": "सिर्फ़ 10 रुपये हैं। मंज़ूर कर दें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. A small request is a test. Then they ask for more.", "hi": "नहीं। छोटी रक़म परखने के लिए होती है। फिर वे बड़ी माँगेंगे।" }
+          },
+          {
+            "id": "decline-report",
+            "label": { "en": "Decline it. A refund does not need my PIN.", "hi": "अस्वीकार करें। रिफ़ंड के लिए PIN नहीं चाहिए।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! You did not enter the PIN.", "hi": "बिल्कुल सही! आपने PIN नहीं डाला।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Entering a PIN sends money. It never receives it.", "hi": "शाबाश! PIN डालने से पैसे जाते हैं, आते नहीं।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "supportedInPractice": [
+    "files.create-folder",
+    "files.rename-file",
+    "files.delete-file",
+    "files.open-documents-folder",
+    "files.open-downloads-folder"
+  ]
+}
