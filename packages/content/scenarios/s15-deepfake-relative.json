@@ -2,8 +2,8 @@
   "id": "s15-deepfake-relative",
   "number": 15,
   "module": "ai-wisely",
-  "title": { "en": "A voice that sounds like family", "hi": "घर के किसी जैसी आवाज़" },
-  "keyLesson": { "en": "AI can copy a voice. Call back on a number you already know.", "hi": "AI किसी की आवाज़ की नक़ल कर सकता है। जो नंबर आपके पास पहले से है उसी पर फ़ोन कीजिए।" },
+  "title": { "en": "A voice that sounds like family", "hi": "घर के किसी जैसी आवाज़", "hinglish": "Ghar ke kisi jaisi awaaz" },
+  "keyLesson": { "en": "AI can copy a voice. Call back on a number you already know.", "hi": "AI किसी की आवाज़ की नक़ल कर सकता है। जो नंबर आपके पास पहले से है उसी पर फ़ोन कीजिए।", "hinglish": "AI kisi ki awaaz ki nakal kar sakta hai. Jo number aapke paas pehle se hai usi par phone kijiye." },
   "durationMin": 6,
   "app": "chat",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You get a message from a new number. It has a voice message.", "hi": "नमस्ते! एक नए नंबर से आपको संदेश आया है। उसमें एक आवाज़ संदेश है।" },
+      "say": { "en": "Namaste! You get a message from a new number. It has a voice message.", "hi": "नमस्ते! एक नए नंबर से आपको संदेश आया है। उसमें एक आवाज़ संदेश है।", "hinglish": "Namaste! Ek naye number se aapko message aaya hai. Usmein ek awaaz message hai." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,19 +20,19 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "You play the voice message. It sounds just like your brother Rohit.", "hi": "आपने आवाज़ संदेश चलाया। यह बिल्कुल आपके भाई रोहित जैसी आवाज़ है।" },
-      "hint": { "en": "Look at the number. Is it your brother's number?", "hi": "नंबर देखिए। क्या यह आपके भाई का नंबर है?" },
+      "say": { "en": "You play the voice message. It sounds just like your brother Rohit.", "hi": "आपने आवाज़ संदेश चलाया। यह बिल्कुल आपके भाई रोहित जैसी आवाज़ है।", "hinglish": "Aapne awaaz message chalaya. Yeh bilkul aapke bhai Rohit jaisi awaaz hai." },
+      "hint": { "en": "Look at the number. Is it your brother's number?", "hi": "नंबर देखिए। क्या यह आपके भाई का नंबर है?", "hinglish": "Number dekhiye. Kya yeh aapke bhai ka number hai?" },
       "screen": {
         "contact": "Unknown number",
-        "contactNumber": "+91 90000 0xxxx",
+        "contactNumber": "+91 7X XXX XX329",
         "verified": false,
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Please listen.", "hi": "कृपया सुनिए।" },
+            "text": { "en": "Please listen.", "hi": "कृपया सुनिए।", "hinglish": "Kripya suniye." },
             "attachment": {
               "kind": "audio",
-              "label": { "en": "Voice message 0:18", "hi": "आवाज़ संदेश 0:18" }
+              "label": { "en": "Voice message 0:18", "hi": "आवाज़ संदेश 0:18", "hinglish": "Awaaz message 0:18" }
             }
           }
         ]
@@ -45,24 +45,24 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "Then a message comes. He is crying and says he needs money at once.", "hi": "फिर एक संदेश आता है। वह रो रहा है और कहता है कि उसे तुरंत पैसे चाहिए।" },
-      "hint": { "en": "Urgency, a secret and money are the three warning signs.", "hi": "जल्दबाज़ी, राज़ और पैसा, ये तीनों ख़तरे के निशान हैं।" },
+      "say": { "en": "Then a message comes. He is crying and says he needs money at once.", "hi": "फिर एक संदेश आता है। वह रो रहा है और कहता है कि उसे तुरंत पैसे चाहिए।", "hinglish": "Phir ek message aata hai. Woh ro raha hai aur kehta hai ki use turant paise chahiye." },
+      "hint": { "en": "Urgency, a secret and money are the three warning signs.", "hi": "जल्दबाज़ी, राज़ और पैसा, ये तीनों ख़तरे के निशान हैं।", "hinglish": "Jaldbaazi, raaz aur paisa, ye teenon khatre ke nishaan hain." },
       "screen": {
         "contact": "Unknown number",
-        "contactNumber": "+91 90000 0xxxx",
+        "contactNumber": "+91 7X XXX XX329",
         "verified": false,
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Please listen.", "hi": "कृपया सुनिए।" },
+            "text": { "en": "Please listen.", "hi": "कृपया सुनिए।", "hinglish": "Kripya suniye." },
             "attachment": {
               "kind": "audio",
-              "label": { "en": "Voice message 0:18", "hi": "आवाज़ संदेश 0:18" }
+              "label": { "en": "Voice message 0:18", "hi": "आवाज़ संदेश 0:18", "hinglish": "Awaaz message 0:18" }
             }
           },
           {
             "from": "contact",
-            "text": { "en": "It is me, your brother Rohit. I had an accident. Send Rs 20,000 to this UPI id now. Do not tell anyone!", "hi": "मैं हूँ, आपका भाई रोहित। मेरा एक्सीडेंट हो गया। इस UPI आईडी पर अभी 20,000 रुपये भेजो। किसी को मत बताना!" }
+            "text": { "en": "It is me, your brother Rohit. I had an accident. Send Rs 20,000 to this UPI id now. Do not tell anyone!", "hi": "मैं हूँ, आपका भाई रोहित। मेरा एक्सीडेंट हो गया। इस UPI आईडी पर अभी 20,000 रुपये भेजो। किसी को मत बताना!", "hinglish": "Main hoon, aapka bhai Rohit. Mera accident ho gaya. Is UPI ID par abhi 20,000 rupaye bhejo. Kisi ko mat batana!" }
           }
         ]
       },
@@ -74,24 +74,24 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! It sounds like your brother. But what do you notice?", "hi": "रुको! यह आपके भाई जैसा लगता है। लेकिन आपको क्या दिखता है?" },
-      "hint": { "en": "AI can copy a voice from a short clip. How can you be sure it is him?", "hi": "AI थोड़ी सी रिकॉर्डिंग से आवाज़ की नक़ल कर सकता है। आप कैसे पक्का करेंगे कि वही है?" },
+      "say": { "en": "Ruko! It sounds like your brother. But what do you notice?", "hi": "रुको! यह आपके भाई जैसा लगता है। लेकिन आपको क्या दिखता है?", "hinglish": "Ruko! Yeh aapke bhai jaisa lagta hai. Lekin aapko kya dikhta hai?" },
+      "hint": { "en": "AI can copy a voice from a short clip. How can you be sure it is him?", "hi": "AI थोड़ी सी रिकॉर्डिंग से आवाज़ की नक़ल कर सकता है। आप कैसे पक्का करेंगे कि वही है?", "hinglish": "AI thodi si recording se awaaz ki nakal kar sakta hai. Aap kaise pakka karenge ki wahi hai?" },
       "screen": {
         "contact": "Unknown number",
-        "contactNumber": "+91 90000 0xxxx",
+        "contactNumber": "+91 7X XXX XX329",
         "verified": false,
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Please listen.", "hi": "कृपया सुनिए।" },
+            "text": { "en": "Please listen.", "hi": "कृपया सुनिए।", "hinglish": "Kripya suniye." },
             "attachment": {
               "kind": "audio",
-              "label": { "en": "Voice message 0:18", "hi": "आवाज़ संदेश 0:18" }
+              "label": { "en": "Voice message 0:18", "hi": "आवाज़ संदेश 0:18", "hinglish": "Awaaz message 0:18" }
             }
           },
           {
             "from": "contact",
-            "text": { "en": "It is me, your brother Rohit. I had an accident. Send Rs 20,000 to this UPI id now. Do not tell anyone!", "hi": "मैं हूँ, आपका भाई रोहित। मेरा एक्सीडेंट हो गया। इस UPI आईडी पर अभी 20,000 रुपये भेजो। किसी को मत बताना!" }
+            "text": { "en": "It is me, your brother Rohit. I had an accident. Send Rs 20,000 to this UPI id now. Do not tell anyone!", "hi": "मैं हूँ, आपका भाई रोहित। मेरा एक्सीडेंट हो गया। इस UPI आईडी पर अभी 20,000 रुपये भेजो। किसी को मत बताना!", "hinglish": "Main hoon, aapka bhai Rohit. Mera accident ho gaya. Is UPI ID par abhi 20,000 rupaye bhejo. Kisi ko mat batana!" }
           }
         ]
       },
@@ -101,24 +101,24 @@
         "options": [
           {
             "id": "send-money",
-            "label": { "en": "It is his voice. I will send the money now.", "hi": "यह उसकी आवाज़ है। अभी पैसे भेज दें।" },
+            "label": { "en": "It is his voice. I will send the money now.", "hi": "यह उसकी आवाज़ है। अभी पैसे भेज दें।", "hinglish": "Yeh uski awaaz hai. Abhi paise bhej dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. AI can copy a voice. The money would go to a cheat.", "hi": "सावधान! AI आवाज़ की नक़ल कर सकता है। पैसे ठग के पास चले जाएँगे।" }
+            "feedback": { "en": "Careful. AI can copy a voice. The money would go to a cheat.", "hi": "सावधान! AI आवाज़ की नक़ल कर सकता है। पैसे ठग के पास चले जाएँगे।", "hinglish": "Saavdhaan! AI awaaz ki nakal kar sakta hai. Paise thug ke paas chale jayenge." }
           },
           {
             "id": "call-back",
-            "label": { "en": "It is a new number and he says keep it secret. I will call my brother's saved number.", "hi": "यह नया नंबर है और राज़ रखने को कह रहा है। भाई के सहेजे हुए नंबर पर फ़ोन करें।" },
+            "label": { "en": "It is a new number and he says keep it secret. I will call my brother's saved number.", "hi": "यह नया नंबर है और राज़ रखने को कह रहा है। भाई के सहेजे हुए नंबर पर फ़ोन करें।", "hinglish": "Yeh naya number hai aur raaz rakhne ko keh raha hai. Bhai ke save hue number par phone karein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Calling a known number is the best check.", "hi": "बहुत अच्छे! जाने-पहचाने नंबर पर फ़ोन करना सबसे अच्छी जाँच है।" }
+            "feedback": { "en": "Very good! Calling a known number is the best check.", "hi": "बहुत अच्छे! जाने-पहचाने नंबर पर फ़ोन करना सबसे अच्छी जाँच है।", "hinglish": "Bahut achhe! Jaane-pehchaane number par phone karna sabse achhi jaanch hai." }
           },
           {
             "id": "ask-details",
-            "label": { "en": "I will reply and ask for more details.", "hi": "जवाब देकर और जानकारी पूछें।" },
+            "label": { "en": "I will reply and ask for more details.", "hi": "जवाब देकर और जानकारी पूछें।", "hinglish": "Jawab dekar aur jaankari poochein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "A cheat will just make up answers. Call a known number instead.", "hi": "ठग तो कुछ भी बना देगा। इसके बजाय जाने-पहचाने नंबर पर फ़ोन कीजिए।" }
+            "feedback": { "en": "A cheat will just make up answers. Call a known number instead.", "hi": "ठग तो कुछ भी बना देगा। इसके बजाय जाने-पहचाने नंबर पर फ़ोन कीजिए।", "hinglish": "Thug toh kuch bhi bana dega. Iske bajaay jaane-pehchaane number par phone kijiye." }
           }
         ]
       }
@@ -126,7 +126,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: a new number, a need for money right now, a secret, and a voice or video you cannot verify. AI can copy voices and faces. Safe choice: hang up or do not reply, then call the person on the number you already have. Ask a family question only they can answer.", "hi": "ख़तरे के निशान: नया नंबर, अभी पैसे चाहिए, राज़ रखने को कहना, और ऐसी आवाज़ या वीडियो जिसे आप परख नहीं सकते। AI आवाज़ और चेहरे की नक़ल कर सकता है। सही तरीका: जवाब मत दीजिए, फिर उस व्यक्ति को उसी नंबर पर फ़ोन कीजिए जो आपके पास पहले से है। घर का ऐसा सवाल पूछिए जिसका जवाब सिर्फ़ वही जानता हो।" },
+      "say": { "en": "Warning signs: a new number, a need for money right now, a secret, and a voice or video you cannot verify. AI can copy voices and faces. Safe choice: hang up or do not reply, then call the person on the number you already have. Ask a family question only they can answer.", "hi": "ख़तरे के निशान: नया नंबर, अभी पैसे चाहिए, राज़ रखने को कहना, और ऐसी आवाज़ या वीडियो जिसे आप परख नहीं सकते। AI आवाज़ और चेहरे की नक़ल कर सकता है। सही तरीका: जवाब मत दीजिए, फिर उस व्यक्ति को उसी नंबर पर फ़ोन कीजिए जो आपके पास पहले से है। घर का ऐसा सवाल पूछिए जिसका जवाब सिर्फ़ वही जानता हो।", "hinglish": "Khatre ke nishaan: naya number, abhi paise chahiye, raaz rakhne ko kehna, aur aisi awaaz ya video jise aap parakh nahi sakte. AI awaaz aur chehre ki nakal kar sakta hai. Sahi tareeka: jawab mat dijiye, phir us vyakti ko usi number par phone kijiye jo aapke paas pehle se hai. Ghar ka aisa sawaal poochhiye jiska jawab sirf wahi jaanta ho." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -135,23 +135,23 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Now a video message from your manager. What will you do?", "hi": "अब आपके मैनेजर का एक वीडियो संदेश है। आप क्या करेंगे?" },
-      "hint": { "en": "It could be a copied face. Call the manager on the office number you know.", "hi": "यह नक़ली चेहरा हो सकता है। मैनेजर को उनके जाने-पहचाने दफ़्तर के नंबर पर फ़ोन कीजिए।" },
+      "say": { "en": "Now a video message from your manager. What will you do?", "hi": "अब आपके मैनेजर का एक वीडियो संदेश है। आप क्या करेंगे?", "hinglish": "Ab aapke manager ka ek video message hai. Aap kya karenge?" },
+      "hint": { "en": "It could be a copied face. Call the manager on the office number you know.", "hi": "यह नक़ली चेहरा हो सकता है। मैनेजर को उनके जाने-पहचाने दफ़्तर के नंबर पर फ़ोन कीजिए।", "hinglish": "Yeh nakli chehra ho sakta hai. Manager ko unke jaane-pehchaane office ke number par phone kijiye." },
       "screen": {
         "contact": "Manager (new number)",
-        "contactNumber": "+91 90000 0xxxx",
+        "contactNumber": "+91 7X XXX XX329",
         "verified": false,
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Urgent! Buy 5 gift cards of Rs 2,000 and send me the codes. I am in a meeting.", "hi": "ज़रूरी! 2,000 रुपये के 5 गिफ़्ट कार्ड ख़रीदकर कोड भेजिए। मैं मीटिंग में हूँ।" }
+            "text": { "en": "Urgent! Buy 5 gift cards of Rs 2,000 and send me the codes. I am in a meeting.", "hi": "ज़रूरी! 2,000 रुपये के 5 गिफ़्ट कार्ड ख़रीदकर कोड भेजिए। मैं मीटिंग में हूँ।", "hinglish": "Zaroori! 2,000 rupaye ke 5 gift card kharidkar code bhejiye. Main meeting mein hoon." }
           },
           {
             "from": "contact",
-            "text": { "en": "Watch this.", "hi": "यह देखिए।" },
+            "text": { "en": "Watch this.", "hi": "यह देखिए।", "hinglish": "Yeh dekhiye." },
             "attachment": {
               "kind": "video",
-              "label": { "en": "Video message 0:12", "hi": "वीडियो संदेश 0:12" }
+              "label": { "en": "Video message 0:12", "hi": "वीडियो संदेश 0:12", "hinglish": "Video message 0:12" }
             }
           }
         ]
@@ -161,17 +161,17 @@
         "options": [
           {
             "id": "buy-cards",
-            "label": { "en": "He is my manager in the video. I will buy them.", "hi": "वीडियो में मैनेजर ही हैं। कार्ड ख़रीद लें।" },
+            "label": { "en": "He is my manager in the video. I will buy them.", "hi": "वीडियो में मैनेजर ही हैं। कार्ड ख़रीद लें।", "hinglish": "Video mein manager hi hain. Card kharid lein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. The video could be fake. Never send gift card codes on a message.", "hi": "नहीं। वीडियो नक़ली हो सकता है। संदेश पर कहने से गिफ़्ट कार्ड कोड कभी न भेजिए।" }
+            "feedback": { "en": "No. The video could be fake. Never send gift card codes on a message.", "hi": "नहीं। वीडियो नक़ली हो सकता है। संदेश पर कहने से गिफ़्ट कार्ड कोड कभी न भेजिए।", "hinglish": "Nahi. Video nakli ho sakta hai. Message par kehne se gift card code kabhi na bhejiye." }
           },
           {
             "id": "verify-call",
-            "label": { "en": "Call my manager on the office number I already have.", "hi": "मैनेजर को उनके जाने-पहचाने दफ़्तर के नंबर पर फ़ोन करें।" },
+            "label": { "en": "Call my manager on the office number I already have.", "hi": "मैनेजर को उनके जाने-पहचाने दफ़्तर के नंबर पर फ़ोन करें।", "hinglish": "Manager ko unke jaane-pehchaane office ke number par phone karein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! You verified before you acted.", "hi": "बिल्कुल सही! आपने कुछ करने से पहले जाँच की।" }
+            "feedback": { "en": "Perfect! You verified before you acted.", "hi": "बिल्कुल सही! आपने कुछ करने से पहले जाँच की।", "hinglish": "Bilkul sahi! Aapne kuch karne se pehle jaanch ki." }
           }
         ]
       }
@@ -179,7 +179,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Verify by calling back on a number you know.", "hi": "शाबाश! जाने-पहचाने नंबर पर फ़ोन करके पक्का कीजिए।" },
+      "say": { "en": "Well done! Verify by calling back on a number you know.", "hi": "शाबाश! जाने-पहचाने नंबर पर फ़ोन करके पक्का कीजिए।", "hinglish": "Shabaash! Jaane-pehchaane number par phone karke pakka kijiye." },
       "interaction": {
         "type": "end"
       }

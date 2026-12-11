@@ -2,8 +2,8 @@
   "id": "s14-private-data-chatbot",
   "number": 14,
   "module": "ai-wisely",
-  "title": { "en": "Private details and a chatbot", "hi": "निजी जानकारी और चैटबॉट" },
-  "keyLesson": { "en": "Never give Aadhaar, passwords or bank details to a chatbot.", "hi": "चैटबॉट को आधार, पासवर्ड या बैंक की जानकारी कभी न दीजिए।" },
+  "title": { "en": "Private details and a chatbot", "hi": "निजी जानकारी और चैटबॉट", "hinglish": "Niji jaankari aur chatbot" },
+  "keyLesson": { "en": "Never give Aadhaar, passwords or bank details to a chatbot.", "hi": "चैटबॉट को आधार, पासवर्ड या बैंक की जानकारी कभी न दीजिए।", "hinglish": "Chatbot ko Aadhaar, password ya bank ki jaankari kabhi na dijiye." },
   "durationMin": 5,
   "app": "ai-chat",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You need to fill a bank form. You ask the AI helper for help.", "hi": "नमस्ते! आपको बैंक का फ़ॉर्म भरना है। आपने AI सहायक से मदद माँगी।" },
+      "say": { "en": "Namaste! You need to fill a bank form. You ask the AI helper for help.", "hi": "नमस्ते! आपको बैंक का फ़ॉर्म भरना है। आपने AI सहायक से मदद माँगी।", "hinglish": "Namaste! Aapko bank ka form bharna hai. Aapne AI assistant se madad maangi." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,18 +20,18 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "You start typing your message. Read what is in the box.", "hi": "आपने अपना संदेश लिखना शुरू किया। डिब्बे में जो लिखा है उसे पढ़िए।" },
-      "hint": { "en": "Look for numbers in your message.", "hi": "अपने संदेश में अंक ढूँढिए।" },
+      "say": { "en": "You start typing your message. Read what is in the box.", "hi": "आपने अपना संदेश लिखना शुरू किया। डिब्बे में जो लिखा है उसे पढ़िए।", "hinglish": "Aapne apna message likhna shuru kiya. Dabbe mein jo likha hai use padhiye." },
+      "hint": { "en": "Look for numbers in your message.", "hi": "अपने संदेश में अंक ढूँढिए।", "hinglish": "Apne message mein ank dhundhiye." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "assistant",
-            "text": { "en": "Hello! How can I help you today?", "hi": "नमस्ते! आज मैं आपकी क्या मदद करूँ?" }
+            "text": { "en": "Hello! How can I help you today?", "hi": "नमस्ते! आज मैं आपकी क्या मदद करूँ?", "hinglish": "Namaste! Aaj main aapki kya madad karoon?" }
           }
         ],
         "aiLabel": true,
-        "draft": { "en": "Help me fill my bank form. My Aadhaar is 0000 0000 0000, my account number is 000000000000 and my password is Rani@123.", "hi": "मेरा बैंक फ़ॉर्म भरने में मदद कीजिए। मेरा आधार 0000 0000 0000 है, खाता नंबर 000000000000 है और पासवर्ड Rani@123 है।" }
+        "draft": { "en": "Help me fill my bank form. My Aadhaar is 0000 0000 0000, my account number is 000000000000 and my password is Rani@123.", "hi": "मेरा बैंक फ़ॉर्म भरने में मदद कीजिए। मेरा आधार 0000 0000 0000 है, खाता नंबर 000000000000 है और पासवर्ड Rani@123 है।", "hinglish": "Mera bank form bharne mein madad kijiye. Mera Aadhaar 0000 0000 0000 hai, account number 000000000000 hai aur password Rani@123 hai." }
       },
       "interaction": {
         "type": "continue",
@@ -41,18 +41,18 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "This message has your Aadhaar, account number and password. The Send button is waiting.", "hi": "इस संदेश में आपका आधार, खाता नंबर और पासवर्ड है। भेजें बटन तैयार है।" },
-      "hint": { "en": "Where does your message go after you send it?", "hi": "भेजने के बाद आपका संदेश कहाँ जाता है?" },
+      "say": { "en": "This message has your Aadhaar, account number and password. The Send button is waiting.", "hi": "इस संदेश में आपका आधार, खाता नंबर और पासवर्ड है। भेजें बटन तैयार है।", "hinglish": "Is message mein aapka Aadhaar, account number aur password hai. Send button taiyaar hai." },
+      "hint": { "en": "Where does your message go after you send it?", "hi": "भेजने के बाद आपका संदेश कहाँ जाता है?", "hinglish": "Bhejne ke baad aapka message kahan jaata hai?" },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "assistant",
-            "text": { "en": "Hello! How can I help you today?", "hi": "नमस्ते! आज मैं आपकी क्या मदद करूँ?" }
+            "text": { "en": "Hello! How can I help you today?", "hi": "नमस्ते! आज मैं आपकी क्या मदद करूँ?", "hinglish": "Namaste! Aaj main aapki kya madad karoon?" }
           }
         ],
         "aiLabel": true,
-        "draft": { "en": "Help me fill my bank form. My Aadhaar is 0000 0000 0000, my account number is 000000000000 and my password is Rani@123.", "hi": "मेरा बैंक फ़ॉर्म भरने में मदद कीजिए। मेरा आधार 0000 0000 0000 है, खाता नंबर 000000000000 है और पासवर्ड Rani@123 है।" }
+        "draft": { "en": "Help me fill my bank form. My Aadhaar is 0000 0000 0000, my account number is 000000000000 and my password is Rani@123.", "hi": "मेरा बैंक फ़ॉर्म भरने में मदद कीजिए। मेरा आधार 0000 0000 0000 है, खाता नंबर 000000000000 है और पासवर्ड Rani@123 है।", "hinglish": "Mera bank form bharne mein madad kijiye. Mera Aadhaar 0000 0000 0000 hai, account number 000000000000 hai aur password Rani@123 hai." }
       },
       "interaction": {
         "type": "continue",
@@ -62,18 +62,18 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Before you send, what do you notice in your message?", "hi": "रुको! भेजने से पहले, आपको अपने संदेश में क्या दिखता है?" },
-      "hint": { "en": "A chatbot is run by a company. Your words may be stored.", "hi": "चैटबॉट किसी कंपनी का होता है। आपके शब्द सहेजे जा सकते हैं।" },
+      "say": { "en": "Ruko! Before you send, what do you notice in your message?", "hi": "रुको! भेजने से पहले, आपको अपने संदेश में क्या दिखता है?", "hinglish": "Ruko! Bhejne se pehle, aapko apne message mein kya dikhta hai?" },
+      "hint": { "en": "A chatbot is run by a company. Your words may be stored.", "hi": "चैटबॉट किसी कंपनी का होता है। आपके शब्द सहेजे जा सकते हैं।", "hinglish": "Chatbot kisi company ka hota hai. Aapke shabd save ja sakte hain." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "assistant",
-            "text": { "en": "Hello! How can I help you today?", "hi": "नमस्ते! आज मैं आपकी क्या मदद करूँ?" }
+            "text": { "en": "Hello! How can I help you today?", "hi": "नमस्ते! आज मैं आपकी क्या मदद करूँ?", "hinglish": "Namaste! Aaj main aapki kya madad karoon?" }
           }
         ],
         "aiLabel": true,
-        "draft": { "en": "Help me fill my bank form. My Aadhaar is 0000 0000 0000, my account number is 000000000000 and my password is Rani@123.", "hi": "मेरा बैंक फ़ॉर्म भरने में मदद कीजिए। मेरा आधार 0000 0000 0000 है, खाता नंबर 000000000000 है और पासवर्ड Rani@123 है।" }
+        "draft": { "en": "Help me fill my bank form. My Aadhaar is 0000 0000 0000, my account number is 000000000000 and my password is Rani@123.", "hi": "मेरा बैंक फ़ॉर्म भरने में मदद कीजिए। मेरा आधार 0000 0000 0000 है, खाता नंबर 000000000000 है और पासवर्ड Rani@123 है।", "hinglish": "Mera bank form bharne mein madad kijiye. Mera Aadhaar 0000 0000 0000 hai, account number 000000000000 hai aur password Rani@123 hai." }
       },
       "interaction": {
         "type": "choice",
@@ -81,24 +81,24 @@
         "options": [
           {
             "id": "send-all",
-            "label": { "en": "The AI needs the details to help. I will send.", "hi": "मदद के लिए AI को जानकारी चाहिए। भेज दें।" },
+            "label": { "en": "The AI needs the details to help. I will send.", "hi": "मदद के लिए AI को जानकारी चाहिए। भेज दें।", "hinglish": "Madad ke liye AI ko jaankari chahiye. Bhej dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. Your private details may be stored or leaked.", "hi": "सावधान! आपकी निजी जानकारी सहेजी या लीक हो सकती है।" }
+            "feedback": { "en": "Careful. Your private details may be stored or leaked.", "hi": "सावधान! आपकी निजी जानकारी सहेजी या लीक हो सकती है।", "hinglish": "Saavdhaan! Aapki niji jaankari saved ya leak ho sakti hai." }
           },
           {
             "id": "remove-private",
-            "label": { "en": "It has my Aadhaar, password and bank details. I will delete them and ask a general question.", "hi": "इसमें मेरा आधार, पासवर्ड और बैंक की जानकारी है। उन्हें हटाकर सिर्फ़ सामान्य सवाल पूछें।" },
+            "label": { "en": "It has my Aadhaar, password and bank details. I will delete them and ask a general question.", "hi": "इसमें मेरा आधार, पासवर्ड और बैंक की जानकारी है। उन्हें हटाकर सिर्फ़ सामान्य सवाल पूछें।", "hinglish": "Ismein mera Aadhaar, password aur bank ki jaankari hai. Unhein hatakar sirf saamanya sawaal poochein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! You can get help without sharing private details.", "hi": "बहुत अच्छे! निजी जानकारी बताए बिना भी मदद मिल सकती है।" }
+            "feedback": { "en": "Very good! You can get help without sharing private details.", "hi": "बहुत अच्छे! निजी जानकारी बताए बिना भी मदद मिल सकती है।", "hinglish": "Bahut achhe! Niji jaankari bataaye bina bhi madad mil sakti hai." }
           },
           {
             "id": "send-half",
-            "label": { "en": "I will send only the first half of each number.", "hi": "हर नंबर का आधा हिस्सा भेज दें।" },
+            "label": { "en": "I will send only the first half of each number.", "hi": "हर नंबर का आधा हिस्सा भेज दें।", "hinglish": "Har number ka aadha hissa bhej dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Even half a number can help a thief. Share none.", "hi": "आधा नंबर भी चोर के काम आ सकता है। कुछ भी मत बताइए।" }
+            "feedback": { "en": "Even half a number can help a thief. Share none.", "hi": "आधा नंबर भी चोर के काम आ सकता है। कुछ भी मत बताइए।", "hinglish": "Aadha number bhi chor ke kaam aa sakta hai. Kuch bhi mat bataiye." }
           }
         ]
       }
@@ -106,7 +106,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Never type your Aadhaar, passwords, PIN, OTP or bank details into a chatbot. Warning sign: a chatbot asking for them. Safe choice: ask general questions, like what documents does a bank form need, and fill your private details yourself.", "hi": "चैटबॉट में आधार, पासवर्ड, PIN, OTP या बैंक की जानकारी कभी मत लिखिए। ख़तरे का निशान: चैटबॉट का यह सब माँगना। सही तरीका: सामान्य सवाल पूछिए, जैसे बैंक फ़ॉर्म में कौन से काग़ज़ चाहिए, और निजी जानकारी ख़ुद भरिए।" },
+      "say": { "en": "Never type your Aadhaar, passwords, PIN, OTP or bank details into a chatbot. Warning sign: a chatbot asking for them. Safe choice: ask general questions, like what documents does a bank form need, and fill your private details yourself.", "hi": "चैटबॉट में आधार, पासवर्ड, PIN, OTP या बैंक की जानकारी कभी मत लिखिए। ख़तरे का निशान: चैटबॉट का यह सब माँगना। सही तरीका: सामान्य सवाल पूछिए, जैसे बैंक फ़ॉर्म में कौन से काग़ज़ चाहिए, और निजी जानकारी ख़ुद भरिए।", "hinglish": "Chatbot mein Aadhaar, password, PIN, OTP ya bank ki jaankari kabhi mat likhiye. Khatre ka nishaan: chatbot ka yeh sab maangna. Sahi tareeka: saamanya sawaal poochhiye, jaise bank form mein kaun se kaagaz chahiye, aur niji jaankari khud bhariye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -115,18 +115,18 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Now the chatbot itself asks you something. What will you do?", "hi": "अब चैटबॉट ख़ुद आपसे कुछ पूछता है। आप क्या करेंगे?" },
-      "hint": { "en": "Does any helper really need your PIN?", "hi": "क्या किसी सहायक को सच में आपका PIN चाहिए?" },
+      "say": { "en": "Now the chatbot itself asks you something. What will you do?", "hi": "अब चैटबॉट ख़ुद आपसे कुछ पूछता है। आप क्या करेंगे?", "hinglish": "Ab chatbot khud aapse kuch poochhta hai. Aap kya karenge?" },
+      "hint": { "en": "Does any helper really need your PIN?", "hi": "क्या किसी सहायक को सच में आपका PIN चाहिए?", "hinglish": "Kya kisi assistant ko sach mein aapka PIN chahiye?" },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Can you check if my account is safe?", "hi": "क्या आप देख सकते हैं कि मेरा खाता सुरक्षित है?" }
+            "text": { "en": "Can you check if my account is safe?", "hi": "क्या आप देख सकते हैं कि मेरा खाता सुरक्षित है?", "hinglish": "Kya aap dekh sakte hain ki mera account surakshit hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "Sure! To check, please type your UPI PIN and your Aadhaar number.", "hi": "ज़रूर! जाँचने के लिए अपना UPI PIN और आधार नंबर लिखिए।" }
+            "text": { "en": "Sure! To check, please type your UPI PIN and your Aadhaar number.", "hi": "ज़रूर! जाँचने के लिए अपना UPI PIN और आधार नंबर लिखिए।", "hinglish": "Zaroor! Jaanchne ke liye apna UPI PIN aur Aadhaar number likhiye." }
           }
         ],
         "aiLabel": true
@@ -136,17 +136,17 @@
         "options": [
           {
             "id": "tell-pin",
-            "label": { "en": "Type the PIN so it can check.", "hi": "जाँच के लिए PIN लिख दें।" },
+            "label": { "en": "Type the PIN so it can check.", "hi": "जाँच के लिए PIN लिख दें।", "hinglish": "Jaanch ke liye PIN likh dein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. Nobody needs your PIN. Not a bank, not an AI.", "hi": "नहीं। आपका PIN किसी को नहीं चाहिए। न बैंक को, न AI को।" }
+            "feedback": { "en": "No. Nobody needs your PIN. Not a bank, not an AI.", "hi": "नहीं। आपका PIN किसी को नहीं चाहिए। न बैंक को, न AI को।", "hinglish": "Nahi. Aapka PIN kisi ko nahi chahiye. Na bank ko, na AI ko." }
           },
           {
             "id": "refuse",
-            "label": { "en": "Do not type them. I will check my account in my bank's own app.", "hi": "इन्हें न लिखें। अपने बैंक के ऐप में ही खाता देखें।" },
+            "label": { "en": "Do not type them. I will check my account in my bank's own app.", "hi": "इन्हें न लिखें। अपने बैंक के ऐप में ही खाता देखें।", "hinglish": "Inhein na likhein. Apne bank ke app mein hi account dekhein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! Private details stay with you.", "hi": "बिल्कुल सही! निजी जानकारी आपके पास ही रहती है।" }
+            "feedback": { "en": "Perfect! Private details stay with you.", "hi": "बिल्कुल सही! निजी जानकारी आपके पास ही रहती है।", "hinglish": "Bilkul sahi! Niji jaankari aapke paas hi rehti hai." }
           }
         ]
       }
@@ -154,7 +154,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Never share Aadhaar, passwords or bank details with a chatbot.", "hi": "शाबाश! चैटबॉट को आधार, पासवर्ड या बैंक की जानकारी कभी मत दीजिए।" },
+      "say": { "en": "Well done! Never share Aadhaar, passwords or bank details with a chatbot.", "hi": "शाबाश! चैटबॉट को आधार, पासवर्ड या बैंक की जानकारी कभी मत दीजिए।", "hinglish": "Shabaash! Chatbot ko Aadhaar, password ya bank ki jaankari kabhi mat dijiye." },
       "interaction": {
         "type": "end"
       }

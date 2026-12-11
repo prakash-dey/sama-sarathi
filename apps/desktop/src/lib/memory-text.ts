@@ -1,19 +1,20 @@
-import type { LocalizedText, MemoryRecord } from "@saarthi/core";
+import { localize, type LocalizedText, type MemoryRecord } from "@saarthi/core";
 import type { ContentBundle } from "../content-bundle";
 import { uiText } from "../ui-strings";
+import { buildLocalized } from "./localized-text";
 
 function taskTitle(tasks: ContentBundle["tasks"], taskId: string | undefined): LocalizedText {
   return tasks.find((task) => task.id === taskId)?.title ?? uiText("memUnknownTask");
 }
 
 function withTitle(key: Parameters<typeof uiText>[0], title: LocalizedText, extra: Record<string, string> = {}): LocalizedText {
-  return {
-    en: uiText(key, { ...extra, task: title.en, title: title.en }).en,
-    hi: uiText(key, { ...extra, task: title.hi, title: title.hi }).hi,
-  };
+  return buildLocalized((lang) => {
+    const part = localize(title, lang);
+    return localize(uiText(key, { ...extra, task: part, title: part }), lang);
+  });
 }
 
-/** One remembered record in plain language (both languages). Never shows anything that is not stored. */
+/** One remembered record in plain language (every language). Never shows anything that is not stored. */
 export function describeMemory(record: MemoryRecord, content: Pick<ContentBundle, "scenarios" | "tasks">): LocalizedText {
   const { scenarios, tasks } = content;
   const item = record.item;

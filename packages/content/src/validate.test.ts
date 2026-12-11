@@ -179,7 +179,7 @@ describe("practice support validation", () => {
 
 describe("screen validation", () => {
   test("accepts plain strings and { en, hi } for text fields", () => {
-    const fine = mutate(s06, { "nodes.action.screen.contact": "SBl-Alert", "nodes.action.screen.messages.0.text": "plain text" });
+    const fine = mutate(s06, { "nodes.action.screen.contact": "PRAYAS-ALRT", "nodes.action.screen.messages.0.text": "plain text" });
     expect(() => loadScenario(fine)).not.toThrow();
   });
 
@@ -252,6 +252,13 @@ describe("task validation", () => {
     expect(problems).toContain('missing entry for supported OS "windows11"');
   });
 
+  test("requires non-empty hinglish and the same placeholders in en, hi and hinglish", () => {
+    const missing = mutate(createFolder, { "title.hinglish": "" });
+    expect(problemsOf(() => loadTask(missing)).join("\n")).toContain("task.title.hinglish");
+    const mismatch = mutate(createFolder, { "done.hinglish": "Ho gaya ${somethingElse}" });
+    expect(problemsOf(() => loadTask(mismatch)).join("\n")).toContain("task.done.hinglish: placeholders differ from en");
+  });
+
   test("requires a var to be captured by an EARLIER step", () => {
     const bad = mutate(createFolder, { "steps.4.say.en": "Name ${folderName}" });
     expect(problemsOf(() => loadTask(bad)).join("\n")).toContain("task.steps[4].say");
@@ -264,6 +271,7 @@ describe("task validation", () => {
       "steps.4.check": { kind: "deleted", in: "documents", name: "${fileName}", itemType: "file" },
       "done.en": "Now called ${newName}",
       "done.hi": "अब ${newName}",
+      "done.hinglish": "Ab ${newName}",
     });
     expect(() => loadTask(withKinds)).not.toThrow();
   });

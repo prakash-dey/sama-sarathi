@@ -1,4 +1,5 @@
 import { lastUnfinished, matchTask, scenarioProgress, localize, type LocalizedText, type MemoryRecord, type TaskDef } from "@saarthi/core";
+import { buildLocalized } from "../lib/localized-text";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
@@ -16,7 +17,7 @@ function lastTimeLine(memory: MemoryRecord[], tasks: TaskDef[]): LocalizedText |
   if (done.taskId === "files.create-folder" && folderName) return uiText("lastMadeFolder", { name: folderName });
   const task = tasks.find((candidate) => candidate.id === done.taskId);
   if (!task) return null;
-  return { en: uiText("lastDid", { task: task.title.en }).en, hi: uiText("lastDid", { task: task.title.hi }).hi };
+  return buildLocalized((language) => localize(uiText("lastDid", { task: localize(task.title, language) }), language));
 }
 
 export function Home() {

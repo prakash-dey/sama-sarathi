@@ -2,8 +2,8 @@
   "id": "s13-ai-wrong-answer",
   "number": 13,
   "module": "ai-wisely",
-  "title": { "en": "When AI gives a wrong answer", "hi": "जब AI ग़लत जवाब दे" },
-  "keyLesson": { "en": "Check important facts with a second source.", "hi": "ज़रूरी बातें किसी दूसरे स्रोत से जाँचिए।" },
+  "title": { "en": "When AI gives a wrong answer", "hi": "जब AI ग़लत जवाब दे", "hinglish": "Jab AI galat jawab de" },
+  "keyLesson": { "en": "Check important facts with a second source.", "hi": "ज़रूरी बातें किसी दूसरे स्रोत से जाँचिए।", "hinglish": "Zaroori baatein kisi doosre source se jaanchiye." },
   "durationMin": 5,
   "app": "ai-chat",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! A scholarship form is important for your family. You ask the AI helper about the date.", "hi": "नमस्ते! छात्रवृत्ति का फ़ॉर्म आपके परिवार के लिए ज़रूरी है। आपने AI सहायक से तारीख़ पूछी।" },
+      "say": { "en": "Namaste! A scholarship form is important for your family. You ask the AI helper about the date.", "hi": "नमस्ते! छात्रवृत्ति का फ़ॉर्म आपके परिवार के लिए ज़रूरी है। आपने AI सहायक से तारीख़ पूछी।", "hinglish": "Namaste! Scholarship ka form aapke parivaar ke liye zaroori hai. Aapne AI assistant se taareekh poochhi." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,18 +20,18 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "The AI gives a date very confidently.", "hi": "AI बड़े भरोसे से एक तारीख़ बताता है।" },
-      "hint": { "en": "Does the AI say where it got the date?", "hi": "क्या AI बताता है कि तारीख़ कहाँ से मिली?" },
+      "say": { "en": "The AI gives a date very confidently.", "hi": "AI बड़े भरोसे से एक तारीख़ बताता है।", "hinglish": "AI bade bharose se ek taareekh bataata hai." },
+      "hint": { "en": "Does the AI say where it got the date?", "hi": "क्या AI बताता है कि तारीख़ कहाँ से मिली?", "hinglish": "Kya AI bataata hai ki taareekh kahan se mili?" },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?" }
+            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?", "hinglish": "Scholarship ke form ki aakhiri taareekh kya hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।" }
+            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।", "hinglish": "Aakhiri taareekh 15 March hai. Usse pehle form jama kar dijiye." }
           }
         ],
         "aiLabel": true
@@ -44,18 +44,18 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "You remember your teacher said the date may have changed. The AI did not show any official page.", "hi": "आपको याद है कि शिक्षक ने कहा था कि तारीख़ बदल सकती है। AI ने कोई सरकारी पन्ना नहीं दिखाया।" },
-      "hint": { "en": "A wrong date could mean a lost scholarship.", "hi": "ग़लत तारीख़ का मतलब छात्रवृत्ति खोना हो सकता है।" },
+      "say": { "en": "You remember your teacher said the date may have changed. The AI did not show any official page.", "hi": "आपको याद है कि शिक्षक ने कहा था कि तारीख़ बदल सकती है। AI ने कोई सरकारी पन्ना नहीं दिखाया।", "hinglish": "Aapko yaad hai ki teacher ne kaha tha ki taareekh badal sakti hai. AI ne koi sarkaari page nahi dikhaaya." },
+      "hint": { "en": "A wrong date could mean a lost scholarship.", "hi": "ग़लत तारीख़ का मतलब छात्रवृत्ति खोना हो सकता है।", "hinglish": "Galat taareekh ka matlab scholarship khona ho sakta hai." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?" }
+            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?", "hinglish": "Scholarship ke form ki aakhiri taareekh kya hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।" }
+            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।", "hinglish": "Aakhiri taareekh 15 March hai. Usse pehle form jama kar dijiye." }
           }
         ],
         "aiLabel": true
@@ -68,18 +68,18 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! This date matters a lot. What will you do?", "hi": "रुको! यह तारीख़ बहुत ज़रूरी है। आप क्या करेंगे?" },
-      "hint": { "en": "Where can you find the true date? Think of the official website or the school office.", "hi": "सही तारीख़ कहाँ मिलेगी? आधिकारिक वेबसाइट या स्कूल का दफ़्तर सोचिए।" },
+      "say": { "en": "Ruko! This date matters a lot. What will you do?", "hi": "रुको! यह तारीख़ बहुत ज़रूरी है। आप क्या करेंगे?", "hinglish": "Ruko! Yeh taareekh bahut zaroori hai. Aap kya karenge?" },
+      "hint": { "en": "Where can you find the true date? Think of the official website or the school office.", "hi": "सही तारीख़ कहाँ मिलेगी? आधिकारिक वेबसाइट या स्कूल का दफ़्तर सोचिए।", "hinglish": "Sahi taareekh kahan milegi? Official website ya school ka office sochiye." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?" }
+            "text": { "en": "What is the last date for the scholarship form?", "hi": "छात्रवृत्ति के फ़ॉर्म की आख़िरी तारीख़ क्या है?", "hinglish": "Scholarship ke form ki aakhiri taareekh kya hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।" }
+            "text": { "en": "The last date is 15 March. Submit your form before that.", "hi": "आख़िरी तारीख़ 15 मार्च है। उससे पहले फ़ॉर्म जमा कर दीजिए।", "hinglish": "Aakhiri taareekh 15 March hai. Usse pehle form jama kar dijiye." }
           }
         ],
         "aiLabel": true
@@ -90,24 +90,24 @@
         "options": [
           {
             "id": "trust-ai",
-            "label": { "en": "The AI sounded sure. I will note the date.", "hi": "AI पक्का लग रहा था। तारीख़ लिख लें।" },
+            "label": { "en": "The AI sounded sure. I will note the date.", "hi": "AI पक्का लग रहा था। तारीख़ लिख लें।", "hinglish": "AI pakka lag raha tha. Taareekh likh lein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. If the date is wrong you may miss the last day.", "hi": "सावधान! अगर तारीख़ ग़लत हुई तो आख़िरी दिन छूट सकता है।" }
+            "feedback": { "en": "Careful. If the date is wrong you may miss the last day.", "hi": "सावधान! अगर तारीख़ ग़लत हुई तो आख़िरी दिन छूट सकता है।", "hinglish": "Saavdhaan! Agar taareekh galat hui toh aakhiri din chhoot sakta hai." }
           },
           {
             "id": "second-source",
-            "label": { "en": "It is important. I will check the official website or ask the school office.", "hi": "यह ज़रूरी है। आधिकारिक वेबसाइट देखें या स्कूल के दफ़्तर से पूछें।" },
+            "label": { "en": "It is important. I will check the official website or ask the school office.", "hi": "यह ज़रूरी है। आधिकारिक वेबसाइट देखें या स्कूल के दफ़्तर से पूछें।", "hinglish": "Yeh zaroori hai. Official website dekhein ya school ke office se poochein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! A second source keeps you safe.", "hi": "बहुत अच्छे! दूसरा स्रोत आपको सुरक्षित रखता है।" }
+            "feedback": { "en": "Very good! A second source keeps you safe.", "hi": "बहुत अच्छे! दूसरा स्रोत आपको सुरक्षित रखता है।", "hinglish": "Bahut achhe! Doosra source aapko surakshit rakhta hai." }
           },
           {
             "id": "ask-ai-again",
-            "label": { "en": "I will ask the same AI again to confirm.", "hi": "उसी AI से दोबारा पूछकर पक्का करें।" },
+            "label": { "en": "I will ask the same AI again to confirm.", "hi": "उसी AI से दोबारा पूछकर पक्का करें।", "hinglish": "Usi AI se dobaara poochhkar pakka karein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "The same AI can repeat the same mistake. Use a different source.", "hi": "वही AI वही ग़लती दोहरा सकता है। कोई दूसरा स्रोत देखिए।" }
+            "feedback": { "en": "The same AI can repeat the same mistake. Use a different source.", "hi": "वही AI वही ग़लती दोहरा सकता है। कोई दूसरा स्रोत देखिए।", "hinglish": "Wahi AI wahi galti dohra sakta hai. Koi doosra source dekhiye." }
           }
         ]
       }
@@ -115,7 +115,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: dates, money, health or rules from AI, and no official source shown. Safe choice: for anything important, check a second source you trust, like the official website, a teacher, or an office.", "hi": "ख़तरे के निशान: AI से मिली तारीख़, पैसा, सेहत या नियम की बात, और कोई आधिकारिक स्रोत नहीं। सही तरीका: ज़रूरी बात के लिए कोई दूसरा भरोसेमंद स्रोत देखिए, जैसे आधिकारिक वेबसाइट, शिक्षक या दफ़्तर।" },
+      "say": { "en": "Warning signs: dates, money, health or rules from AI, and no official source shown. Safe choice: for anything important, check a second source you trust, like the official website, a teacher, or an office.", "hi": "ख़तरे के निशान: AI से मिली तारीख़, पैसा, सेहत या नियम की बात, और कोई आधिकारिक स्रोत नहीं। सही तरीका: ज़रूरी बात के लिए कोई दूसरा भरोसेमंद स्रोत देखिए, जैसे आधिकारिक वेबसाइट, शिक्षक या दफ़्तर।", "hinglish": "Khatre ke nishaan: AI se mili taareekh, paisa, sehat ya niyam ki baat, aur koi official source nahi. Sahi tareeka: zaroori baat ke liye koi doosra bharosemand source dekhiye, jaise official website, teacher ya office." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -124,18 +124,18 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Another question. You must catch a train tomorrow. What will you do?", "hi": "एक और सवाल। आपको कल ट्रेन पकड़नी है। आप क्या करेंगे?" },
-      "hint": { "en": "Train times change. Where is the official time shown?", "hi": "ट्रेन का समय बदलता है। आधिकारिक समय कहाँ दिखता है?" },
+      "say": { "en": "Another question. You must catch a train tomorrow. What will you do?", "hi": "एक और सवाल। आपको कल ट्रेन पकड़नी है। आप क्या करेंगे?", "hinglish": "Ek aur sawaal. Aapko kal train pakadni hai. Aap kya karenge?" },
+      "hint": { "en": "Train times change. Where is the official time shown?", "hi": "ट्रेन का समय बदलता है। आधिकारिक समय कहाँ दिखता है?", "hinglish": "Train ka samay badalta hai. Official samay kahan dikhta hai?" },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "When does the morning train to Patna leave?", "hi": "पटना की सुबह वाली ट्रेन कब चलती है?" }
+            "text": { "en": "When does the morning train to Patna leave?", "hi": "पटना की सुबह वाली ट्रेन कब चलती है?", "hinglish": "Patna ki subah wali train kab chalti hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "It leaves at 6:10 am from platform 2.", "hi": "वह सुबह 6:10 बजे प्लेटफ़ॉर्म 2 से चलती है।" }
+            "text": { "en": "It leaves at 6:10 am from platform 2.", "hi": "वह सुबह 6:10 बजे प्लेटफ़ॉर्म 2 से चलती है।", "hinglish": "Woh subah 6:10 baje platform 2 se chalti hai." }
           }
         ],
         "aiLabel": true
@@ -145,17 +145,17 @@
         "options": [
           {
             "id": "go-by-ai",
-            "label": { "en": "Reach the station at 6:10 as the AI said.", "hi": "AI के बताए अनुसार 6:10 पर स्टेशन पहुँचें।" },
+            "label": { "en": "Reach the station at 6:10 as the AI said.", "hi": "AI के बताए अनुसार 6:10 पर स्टेशन पहुँचें।", "hinglish": "AI ke bataaye anusaar 6:10 par station pahunchein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. The time may be old or wrong. You could miss the train.", "hi": "नहीं। समय पुराना या ग़लत हो सकता है। ट्रेन छूट सकती है।" }
+            "feedback": { "en": "No. The time may be old or wrong. You could miss the train.", "hi": "नहीं। समय पुराना या ग़लत हो सकता है। ट्रेन छूट सकती है।", "hinglish": "Nahi. Samay purana ya galat ho sakta hai. Train chhoot sakti hai." }
           },
           {
             "id": "check-railway",
-            "label": { "en": "Check the time on the railway's own app or enquiry counter.", "hi": "रेलवे के अपने ऐप या पूछताछ खिड़की पर समय जाँचें।" },
+            "label": { "en": "Check the time on the railway's own app or enquiry counter.", "hi": "रेलवे के अपने ऐप या पूछताछ खिड़की पर समय जाँचें।", "hinglish": "Railway ke apne app ya enquiry window par samay jaanchein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! A second source saved your journey.", "hi": "बिल्कुल सही! दूसरे स्रोत ने आपकी यात्रा बचा ली।" }
+            "feedback": { "en": "Perfect! A second source saved your journey.", "hi": "बिल्कुल सही! दूसरे स्रोत ने आपकी यात्रा बचा ली।", "hinglish": "Bilkul sahi! Doosre source ne aapki yaatra bacha li." }
           }
         ]
       }
@@ -163,7 +163,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Check important facts with a second source.", "hi": "शाबाश! ज़रूरी बातें किसी दूसरे स्रोत से जाँचिए।" },
+      "say": { "en": "Well done! Check important facts with a second source.", "hi": "शाबाश! ज़रूरी बातें किसी दूसरे स्रोत से जाँचिए।", "hinglish": "Shabaash! Zaroori baatein kisi doosre source se jaanchiye." },
       "interaction": {
         "type": "end"
       }

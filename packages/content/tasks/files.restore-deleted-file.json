@@ -1,18 +1,18 @@
 {
   "id": "files.restore-deleted-file",
   "category": "files",
-  "title": { "en": "Get back a deleted file", "hi": "मिटाई हुई फ़ाइल वापस लाना" },
+  "title": { "en": "Get back a deleted file", "hi": "मिटाई हुई फ़ाइल वापस लाना", "hinglish": "Delete ki hui file wapas laana" },
   "aliases": {
     "en": ["restore a deleted file", "get back a deleted file", "recover deleted file", "open recycle bin", "deleted file wapas lana hai"],
-    "hi": ["मिटाई हुई फ़ाइल वापस लाना", "डिलीट की हुई फ़ाइल वापस लाना", "रीसायकल बिन खोलना", "deleted file wapas chahiye", "recycle bin kholna hai"]
+    "hi": ["मिटाई हुई फ़ाइल वापस लाना", "डिलीट की हुई फ़ाइल वापस लाना", "रीसायकल बिन खोलना", "deleted file wapas chahiye", "recycle bin kholna hai", "delete ki hui file wapas chahiye", "deleted file wapas kaise laye", "recycle bin kholo", "file galti se delete ho gayi"]
   },
-  "done": { "en": "Done! The file is back in its old place.", "hi": "हो गया! फ़ाइल अपनी पुरानी जगह पर वापस आ गई।" },
+  "done": { "en": "Done! The file is back in its old place.", "hi": "हो गया! फ़ाइल अपनी पुरानी जगह पर वापस आ गई।", "hinglish": "Ho gaya! File apni purani jagah par wapas aa gayi." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-recycle-bin",
-      "say": { "en": "On the Desktop, double-click the picture of a bin called Recycle Bin.", "hi": "डेस्कटॉप पर रीसायकल बिन नाम की कूड़ेदान की तस्वीर पर दो बार क्लिक कीजिए।" },
-      "hint": { "en": "The Recycle Bin is usually in the top left corner of the Desktop.", "hi": "रीसायकल बिन अक्सर डेस्कटॉप के ऊपर बाएँ कोने में होता है।" },
+      "say": { "en": "On the Desktop, double-click the picture of a bin called Recycle Bin.", "hi": "डेस्कटॉप पर रीसायकल बिन नाम की कूड़ेदान की तस्वीर पर दो बार क्लिक कीजिए।", "hinglish": "Desktop par Recycle Bin naam ki dustbin ki tasveer par do baar click kijiye." },
+      "hint": { "en": "The Recycle Bin is usually in the top left corner of the Desktop.", "hi": "रीसायकल बिन अक्सर डेस्कटॉप के ऊपर बाएँ कोने में होता है।", "hinglish": "Recycle Bin aksar Desktop ke upar baayein kone mein hota hai." },
       "check": {
         "kind": "appActive",
         "app": "file-explorer"
@@ -21,20 +21,20 @@
         "windows11": {
           "target": {
             "role": "listitem",
-            "name": { "en": "Recycle Bin", "hi": "रीसायकल बिन" }
+            "name": { "en": "Recycle Bin", "hi": "रीसायकल बिन", "hinglish": "Recycle Bin" }
           }
         }
       }
     },
     {
       "id": "select-deleted",
-      "say": { "en": "Click once on the file you want back.", "hi": "जो फ़ाइल वापस चाहिए उस पर एक बार क्लिक कीजिए।" },
-      "hint": { "en": "A button called Restore will show at the top.", "hi": "ऊपर वापस लाएँ नाम का बटन दिखेगा।" },
+      "say": { "en": "Click once on the file you want back.", "hi": "जो फ़ाइल वापस चाहिए उस पर एक बार क्लिक कीजिए।", "hinglish": "Jo file wapas chahiye us par ek baar click kijiye." },
+      "hint": { "en": "A button called Restore will show at the top.", "hi": "ऊपर वापस लाएँ नाम का बटन दिखेगा।", "hinglish": "Upar Restore naam ka button dikhega." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "button",
-          "name": { "en": "Restore the selected items", "hi": "चुनी हुई वस्तुओं को पुनर्स्थापित करें" },
+          "name": { "en": "Restore the selected items", "hi": "चुनी हुई वस्तुओं को पुनर्स्थापित करें", "hinglish": "Restore the selected items" },
           "app": "file-explorer"
         }
       },
@@ -46,8 +46,8 @@
     },
     {
       "id": "click-restore",
-      "say": { "en": "Click Restore the selected items at the top.", "hi": "ऊपर चुनी हुई वस्तुओं को पुनर्स्थापित करें पर क्लिक कीजिए।" },
-      "hint": { "en": "The file will disappear from the Recycle Bin.", "hi": "फ़ाइल रीसायकल बिन से ग़ायब हो जाएगी।" },
+      "say": { "en": "Click Restore the selected items at the top.", "hi": "ऊपर चुनी हुई वस्तुओं को पुनर्स्थापित करें पर क्लिक कीजिए।", "hinglish": "Upar Restore the selected items par click kijiye." },
+      "hint": { "en": "The file will disappear from the Recycle Bin.", "hi": "फ़ाइल रीसायकल बिन से ग़ायब हो जाएगी।", "hinglish": "File Recycle Bin se gaayab ho jayegi." },
       "check": {
         "kind": "askLearner"
       },
@@ -55,7 +55,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Restore the selected items", "hi": "चुनी हुई वस्तुओं को पुनर्स्थापित करें" },
+            "name": { "en": "Restore the selected items", "hi": "चुनी हुई वस्तुओं को पुनर्स्थापित करें", "hinglish": "Restore the selected items" },
             "app": "file-explorer"
           }
         }

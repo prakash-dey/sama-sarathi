@@ -22,7 +22,7 @@ export class SilentSpeaker implements Speaker {
 
 /** Voices for `lang`, ONLY on-device ones (remote voices would send the text to a server). */
 export function pickLocalVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSynthesisVoice | null {
-  const prefix = lang === "hi" ? "hi" : "en";
+  const prefix = lang === "en" ? "en" : "hi";
   const local = voices.filter((voice) => voice.localService === true && voice.lang.toLowerCase().replace("_", "-").startsWith(prefix));
   // Prefer Indian English for English lines.
   const preferred = local.find((voice) => voice.lang.toLowerCase().replace("_", "-") === `${prefix}-in`);

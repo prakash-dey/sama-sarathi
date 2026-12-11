@@ -1,18 +1,18 @@
 {
   "id": "internet.open-website",
   "category": "internet",
-  "title": { "en": "Open a website", "hi": "वेबसाइट खोलना" },
+  "title": { "en": "Open a website", "hi": "वेबसाइट खोलना", "hinglish": "Website kholna" },
   "aliases": {
     "en": ["open a website", "go to a website", "type a web address", "visit a website", "website kholni hai"],
-    "hi": ["वेबसाइट खोलना", "वेब पता लिखना", "किसी वेबसाइट पर जाना", "website kholni hai", "website par kaise jaye"]
+    "hi": ["वेबसाइट खोलना", "वेब पता लिखना", "किसी वेबसाइट पर जाना", "website kholni hai", "website par kaise jaye", "website kholo", "website par jana hai", "web address kaise likhe", "kisi website par kaise jaye"]
   },
-  "done": { "en": "Done! The website is open.", "hi": "हो गया! वेबसाइट खुल गई।" },
+  "done": { "en": "Done! The website is open.", "hi": "हो गया! वेबसाइट खुल गई।", "hinglish": "Ho gaya! Website khul gayi." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-edge",
-      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
-      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।", "hinglish": "Neeche ki patti par neele-hare Edge ke nishaan par click kijiye. Isse internet khulta hai." },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।", "hinglish": "Screen ke neeche gol neele-hare nishaan ko dhundhiye." },
       "check": {
         "kind": "appActive",
         "app": "edge"
@@ -21,7 +21,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge", "hinglish": "Microsoft Edge" },
             "app": "taskbar"
           }
         }
@@ -29,13 +29,13 @@
     },
     {
       "id": "type-address",
-      "say": { "en": "Click the address bar, type the website address, and press Enter.", "hi": "पता वाली पट्टी पर क्लिक कीजिए, वेबसाइट का पता लिखिए और Enter दबाइए।" },
-      "hint": { "en": "Type the whole address carefully, letter by letter.", "hi": "पूरा पता ध्यान से, अक्षर-अक्षर लिखिए।" },
+      "say": { "en": "Click the address bar, type the website address, and press Enter.", "hi": "पता वाली पट्टी पर क्लिक कीजिए, वेबसाइट का पता लिखिए और Enter दबाइए।", "hinglish": "Address wali patti par click kijiye, website ka address likhiye aur Enter dabaiye." },
+      "hint": { "en": "Type the whole address carefully, letter by letter.", "hi": "पूरा पता ध्यान से, अक्षर-अक्षर लिखिए।", "hinglish": "Poora address dhyaan se, akshar-akshar likhiye." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "edit",
-          "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+          "name": { "en": "Address and search bar", "hi": "पता और खोज बार", "hinglish": "Address and search bar" },
           "app": "edge"
         }
       },
@@ -43,7 +43,7 @@
         "windows11": {
           "target": {
             "role": "edit",
-            "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+            "name": { "en": "Address and search bar", "hi": "पता और खोज बार", "hinglish": "Address and search bar" },
             "app": "edge"
           }
         }
@@ -51,8 +51,8 @@
     },
     {
       "id": "website-opened",
-      "say": { "en": "Did the website open?", "hi": "क्या वेबसाइट खुल गई?" },
-      "hint": { "en": "If not, check the spelling of the address.", "hi": "नहीं खुली तो पते की वर्तनी जाँचिए।" },
+      "say": { "en": "Did the website open?", "hi": "क्या वेबसाइट खुल गई?", "hinglish": "Kya website khul gayi?" },
+      "hint": { "en": "If not, check the spelling of the address.", "hi": "नहीं खुली तो पते की वर्तनी जाँचिए।", "hinglish": "Nahi khuli toh address ki spelling jaanchiye." },
       "check": {
         "kind": "askLearner"
       },

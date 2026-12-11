@@ -7,7 +7,7 @@
  * Scenario graph checks (reachability, dangling `next`, ruko/practise present...)
  * come from core's validateScenarioGraph and are merged into the problem list.
  */
-import type { GuideLexicon, LocalizedText, MatcherLexicon, Quiz, Scenario, TaskDef } from "@saarthi/core";
+import type { GuideLexicon, HinglishSpeechLexicon, LocalizedText, MatcherLexicon, Quiz, Scenario, TaskDef } from "@saarthi/core";
 import { templateVars, validateScenarioGraph } from "@saarthi/core";
 import { Collector, ContentError, isJsonObject, isString, nonEmpty } from "./collector.ts";
 import { checkScreen } from "./screens.ts";
@@ -110,7 +110,7 @@ export function loadScenario(json: unknown): Scenario {
       collector.optionalLocalizedText(node, "hint", nodePath);
       if (node["audio"] !== undefined) {
         const audio = collector.jsonObject(node["audio"], `${nodePath}.audio`);
-        if (audio) for (const lang of ["en", "hi"]) if (audio[lang] !== undefined && !nonEmpty(audio[lang])) collector.add(`${nodePath}.audio.${lang}`, "expected a non-empty string");
+        if (audio) for (const lang of ["en", "hi", "hinglish"]) if (audio[lang] !== undefined && !nonEmpty(audio[lang])) collector.add(`${nodePath}.audio.${lang}`, "expected a non-empty string");
       }
       if (node["screen"] !== undefined) {
         const screen = collector.jsonObject(node["screen"], `${nodePath}.screen`);
@@ -189,7 +189,7 @@ function checkSpec(collector: Collector, value: unknown, path: string): string |
 }
 
 function varsIn(text: LocalizedText | undefined): string[] {
-  return text ? [...templateVars(text.en), ...templateVars(text.hi)] : [];
+  return text ? [...templateVars(text.en), ...templateVars(text.hi), ...templateVars(text.hinglish ?? "")] : [];
 }
 
 export function loadTask(json: unknown): TaskDef {
@@ -312,6 +312,30 @@ export function loadGuideLexicon(json: unknown): GuideLexicon {
   }
   if (collector.problems.length > 0) throw new ContentError("Invalid guide lexicon", collector.problems);
   return json as GuideLexicon;
+}
+
+export function loadHinglishSpeechLexicon(json: unknown): HinglishSpeechLexicon {
+  const collector = new Collector();
+  const lexicon = collector.jsonObject(json, "hinglishSpeechLexicon");
+  if (!lexicon) throw new ContentError("Invalid Hinglish speech lexicon", collector.problems);
+  const words = collector.jsonObject(lexicon["words"], "hinglishSpeechLexicon.words");
+  if (words) {
+    if (Object.keys(words).length === 0) collector.add("hinglishSpeechLexicon.words", "must not be empty");
+    for (const [latin, devanagari] of Object.entries(words)) {
+      if (latin !== latin.toLowerCase()) collector.add(`hinglishSpeechLexicon.words.${latin}`, "keys must be lowercase");
+      if (!nonEmpty(devanagari)) collector.add(`hinglishSpeechLexicon.words.${latin}`, "expected a non-empty string");
+    }
+  }
+  const keepAsEnglish = lexicon["keepAsEnglish"];
+  if (!Array.isArray(keepAsEnglish)) {
+    collector.add("hinglishSpeechLexicon.keepAsEnglish", "expected an array of strings");
+  } else {
+    keepAsEnglish.forEach((word: unknown, index: number) => {
+      if (!nonEmpty(word)) collector.add(`hinglishSpeechLexicon.keepAsEnglish[${index}]`, "expected a non-empty string");
+    });
+  }
+  if (collector.problems.length > 0) throw new ContentError("Invalid Hinglish speech lexicon", collector.problems);
+  return json as HinglishSpeechLexicon;
 }
 
 export function loadMatcherLexicon(json: unknown): MatcherLexicon {

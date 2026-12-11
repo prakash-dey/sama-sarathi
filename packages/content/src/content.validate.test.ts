@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-import { loadGuideLexicon, loadMatcherLexicon, loadQuiz, loadScenario, loadTask } from "./validate.ts";
+import { loadGuideLexicon, loadHinglishSpeechLexicon, loadMatcherLexicon, loadQuiz, loadScenario, loadTask } from "./validate.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -46,5 +46,79 @@ describe("lexicon", () => {
   });
   test("lexicon/matcher.json", () => {
     loadMatcherLexicon(read("matcher.json"));
+  });
+});
+
+describe("hinglish speech lexicon", () => {
+  const lexicon = loadHinglishSpeechLexicon(JSON.parse(readFileSync(join(root, "lexicon", "hinglish-speech.json"), "utf8")));
+
+  /** Every hinglish string in shipped content, found by walking all scenario, task, quiz and guide JSON. */
+  function shippedHinglishTexts(): string[] {
+    const texts: string[] = [];
+    const visit = (value: unknown): void => {
+      if (Array.isArray(value)) value.forEach(visit);
+      else if (typeof value === "object" && value !== null) {
+        const record = value as Record<string, unknown>;
+        if (typeof record["hinglish"] === "string") texts.push(record["hinglish"]);
+        Object.values(record).forEach(visit);
+      }
+    };
+    for (const directory of ["scenarios", "tasks", "quiz"]) {
+      for (const file of readdirSync(join(root, directory))) visit(JSON.parse(readFileSync(join(root, directory, file), "utf8")));
+    }
+    visit(JSON.parse(readFileSync(join(root, "lexicon", "guide.json"), "utf8")));
+    return texts;
+  }
+
+  test("covers every word of every shipped hinglish text", () => {
+    const known = new Set([...Object.keys(lexicon.words), ...lexicon.keepAsEnglish.map((word) => word.toLowerCase())]);
+    const unknown = new Set<string>();
+    for (const text of shippedHinglishTexts()) {
+      const words = text.replace(/\$\{[^}]+\}/g, " ").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+      for (const word of words) if (!/\p{N}/u.test(word) && !known.has(word.toLowerCase())) unknown.add(word.toLowerCase());
+    }
+    expect([...unknown].sort()).toEqual([]);
+  });
+  test("has no Devanagari in hinglish text", () => {
+    for (const text of shippedHinglishTexts()) expect(text).not.toMatch(/[\u0900-\u097F]/);
+  });
+  test("every word maps to Devanagari", () => {
+    for (const [latin, devanagari] of Object.entries(lexicon.words)) expect(devanagari, latin).toMatch(/^[\u0900-\u097F]+$/);
+  });
+});
+
+describe("on-screen labels stay in English in Hinglish text", () => {
+  const exceptions: string[] = (JSON.parse(readFileSync(join(root, "lexicon", "hinglish-label-exceptions.json"), "utf8")) as { words: string[] }).words;
+  // A capitalised word that does not start the text or a sentence: a label, app, folder or example name.
+  const LABEL_WORD = /(?<![.!?]\s)(?<!^)\b([A-Z][a-zA-Z]+)\b/g;
+
+  function localizedTexts(): { where: string; english: string; hinglish: string }[] {
+    const found: { where: string; english: string; hinglish: string }[] = [];
+    const visit = (value: unknown, where: string): void => {
+      if (Array.isArray(value)) value.forEach((item, index) => visit(item, `${where}[${index}]`));
+      else if (typeof value === "object" && value !== null) {
+        const record = value as Record<string, unknown>;
+        if (typeof record["en"] === "string" && typeof record["hinglish"] === "string") found.push({ where, english: record["en"], hinglish: record["hinglish"] });
+        for (const [key, child] of Object.entries(record)) visit(child, `${where}.${key}`);
+      }
+    };
+    for (const directory of ["scenarios", "tasks", "quiz", "lexicon"]) {
+      for (const file of readdirSync(join(root, directory))) {
+        if (file === "practice-support.json" || file === "matcher.json" || file.startsWith("hinglish")) continue;
+        visit(JSON.parse(readFileSync(join(root, directory, file), "utf8")), `${directory}/${file}`);
+      }
+    }
+    return found;
+  }
+
+  test("every capitalised label word of the English text appears verbatim (same case) in the Hinglish text", () => {
+    const problems: string[] = [];
+    for (const { where, english, hinglish } of localizedTexts()) {
+      for (const word of new Set([...english.matchAll(LABEL_WORD)].map((match) => match[1] ?? ""))) {
+        if (exceptions.includes(word)) continue;
+        if (!new RegExp(`\\b${word}\\b`).test(hinglish)) problems.push(`${where}: "${word}" missing in: ${hinglish}`);
+      }
+    }
+    expect(problems).toEqual([]);
   });
 });

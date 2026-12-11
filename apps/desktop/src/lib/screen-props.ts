@@ -8,13 +8,13 @@ export function readText(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-/** A learner-facing text field: `string | { en, hi }` (docs/SCREENS.md "Text"). */
+/** A learner-facing text field: `string | { en, hi, hinglish }` (docs/SCREENS.md "Text"). */
 export function readLocalized(value: unknown, lang: Lang): string {
   if (typeof value === "string") return value;
   const record = readRecord(value);
   const english = readText(record["en"]);
   const hindi = readText(record["hi"]);
-  return localize({ en: english, hi: hindi }, lang);
+  return localize({ en: english, hi: hindi, hinglish: readText(record["hinglish"]) }, lang);
 }
 
 export function readRecord(value: unknown): ScreenProps {

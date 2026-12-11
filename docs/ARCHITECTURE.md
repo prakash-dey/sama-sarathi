@@ -85,6 +85,22 @@ export, learner overview, stuck points) is in `packages/core/src/facilitator/`. 
 (localStorage in the browser, sealed SQLite table in the shell). The app reads learning content from a `ContentBundle`
 in the app context (`content-bundle.ts`, `native/content-source.ts`) so installed content packs take effect.
 
+## Speech and Hinglish
+
+Learner text is spoken by `SpeechOutputSpeaker` (Piper in the shell, on-device browser voices as fallback) and
+heard by whisper.cpp push-to-talk. Hinglish (`Lang = "hinglish"`, Latin script) has no voice of its own:
+
+- **Conversion happens in TypeScript, in one place:** `speakLines` in `apps/desktop/src/app-context.tsx`. When the
+  learner's language is `hinglish` it runs `hinglishForSpeech(text, content.hinglishSpeechLexicon)` (pure, in
+  `@saarthi/core` `i18n.ts`) and calls the speaker with lang `"hi"`, so the Hindi voice reads Devanagari. The
+  speakers and the Rust side never receive a converted-or-not ambiguity (the Rust side also maps `Hinglish` to the
+  Hindi voice, as a safety net).
+- **The word list is data:** `packages/content/lexicon/hinglish-speech.json` (`words`: Latin word to Devanagari;
+  `keepAsEnglish`: left in Latin, e.g. OTP, UPI). It is part of the `ContentBundle`, so a content pack can ship
+  `lexicon/hinglish-speech.json` to update it. A content test fails if shipped Hinglish text uses a word that is in neither list.
+- **Listening:** the shell is told the learner's language and maps Hinglish to whisper `hi`. Answers by voice match
+  the Hinglish label, the Hindi label and option numbers (`matchSpokenOption`).
+
 ## Milestones
 
 | # | Milestone | Status |

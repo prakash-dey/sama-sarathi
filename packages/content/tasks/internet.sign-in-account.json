@@ -1,21 +1,21 @@
 {
   "id": "internet.sign-in-account",
   "category": "internet",
-  "title": { "en": "Sign in to your email", "hi": "ईमेल में साइन इन करना" },
+  "title": { "en": "Sign in to your email", "hi": "ईमेल में साइन इन करना", "hinglish": "Email mein sign in karna" },
   "aliases": {
     "en": ["sign in to my email", "log in to email", "login to my account", "sign in to account", "email me login karna hai"],
-    "hi": ["ईमेल में साइन इन करना", "ईमेल में लॉग इन करना", "अपने खाते में जाना", "email me login karna hai", "account me sign in kaise kare"]
+    "hi": ["ईमेल में साइन इन करना", "ईमेल में लॉग इन करना", "अपने खाते में जाना", "email me login karna hai", "account me sign in kaise kare", "email mein login karo", "email me sign in kaise kare", "apne account mein login karna hai", "email kholna hai"]
   },
   "risky": {
-    "tip": { "en": "Check the website address first. Never share your password or the code that comes on your phone. On a shared computer, sign out when you finish.", "hi": "पहले वेबसाइट का पता जाँचिए। अपना पासवर्ड या फ़ोन पर आया कोड किसी को मत बताइए। साझा कंप्यूटर पर काम पूरा होते ही साइन आउट कीजिए।" }
+    "tip": { "en": "Check the website address first. Never share your password or the code that comes on your phone. On a shared computer, sign out when you finish.", "hi": "पहले वेबसाइट का पता जाँचिए। अपना पासवर्ड या फ़ोन पर आया कोड किसी को मत बताइए। साझा कंप्यूटर पर काम पूरा होते ही साइन आउट कीजिए।", "hinglish": "Pehle website ka address jaanchiye. Apna password ya phone par aaya code kisi ko mat bataiye. Shared computer par kaam poora hote hi sign out kijiye." }
   },
-  "done": { "en": "Done! You are signed in. Remember to sign out when you finish.", "hi": "हो गया! आप साइन इन हो गए। काम पूरा होने पर साइन आउट करना न भूलिए।" },
+  "done": { "en": "Done! You are signed in. Remember to sign out when you finish.", "hi": "हो गया! आप साइन इन हो गए। काम पूरा होने पर साइन आउट करना न भूलिए।", "hinglish": "Ho gaya! Aap sign in ho gaye. Kaam poora hone par sign out karna na bhooliye." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-edge",
-      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
-      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।", "hinglish": "Neeche ki patti par neele-hare Edge ke nishaan par click kijiye. Isse internet khulta hai." },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।", "hinglish": "Screen ke neeche gol neele-hare nishaan ko dhundhiye." },
       "check": {
         "kind": "appActive",
         "app": "edge"
@@ -24,7 +24,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge", "hinglish": "Microsoft Edge" },
             "app": "taskbar"
           }
         }
@@ -32,8 +32,8 @@
     },
     {
       "id": "check-address",
-      "say": { "en": "Open your email website. Before you type anything, check the address and the padlock.", "hi": "अपने ईमेल की वेबसाइट खोलिए। कुछ भी लिखने से पहले पता और ताला देखिए।" },
-      "hint": { "en": "The address must be the one you know, spelled exactly.", "hi": "पता वही होना चाहिए जो आप जानते हैं, बिल्कुल सही वर्तनी में।" },
+      "say": { "en": "Open your email website. Before you type anything, check the address and the padlock.", "hi": "अपने ईमेल की वेबसाइट खोलिए। कुछ भी लिखने से पहले पता और ताला देखिए।", "hinglish": "Apne email ki website kholiye. Kuch bhi likhne se pehle address aur taala dekhiye." },
+      "hint": { "en": "The address must be the one you know, spelled exactly.", "hi": "पता वही होना चाहिए जो आप जानते हैं, बिल्कुल सही वर्तनी में।", "hinglish": "Address wahi hona chahiye jo aap jaante hain, bilkul sahi spelling mein." },
       "check": {
         "kind": "askLearner"
       },
@@ -41,7 +41,7 @@
         "windows11": {
           "target": {
             "role": "edit",
-            "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+            "name": { "en": "Address and search bar", "hi": "पता और खोज बार", "hinglish": "Address and search bar" },
             "app": "edge"
           }
         }
@@ -49,8 +49,8 @@
     },
     {
       "id": "sign-in",
-      "say": { "en": "Type your email and password, then click Sign in. Nobody else should see your screen.", "hi": "अपना ईमेल और पासवर्ड लिखिए, फिर साइन इन पर क्लिक कीजिए। आपकी स्क्रीन कोई और न देखे।" },
-      "hint": { "en": "If it asks for a code, the code comes to your own phone.", "hi": "अगर कोड माँगे तो वह आपके अपने फ़ोन पर आता है।" },
+      "say": { "en": "Type your email and password, then click Sign in. Nobody else should see your screen.", "hi": "अपना ईमेल और पासवर्ड लिखिए, फिर साइन इन पर क्लिक कीजिए। आपकी स्क्रीन कोई और न देखे।", "hinglish": "Apna email aur password likhiye, phir Sign in par click kijiye. Aapki screen koi aur na dekhe." },
+      "hint": { "en": "If it asks for a code, the code comes to your own phone.", "hi": "अगर कोड माँगे तो वह आपके अपने फ़ोन पर आता है।", "hinglish": "Agar code maange toh woh aapke apne phone par aata hai." },
       "check": {
         "kind": "askLearner"
       },

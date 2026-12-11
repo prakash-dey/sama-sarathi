@@ -1,23 +1,23 @@
 {
   "id": "settings.connect-wifi",
   "category": "settings",
-  "title": { "en": "Connect to Wi-Fi", "hi": "वाई-फ़ाई से जुड़ना" },
+  "title": { "en": "Connect to Wi-Fi", "hi": "वाई-फ़ाई से जुड़ना", "hinglish": "Wi-Fi se judna" },
   "aliases": {
     "en": ["connect to wifi", "connect to wi-fi", "join a wifi network", "internet is not working", "wifi se judna hai"],
-    "hi": ["वाई-फ़ाई से जुड़ना", "वाईफ़ाई चालू करना", "इंटरनेट नहीं चल रहा", "wifi se judna hai", "wifi connect kaise kare"]
+    "hi": ["वाई-फ़ाई से जुड़ना", "वाईफ़ाई चालू करना", "इंटरनेट नहीं चल रहा", "wifi se judna hai", "wifi connect kaise kare", "wifi se connect karo", "wifi kaise lagaye", "internet nahi chal raha", "wifi chalu karna hai"]
   },
-  "done": { "en": "Done! You are connected to Wi-Fi.", "hi": "हो गया! आप वाई-फ़ाई से जुड़ गए।" },
+  "done": { "en": "Done! You are connected to Wi-Fi.", "hi": "हो गया! आप वाई-फ़ाई से जुड़ गए।", "hinglish": "Ho gaya! Aap Wi-Fi se jud gaye." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "click-network",
-      "say": { "en": "Click the small Wi-Fi picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे वाई-फ़ाई के निशान पर क्लिक कीजिए।" },
-      "hint": { "en": "It is next to the speaker and the clock.", "hi": "यह स्पीकर और घड़ी के पास है।" },
+      "say": { "en": "Click the small Wi-Fi picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे वाई-फ़ाई के निशान पर क्लिक कीजिए।", "hinglish": "Screen ke neeche daayein taraf chhote Wi-Fi ke nishaan par click kijiye." },
+      "hint": { "en": "It is next to the speaker and the clock.", "hi": "यह स्पीकर और घड़ी के पास है।", "hinglish": "Yeh speaker aur ghadi ke paas hai." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "button",
-          "name": { "en": "Manage Wi-Fi connections", "hi": "वाई-फ़ाई कनेक्शन प्रबंधित करें" },
+          "name": { "en": "Manage Wi-Fi connections", "hi": "वाई-फ़ाई कनेक्शन प्रबंधित करें", "hinglish": "Manage Wi-Fi connections" },
           "app": "taskbar"
         }
       },
@@ -25,7 +25,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Network", "hi": "नेटवर्क" },
+            "name": { "en": "Network", "hi": "नेटवर्क", "hinglish": "Network" },
             "app": "taskbar"
           }
         }
@@ -33,13 +33,13 @@
     },
     {
       "id": "pick-network",
-      "say": { "en": "Click the arrow, find your Wi-Fi name, and click Connect.", "hi": "तीर पर क्लिक कीजिए, अपने वाई-फ़ाई का नाम ढूँढिए और जुड़ें पर क्लिक कीजिए।" },
-      "hint": { "en": "Your Wi-Fi name is often written on the router.", "hi": "वाई-फ़ाई का नाम अक्सर राउटर पर लिखा होता है।" },
+      "say": { "en": "Click the arrow, find your Wi-Fi name, and click Connect.", "hi": "तीर पर क्लिक कीजिए, अपने वाई-फ़ाई का नाम ढूँढिए और जुड़ें पर क्लिक कीजिए।", "hinglish": "Arrow par click kijiye, apne Wi-Fi ka naam dhundhiye aur Connect par click kijiye." },
+      "hint": { "en": "Your Wi-Fi name is often written on the router.", "hi": "वाई-फ़ाई का नाम अक्सर राउटर पर लिखा होता है।", "hinglish": "Wi-Fi ka naam aksar router par likha hota hai." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "edit",
-          "name": { "en": "Enter the network security key", "hi": "नेटवर्क सुरक्षा कुंजी दर्ज करें" },
+          "name": { "en": "Enter the network security key", "hi": "नेटवर्क सुरक्षा कुंजी दर्ज करें", "hinglish": "Enter the network security key" },
           "app": "taskbar"
         }
       },
@@ -47,7 +47,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Manage Wi-Fi connections", "hi": "वाई-फ़ाई कनेक्शन प्रबंधित करें" },
+            "name": { "en": "Manage Wi-Fi connections", "hi": "वाई-फ़ाई कनेक्शन प्रबंधित करें", "hinglish": "Manage Wi-Fi connections" },
             "app": "taskbar"
           }
         }
@@ -55,8 +55,8 @@
     },
     {
       "id": "type-key",
-      "say": { "en": "Type the Wi-Fi password and click Next.", "hi": "वाई-फ़ाई का पासवर्ड लिखिए और आगे पर क्लिक कीजिए।" },
-      "hint": { "en": "The password is also often on the router.", "hi": "पासवर्ड भी अक्सर राउटर पर लिखा होता है।" },
+      "say": { "en": "Type the Wi-Fi password and click Next.", "hi": "वाई-फ़ाई का पासवर्ड लिखिए और आगे पर क्लिक कीजिए।", "hinglish": "Wi-Fi ka password likhiye aur Next par click kijiye." },
+      "hint": { "en": "The password is also often on the router.", "hi": "पासवर्ड भी अक्सर राउटर पर लिखा होता है।", "hinglish": "Password bhi aksar router par likha hota hai." },
       "check": {
         "kind": "setting",
         "key": "wifi.connected",
@@ -66,7 +66,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Next", "hi": "आगे" },
+            "name": { "en": "Next", "hi": "आगे", "hinglish": "Next" },
             "app": "taskbar"
           }
         }

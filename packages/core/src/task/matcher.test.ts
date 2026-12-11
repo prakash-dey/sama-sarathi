@@ -36,6 +36,11 @@ describe("matchTask", () => {
     expect(matches[0]?.taskId).toBe("files.create-folder");
     expect(matches[0]?.score).toBeGreaterThanOrEqual(0.5);
   });
+  test("Hinglish learner typing romanised Hindi prefers the hi aliases on ties", () => {
+    const tied: TaskDef[] = [makeTask("a.first", ["folder banao"], []), makeTask("b.second", [], ["folder banao"])];
+    expect(matchTask("folder banao", tied, "hinglish", testMatcherLexicon)[0]?.taskId).toBe("b.second");
+    expect(matchTask("folder banao", tied, "en", testMatcherLexicon)[0]?.taskId).toBe("a.first");
+  });
   test("Hindi with nukta variants", () => {
     const matches = matchTask("फ़ोल्डर कैसे बनाएं", tasks, "hi", testMatcherLexicon);
     expect(matches[0]?.taskId).toBe("files.create-folder");

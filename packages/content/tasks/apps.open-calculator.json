@@ -1,30 +1,30 @@
 {
   "id": "apps.open-calculator",
   "category": "apps",
-  "title": { "en": "Open the Calculator", "hi": "कैलकुलेटर खोलना" },
+  "title": { "en": "Open the Calculator", "hi": "कैलकुलेटर खोलना", "hinglish": "Calculator kholna" },
   "aliases": {
     "en": ["open calculator", "start calculator", "i want to add numbers", "calculate something", "calculator kholo"],
-    "hi": ["कैलकुलेटर खोलना", "हिसाब लगाना", "जोड़-घटाव करना", "calculator kholna hai", "calculator kaise khole"]
+    "hi": ["कैलकुलेटर खोलना", "हिसाब लगाना", "जोड़-घटाव करना", "calculator kholna hai", "calculator kaise khole", "calculator kholo", "hisab lagana hai", "jod ghatav karna hai", "calculator chalu karo"]
   },
-  "done": { "en": "Done! The Calculator is open.", "hi": "हो गया! कैलकुलेटर खुल गया।" },
+  "done": { "en": "Done! The Calculator is open.", "hi": "हो गया! कैलकुलेटर खुल गया।", "hinglish": "Ho gaya! Calculator khul gaya." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "click-start",
-      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
-      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।", "hinglish": "Screen ke neeche Start button par click kijiye, yaani Windows ki tasveer." },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।", "hinglish": "Yeh neeche ki patti mein hai, beech mein ya baayein taraf." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "edit",
-          "name": { "en": "Search", "hi": "खोजें" }
+          "name": { "en": "Search", "hi": "खोजें", "hinglish": "Search" }
         }
       },
       "platforms": {
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "name": { "en": "Start", "hi": "प्रारंभ", "hinglish": "Start" },
             "app": "taskbar"
           }
         }
@@ -32,8 +32,8 @@
     },
     {
       "id": "type-app-name",
-      "say": { "en": "Type Calculator and press the Enter key.", "hi": "Calculator लिखिए और Enter की दबाइए।" },
-      "hint": { "en": "Just type the name. The list will show it.", "hi": "बस नाम लिखिए। सूची में वह दिख जाएगा।" },
+      "say": { "en": "Type Calculator and press the Enter key.", "hi": "Calculator लिखिए और Enter की दबाइए।", "hinglish": "Calculator likhiye aur Enter key dabaiye." },
+      "hint": { "en": "Just type the name. The list will show it.", "hi": "बस नाम लिखिए। सूची में वह दिख जाएगा।", "hinglish": "Bas naam likhiye. List mein woh dikh jayega." },
       "check": {
         "kind": "appActive",
         "app": "calculator"
@@ -42,7 +42,7 @@
         "windows11": {
           "target": {
             "role": "edit",
-            "name": { "en": "Search", "hi": "खोजें" }
+            "name": { "en": "Search", "hi": "खोजें", "hinglish": "Search" }
           }
         }
       }

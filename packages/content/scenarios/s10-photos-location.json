@@ -2,8 +2,8 @@
   "id": "s10-photos-location",
   "number": 10,
   "module": "online-safety",
-  "title": { "en": "Posting a photo", "hi": "फ़ोटो पोस्ट करना" },
-  "keyLesson": { "en": "Think before you post. Check who can see it.", "hi": "पोस्ट करने से पहले सोचिए। देखिए इसे कौन देख सकता है।" },
+  "title": { "en": "Posting a photo", "hi": "फ़ोटो पोस्ट करना", "hinglish": "Photo post karna" },
+  "keyLesson": { "en": "Think before you post. Check who can see it.", "hi": "पोस्ट करने से पहले सोचिए। देखिए इसे कौन देख सकता है।", "hinglish": "Post karne se pehle sochiye. Dekhiye ise kaun dekh sakta hai." },
   "durationMin": 5,
   "app": "browser",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You moved to a new home and you want to show your photo to friends on a social website.", "hi": "नमस्ते! आपका नया घर है। उसकी फ़ोटो सोशल वेबसाइट पर दोस्तों को दिखानी है।" },
+      "say": { "en": "Namaste! You moved to a new home and you want to show your photo to friends on a social website.", "hi": "नमस्ते! आपका नया घर है। उसकी फ़ोटो सोशल वेबसाइट पर दोस्तों को दिखानी है।", "hinglish": "Namaste! Aapka naya ghar hai. Uski photo social website par doston ko dikhaani hai." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,20 +20,20 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "You wrote a caption with your photo. Read it.", "hi": "आपने फ़ोटो के साथ कैप्शन लिखा है। उसे पढ़िए।" },
-      "hint": { "en": "Read the caption and see what it tells people.", "hi": "कैप्शन पढ़िए और देखिए वह लोगों को क्या बताता है।" },
+      "say": { "en": "You wrote a caption with your photo. Read it.", "hi": "आपने फ़ोटो के साथ कैप्शन लिखा है। उसे पढ़िए।", "hinglish": "Aapne photo ke saath caption likha hai. Use padhiye." },
+      "hint": { "en": "Read the caption and see what it tells people.", "hi": "कैप्शन पढ़िए और देखिए वह लोगों को क्या बताता है।", "hinglish": "Caption padhiye aur dekhiye woh logon ko kya bataata hai." },
       "screen": {
         "url": "https://social.example.com/new-post",
-        "title": { "en": "New post", "hi": "नई पोस्ट" },
+        "title": { "en": "New post", "hi": "नई पोस्ट", "hinglish": "Nayi post" },
         "secure": true,
-        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)" },
+        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)", "hinglish": "Who can see this: Everyone (Public)" },
         "fields": [
           {
-            "label": { "en": "Caption", "hi": "कैप्शन" },
+            "label": { "en": "Caption", "hi": "कैप्शन", "hinglish": "Caption" },
             "value": "Our new house! Flat 12, Green Park Lane 4. Photo from my balcony."
           }
         ],
-        "button": { "en": "Post", "hi": "पोस्ट करें" }
+        "button": { "en": "Post", "hi": "पोस्ट करें", "hinglish": "Post karein" }
       },
       "interaction": {
         "type": "continue",
@@ -43,20 +43,20 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "Look at the line Who can see this. It says everyone can see it, even strangers.", "hi": "कैप्शन के नीचे देखिए: इसे कौन देख सकता है। लिखा है कि सब देख सकते हैं, अजनबी भी।" },
-      "hint": { "en": "Find the words Public or Friends.", "hi": "सार्वजनिक या दोस्त शब्द ढूँढिए।" },
+      "say": { "en": "Look at the line Who can see this. It says everyone can see it, even strangers.", "hi": "कैप्शन के नीचे देखिए: इसे कौन देख सकता है। लिखा है कि सब देख सकते हैं, अजनबी भी।", "hinglish": "Caption ke neeche line dekhiye: Who can see this. Likha hai ki sab dekh sakte hain, ajnabi bhi." },
+      "hint": { "en": "Find the words Public or Friends.", "hi": "सार्वजनिक या दोस्त शब्द ढूँढिए।", "hinglish": "Public ya Friends shabd dhundhiye." },
       "screen": {
         "url": "https://social.example.com/new-post",
-        "title": { "en": "New post", "hi": "नई पोस्ट" },
+        "title": { "en": "New post", "hi": "नई पोस्ट", "hinglish": "Nayi post" },
         "secure": true,
-        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)" },
+        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)", "hinglish": "Who can see this: Everyone (Public)" },
         "fields": [
           {
-            "label": { "en": "Caption", "hi": "कैप्शन" },
+            "label": { "en": "Caption", "hi": "कैप्शन", "hinglish": "Caption" },
             "value": "Our new house! Flat 12, Green Park Lane 4. Photo from my balcony."
           }
         ],
-        "button": { "en": "Post", "hi": "पोस्ट करें" }
+        "button": { "en": "Post", "hi": "पोस्ट करें", "hinglish": "Post karein" }
       },
       "interaction": {
         "type": "continue",
@@ -66,20 +66,20 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Before you tap Post, what do you notice?", "hi": "रुको! पोस्ट दबाने से पहले, आपको क्या दिखता है?" },
-      "hint": { "en": "Think about who reads a public post and what they learn about your home.", "hi": "सोचिए कि सार्वजनिक पोस्ट कौन पढ़ता है और घर के बारे में क्या जान लेता है।" },
+      "say": { "en": "Ruko! Before you tap Post, what do you notice?", "hi": "रुको! पोस्ट दबाने से पहले, आपको क्या दिखता है?", "hinglish": "Ruko! Post dabaane se pehle, aapko kya dikhta hai?" },
+      "hint": { "en": "Think about who reads a public post and what they learn about your home.", "hi": "सोचिए कि सार्वजनिक पोस्ट कौन पढ़ता है और घर के बारे में क्या जान लेता है।", "hinglish": "Sochiye ki public post kaun padhta hai aur ghar ke baare mein kya jaan leta hai." },
       "screen": {
         "url": "https://social.example.com/new-post",
-        "title": { "en": "New post", "hi": "नई पोस्ट" },
+        "title": { "en": "New post", "hi": "नई पोस्ट", "hinglish": "Nayi post" },
         "secure": true,
-        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)" },
+        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)", "hinglish": "Who can see this: Everyone (Public)" },
         "fields": [
           {
-            "label": { "en": "Caption", "hi": "कैप्शन" },
+            "label": { "en": "Caption", "hi": "कैप्शन", "hinglish": "Caption" },
             "value": "Our new house! Flat 12, Green Park Lane 4. Photo from my balcony."
           }
         ],
-        "button": { "en": "Post", "hi": "पोस्ट करें" }
+        "button": { "en": "Post", "hi": "पोस्ट करें", "hinglish": "Post karein" }
       },
       "interaction": {
         "type": "choice",
@@ -87,24 +87,24 @@
         "options": [
           {
             "id": "post-as-is",
-            "label": { "en": "It is a happy photo. Post it as it is.", "hi": "ख़ुशी की फ़ोटो है। जैसी है वैसी पोस्ट कर दें।" },
+            "label": { "en": "It is a happy photo. Post it as it is.", "hi": "ख़ुशी की फ़ोटो है। जैसी है वैसी पोस्ट कर दें।", "hinglish": "Khushi ki photo hai. Jaisi hai waisi post kar dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. Everyone can now see your exact home address.", "hi": "सावधान! अब हर कोई आपके घर का सही पता देख सकता है।" }
+            "feedback": { "en": "Careful. Everyone can now see your exact home address.", "hi": "सावधान! अब हर कोई आपके घर का सही पता देख सकता है।", "hinglish": "Saavdhaan! Ab har koi aapke ghar ka sahi address dekh sakta hai." }
           },
           {
             "id": "check-privacy",
-            "label": { "en": "It shows my address to everyone. I will remove it and set it to Friends only.", "hi": "इसमें मेरा पता सबको दिख रहा है। पता हटाएँ और सिर्फ़ दोस्तों के लिए करें।" },
+            "label": { "en": "It shows my address to everyone. I will remove it and set it to Friends only.", "hi": "इसमें मेरा पता सबको दिख रहा है। पता हटाएँ और सिर्फ़ दोस्तों के लिए करें।", "hinglish": "Ismein mera address sabko dikh raha hai. Address hataein aur Friends only set karein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Fewer people see it and your address stays private.", "hi": "बहुत अच्छे! कम लोग देखेंगे और आपका पता निजी रहेगा।" }
+            "feedback": { "en": "Very good! Fewer people see it and your address stays private.", "hi": "बहुत अच्छे! कम लोग देखेंगे और आपका पता निजी रहेगा।", "hinglish": "Bahut achhe! Kam log dekhenge aur aapka address niji rahega." }
           },
           {
             "id": "post-delete-later",
-            "label": { "en": "Post now and delete it later.", "hi": "अभी पोस्ट करें, बाद में मिटा देंगे।" },
+            "label": { "en": "Post now and delete it later.", "hi": "अभी पोस्ट करें, बाद में मिटा देंगे।", "hinglish": "Abhi post karein, baad mein delete kar denge." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Others can save a post in seconds. Deleting later does not help.", "hi": "लोग सेकंडों में पोस्ट सहेज लेते हैं। बाद में मिटाने से फ़ायदा नहीं।" }
+            "feedback": { "en": "Others can save a post in seconds. Deleting later does not help.", "hi": "लोग सेकंडों में पोस्ट सहेज लेते हैं। बाद में मिटाने से फ़ायदा नहीं।", "hinglish": "Log seconds mein post save lete hain. Baad mein delete karne se faayda nahi." }
           }
         ]
       }
@@ -112,7 +112,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: your address or phone number in a post, a Public setting, and travel plans. Safe choice: share less. Open the privacy settings and choose Friends only. Think: would I tell this to a stranger on the road?", "hi": "ख़तरे के निशान: पोस्ट में पता या फ़ोन नंबर, सार्वजनिक सेटिंग, और बाहर जाने की योजना। सही तरीका: कम बताइए। प्राइवेसी सेटिंग खोलकर सिर्फ़ दोस्त चुनिए। सोचिए: क्या यह बात सड़क पर किसी अजनबी को बताई जा सकती है?" },
+      "say": { "en": "Warning signs: your address or phone number in a post, a Public setting, and travel plans. Safe choice: share less. Open the privacy settings and choose Friends only. Think: would I tell this to a stranger on the road?", "hi": "ख़तरे के निशान: पोस्ट में पता या फ़ोन नंबर, सार्वजनिक सेटिंग, और बाहर जाने की योजना। सही तरीका: कम बताइए। प्राइवेसी सेटिंग खोलकर सिर्फ़ दोस्त चुनिए। सोचिए: क्या यह बात सड़क पर किसी अजनबी को बताई जा सकती है?", "hinglish": "Khatre ke nishaan: post mein address ya phone number, Public setting, aur bahar jaane ki yojana. Sahi tareeka: kam bataiye. Privacy setting kholkar Friends only chuniye. Sochiye: kya yeh baat sadak par kisi ajnabi ko bataayi ja sakti hai?" },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -121,37 +121,37 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Another post. You are going on a trip. What will you do?", "hi": "एक और पोस्ट। आपकी यात्रा पर जाने की तैयारी है। आप क्या करेंगे?" },
-      "hint": { "en": "Who learns that your house will be empty?", "hi": "किसे पता चलेगा कि आपका घर ख़ाली रहेगा?" },
+      "say": { "en": "Another post. You are going on a trip. What will you do?", "hi": "एक और पोस्ट। आपकी यात्रा पर जाने की तैयारी है। आप क्या करेंगे?", "hinglish": "Ek aur post. Aapki yaatra par jaane ki taiyaari hai. Aap kya karenge?" },
+      "hint": { "en": "Who learns that your house will be empty?", "hi": "किसे पता चलेगा कि आपका घर ख़ाली रहेगा?", "hinglish": "Kise pata chalega ki aapka ghar khaali rahega?" },
       "screen": {
         "url": "https://social.example.com/new-post",
-        "title": { "en": "New post", "hi": "नई पोस्ट" },
+        "title": { "en": "New post", "hi": "नई पोस्ट", "hinglish": "Nayi post" },
         "secure": true,
-        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)" },
+        "body": { "en": "Who can see this: Everyone (Public)", "hi": "इसे कौन देख सकता है: सब लोग (सार्वजनिक)", "hinglish": "Who can see this: Everyone (Public)" },
         "fields": [
           {
-            "label": { "en": "Caption", "hi": "कैप्शन" },
+            "label": { "en": "Caption", "hi": "कैप्शन", "hinglish": "Caption" },
             "value": "Going to Goa for 10 days from tomorrow! The house is empty."
           }
         ],
-        "button": { "en": "Post", "hi": "पोस्ट करें" }
+        "button": { "en": "Post", "hi": "पोस्ट करें", "hinglish": "Post karein" }
       },
       "interaction": {
         "type": "choice",
         "options": [
           {
             "id": "post-trip",
-            "label": { "en": "Post it. Everyone should know.", "hi": "पोस्ट कर दें। सबको पता चलना चाहिए।" },
+            "label": { "en": "Post it. Everyone should know.", "hi": "पोस्ट कर दें। सबको पता चलना चाहिए।", "hinglish": "Post kar dein. Sabko pata chalna chahiye." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. A thief can learn your home is empty.", "hi": "नहीं। चोर को पता चल सकता है कि आपका घर ख़ाली है।" }
+            "feedback": { "en": "No. A thief can learn your home is empty.", "hi": "नहीं। चोर को पता चल सकता है कि आपका घर ख़ाली है।", "hinglish": "Nahi. Chor ko pata chal sakta hai ki aapka ghar khaali hai." }
           },
           {
             "id": "post-later",
-            "label": { "en": "Do not post now. Share the photos after I return, with Friends only.", "hi": "अभी पोस्ट न करें। लौटकर सिर्फ़ दोस्तों के साथ फ़ोटो साझा करें।" },
+            "label": { "en": "Do not post now. Share the photos after I return, with Friends only.", "hi": "अभी पोस्ट न करें। लौटकर सिर्फ़ दोस्तों के साथ फ़ोटो साझा करें।", "hinglish": "Abhi post na karein. Lautkar Friends only ke saath photo share karein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! You keep your home safe.", "hi": "बिल्कुल सही! आपने अपना घर सुरक्षित रखा।" }
+            "feedback": { "en": "Perfect! You keep your home safe.", "hi": "बिल्कुल सही! आपने अपना घर सुरक्षित रखा।", "hinglish": "Bilkul sahi! Aapne apna ghar surakshit rakha." }
           }
         ]
       }
@@ -159,7 +159,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Think before you post and check who can see it.", "hi": "शाबाश! पोस्ट करने से पहले सोचिए और देखिए इसे कौन देख सकता है।" },
+      "say": { "en": "Well done! Think before you post and check who can see it.", "hi": "शाबाश! पोस्ट करने से पहले सोचिए और देखिए इसे कौन देख सकता है।", "hinglish": "Shabaash! Post karne se pehle sochiye aur dekhiye ise kaun dekh sakta hai." },
       "interaction": {
         "type": "end"
       }

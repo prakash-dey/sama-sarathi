@@ -1,0 +1,4 @@
+{
+  "comment": "Capitalised words in the English text that the Hinglish text may NOT keep verbatim. Everything else capitalised mid-sentence is an on-screen label, app, folder or example name and must be copied exactly (a Hinglish learner uses an English Windows).",
+  "words": ["I", "Ruko", "Rs", "Namaste"]
+}

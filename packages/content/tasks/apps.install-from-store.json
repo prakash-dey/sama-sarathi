@@ -1,33 +1,33 @@
 {
   "id": "apps.install-from-store",
   "category": "apps",
-  "title": { "en": "Install an app from the Store", "hi": "स्टोर से ऐप इंस्टॉल करना" },
+  "title": { "en": "Install an app from the Store", "hi": "स्टोर से ऐप इंस्टॉल करना", "hinglish": "Store se app install karna" },
   "aliases": {
     "en": ["install an app", "install app from store", "get a new app", "download an app", "app install karna hai"],
-    "hi": ["ऐप इंस्टॉल करना", "स्टोर से ऐप लेना", "नया ऐप लगाना", "app install karna hai", "app kaise install kare"]
+    "hi": ["ऐप इंस्टॉल करना", "स्टोर से ऐप लेना", "नया ऐप लगाना", "app install karna hai", "app kaise install kare", "store se app install karo", "naya app lagana hai", "app download kaise karu", "mujhe ek app chahiye"]
   },
   "risky": {
-    "tip": { "en": "Install apps only from the Microsoft Store or the maker's own website. Never install an app because a pop-up or a stranger told you to.", "hi": "ऐप सिर्फ़ Microsoft Store या बनाने वाले की अपनी वेबसाइट से इंस्टॉल कीजिए। पॉपअप या किसी अजनबी के कहने पर कभी कोई ऐप इंस्टॉल मत कीजिए।" }
+    "tip": { "en": "Install apps only from the Microsoft Store or the maker's own website. Never install an app because a pop-up or a stranger told you to.", "hi": "ऐप सिर्फ़ Microsoft Store या बनाने वाले की अपनी वेबसाइट से इंस्टॉल कीजिए। पॉपअप या किसी अजनबी के कहने पर कभी कोई ऐप इंस्टॉल मत कीजिए।", "hinglish": "App sirf Microsoft Store ya banane wale ki apni website se install kijiye. Popup ya kisi ajnabi ke kehne par kabhi koi app install mat kijiye." }
   },
-  "done": { "en": "Done! The app is installed. Find it in the Start menu.", "hi": "हो गया! ऐप इंस्टॉल हो गया। उसे प्रारंभ मेनू में ढूँढिए।" },
+  "done": { "en": "Done! The app is installed. Find it in the Start menu.", "hi": "हो गया! ऐप इंस्टॉल हो गया। उसे प्रारंभ मेनू में ढूँढिए।", "hinglish": "Ho gaya! App install ho gaya. Use Start menu mein dhundhiye." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "click-start",
-      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
-      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।", "hinglish": "Screen ke neeche Start button par click kijiye, yaani Windows ki tasveer." },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।", "hinglish": "Yeh neeche ki patti mein hai, beech mein ya baayein taraf." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "edit",
-          "name": { "en": "Search", "hi": "खोजें" }
+          "name": { "en": "Search", "hi": "खोजें", "hinglish": "Search" }
         }
       },
       "platforms": {
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "name": { "en": "Start", "hi": "प्रारंभ", "hinglish": "Start" },
             "app": "taskbar"
           }
         }
@@ -35,33 +35,33 @@
     },
     {
       "id": "open-store",
-      "say": { "en": "Type Microsoft Store and press Enter. This is the safe place for apps.", "hi": "Microsoft Store लिखिए और Enter दबाइए। ऐप के लिए यही सुरक्षित जगह है।" },
-      "hint": { "en": "It has a picture of a shopping bag.", "hi": "उस पर ख़रीदारी के थैले की तस्वीर है।" },
+      "say": { "en": "Type Microsoft Store and press Enter. This is the safe place for apps.", "hi": "Microsoft Store लिखिए और Enter दबाइए। ऐप के लिए यही सुरक्षित जगह है।", "hinglish": "Microsoft Store likhiye aur Enter dabaiye. App ke liye yahi surakshit jagah hai." },
+      "hint": { "en": "It has a picture of a shopping bag.", "hi": "उस पर ख़रीदारी के थैले की तस्वीर है।", "hinglish": "Us par shopping ke thaile ki tasveer hai." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "edit",
-          "name": { "en": "Search apps, games, movies and more", "hi": "ऐप्स, गेम, फ़िल्में और बहुत कुछ खोजें" }
+          "name": { "en": "Search apps, games, movies and more", "hi": "ऐप्स, गेम, फ़िल्में और बहुत कुछ खोजें", "hinglish": "Search apps, games, movies and more" }
         }
       },
       "platforms": {
         "windows11": {
           "target": {
             "role": "edit",
-            "name": { "en": "Search", "hi": "खोजें" }
+            "name": { "en": "Search", "hi": "खोजें", "hinglish": "Search" }
           }
         }
       }
     },
     {
       "id": "pick-app",
-      "say": { "en": "Search for the app you want and click it. Check who made it.", "hi": "जो ऐप चाहिए उसे खोजकर उस पर क्लिक कीजिए। देखिए कि उसे किसने बनाया है।" },
-      "hint": { "en": "Pick apps with many good reviews.", "hi": "ऐसे ऐप चुनिए जिनकी कई अच्छी समीक्षाएँ हों।" },
+      "say": { "en": "Search for the app you want and click it. Check who made it.", "hi": "जो ऐप चाहिए उसे खोजकर उस पर क्लिक कीजिए। देखिए कि उसे किसने बनाया है।", "hinglish": "Jo app chahiye use khojkar us par click kijiye. Dekhiye ki use kisne banaya hai." },
+      "hint": { "en": "Pick apps with many good reviews.", "hi": "ऐसे ऐप चुनिए जिनकी कई अच्छी समीक्षाएँ हों।", "hinglish": "Aise app chuniye jinki kai achhi reviews hon." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "button",
-          "name": { "en": "Get", "hi": "प्राप्त करें" }
+          "name": { "en": "Get", "hi": "प्राप्त करें", "hinglish": "Get" }
         }
       },
       "platforms": {
@@ -72,8 +72,8 @@
     },
     {
       "id": "click-get",
-      "say": { "en": "Click Get, or Install. Did the app finish installing?", "hi": "प्राप्त करें या इंस्टॉल पर क्लिक कीजिए। क्या ऐप इंस्टॉल हो गया?" },
-      "hint": { "en": "Wait until the button changes to Open.", "hi": "जब तक बटन बदलकर खोलें न हो जाए, रुकिए।" },
+      "say": { "en": "Click Get, or Install. Did the app finish installing?", "hi": "प्राप्त करें या इंस्टॉल पर क्लिक कीजिए। क्या ऐप इंस्टॉल हो गया?", "hinglish": "Get ya Install par click kijiye. Kya app install ho gaya?" },
+      "hint": { "en": "Wait until the button changes to Open.", "hi": "जब तक बटन बदलकर खोलें न हो जाए, रुकिए।", "hinglish": "Jab tak button badalkar Open na ho jaaye, rukiye." },
       "check": {
         "kind": "askLearner"
       },
@@ -81,7 +81,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Get", "hi": "प्राप्त करें" }
+            "name": { "en": "Get", "hi": "प्राप्त करें", "hinglish": "Get" }
           }
         }
       }

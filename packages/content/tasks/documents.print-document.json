@@ -1,18 +1,18 @@
 {
   "id": "documents.print-document",
   "category": "documents",
-  "title": { "en": "Print a page", "hi": "पन्ना प्रिंट करना" },
+  "title": { "en": "Print a page", "hi": "पन्ना प्रिंट करना", "hinglish": "Page print karna" },
   "aliases": {
     "en": ["print a page", "print a document", "print my file", "how to print", "print karna hai"],
-    "hi": ["पन्ना प्रिंट करना", "दस्तावेज़ प्रिंट करना", "प्रिंट कैसे करें", "print kaise kare", "print nikalna hai"]
+    "hi": ["पन्ना प्रिंट करना", "दस्तावेज़ प्रिंट करना", "प्रिंट कैसे करें", "print kaise kare", "print nikalna hai", "page print karna hai", "document ka print kaise nikale", "file print karo"]
   },
-  "done": { "en": "Done! Your page should be coming out of the printer.", "hi": "हो गया! आपका पन्ना प्रिंटर से निकलना चाहिए।" },
+  "done": { "en": "Done! Your page should be coming out of the printer.", "hi": "हो गया! आपका पन्ना प्रिंटर से निकलना चाहिए।", "hinglish": "Ho gaya! Aapka page printer se nikalna chahiye." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "word-ready",
-      "say": { "en": "Open the document you want to print in Word.", "hi": "जो दस्तावेज़ प्रिंट करना है उसे Word में खोलिए।" },
-      "hint": { "en": "Open Word first if it is not open.", "hi": "Word खुला न हो तो पहले उसे खोलिए।" },
+      "say": { "en": "Open the document you want to print in Word.", "hi": "जो दस्तावेज़ प्रिंट करना है उसे Word में खोलिए।", "hinglish": "Jo document print karna hai use Word mein kholiye." },
+      "hint": { "en": "Open Word first if it is not open.", "hi": "Word खुला न हो तो पहले उसे खोलिए।", "hinglish": "Word khula na ho toh pehle use kholiye." },
       "check": {
         "kind": "appActive",
         "app": "word"
@@ -25,13 +25,13 @@
     },
     {
       "id": "open-print",
-      "say": { "en": "Press the Ctrl key and the P key together. The print page opens.", "hi": "Ctrl और P की एक साथ दबाइए। प्रिंट का पन्ना खुलेगा।" },
-      "hint": { "en": "You can also click File, then Print.", "hi": "आप फ़ाइल पर क्लिक करके प्रिंट भी चुन सकते हैं।" },
+      "say": { "en": "Press the Ctrl key and the P key together. The print page opens.", "hi": "Ctrl और P की एक साथ दबाइए। प्रिंट का पन्ना खुलेगा।", "hinglish": "Ctrl aur P key ek saath dabaiye. Print ka page khulega." },
+      "hint": { "en": "You can also click File, then Print.", "hi": "आप फ़ाइल पर क्लिक करके प्रिंट भी चुन सकते हैं।", "hinglish": "Aap File par click karke Print bhi chun sakte hain." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "button",
-          "name": { "en": "Print", "hi": "प्रिंट" },
+          "name": { "en": "Print", "hi": "प्रिंट", "hinglish": "Print" },
           "app": "word"
         }
       },
@@ -43,8 +43,8 @@
     },
     {
       "id": "click-print",
-      "say": { "en": "Check the printer is on. Then click the Print button.", "hi": "देख लीजिए कि प्रिंटर चालू है। फिर प्रिंट बटन पर क्लिक कीजिए।" },
-      "hint": { "en": "The big Print button is at the top left of the page.", "hi": "बड़ा प्रिंट बटन पन्ने के ऊपर बाईं तरफ़ है।" },
+      "say": { "en": "Check the printer is on. Then click the Print button.", "hi": "देख लीजिए कि प्रिंटर चालू है। फिर प्रिंट बटन पर क्लिक कीजिए।", "hinglish": "Dekh lijiye ki printer chaalu hai. Phir Print button par click kijiye." },
+      "hint": { "en": "The big Print button is at the top left of the page.", "hi": "बड़ा प्रिंट बटन पन्ने के ऊपर बाईं तरफ़ है।", "hinglish": "Bada Print button page ke upar baayein taraf hai." },
       "check": {
         "kind": "askLearner"
       },
@@ -52,7 +52,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Print", "hi": "प्रिंट" },
+            "name": { "en": "Print", "hi": "प्रिंट", "hinglish": "Print" },
             "app": "word"
           }
         }

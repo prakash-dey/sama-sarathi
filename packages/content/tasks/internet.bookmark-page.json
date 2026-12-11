@@ -1,18 +1,18 @@
 {
   "id": "internet.bookmark-page",
   "category": "internet",
-  "title": { "en": "Save a page to find it later", "hi": "पन्ने को बाद के लिए सहेजना" },
+  "title": { "en": "Save a page to find it later", "hi": "पन्ने को बाद के लिए सहेजना", "hinglish": "Page ko baad ke liye save" },
   "aliases": {
     "en": ["bookmark this page", "save a page for later", "add to favorites", "save website", "page ko favourite me add karna hai"],
-    "hi": ["पन्ने को पसंदीदा में जोड़ना", "वेबसाइट सहेजना", "पन्ना बाद के लिए रखना", "page ko favourite karna hai", "website save kaise kare"]
+    "hi": ["पन्ने को पसंदीदा में जोड़ना", "वेबसाइट सहेजना", "पन्ना बाद के लिए रखना", "page ko favourite karna hai", "website save kaise kare", "page ko bookmark karo", "page favourite mein add karo", "website baad ke liye save karni hai", "bookmark kaise kare"]
   },
-  "done": { "en": "Done! You can find this page in Favorites.", "hi": "हो गया! यह पन्ना आपको पसंदीदा में मिल जाएगा।" },
+  "done": { "en": "Done! You can find this page in Favorites.", "hi": "हो गया! यह पन्ना आपको पसंदीदा में मिल जाएगा।", "hinglish": "Ho gaya! Yeh page aapko Favorites mein mil jayega." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "page-open",
-      "say": { "en": "Open the page you want to keep.", "hi": "जो पन्ना रखना है उसे खोलिए।" },
-      "hint": { "en": "Open the internet first if it is not open.", "hi": "इंटरनेट खुला न हो तो पहले उसे खोलिए।" },
+      "say": { "en": "Open the page you want to keep.", "hi": "जो पन्ना रखना है उसे खोलिए।", "hinglish": "Jo page rakhna hai use kholiye." },
+      "hint": { "en": "Open the internet first if it is not open.", "hi": "इंटरनेट खुला न हो तो पहले उसे खोलिए।", "hinglish": "Internet khula na ho toh pehle use kholiye." },
       "check": {
         "kind": "appActive",
         "app": "edge"
@@ -25,13 +25,13 @@
     },
     {
       "id": "click-star",
-      "say": { "en": "Click the star picture at the right end of the address bar.", "hi": "पता वाली पट्टी के दाएँ सिरे पर तारे के निशान पर क्लिक कीजिए।" },
-      "hint": { "en": "You can also press Ctrl and D together.", "hi": "Ctrl और D एक साथ भी दबा सकते हैं।" },
+      "say": { "en": "Click the star picture at the right end of the address bar.", "hi": "पता वाली पट्टी के दाएँ सिरे पर तारे के निशान पर क्लिक कीजिए।", "hinglish": "Address wali patti ke daayein sire par taare ke nishaan par click kijiye." },
+      "hint": { "en": "You can also press Ctrl and D together.", "hi": "Ctrl और D एक साथ भी दबा सकते हैं।", "hinglish": "Ctrl aur D ek saath bhi daba sakte hain." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "button",
-          "name": { "en": "Done", "hi": "पूर्ण" },
+          "name": { "en": "Done", "hi": "पूर्ण", "hinglish": "Done" },
           "app": "edge"
         }
       },
@@ -39,7 +39,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Add this page to favorites", "hi": "इस पेज को पसंदीदा में जोड़ें" },
+            "name": { "en": "Add this page to favorites", "hi": "इस पेज को पसंदीदा में जोड़ें", "hinglish": "Add this page to favorites" },
             "app": "edge"
           }
         }
@@ -47,8 +47,8 @@
     },
     {
       "id": "click-done",
-      "say": { "en": "Click Done. Is the star now filled with blue?", "hi": "पूर्ण पर क्लिक कीजिए। क्या तारा अब नीला भर गया है?" },
-      "hint": { "en": "The Done button is in the small box below the star.", "hi": "पूर्ण बटन तारे के नीचे वाले छोटे डिब्बे में है।" },
+      "say": { "en": "Click Done. Is the star now filled with blue?", "hi": "पूर्ण पर क्लिक कीजिए। क्या तारा अब नीला भर गया है?", "hinglish": "Done par click kijiye. Kya taara ab neela bhar gaya hai?" },
+      "hint": { "en": "The Done button is in the small box below the star.", "hi": "पूर्ण बटन तारे के नीचे वाले छोटे डिब्बे में है।", "hinglish": "Done button taare ke neeche wale chhote dabbe mein hai." },
       "check": {
         "kind": "askLearner"
       },
@@ -56,7 +56,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Done", "hi": "पूर्ण" },
+            "name": { "en": "Done", "hi": "पूर्ण", "hinglish": "Done" },
             "app": "edge"
           }
         }

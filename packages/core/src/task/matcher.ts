@@ -13,6 +13,11 @@ export const EXACT_MATCH_SCORE = 1.0;
 export const CONTAINED_MATCH_SCORE = 0.9;
 export const OVERLAP_MATCH_WEIGHT = 0.8;
 
+/** Aliases are stored for en and hi; Hinglish learners type romanised Hindi, which lives with the hi aliases. */
+function aliasLanguageFor(lang: Lang): "en" | "hi" {
+  return lang === "en" ? "en" : "hi";
+}
+
 export interface TaskMatch {
   taskId: string;
   score: number;
@@ -81,6 +86,7 @@ export function matchTask(
   const words = tokens(utterance, lexicon);
   if (words.length === 0) return [];
   const stopwords = new Set(lexicon.stopwords);
+  const preferredAliasLang = aliasLanguageFor(lang);
   const view: UtteranceView = { words, contentWords: new Set(contentWords(words, stopwords)) };
   const scored: ScoredTask[] = [];
   for (const task of tasks) {
@@ -89,9 +95,9 @@ export function matchTask(
     for (const aliasLang of ["en", "hi"] as const) {
       for (const alias of task.aliases[aliasLang]) {
         const score = scoreAlias(view, alias, lexicon, stopwords);
-        if (score > best || (score === best && score > 0 && aliasLang === lang)) {
+        if (score > best || (score === best && score > 0 && aliasLang === preferredAliasLang)) {
           best = score;
-          bestInLang = aliasLang === lang;
+          bestInLang = aliasLang === preferredAliasLang;
         }
       }
     }

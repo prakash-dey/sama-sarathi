@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
 import { Icon } from "../components/icons";
-import { AVATAR_IDS, DEFAULT_PREFS, DEMO_SHORTCUT, NAME_MAX_LENGTH, PIN_LENGTH } from "../config";
+import { AVATAR_IDS, DEFAULT_LANG, DEFAULT_PREFS, DEMO_SHORTCUT, LANG_CHOICES, NAME_MAX_LENGTH, PIN_LENGTH } from "../config";
 import { facilitatorText } from "../facilitator/facilitator-strings";
 import { generateLearnerCode } from "../lib/learner-code";
 import { hashPin, newId } from "../services/store";
@@ -17,7 +17,7 @@ export function Welcome() {
   const [profiles, setProfiles] = useState<LearnerProfile[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [mode, setMode] = useState<Mode>("pick");
-  const [lang, setLang] = useState<Lang>("hi");
+  const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
   const [avatar, setAvatar] = useState<string>(AVATAR_IDS[0] ?? "sun");
   const [name, setName] = useState("");
   const [pin, setPin] = useState("");
@@ -113,9 +113,11 @@ export function Welcome() {
     setConfirmDelete(null);
   };
 
+  // The toggle cycles through every language and is labelled with the one it switches to.
+  const nextLang = LANG_CHOICES[(LANG_CHOICES.findIndex((choice) => choice.lang === app.lang) + 1) % LANG_CHOICES.length];
   const langToggle = (
-    <button type="button" className="btn small lang-toggle" data-testid="lang-toggle" onClick={() => setGuestLang(app.lang === "hi" ? "en" : "hi")}>
-      <Icon name="browser" /> {translate("switchLang")}
+    <button type="button" className="btn small lang-toggle" data-testid="lang-toggle" onClick={() => nextLang && setGuestLang(nextLang.lang)}>
+      <Icon name="browser" /> {nextLang?.label}
     </button>
   );
 
@@ -164,12 +166,11 @@ export function Welcome() {
         <h1>{translate("chooseLanguage")}</h1>
         <p className="muted">{translate("stepLanguage")}</p>
         <div className="row big-row">
-          <button type="button" className="btn primary huge" data-testid="lang-hi" lang="hi" onClick={() => chooseLang("hi")}>
-            हिन्दी
-          </button>
-          <button type="button" className="btn primary huge" data-testid="lang-en" lang="en" onClick={() => chooseLang("en")}>
-            English
-          </button>
+          {LANG_CHOICES.map((choice) => (
+            <button key={choice.lang} type="button" className={`btn huge${choice.lang === lang ? " primary" : ""}`} data-testid={`lang-${choice.lang}`} lang={choice.lang === "en" ? "en" : "hi"} aria-pressed={choice.lang === lang} onClick={() => chooseLang(choice.lang)}>
+              {choice.label}
+            </button>
+          ))}
         </div>
         <button type="button" className="btn" onClick={() => setMode("pick")}>
           {translate("back")}

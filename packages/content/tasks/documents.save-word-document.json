@@ -1,18 +1,18 @@
 {
   "id": "documents.save-word-document",
   "category": "documents",
-  "title": { "en": "Save a Word document", "hi": "Word दस्तावेज़ सहेजना" },
+  "title": { "en": "Save a Word document", "hi": "Word दस्तावेज़ सहेजना", "hinglish": "Word document save" },
   "aliases": {
     "en": ["save a word document", "save my word file", "save document", "save my letter", "word file save karna hai"],
-    "hi": ["Word दस्तावेज़ सहेजना", "वर्ड फ़ाइल सहेजना", "चिट्ठी सहेजना", "word file save karna hai", "document save kaise kare"]
+    "hi": ["Word दस्तावेज़ सहेजना", "वर्ड फ़ाइल सहेजना", "चिट्ठी सहेजना", "word file save karna hai", "document save kaise kare", "word document save karo", "letter save karna hai", "chitthi save kaise kare", "word file save kaise kare"]
   },
-  "done": { "en": "Well done! Your document ${docName} is saved in Documents.", "hi": "शाबाश! आपका दस्तावेज़ ${docName} दस्तावेज़ फ़ोल्डर में सहेज लिया गया।" },
+  "done": { "en": "Well done! Your document ${docName} is saved in Documents.", "hi": "शाबाश! आपका दस्तावेज़ ${docName} दस्तावेज़ फ़ोल्डर में सहेज लिया गया।", "hinglish": "Shabaash! Aapka document ${docName} Documents folder mein save kiya gaya." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "word-ready",
-      "say": { "en": "Make sure Word is open with the page you wrote.", "hi": "देख लीजिए कि आपका लिखा पन्ना Word में खुला है।" },
-      "hint": { "en": "If Word is not open, first open it.", "hi": "अगर Word खुला नहीं है तो पहले उसे खोलिए।" },
+      "say": { "en": "Make sure Word is open with the page you wrote.", "hi": "देख लीजिए कि आपका लिखा पन्ना Word में खुला है।", "hinglish": "Dekh lijiye ki aapka likha page Word mein khula hai." },
+      "hint": { "en": "If Word is not open, first open it.", "hi": "अगर Word खुला नहीं है तो पहले उसे खोलिए।", "hinglish": "Agar Word khula nahi hai toh pehle use kholiye." },
       "check": {
         "kind": "appActive",
         "app": "word"
@@ -25,13 +25,13 @@
     },
     {
       "id": "press-save",
-      "say": { "en": "Press the Ctrl key and the S key together.", "hi": "Ctrl और S की एक साथ दबाइए।" },
-      "hint": { "en": "You can also click the small floppy disk picture at the top left.", "hi": "ऊपर बाईं तरफ़ छोटी फ़्लॉपी डिस्क की तस्वीर पर भी क्लिक कर सकते हैं।" },
+      "say": { "en": "Press the Ctrl key and the S key together.", "hi": "Ctrl और S की एक साथ दबाइए।", "hinglish": "Ctrl aur S key ek saath dabaiye." },
+      "hint": { "en": "You can also click the small floppy disk picture at the top left.", "hi": "ऊपर बाईं तरफ़ छोटी फ़्लॉपी डिस्क की तस्वीर पर भी क्लिक कर सकते हैं।", "hinglish": "Upar baayein taraf chhoti floppy disk ki tasveer par bhi click kar sakte hain." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "window",
-          "name": { "en": "Save As", "hi": "इस रूप में सहेजें" },
+          "name": { "en": "Save As", "hi": "इस रूप में सहेजें", "hinglish": "Save As" },
           "app": "word"
         }
       },
@@ -39,7 +39,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Save", "hi": "सहेजें" },
+            "name": { "en": "Save", "hi": "सहेजें", "hinglish": "Save" },
             "app": "word"
           }
         }
@@ -47,8 +47,8 @@
     },
     {
       "id": "name-and-save",
-      "say": { "en": "Type a name and click Save.", "hi": "एक नाम लिखिए और सहेजें पर क्लिक कीजिए।" },
-      "hint": { "en": "Make sure the folder says Documents.", "hi": "देख लीजिए कि फ़ोल्डर में दस्तावेज़ लिखा है।" },
+      "say": { "en": "Type a name and click Save.", "hi": "एक नाम लिखिए और सहेजें पर क्लिक कीजिए।", "hinglish": "Ek naam likhiye aur Save par click kijiye." },
+      "hint": { "en": "Make sure the folder says Documents.", "hi": "देख लीजिए कि फ़ोल्डर में दस्तावेज़ लिखा है।", "hinglish": "Dekh lijiye ki folder mein Documents likha hai." },
       "check": {
         "kind": "created",
         "in": "documents",
@@ -59,7 +59,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Save", "hi": "सहेजें" },
+            "name": { "en": "Save", "hi": "सहेजें", "hinglish": "Save" },
             "app": "word"
           }
         }

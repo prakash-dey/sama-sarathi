@@ -1,5 +1,5 @@
-import type { GuideLexicon, MatcherLexicon, Quiz, Scenario, TaskDef } from "@saarthi/core";
-import { loadGuideLexicon, loadMatcherLexicon, loadPracticeSupport, loadQuiz, loadScenario, loadTask } from "./validate.ts";
+import type { GuideLexicon, HinglishSpeechLexicon, MatcherLexicon, Quiz, Scenario, TaskDef } from "@saarthi/core";
+import { loadGuideLexicon, loadHinglishSpeechLexicon, loadMatcherLexicon, loadPracticeSupport, loadQuiz, loadScenario, loadTask } from "./validate.ts";
 import type { PracticeSupport } from "./validate.ts";
 
 import s01 from "../scenarios/s01-strong-password.json";
@@ -53,8 +53,9 @@ import practiceSupportJson from "../tasks/practice-support.json";
 import quizJson from "../quiz/pre-post.json";
 import guideLexiconJson from "../lexicon/guide.json";
 import matcherLexiconJson from "../lexicon/matcher.json";
+import hinglishSpeechLexiconJson from "../lexicon/hinglish-speech.json";
 
-export { loadScenario, loadTask, loadGuideLexicon, loadMatcherLexicon, loadQuiz, loadPracticeSupport, ContentError } from "./validate.ts";
+export { loadScenario, loadTask, loadGuideLexicon, loadHinglishSpeechLexicon, loadMatcherLexicon, loadQuiz, loadPracticeSupport, ContentError } from "./validate.ts";
 export type { PracticeSupport } from "./validate.ts";
 
 /** All shipped scenarios, sorted by curriculum number. Validated at load time. */
@@ -107,3 +108,6 @@ export const guideLexicon: GuideLexicon = loadGuideLexicon(guideLexiconJson);
 
 /** Language data for the task matcher (stopwords, synonyms, thresholds). Validated at load time. */
 export const matcherLexicon: MatcherLexicon = loadMatcherLexicon(matcherLexiconJson);
+
+/** Latin-to-Devanagari word list for speaking Hinglish with the Hindi voice. Validated at load time. */
+export const hinglishSpeechLexicon: HinglishSpeechLexicon = loadHinglishSpeechLexicon(hinglishSpeechLexiconJson);

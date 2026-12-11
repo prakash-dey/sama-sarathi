@@ -2,8 +2,8 @@
   "id": "s05-fake-virus-popup",
   "number": 5,
   "module": "computer-basics",
-  "title": { "en": "A scary virus warning", "hi": "वायरस की डरावनी चेतावनी" },
-  "keyLesson": { "en": "Close the tab. Never call the number on a popup.", "hi": "टैब बंद कीजिए। पॉपअप वाले नंबर पर कभी फ़ोन मत कीजिए।" },
+  "title": { "en": "A scary virus warning", "hi": "वायरस की डरावनी चेतावनी", "hinglish": "Virus ki daraawani chetavni" },
+  "keyLesson": { "en": "Close the tab. Never call the number on a popup.", "hi": "टैब बंद कीजिए। पॉपअप वाले नंबर पर कभी फ़ोन मत कीजिए।", "hinglish": "Tab band kijiye. Popup wale number par kabhi phone mat kijiye." },
   "durationMin": 4,
   "app": "browser",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You are reading the news on a website. Suddenly the screen changes.", "hi": "नमस्ते! आपने एक वेबसाइट पर ख़बर खोली है। अचानक स्क्रीन बदल जाती है।" },
+      "say": { "en": "Namaste! You are reading the news on a website. Suddenly the screen changes.", "hi": "नमस्ते! आपने एक वेबसाइट पर ख़बर खोली है। अचानक स्क्रीन बदल जाती है।", "hinglish": "Namaste! Aapne ek website par khabar kholi hai. Achanak screen badal jaati hai." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,17 +20,17 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "A red box fills the screen. It says your computer has a virus. Read it slowly.", "hi": "स्क्रीन पर एक लाल डिब्बा आ गया। उसमें लिखा है कि आपके कंप्यूटर में वायरस है। धीरे-धीरे पढ़िए।" },
-      "hint": { "en": "Read what the box wants you to do.", "hi": "पढ़िए कि डिब्बा आपसे क्या करवाना चाहता है।" },
+      "say": { "en": "A red box fills the screen. It says your computer has a virus. Read it slowly.", "hi": "स्क्रीन पर एक लाल डिब्बा आ गया। उसमें लिखा है कि आपके कंप्यूटर में वायरस है। धीरे-धीरे पढ़िए।", "hinglish": "Screen par ek laal dabba aa gaya. Usmein likha hai ki aapke computer mein virus hai. Dheere-dheere padhiye." },
+      "hint": { "en": "Read what the box wants you to do.", "hi": "पढ़िए कि डिब्बा आपसे क्या करवाना चाहता है।", "hinglish": "Padhiye ki dabba aapse kya karwana chahta hai." },
       "screen": {
-        "url": "http://news-today-live.xyz/story",
-        "title": { "en": "Today's news", "hi": "आज की ख़बर" },
+        "url": "http://news-today-live.example/story",
+        "title": { "en": "Today's news", "hi": "आज की ख़बर", "hinglish": "Aaj ki khabar" },
         "secure": false,
         "popup": {
-          "title": { "en": "VIRUS FOUND!", "hi": "वायरस मिला!" },
-          "body": { "en": "Your computer is in danger. Do not switch it off. Call Tech Support now.", "hi": "आपका कंप्यूटर ख़तरे में है। इसे बंद मत कीजिए। अभी टेक सपोर्ट को फ़ोन कीजिए।" },
-          "phone": "+91 90000 0xxxx",
-          "button": { "en": "Call now", "hi": "अभी फ़ोन करें" }
+          "title": { "en": "VIRUS FOUND!", "hi": "वायरस मिला!", "hinglish": "VIRUS FOUND!" },
+          "body": { "en": "Your computer is in danger. Do not switch it off. Call Tech Support now.", "hi": "आपका कंप्यूटर ख़तरे में है। इसे बंद मत कीजिए। अभी टेक सपोर्ट को फ़ोन कीजिए।", "hinglish": "Aapka computer khatre mein hai. Ise band mat kijiye. Abhi Tech Support ko phone kijiye." },
+          "phone": "+91 7X XXX XX412",
+          "button": { "en": "Call now", "hi": "अभी फ़ोन करें", "hinglish": "Abhi phone karein" }
         }
       },
       "interaction": {
@@ -41,17 +41,17 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "A loud sound plays and a timer starts. It says: only 5 minutes left. This is to make you afraid.", "hi": "तेज़ आवाज़ आती है और टाइमर चलने लगता है। लिखा है: सिर्फ़ 5 मिनट बचे हैं। यह आपको डराने के लिए है।" },
-      "hint": { "en": "Fear and hurry are the tricks of a thief.", "hi": "डर और जल्दबाज़ी चोर की चालें हैं।" },
+      "say": { "en": "A loud sound plays and a timer starts. It says: only 5 minutes left. This is to make you afraid.", "hi": "तेज़ आवाज़ आती है और टाइमर चलने लगता है। लिखा है: सिर्फ़ 5 मिनट बचे हैं। यह आपको डराने के लिए है।", "hinglish": "Tez awaaz aati hai aur timer chalne lagta hai. Likha hai: sirf 5 minute bache hain. Yeh aapko daraane ke liye hai." },
+      "hint": { "en": "Fear and hurry are the tricks of a thief.", "hi": "डर और जल्दबाज़ी चोर की चालें हैं।", "hinglish": "Dar aur jaldbaazi chor ki chaalein hain." },
       "screen": {
-        "url": "http://news-today-live.xyz/story",
-        "title": { "en": "Today's news", "hi": "आज की ख़बर" },
+        "url": "http://news-today-live.example/story",
+        "title": { "en": "Today's news", "hi": "आज की ख़बर", "hinglish": "Aaj ki khabar" },
         "secure": false,
         "popup": {
-          "title": { "en": "VIRUS FOUND! 5 minutes left", "hi": "वायरस मिला! सिर्फ़ 5 मिनट बचे" },
-          "body": { "en": "Your bank and photos will be lost. Call Tech Support now.", "hi": "आपका बैंक और तस्वीरें मिट जाएँगी। अभी टेक सपोर्ट को फ़ोन कीजिए।" },
-          "phone": "+91 90000 0xxxx",
-          "button": { "en": "Call now", "hi": "अभी फ़ोन करें" }
+          "title": { "en": "VIRUS FOUND! 5 minutes left", "hi": "वायरस मिला! सिर्फ़ 5 मिनट बचे", "hinglish": "VIRUS FOUND! 5 minute bache" },
+          "body": { "en": "Your bank and photos will be lost. Call Tech Support now.", "hi": "आपका बैंक और तस्वीरें मिट जाएँगी। अभी टेक सपोर्ट को फ़ोन कीजिए।", "hinglish": "Aapka bank aur tasveerein mit jayengi. Abhi Tech Support ko phone kijiye." },
+          "phone": "+91 7X XXX XX412",
+          "button": { "en": "Call now", "hi": "अभी फ़ोन करें", "hinglish": "Abhi phone karein" }
         }
       },
       "interaction": {
@@ -62,17 +62,17 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Do not call. What do you notice about this box?", "hi": "रुको! फ़ोन मत कीजिए। इस डिब्बे में आपको क्या अजीब लगता है?" },
-      "hint": { "en": "Does a real virus checker show a phone number and a timer?", "hi": "क्या असली वायरस जाँचने वाला फ़ोन नंबर और टाइमर दिखाता है?" },
+      "say": { "en": "Ruko! Do not call. What do you notice about this box?", "hi": "रुको! फ़ोन मत कीजिए। इस डिब्बे में आपको क्या अजीब लगता है?", "hinglish": "Ruko! Phone mat kijiye. Is dabbe mein aapko kya ajeeb lagta hai?" },
+      "hint": { "en": "Does a real virus checker show a phone number and a timer?", "hi": "क्या असली वायरस जाँचने वाला फ़ोन नंबर और टाइमर दिखाता है?", "hinglish": "Kya asli virus jaanchne wala phone number aur timer dikhata hai?" },
       "screen": {
-        "url": "http://news-today-live.xyz/story",
-        "title": { "en": "Today's news", "hi": "आज की ख़बर" },
+        "url": "http://news-today-live.example/story",
+        "title": { "en": "Today's news", "hi": "आज की ख़बर", "hinglish": "Aaj ki khabar" },
         "secure": false,
         "popup": {
-          "title": { "en": "VIRUS FOUND! 5 minutes left", "hi": "वायरस मिला! सिर्फ़ 5 मिनट बचे" },
-          "body": { "en": "Your bank and photos will be lost. Call Tech Support now.", "hi": "आपका बैंक और तस्वीरें मिट जाएँगी। अभी टेक सपोर्ट को फ़ोन कीजिए।" },
-          "phone": "+91 90000 0xxxx",
-          "button": { "en": "Call now", "hi": "अभी फ़ोन करें" }
+          "title": { "en": "VIRUS FOUND! 5 minutes left", "hi": "वायरस मिला! सिर्फ़ 5 मिनट बचे", "hinglish": "VIRUS FOUND! 5 minute bache" },
+          "body": { "en": "Your bank and photos will be lost. Call Tech Support now.", "hi": "आपका बैंक और तस्वीरें मिट जाएँगी। अभी टेक सपोर्ट को फ़ोन कीजिए।", "hinglish": "Aapka bank aur tasveerein mit jayengi. Abhi Tech Support ko phone kijiye." },
+          "phone": "+91 7X XXX XX412",
+          "button": { "en": "Call now", "hi": "अभी फ़ोन करें", "hinglish": "Abhi phone karein" }
         }
       },
       "interaction": {
@@ -81,24 +81,24 @@
         "options": [
           {
             "id": "call-number",
-            "label": { "en": "I will call the number to get help.", "hi": "मदद के लिए उस नंबर पर फ़ोन करें।" },
+            "label": { "en": "I will call the number to get help.", "hi": "मदद के लिए उस नंबर पर फ़ोन करें।", "hinglish": "Madad ke liye us number par phone karein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. The person on that call is a cheat who will ask for money or your computer.", "hi": "सावधान! उस फ़ोन पर ठग होगा जो पैसे या आपके कंप्यूटर का नियंत्रण माँगेगा।" }
+            "feedback": { "en": "Careful. The person on that call is a cheat who will ask for money or your computer.", "hi": "सावधान! उस फ़ोन पर ठग होगा जो पैसे या आपके कंप्यूटर का नियंत्रण माँगेगा।", "hinglish": "Saavdhaan! Us phone par thug hoga jo paise ya aapke computer ka control maangega." }
           },
           {
             "id": "close-tab",
-            "label": { "en": "It is a trick to scare me. I will close the tab.", "hi": "यह मुझे डराने की चाल है। टैब बंद करें।" },
+            "label": { "en": "It is a trick to scare me. I will close the tab.", "hi": "यह मुझे डराने की चाल है। टैब बंद करें।", "hinglish": "Yeh mujhe daraane ki chaal hai. Tab band karein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Closing the tab is the right and safe step.", "hi": "बहुत अच्छे! टैब बंद करना सही और सुरक्षित कदम है।" }
+            "feedback": { "en": "Very good! Closing the tab is the right and safe step.", "hi": "बहुत अच्छे! टैब बंद करना सही और सुरक्षित कदम है।", "hinglish": "Bahut achhe! Tab band karna sahi aur surakshit kadam hai." }
           },
           {
             "id": "click-call-now",
-            "label": { "en": "I will click the Call now button.", "hi": "अभी फ़ोन करें बटन दबा दें।" },
+            "label": { "en": "I will click the Call now button.", "hi": "अभी फ़ोन करें बटन दबा दें।", "hinglish": "Call now button daba dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "No. That button can also start a harmful download.", "hi": "नहीं। वह बटन नुकसान वाला डाउनलोड भी शुरू कर सकता है।" }
+            "feedback": { "en": "No. That button can also start a harmful download.", "hi": "नहीं। वह बटन नुकसान वाला डाउनलोड भी शुरू कर सकता है।", "hinglish": "Nahi. Woh button nuksaan wala download bhi shuru kar sakta hai." }
           }
         ]
       }
@@ -106,7 +106,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: a loud scary box, a timer, a phone number, and no way to think. A real warning never asks you to call a stranger. Safe choice: close the tab. If it will not close, close the whole browser.", "hi": "ख़तरे के निशान: तेज़ डरावना डिब्बा, टाइमर, फ़ोन नंबर, और सोचने का समय नहीं। असली चेतावनी कभी अजनबी को फ़ोन करने को नहीं कहती। सही तरीका: टैब बंद कीजिए। बंद न हो तो पूरा ब्राउज़र बंद कर दीजिए।" },
+      "say": { "en": "Warning signs: a loud scary box, a timer, a phone number, and no way to think. A real warning never asks you to call a stranger. Safe choice: close the tab. If it will not close, close the whole browser.", "hi": "ख़तरे के निशान: तेज़ डरावना डिब्बा, टाइमर, फ़ोन नंबर, और सोचने का समय नहीं। असली चेतावनी कभी अजनबी को फ़ोन करने को नहीं कहती। सही तरीका: टैब बंद कीजिए। बंद न हो तो पूरा ब्राउज़र बंद कर दीजिए।", "hinglish": "Khatre ke nishaan: tez daraawana dabba, timer, phone number, aur sochne ka samay nahi. Asli chetavni kabhi ajnabi ko phone karne ko nahi kehti. Sahi tareeka: tab band kijiye. Band na ho toh poora browser band kar dijiye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -115,16 +115,16 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Another website shows a box: your phone battery is damaged. What will you do?", "hi": "एक और वेबसाइट पर डिब्बा आया: आपके फ़ोन की बैटरी ख़राब है। आप क्या करेंगे?" },
-      "hint": { "en": "The same trick, a different story.", "hi": "वही चाल है, बस कहानी अलग है।" },
+      "say": { "en": "Another website shows a box: your phone battery is damaged. What will you do?", "hi": "एक और वेबसाइट पर डिब्बा आया: आपके फ़ोन की बैटरी ख़राब है। आप क्या करेंगे?", "hinglish": "Ek aur website par dabba aaya: aapke phone ki battery kharaab hai. Aap kya karenge?" },
+      "hint": { "en": "The same trick, a different story.", "hi": "वही चाल है, बस कहानी अलग है।", "hinglish": "Wahi chaal hai, bas kahaani alag hai." },
       "screen": {
-        "url": "http://battery-saver-fix.xyz",
-        "title": { "en": "Battery check", "hi": "बैटरी जाँच" },
+        "url": "http://battery-saver-fix.example",
+        "title": { "en": "Battery check", "hi": "बैटरी जाँच", "hinglish": "Battery jaanch" },
         "secure": false,
         "popup": {
-          "title": { "en": "Battery damaged!", "hi": "बैटरी ख़राब!" },
-          "body": { "en": "Your battery has 3 viruses. Tap Fix now.", "hi": "आपकी बैटरी में 3 वायरस हैं। अभी ठीक करें दबाइए।" },
-          "button": { "en": "Fix now", "hi": "अभी ठीक करें" }
+          "title": { "en": "Battery damaged!", "hi": "बैटरी ख़राब!", "hinglish": "Battery kharaab!" },
+          "body": { "en": "Your battery has 3 viruses. Tap Fix now.", "hi": "आपकी बैटरी में 3 वायरस हैं। अभी ठीक करें दबाइए।", "hinglish": "Aapki battery mein 3 virus hain. Fix now dabaiye." },
+          "button": { "en": "Fix now", "hi": "अभी ठीक करें", "hinglish": "Abhi theek karein" }
         }
       },
       "interaction": {
@@ -132,17 +132,17 @@
         "options": [
           {
             "id": "fix-now",
-            "label": { "en": "Tap Fix now so it gets fixed.", "hi": "ठीक करने के लिए अभी ठीक करें दबाएँ।" },
+            "label": { "en": "Tap Fix now so it gets fixed.", "hi": "ठीक करने के लिए अभी ठीक करें दबाएँ।", "hinglish": "Theek karne ke liye Fix now dabaiye." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. That button installs harmful software.", "hi": "नहीं। वह बटन नुकसान वाला सॉफ़्टवेयर इंस्टॉल करता है।" }
+            "feedback": { "en": "No. That button installs harmful software.", "hi": "नहीं। वह बटन नुकसान वाला सॉफ़्टवेयर इंस्टॉल करता है।", "hinglish": "Nahi. Woh button nuksaan wala software install karta hai." }
           },
           {
             "id": "close-it",
-            "label": { "en": "Close the tab. If it will not close, close the browser.", "hi": "टैब बंद करें। बंद न हो तो ब्राउज़र बंद करें।" },
+            "label": { "en": "Close the tab. If it will not close, close the browser.", "hi": "टैब बंद करें। बंद न हो तो ब्राउज़र बंद करें।", "hinglish": "Tab band karein. Band na ho toh browser band karein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! You did not click or call.", "hi": "बिल्कुल सही! आपने न क्लिक किया, न फ़ोन किया।" }
+            "feedback": { "en": "Perfect! You did not click or call.", "hi": "बिल्कुल सही! आपने न क्लिक किया, न फ़ोन किया।", "hinglish": "Bilkul sahi! Aapne na click kiya, na phone kiya." }
           }
         ]
       }
@@ -150,7 +150,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Close the tab and never call the number on a popup.", "hi": "शाबाश! टैब बंद कीजिए और पॉपअप वाले नंबर पर कभी फ़ोन मत कीजिए।" },
+      "say": { "en": "Well done! Close the tab and never call the number on a popup.", "hi": "शाबाश! टैब बंद कीजिए और पॉपअप वाले नंबर पर कभी फ़ोन मत कीजिए।", "hinglish": "Shabaash! Tab band kijiye aur popup wale number par kabhi phone mat kijiye." },
       "interaction": {
         "type": "end"
       }
