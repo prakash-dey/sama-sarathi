@@ -15,6 +15,10 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 | 2026-12-11 | Windows checks: UI Automation for generic UI, Shell COM for Explorer folder/selection | Explorer's folder path and selection are exact through IShellWindows/IFolderView; UIA labels are localised | Test on Hindi Windows |
 | 2026-12-11 | Shell commands are allow-listed twice: `build.rs` app manifest + per-window capabilities; main window gets only event listen/unlisten and our commands, pointer window only event listen; no http/shell/fs plugins | Webview must not reach the network or disk | — |
 | 2026-12-11 | Startup warnings are kept by the shell until the UI takes them (`app_take_warnings`) as well as emitted as "app-warning" | The event fires before the webview is listening | — |
+| 2026-12-11 | Scenarios 2–5, 8–17 authored by engineering from the PRD table as drafts | Demo site unreachable from the build environment; product owner asked for an end-to-end product | Match to demo stories + content-team review |
+| 2026-12-11 | Speech runs as sidecar processes (Piper, whisper.cpp) with models from a signed "voice pack" | No C++/ONNX build in the app; models (100s of MB) ship by USB like content; testable with fake sidecars | Phase 0 benchmark picks models |
+| 2026-12-11 | Local LLM (F5 free questions, F30 unknown tasks, both P1) not in this build; unknown requests are logged | P1 and gated on the Phase 0 benchmark | Phase 0 |
+| 2026-12-11 | Wake word (F4, P1) not in this build | P1; push-to-talk covers F3 | After pilot feedback |
 
 ## Open questions for the product owner
 - Access to the `sama-learning-os` demo repo, to port its 17 stories and HTML/CSS.

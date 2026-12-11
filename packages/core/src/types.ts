@@ -345,6 +345,12 @@ export interface LearnerProfile {
   pinHash?: string;
   prefs: LearnerPrefs;
   createdAt: string;
+  /** Random pseudonymous code used in facilitator exports instead of the name, e.g. "L-7K2Q". */
+  code: string;
+  /** Guardian consent for learners under 18 (PRD "Consent and transparency"). Recorded by the facilitator. */
+  consent?: { guardianConsentRecorded: boolean; recordedAt: string };
+  /** Learner allows the facilitator to see detailed activity, not only progress and skills (PRD Memory rules). */
+  allowFacilitatorDetail: boolean;
 }
 
 /**
@@ -357,7 +363,9 @@ export type MemoryItem =
   | { kind: "struggle"; taskId: string; stepId: string }
   | { kind: "question"; text: string; matchedTaskId?: string }
   | { kind: "scenario"; result: ScenarioResult }
-  | { kind: "quiz"; quizId: "pre" | "post"; score: number; total: number };
+  | { kind: "quiz"; quizId: "pre" | "post"; score: number; total: number; answers: QuizAnswer[] }
+  /** A guided task step that needed help (hint, stuck, off-track); feeds the facilitator's "stuck points". */
+  | { kind: "stepHelp"; taskId: string; stepIndex: number; reason: "hint" | "stuck" | "offTrack" };
 
 export interface MemoryRecord {
   id: string;
@@ -414,4 +422,107 @@ export interface MatcherLexicon {
   minScore: number;
   /** Maximum matches returned. */
   maxResults: number;
+}
+
+// ---------------------------------------------------------------------------
+// Quizzes (PRD F15: 10-question pre/post check, answered by voice or tap)
+// ---------------------------------------------------------------------------
+
+export interface QuizOption {
+  id: string;
+  label: LocalizedText;
+  correct: boolean;
+}
+
+export interface QuizQuestion {
+  id: string;
+  module: ModuleId;
+  prompt: LocalizedText;
+  audio?: AudioRef;
+  options: QuizOption[];
+}
+
+/** The same questions are used before (pre) and after (post) the curriculum, so scores compare. */
+export interface Quiz {
+  id: string;
+  questions: QuizQuestion[];
+}
+
+export interface QuizAnswer {
+  questionId: string;
+  optionId: string;
+  correct: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// Centre settings and facilitator (PRD F17–F19, facilitator set-up)
+// ---------------------------------------------------------------------------
+
+export interface CentreSettings {
+  centreName: string;
+  defaultLang: Lang;
+  /** PBKDF2-SHA256 hash, "pbkdf2$<iterations>$<saltBase64>$<hashBase64>". Never the password. */
+  facilitatorPasswordHash: string;
+  /** Online sync/updates are off unless a facilitator turns them on (PRD "No network by default"). */
+  onlineUpdatesEnabled: boolean;
+  /** Set once the 2-minute mic and speaker check has passed. */
+  audioCheckPassedAt?: string;
+  createdAt: string;
+}
+
+/** Key/value settings stored encrypted next to learner data. */
+export interface SettingsStore {
+  getCentreSettings(): Promise<CentreSettings | null>;
+  saveCentreSettings(settings: CentreSettings): Promise<void>;
+}
+
+/** Anonymised progress export for programme teams (PRD F18). Learner codes, never names. */
+export interface AnonymisedExport {
+  format: 1;
+  centreName: string;
+  exportedAt: string;
+  appVersion: string;
+  contentVersion: string;
+  learners: AnonymisedLearner[];
+}
+
+export interface AnonymisedLearner {
+  code: string;
+  createdMonth: string;
+  scenariosPassed: number;
+  scenariosCompleted: number;
+  /** First-try safe decisions / first-try decisions, first attempt of each scenario. */
+  firstAttemptSafeRate: number | null;
+  /** Same, for repeat attempts (PRD safe-choice-rate metric: first vs repeat attempt). */
+  repeatAttemptSafeRate: number | null;
+  preQuizScore: number | null;
+  postQuizScore: number | null;
+  quizTotal: number;
+  tasksDone: number;
+  tasksLearned: number;
+  /** Guided task success, confirmed by Saarthi's own checks. */
+  stepHelpCount: number;
+}
+
+// ---------------------------------------------------------------------------
+// Speech (PRD F2, F3; M4). Implementations: native shell (Piper/whisper.cpp) or browser fallback.
+// ---------------------------------------------------------------------------
+
+export interface SpeechOutput {
+  /** Plays the pre-recorded clip if `audio` has one for `lang`, else synthesises `text`. Resolves when done or stopped. */
+  speak(text: string, lang: Lang, rate: number, audio?: AudioRef): Promise<void>;
+  stop(): void;
+}
+
+export interface Transcript {
+  text: string;
+  lang: Lang;
+}
+
+/** Push-to-talk (F3). Audio never leaves the device and is discarded right after transcription. */
+export interface SpeechInput {
+  readonly available: boolean;
+  startListening(lang: Lang): Promise<void>;
+  /** Stops and returns the transcript, or null if nothing was understood. */
+  stopListening(): Promise<Transcript | null>;
 }
