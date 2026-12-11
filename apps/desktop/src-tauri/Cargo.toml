@@ -14,6 +14,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 saarthi-contracts.workspace = true
+saarthi-speech = { path = "../../../crates/saarthi-speech" }
 saarthi-store = { path = "../../../crates/saarthi-store" }
 saarthi-system = { path = "../../../crates/saarthi-system" }
 serde.workspace = true

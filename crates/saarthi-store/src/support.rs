@@ -62,9 +62,6 @@ pub(crate) fn sync_directory(directory: &Path) {
     }
 }
 
-/// Resolve `relative_path` (POSIX style, as written in pack manifests) under `base_directory`,
-/// rejecting anything that could escape it: empty paths or segments, `.`/`..`, absolute paths,
-/// backslashes, drive letters (`:`) and NUL.
 /// Device names Windows refuses as file names, with or without an extension.
 const WINDOWS_RESERVED_NAMES: [&str; 4] = ["CON", "PRN", "AUX", "NUL"];
 /// COM/LPT are reserved only with a single digit 1-9 after them.
@@ -85,7 +82,10 @@ pub(crate) fn is_windows_unsafe_segment(segment: &str) -> bool {
     })
 }
 
-pub(crate) fn safe_join(base_directory: &Path, relative_path: &str) -> Result<PathBuf, StoreError> {
+/// Resolve `relative_path` (POSIX style, as written in pack manifests) under `base_directory`,
+/// rejecting anything that could escape it: empty paths or segments, `.`/`..`, absolute paths,
+/// backslashes, drive letters (`:`) and NUL.
+pub fn safe_join(base_directory: &Path, relative_path: &str) -> Result<PathBuf, StoreError> {
     if relative_path.is_empty() {
         return Err(invalid_error("path is empty"));
     }

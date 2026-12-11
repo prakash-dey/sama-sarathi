@@ -1,7 +1,10 @@
-import type { Quiz as QuizData, SpeechInput } from "@saarthi/core";
+import type { Quiz as QuizData, Transcript } from "@saarthi/core";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AppProvider } from "../app-context";
+import { TalkButton } from "../components/TalkButton";
+import { createBrowserRuntime } from "../native/runtime";
+import type { LevelledSpeechInput } from "../services/speech-input";
 import { SilentSpeaker } from "../services/speech";
 import { LocalLearnerStore } from "../services/store";
 import { TEST_LEARNER } from "../test-helpers";
@@ -20,23 +23,35 @@ const FIXTURE: QuizData = {
   })),
 };
 
-class FakeSpeechInput implements SpeechInput {
+class FakeSpeechInput implements LevelledSpeechInput {
   readonly available = true;
   constructor(private readonly heard: string | null) {}
   async startListening(): Promise<void> {}
-  async stopListening() {
-    return this.heard === null ? null : { text: this.heard, lang: "en" as const };
+  async stopListening(): Promise<Transcript | null> {
+    return this.heard === null ? null : { text: this.heard, lang: "en" };
+  }
+  async level(): Promise<number> {
+    return 0;
   }
 }
 
-function renderQuiz(speechInput?: SpeechInput, quizId: "pre" | "post" = "pre") {
+function renderQuiz(speechInput?: LevelledSpeechInput, quizId: "pre" | "post" = "pre") {
   const store = new LocalLearnerStore();
+  const runtime = { ...createBrowserRuntime(store), ...(speechInput ? { speechInput } : {}) };
   render(
-    <AppProvider store={store} speaker={new SilentSpeaker()} initialRoute={{ name: "home" }} initialLearner={TEST_LEARNER} {...(speechInput ? { speechInput } : {})}>
+    <AppProvider store={store} runtime={runtime} speaker={new SilentSpeaker()} initialRoute={{ name: "home" }} initialLearner={TEST_LEARNER}>
       <Quiz quizId={quizId} firstRun quizOverride={FIXTURE} />
+      <TalkButton />
     </AppProvider>,
   );
   return store;
+}
+
+/** Hold the talk button, then release it: the transcript goes to the quiz. */
+async function speak() {
+  const button = await screen.findByTestId("talk-button");
+  fireEvent.keyDown(button, { key: " " });
+  fireEvent.keyUp(button, { key: " " });
 }
 
 describe("Quiz", () => {
@@ -60,23 +75,21 @@ describe("Quiz", () => {
 
   it("lets a learner answer by saying the option number or its words", async () => {
     renderQuiz(new FakeSpeechInput("two"));
-    fireEvent.click(await screen.findByTestId("quiz-mic"));
-    fireEvent.click(await screen.findByTestId("quiz-mic"));
+    await speak();
     expect((await screen.findByTestId("quiz-counter")).textContent).toContain("2");
   });
 
   it("says it did not catch an answer it cannot match, and stays on the question", async () => {
     renderQuiz(new FakeSpeechInput("banana"));
-    fireEvent.click(await screen.findByTestId("quiz-mic"));
-    fireEvent.click(await screen.findByTestId("quiz-mic"));
+    await speak();
     expect(await screen.findByTestId("quiz-not-heard")).toBeTruthy();
     expect(screen.getByTestId("quiz-counter").textContent).toContain("1");
   });
 
-  it("has no microphone button without speech input", async () => {
+  it("has no talk button without speech input", async () => {
     renderQuiz();
     await screen.findByTestId("screen-quiz");
-    expect(screen.queryByTestId("quiz-mic")).toBeNull();
+    expect(screen.queryByTestId("talk-button")).toBeNull();
   });
 
   it("answers with the number keys for keyboard-only learners", async () => {

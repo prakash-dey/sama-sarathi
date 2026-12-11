@@ -1,4 +1,4 @@
-import type { LearnerProfile, SpeechInput } from "@saarthi/core";
+import type { LearnerProfile } from "@saarthi/core";
 import { render } from "@testing-library/react";
 import { App } from "./App";
 import { AppProvider, type Route } from "./app-context";
@@ -19,7 +19,6 @@ export const TEST_LEARNER: LearnerProfile = {
 
 export interface RenderOptions {
   runtime?: NativeRuntime;
-  speechInput?: SpeechInput;
   learner?: LearnerProfile;
 }
 
@@ -33,7 +32,6 @@ export function renderApp(route: Route, options: RenderOptions = {}) {
       initialRoute={route}
       initialLearner={options.learner ?? TEST_LEARNER}
       {...(options.runtime ? { runtime: options.runtime } : {})}
-      {...(options.speechInput ? { speechInput: options.speechInput } : {})}
     >
       <App />
     </AppProvider>,

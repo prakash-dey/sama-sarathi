@@ -1,12 +1,18 @@
-import { localize, normalise, type Lang, type QuizOption } from "@saarthi/core";
+import { localize, normalise, type Lang, type LocalizedText } from "@saarthi/core";
 import { SPOKEN_MATCH_MIN_CHARS } from "../config";
 import { SPOKEN_OPTION_NUMBERS } from "../ui-strings";
+
+/** What the matcher needs of an answer: quiz options and scenario choices both fit. */
+export interface SpokenOption {
+  id: string;
+  label: LocalizedText;
+}
 
 function containsWords(haystack: string, needle: string): boolean {
   return needle !== "" && ` ${haystack} `.includes(` ${needle} `);
 }
 
-function labelMatches(spoken: string, options: QuizOption[], lang: Lang): string[] {
+function labelMatches(spoken: string, options: SpokenOption[], lang: Lang): string[] {
   return options
     .filter((option) => {
       const label = normalise(localize(option.label, lang));
@@ -17,7 +23,7 @@ function labelMatches(spoken: string, options: QuizOption[], lang: Lang): string
     .map((option) => option.id);
 }
 
-function numberMatches(spoken: string, options: QuizOption[]): string[] {
+function numberMatches(spoken: string, options: SpokenOption[]): string[] {
   const words = new Set(spoken.split(" "));
   return options
     .filter((_option, index) => {
@@ -28,10 +34,10 @@ function numberMatches(spoken: string, options: QuizOption[]): string[] {
 }
 
 /**
- * Finds which option a learner meant from what they said: the option's words, or its number
+ * Finds which quiz option or story choice a learner meant from what they said: the option's words, or its number
  * ("two", "दो", "2"). Returns null if nothing, or more than one option, fits.
  */
-export function matchSpokenOption(transcript: string, options: QuizOption[], lang: Lang): string | null {
+export function matchSpokenOption(transcript: string, options: SpokenOption[], lang: Lang): string | null {
   const spoken = normalise(transcript);
   if (spoken === "") return null;
   const byLabel = labelMatches(spoken, options, lang);

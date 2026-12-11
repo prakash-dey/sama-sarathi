@@ -31,7 +31,26 @@ export const COMMANDS = {
   exportWriteUsb: "export_write_usb",
   contentReadActive: "content_read_active",
   devTrustedKey: "app_dev_trusted_key",
+  speechStatus: "speech_status",
+  speechSpeak: "speech_speak",
+  speechStop: "speech_stop",
+  speechListenStart: "speech_listen_start",
+  speechListenStop: "speech_listen_stop",
+  speechListenLevel: "speech_listen_level",
 } as const;
+
+/** The voice pack store has the same operations as the content pack store, on its own root. */
+export const VOICE_PACK_COMMANDS = {
+  versions: "voice_packs_versions",
+  beginStaging: "voice_packs_begin_staging",
+  writeStaged: "voice_packs_write_staged",
+  commitContent: "voice_packs_commit_content",
+  discardStaging: "voice_packs_discard_staging",
+  rollbackContent: "voice_packs_rollback_content",
+} as const;
+
+/** Id of the signed pack that carries the speech models (separate from "saarthi-content"). */
+export const VOICE_PACK_ID = "saarthi-voice";
 
 export const EVENTS = {
   system: "system-event",

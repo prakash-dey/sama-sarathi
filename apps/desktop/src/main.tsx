@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { AppProvider } from "./app-context";
 import { createRuntime } from "./native/runtime";
-import { WebSpeechSpeaker } from "./services/speech";
+import { SpeechOutputSpeaker } from "./services/speech-output";
 import "./styles.css";
 
 const container = document.getElementById("root");
@@ -12,7 +12,7 @@ if (!container) throw new Error("#root is missing");
 const runtime = await createRuntime();
 
 createRoot(container).render(
-  <AppProvider store={runtime.store} runtime={runtime} speaker={new WebSpeechSpeaker()}>
+  <AppProvider store={runtime.store} runtime={runtime} speaker={new SpeechOutputSpeaker(runtime.speechOutput)}>
     <App />
   </AppProvider>,
 );

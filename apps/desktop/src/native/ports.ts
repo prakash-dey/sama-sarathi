@@ -1,4 +1,5 @@
-import type { LearnerStore, PackStore, ScreenRect, SettingsStore, SpeechInput, SystemAdapter, TrustedKey, UpdateSource } from "@saarthi/core";
+import type { LearnerStore, PackStore, ScreenRect, SettingsStore, SpeechOutput, SystemAdapter, TrustedKey, UpdateSource } from "@saarthi/core";
+import type { LevelledSpeechInput } from "../services/speech-input";
 import type { AppWarningCode } from "./bridge-names";
 
 /** Shows the "look here" ring for a REAL desktop target; null hides it. */
@@ -53,12 +54,14 @@ export interface NativeRuntime {
   exporter: ExportSink;
   /** Public keys of a developer's own signing key; always empty in release builds. */
   devTrustedKeys: () => Promise<TrustedKey[]>;
-  /** Separate store for the voice pack (Piper/whisper models); filled in by the speech work. */
-  voicePackStore?: PackStore;
   /** Identifier of this platform's app pack (see UpdateManagerOptions.appPackId). */
   appPackId: string;
-  /** Push-to-talk, when the shell provides it (speech work, M4). */
-  speechInput?: SpeechInput;
+  /** Piper voice / recorded clips in the desktop app; on-device browser voices or silence otherwise. */
+  speechOutput: SpeechOutput;
+  /** Push-to-talk (whisper.cpp). `available` is false in the browser and without a voice pack. */
+  speechInput: LevelledSpeechInput;
+  /** Installs the "saarthi-voice" pack (speech models); null in the browser build. */
+  voicePackStore: PackStore | null;
   /** True when guiding the learner's real Windows desktop; false = practice desktop only. */
   guidesRealDesktop: boolean;
 }

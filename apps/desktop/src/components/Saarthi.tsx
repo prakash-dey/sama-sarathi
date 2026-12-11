@@ -1,5 +1,6 @@
 import { useApp } from "../app-context";
 import { useT } from "../ui-strings";
+import { TalkButton } from "./TalkButton";
 
 /** Saarthi: an original, simple, friendly character (female). Pure SVG, no external art. */
 export function SaarthiFace({ speaking }: { speaking: boolean }) {
@@ -72,6 +73,7 @@ export function Saarthi() {
         </button>
       </div>
       <SaarthiFace speaking={speaking} />
+      <TalkButton />
     </aside>
   );
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-voice-packs-discard-staging"
+description = "Enables the voice_packs_discard_staging command without any pre-configured scope."
+commands.allow = ["voice_packs_discard_staging"]
+
+[[permission]]
+identifier = "deny-voice-packs-discard-staging"
+description = "Denies the voice_packs_discard_staging command without any pre-configured scope."
+commands.deny = ["voice_packs_discard_staging"]

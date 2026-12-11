@@ -7,6 +7,7 @@ mod dev_keys;
 mod errors;
 mod overlay;
 mod self_test;
+mod speech_commands;
 mod usb;
 
 use app_state::{platform_key_protector, AppState};
@@ -66,6 +67,18 @@ pub fn run() {
             commands::export_write_usb,
             commands::content_read_active,
             commands::app_dev_trusted_key,
+            speech_commands::speech_status,
+            speech_commands::speech_speak,
+            speech_commands::speech_stop,
+            speech_commands::speech_listen_start,
+            speech_commands::speech_listen_stop,
+            speech_commands::speech_listen_level,
+            speech_commands::voice_packs_versions,
+            speech_commands::voice_packs_begin_staging,
+            speech_commands::voice_packs_write_staged,
+            speech_commands::voice_packs_commit_content,
+            speech_commands::voice_packs_discard_staging,
+            speech_commands::voice_packs_rollback_content,
         ])
         .run(tauri::generate_context!())
         .expect("error while running the Saarthi desktop shell");

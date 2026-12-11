@@ -1,4 +1,4 @@
-import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord, type SpeechInput } from "@saarthi/core";
+import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord, type Transcript } from "@saarthi/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BUNDLED_CONTENT, type ContentBundle } from "./content-bundle";
 import { loadContentBundle } from "./native/content-source";
@@ -52,8 +52,6 @@ export interface AppApi {
   updatePrefs(patch: Partial<LearnerPrefs>): Promise<void>;
   /** Changes profile fields other than prefs (e.g. the facilitator-detail consent). */
   updateProfile(patch: Partial<Pick<LearnerProfile, "allowFacilitatorDetail">>): Promise<void>;
-  /** Push-to-talk, when the speech layer provides it. */
-  speechInput: SpeechInput | undefined;
   memory: MemoryRecord[];
   remember(item: MemoryItem): Promise<void>;
   /** Replace the single lastSession record (keeps memory from growing). */
@@ -70,6 +68,14 @@ export interface AppApi {
   content: ContentBundle;
   /** Re-read the installed content pack (call after installing or rolling back a content update). */
   reloadContent(): Promise<void>;
+  /**
+   * Talk button (F3) plumbing. A screen registers a handler while it is shown (see
+   * `useTranscriptHandler`); the button delivers what the learner said to the newest one.
+   * Returns the unregister function.
+   */
+  registerTranscriptHandler(handler: (transcript: Transcript) => void): () => void;
+  /** Called by the talk button. Returns false when no screen is listening. */
+  deliverTranscript(transcript: Transcript): boolean;
 }
 
 const Ctx = createContext<AppApi | null>(null);
@@ -91,13 +97,12 @@ export interface AppProviderProps {
   /** Defaults to the browser runtime (practice desktop only). */
   runtime?: NativeRuntime;
   speaker: Speaker;
-  speechInput?: SpeechInput;
   initialRoute?: Route;
   initialLearner?: LearnerProfile;
   children: ReactNode;
 }
 
-export function AppProvider({ store, runtime: runtimeProp, speaker, speechInput, initialRoute, initialLearner, children }: AppProviderProps) {
+export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute, initialLearner, children }: AppProviderProps) {
   const [fallbackRuntime] = useState(() => createBrowserRuntime(store));
   const runtime = runtimeProp ?? fallbackRuntime;
   const [route, navigate] = useState<Route>(initialRoute ?? { name: "welcome" });
@@ -265,12 +270,26 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, speechInput,
     void reloadContent();
   }, [reloadContent]);
 
+  const transcriptHandlers = useRef<((transcript: Transcript) => void)[]>([]);
+  const registerTranscriptHandler = useCallback((handler: (transcript: Transcript) => void) => {
+    transcriptHandlers.current.push(handler);
+    return () => {
+      transcriptHandlers.current = transcriptHandlers.current.filter((registered) => registered !== handler);
+    };
+  }, []);
+  const deliverTranscript = useCallback((transcript: Transcript) => {
+    const newest = transcriptHandlers.current.at(-1);
+    newest?.(transcript);
+    return newest !== undefined;
+  }, []);
+
   const api = useMemo<AppApi>(
     () => ({
-      route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, updateProfile, speechInput, memory, remember,
+      route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, updateProfile, memory, remember,
       rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, content, reloadContent,
+      registerTranscriptHandler, deliverTranscript,
     }),
-    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, updateProfile, speechInput, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, content, reloadContent],
+    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, updateProfile, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, content, reloadContent, registerTranscriptHandler, deliverTranscript],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

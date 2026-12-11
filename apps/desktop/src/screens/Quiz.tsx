@@ -2,6 +2,7 @@ import { localize, type LocalizedText, type MemoryRecord, type Quiz as QuizData,
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "../app-context";
 import { matchSpokenOption } from "../lib/spoken-answer";
+import { useTranscriptHandler } from "../services/speech-hooks";
 import { uiText, useT } from "../ui-strings";
 
 interface QuizProps {
@@ -26,10 +27,9 @@ export function Quiz({ quizId, firstRun = false, quizOverride }: QuizProps) {
   const { scenarios } = app.content;
   const quizData = quizOverride ?? app.content.quiz;
   const translate = useT();
-  const { lang, speechInput, memory } = app;
+  const { lang, memory } = app;
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswer[]>([]);
-  const [listening, setListening] = useState(false);
   const [notHeard, setNotHeard] = useState(false);
   const savedRef = useRef(false);
 
@@ -76,27 +76,17 @@ export function Quiz({ quizId, firstRun = false, quizOverride }: QuizProps) {
     app.say(uiText(quizId === "pre" ? "quizScorePre" : "quizScorePost", { score: String(score), total: String(total) }));
   }, [finished]);
 
-  const toggleListening = async () => {
-    if (!speechInput || !question) return;
-    if (!listening) {
-      setNotHeard(false);
-      setListening(true);
-      try {
-        await speechInput.startListening(lang);
-      } catch {
-        setListening(false);
-      }
+  // Spoken with the talk button: the same answers as a tap.
+  useTranscriptHandler((transcript) => {
+    if (!question) return;
+    const matched = matchSpokenOption(transcript.text, question.options, lang);
+    if (matched) {
+      choose(matched);
       return;
     }
-    setListening(false);
-    const transcript = await speechInput.stopListening();
-    const matched = transcript ? matchSpokenOption(transcript.text, question.options, lang) : null;
-    if (matched) choose(matched);
-    else {
-      setNotHeard(true);
-      app.say(uiText("quizNotHeard"));
-    }
-  };
+    setNotHeard(true);
+    app.say(uiText("quizNotHeard"));
+  });
 
   const title = translate(quizId === "pre" ? "quizPreTitle" : "quizPostTitle");
 
@@ -152,17 +142,10 @@ export function Quiz({ quizId, firstRun = false, quizOverride }: QuizProps) {
           </button>
         ))}
       </div>
-      {speechInput?.available && (
-        <div className="row">
-          <button type="button" className={`btn big${listening ? " primary" : ""}`} data-testid="quiz-mic" aria-pressed={listening} onClick={() => void toggleListening()}>
-            <span aria-hidden="true">🎤</span> {translate(listening ? "quizListening" : "quizSpeak")}
-          </button>
-          {notHeard && (
-            <p className="notice" role="status" data-testid="quiz-not-heard">
-              {translate("quizNotHeard")}
-            </p>
-          )}
-        </div>
+      {notHeard && (
+        <p className="notice" role="status" data-testid="quiz-not-heard">
+          {translate("quizNotHeard")}
+        </p>
       )}
     </section>
   );

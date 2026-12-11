@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-voice-packs-commit-content"
+description = "Enables the voice_packs_commit_content command without any pre-configured scope."
+commands.allow = ["voice_packs_commit_content"]
+
+[[permission]]
+identifier = "deny-voice-packs-commit-content"
+description = "Denies the voice_packs_commit_content command without any pre-configured scope."
+commands.deny = ["voice_packs_commit_content"]

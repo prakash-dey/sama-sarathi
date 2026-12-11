@@ -2,16 +2,28 @@
 //! and the system watcher. Built the same way by the real app and by `--self-test`.
 
 use saarthi_contracts::{StoreError, SystemWatcher};
+use saarthi_speech::SpeechService;
 use saarthi_store::{load_or_create_data_key, FsPackStore, KeyProtector, SqliteLearnerStore};
 use saarthi_system::{create_watcher, KnownFolderPaths};
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const LEARNER_DATABASE_FILE: &str = "learner.db";
 pub const LEARNER_KEY_FILE: &str = "learner.key";
 pub const PACKS_DIRECTORY: &str = "packs";
+/// Voice models (Piper, whisper) install here as a separate pack store: they are far bigger than
+/// content and update on their own schedule ("saarthi-voice").
+pub const VOICE_PACKS_DIRECTORY: &str = "voice-packs";
+/// Private scratch folder for the one temporary WAV whisper reads (deleted after every use).
+pub const SPEECH_SCRATCH_DIRECTORY: &str = "speech-tmp";
+/// Names of the sidecar executables bundled next to the app (Tauri `externalBin`, see docs/SPEECH.md).
+const PIPER_SIDECAR: &str = "piper";
+const WHISPER_SIDECAR: &str = "whisper-cli";
+/// Development/benchmark overrides for where the sidecars are.
+const PIPER_PATH_VARIABLE: &str = "SAARTHI_PIPER";
+const WHISPER_PATH_VARIABLE: &str = "SAARTHI_WHISPER";
 /// Appended (with a timestamp) to files that could not be used, so they are kept, never overwritten.
 pub const UNREADABLE_SUFFIX: &str = "unreadable";
 /// SQLite side files that must travel with the database when it is moved aside.
@@ -28,7 +40,9 @@ pub enum AppWarning {
 pub struct AppState {
     pub watcher: Box<dyn SystemWatcher>,
     pub learner_store: SqliteLearnerStore,
-    pub pack_store: FsPackStore,
+    pub pack_store: Arc<FsPackStore>,
+    pub voice_pack_store: Arc<FsPackStore>,
+    pub speech: SpeechService,
     /// Warnings raised during startup, handed to the UI once (it may not be listening yet).
     pending_warnings: Mutex<Vec<AppWarning>>,
 }
@@ -53,11 +67,15 @@ impl AppState {
     ) -> Result<Self, StoreError> {
         fs::create_dir_all(data_directory).map_err(|error| StoreError::Storage(error.to_string()))?;
         let (learner_store, warning) = open_learner_store(data_directory, protector)?;
-        let pack_store = FsPackStore::open(&data_directory.join(PACKS_DIRECTORY), app_version)?;
+        let pack_store = Arc::new(FsPackStore::open(&data_directory.join(PACKS_DIRECTORY), app_version)?);
+        let voice_pack_store = Arc::new(FsPackStore::open(&data_directory.join(VOICE_PACKS_DIRECTORY), app_version)?);
+        let speech = open_speech(data_directory, &pack_store, &voice_pack_store);
         Ok(Self {
             watcher: create_watcher(folders),
             learner_store,
             pack_store,
+            voice_pack_store,
+            speech,
             pending_warnings: Mutex::new(warning.into_iter().collect()),
         })
     }
@@ -71,6 +89,28 @@ impl AppState {
     pub fn take_warnings(&self) -> Vec<AppWarning> {
         self.pending_warnings.lock().map(|mut warnings| std::mem::take(&mut *warnings)).unwrap_or_default()
     }
+}
+
+/// Speech never fails to start: a missing sidecar or voice pack only turns the feature off.
+fn open_speech(data_directory: &Path, pack_store: &Arc<FsPackStore>, voice_pack_store: &Arc<FsPackStore>) -> SpeechService {
+    let voice_packs = Arc::clone(voice_pack_store);
+    let content_packs = Arc::clone(pack_store);
+    SpeechService::new(
+        sidecar_path(PIPER_SIDECAR, PIPER_PATH_VARIABLE),
+        sidecar_path(WHISPER_SIDECAR, WHISPER_PATH_VARIABLE),
+        data_directory.join(SPEECH_SCRATCH_DIRECTORY),
+        Arc::new(move || voice_packs.active_content_dir().ok().flatten()),
+        Arc::new(move || content_packs.active_content_dir().ok().flatten()),
+    )
+}
+
+/// Tauri copies `externalBin` sidecars next to the app executable without the target-triple suffix.
+fn sidecar_path(name: &str, override_variable: &str) -> PathBuf {
+    if let Some(path) = std::env::var_os(override_variable) {
+        return PathBuf::from(path);
+    }
+    let directory = std::env::current_exe().ok().and_then(|exe| exe.parent().map(Path::to_path_buf)).unwrap_or_default();
+    directory.join(format!("{name}{}", std::env::consts::EXE_SUFFIX))
 }
 
 /// Open the learner store. SAFETY: an existing database whose key is missing or cannot be

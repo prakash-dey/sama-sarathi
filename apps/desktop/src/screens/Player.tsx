@@ -4,8 +4,10 @@ import { RUKO_DURATION_MS } from "../config";
 import { useApp, type Route } from "../app-context";
 import { RukoOverlay } from "../components/RukoOverlay";
 import { SimApp } from "../components/SimApps";
+import { matchSpokenOption } from "../lib/spoken-answer";
 import { useStickyScreen } from "../lib/sticky-screen";
 import { playBeep } from "../services/beep";
+import { useTranscriptHandler } from "../services/speech-hooks";
 import { useT } from "../ui-strings";
 
 /** After a retry the learner hears the choice again, then its hint (spoken only: asking for it is not counted as help). */
@@ -113,11 +115,19 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
     if (scenarioEvent.type === "skip") app.navigate({ name: "scenarios" });
   };
 
+  const choice = node?.interaction.type === "choice" ? node.interaction : null;
+
+  // Saying a choice picks it, exactly like tapping it. Not while the Ruko warning is showing.
+  useTranscriptHandler((transcript) => {
+    if (ruko || !choice) return;
+    const optionId = matchSpokenOption(transcript.text, choice.options, lang);
+    if (optionId) send({ type: "choose", optionId });
+  });
+
   if (!node || !run) return <section className="screen" />;
 
   const finished = run.status === "completed" && result !== null;
   const nextScenario = scenarios.find((candidate) => candidate.number > scenario.number);
-  const choice = node.interaction.type === "choice" ? node.interaction : null;
 
   return (
     <section className="screen player" data-testid="screen-player" data-scenario={scenario.id}>
