@@ -90,8 +90,8 @@ in the app context (`content-bundle.ts`, `native/content-source.ts`) so installe
 | # | Milestone | Status |
 |---|-----------|--------|
 | M1 | Walking skeleton: contracts, scenario engine, task-guide engine, mock adapter, sample content, UI shell (profiles, home, scenarios, player, task helper, memory page), e2e | done |
-| M2 | All 17 scenarios as content; simulated apps (mail, browser, chat, UPI, files, AI chat); quizzes | in progress |
+| M2 | All 17 scenarios as content; simulated apps (mail, browser, chat, UPI, files, AI chat); quizzes | done (Hindi text is a draft awaiting native review) |
 | M3 | Tauri shell + encrypted SQLite store + Windows 11 adapter (Rust) + overlay pointer | done in code; Windows field test pending |
-| M4 | Speech: Piper TTS, whisper.cpp STT, push-to-talk (sidecars + voice pack); local LLM after Phase 0 | in progress |
+| M4 | Speech: Piper TTS, whisper.cpp STT, push-to-talk (sidecars + voice pack); local LLM after Phase 0 | done in code (Piper/whisper sidecars, voice pack updates); needs voice-pack binaries and a Windows field test; local LLM and wake word deferred |
 | M1u | Update system: pack format, verification, update manager, pack CLI | done |
-| M5 | Facilitator view, export, demo mode, installer, update screen, runtime content packs | in progress |
+| M5 | Facilitator view, export, demo mode, installer, update screen, runtime content packs | done in code; CI workflow untested on GitHub; production signing key and licence undecided |
