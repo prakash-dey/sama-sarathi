@@ -18,6 +18,11 @@ describe("parseManifest", () => {
     const result = parse(manifest);
     expect(result.ok && result.manifest.installer).toBe("a/b.json");
   });
+  test("keeps Hinglish notes when present", () => {
+    const result = parse({ ...base(), notes: { en: "x", hi: "y", hinglish: "z" } });
+    expect(result.ok && result.manifest.notes).toEqual({ en: "x", hi: "y", hinglish: "z" });
+  });
+
   test("rejects non-JSON and non-objects", () => {
     expect(parseManifest(new TextEncoder().encode("nope")).ok).toBe(false);
     expect(parse([1]).ok).toBe(false);
@@ -45,6 +50,7 @@ describe("parseManifest", () => {
     ["app installer not in files", { ...base(), kind: "app", installer: "zzz" }],
     ["content with installer", { ...base(), installer: "a/b.json" }],
     ["bad notes", { ...base(), notes: { en: 1 } }],
+    ["bad hinglish notes", { ...base(), notes: { en: "x", hi: "y", hinglish: 2 } }],
   ])("rejects %s", (_label, manifest) => {
     expect(parse(manifest).ok).toBe(false);
   });

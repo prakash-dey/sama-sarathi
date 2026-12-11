@@ -46,7 +46,9 @@ export function parseManifest(bytes: Uint8Array): ManifestResult {
   if (parsed.notes !== undefined) {
     const notes = parsed.notes;
     if (!isJsonObject(notes) || typeof notes.en !== "string" || typeof notes.hi !== "string") return fail("invalid notes");
+    if (notes.hinglish !== undefined && typeof notes.hinglish !== "string") return fail("invalid notes");
     manifest.notes = { en: notes.en, hi: notes.hi };
+    if (typeof notes.hinglish === "string") manifest.notes.hinglish = notes.hinglish;
   }
   if (kind === "app") {
     if (typeof parsed.installer !== "string" || !seen.has(parsed.installer)) return fail("app pack needs an installer listed in files");
