@@ -51,7 +51,8 @@ impl VoiceManifest {
     pub fn voice(&self, lang: Lang) -> Option<&TtsVoice> {
         match lang {
             Lang::En => self.tts.en.as_ref(),
-            Lang::Hi => self.tts.hi.as_ref(),
+            // Hinglish is converted to Devanagari before it reaches the voice.
+            Lang::Hi | Lang::Hinglish => self.tts.hi.as_ref(),
         }
     }
 }
@@ -122,7 +123,8 @@ const AUTO_LANGUAGE_FLAG: &str = "auto";
 fn language_flag(lang: Lang) -> &'static str {
     match lang {
         Lang::En => "en",
-        Lang::Hi => "hi",
+        // Spoken Hinglish is Hindi speech.
+        Lang::Hi | Lang::Hinglish => "hi",
     }
 }
 

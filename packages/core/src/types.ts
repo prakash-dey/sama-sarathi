@@ -6,26 +6,37 @@
  *
  * Rules:
  *  - This package is pure TypeScript: no DOM, no Node APIs, no network.
- *  - Everything learner-facing is LocalizedText (Hindi + English).
+ *  - Everything learner-facing is LocalizedText (English + Hindi, plus Hinglish in Latin script).
  */
 
 // ---------------------------------------------------------------------------
 // Language
 // ---------------------------------------------------------------------------
 
-export type Lang = "en" | "hi";
-export const LANGS: readonly Lang[] = ["en", "hi"] as const;
+/**
+ * "hinglish" is Hindi-English as people text it, written in Latin script ("Ruko. Mat chhuo.").
+ * It is spoken by the Hindi voice after conversion to Devanagari (see HinglishSpeechLexicon).
+ */
+export type Lang = "en" | "hi" | "hinglish";
+export const LANGS: readonly Lang[] = ["en", "hi", "hinglish"] as const;
+/** Language a new learner starts with unless the centre settings say otherwise. */
+export const DEFAULT_LANG: Lang = "hinglish";
 
-/** Learner-facing text. Both languages are required in shipped content. */
+/**
+ * Learner-facing text. `en` and `hi` are required. `hinglish` is optional in the type so packs
+ * written before it existed still load (localize falls back to English); shipped content must have it.
+ */
 export interface LocalizedText {
   en: string;
   hi: string;
+  hinglish?: string;
 }
 
 /** Pre-recorded audio clip ids, one per language. Missing = use TTS. */
 export interface AudioRef {
   en?: string;
   hi?: string;
+  hinglish?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -410,6 +421,17 @@ export interface GuideLexicon {
   itemTypes: Record<"file" | "folder", LocalizedText>;
   /** Spoken when an item was created in the wrong place. Vars: ${itemType} ${name} ${wrongPlace} ${rightPlace}. */
   offTrackCreated: LocalizedText;
+}
+
+/**
+ * Turns Latin-script Hinglish into Devanagari for the Hindi voice. Data, not code:
+ * lives in packages/content/lexicon/hinglish-speech.json.
+ */
+export interface HinglishSpeechLexicon {
+  /** Normalised Latin word ("ruko") → Devanagari ("रुको"). */
+  words: Record<string, string>;
+  /** Words to leave in Latin script and let the voice say as English ("OTP", "UPI"). */
+  keepAsEnglish: string[];
 }
 
 /** Language data for the task matcher (Hinglish-aware). */

@@ -90,7 +90,7 @@ mod tests {
             assert_eq!(result.status, CheckStatus::Unknown);
             assert_eq!(result.observed.as_deref(), Some(NOT_SUPPORTED_YET));
         }
-        let target = UiTarget { role: "button".into(), name: LocalizedText { en: "OK".into(), hi: "ठीक है".into() }, app: None };
+        let target = UiTarget { role: "button".into(), name: LocalizedText { en: "OK".into(), hi: "ठीक है".into(), hinglish: None }, app: None };
         assert!(watcher.locate(&target, Lang::En).is_none());
     }
 

@@ -18,20 +18,27 @@ use std::collections::BTreeMap;
 pub enum Lang {
     En,
     Hi,
+    /// Hindi-English in Latin script; spoken by the Hindi voice after conversion to Devanagari.
+    Hinglish,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocalizedText {
     pub en: String,
     pub hi: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hinglish: Option<String>,
 }
 
 impl LocalizedText {
+    /// The text for `lang`, falling back to English when that language is missing or empty.
     pub fn get(&self, lang: Lang) -> &str {
-        match lang {
-            Lang::En => &self.en,
-            Lang::Hi => &self.hi,
-        }
+        let chosen = match lang {
+            Lang::En => Some(self.en.as_str()),
+            Lang::Hi => Some(self.hi.as_str()),
+            Lang::Hinglish => self.hinglish.as_deref(),
+        };
+        chosen.filter(|text| !text.trim().is_empty()).unwrap_or(&self.en)
     }
 }
 

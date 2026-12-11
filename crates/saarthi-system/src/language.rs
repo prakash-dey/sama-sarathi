@@ -18,7 +18,8 @@ pub fn lang_from_language_id(language_id: u16) -> Lang {
 pub fn label_search_order(os_language: Lang) -> [Lang; 2] {
     match os_language {
         Lang::Hi => [Lang::Hi, Lang::En],
-        Lang::En => [Lang::En, Lang::Hi],
+        // Windows has no Hinglish UI; its labels are English (or Hindi on a Hindi install).
+        Lang::En | Lang::Hinglish => [Lang::En, Lang::Hi],
     }
 }
 

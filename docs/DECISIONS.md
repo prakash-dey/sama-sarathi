@@ -49,3 +49,11 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - Pilot gate (reviewer, M3): run crates/saarthi-system/WINDOWS-TESTING.md on a real Windows 11 laptop in English and Hindi; build the NSIS installer per docs/BUILDING.md.
 - Backlog (reviewer, M2): files.copy-file / files.move-file final checks are weak (move should also check the original is gone: split into two steps — deleted from source + exists in target).
 - Backlog (reviewer, M2): add a `store` app id (Microsoft Store) to crates/saarthi-system/data/windows11-apps.json for apps.install-from-store.
+
+## 2026-12-11 — Product owner decisions after comparing with the demo (docs/DEMO-GAP.md)
+
+- **Curriculum:** keep our 17 practice stories (s01–s17). The demo's product-tour scenes (video, typing, interview, dashboard, architecture) are not part of the curriculum.
+- **Look:** adopt the demo's visual identity: the purple dome Saarthi mascot with 7 moods (idle, listening, thinking, speaking, celebrating, concerned, sleeping); the purple/pink/green tokens; Baloo 2 headings, bundled locally (no web fonts at run time); SVG icons instead of emoji; lessons shown inside a practice desktop with windows and a taskbar; Ruko shown in context (a spotlight ring on the risky element plus a concerned face) instead of a full-screen alarm. The practice desktop is generic: no Windows logo, no Microsoft, YouTube or other real brand marks.
+- **Language:** add Hinglish (Latin script) as a third language, `Lang = "en" | "hi" | "hinglish"`, and make it the default for new learners. `LocalizedText.hinglish` is optional in the type so older packs load (falls back to English); the content validator requires it for shipped content. The Hindi voice speaks Hinglish after a data-driven Latin→Devanagari conversion (`HinglishSpeechLexicon`, packages/content/lexicon/hinglish-speech.json). Speech recognition for Hinglish uses Hindi.
+- **Brand hygiene:** the sender "SBl-Alert" (a lookalike of a real bank's header) and the "sh0pkart" domain are replaced with the demo's invented brands (Prayaas Bank, etc.) and fictional domains.
+- **Open design tension (not decided):** the demo argues against streaks and locks; we keep ordered unlocking and badges for now because the facilitator flow relies on them.

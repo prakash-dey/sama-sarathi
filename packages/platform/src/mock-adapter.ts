@@ -11,7 +11,7 @@ import type {
   SystemEvent,
   UiTarget,
 } from "@saarthi/core";
-import { fill, templateVars } from "@saarthi/core";
+import { fill, localize, templateVars } from "@saarthi/core";
 
 export interface MockUiElement {
   role: string;
@@ -228,13 +228,13 @@ export class MockAdapter implements SystemAdapter {
   }
 
   private findElement(target: UiTarget, lang: Lang): ScreenRect | null {
-    const wanted = [target.name[lang], target.name.en].map((name) => name.toLowerCase());
+    const wanted = [localize(target.name, lang), target.name.en].map((name) => name.toLowerCase());
     for (const candidate of wanted) {
       const found = this.elements.find(
         (element) =>
           element.role === target.role &&
           (target.app === undefined || element.app === target.app) &&
-          (element.name[lang].toLowerCase() === candidate ||
+          (localize(element.name, lang).toLowerCase() === candidate ||
             (candidate === wanted[1] && element.name.en.toLowerCase() === candidate)),
       );
       if (found) return found.rect;
