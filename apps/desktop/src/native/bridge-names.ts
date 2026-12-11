@@ -26,6 +26,11 @@ export const COMMANDS = {
   pointerShow: "pointer_show",
   pointerHide: "pointer_hide",
   companionMode: "companion_mode",
+  settingsGet: "settings_get",
+  settingsSave: "settings_save",
+  exportWriteUsb: "export_write_usb",
+  contentReadActive: "content_read_active",
+  devTrustedKey: "app_dev_trusted_key",
 } as const;
 
 export const EVENTS = {
@@ -38,4 +43,4 @@ export const EVENTS = {
 export const RELATIVE_PATH_HEADER = "x-saarthi-relative-path";
 
 /** Codes of startup problems the shell reports; the wording is in ui-strings.ts. */
-export type AppWarningCode = "learner-store-unreadable";
+export type AppWarningCode = "learner-store-unreadable" | "content-pack-invalid";

@@ -33,7 +33,7 @@ function renderQuiz(speechInput?: SpeechInput, quizId: "pre" | "post" = "pre") {
   const store = new LocalLearnerStore();
   render(
     <AppProvider store={store} speaker={new SilentSpeaker()} initialRoute={{ name: "home" }} initialLearner={TEST_LEARNER} {...(speechInput ? { speechInput } : {})}>
-      <Quiz quizId={quizId} firstRun quizData={FIXTURE} />
+      <Quiz quizId={quizId} firstRun quizOverride={FIXTURE} />
     </AppProvider>,
   );
   return store;

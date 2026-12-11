@@ -13,3 +13,4 @@ e2e/test-results/
 target/
 apps/desktop/src-tauri/gen/
 .claude/worktrees/
+apps/desktop/dev-keys/

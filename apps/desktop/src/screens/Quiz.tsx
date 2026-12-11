@@ -1,5 +1,4 @@
 import { localize, type LocalizedText, type MemoryRecord, type Quiz as QuizData, type QuizAnswer, type QuizQuestion } from "@saarthi/core";
-import { quiz, scenarios } from "@saarthi/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "../app-context";
 import { matchSpokenOption } from "../lib/spoken-answer";
@@ -9,8 +8,8 @@ interface QuizProps {
   quizId: "pre" | "post";
   /** After the first-run pre-check the learner goes straight into the first story. */
   firstRun?: boolean;
-  /** The shipped quiz; tests pass a small fixture. */
-  quizData?: QuizData;
+  /** Replaces the quiz from the app content; tests pass a small fixture. */
+  quizOverride?: QuizData;
 }
 
 /** The numbered, spoken form of a question: the prompt, then "1. first answer", "2. ...". */
@@ -22,8 +21,10 @@ function questionLines(question: QuizQuestion): LocalizedText[] {
  * The 10-question check (F15), answered by tap or voice. It is an assessment, so there is no
  * right/wrong feedback while answering; the summary comes at the end.
  */
-export function Quiz({ quizId, firstRun = false, quizData = quiz }: QuizProps) {
+export function Quiz({ quizId, firstRun = false, quizOverride }: QuizProps) {
   const app = useApp();
+  const { scenarios } = app.content;
+  const quizData = quizOverride ?? app.content.quiz;
   const translate = useT();
   const { lang, speechInput, memory } = app;
   const [index, setIndex] = useState(0);

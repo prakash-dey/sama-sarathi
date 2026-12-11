@@ -1,5 +1,4 @@
 import { scenarioProgress, localize } from "@saarthi/core";
-import { scenarios } from "@saarthi/content";
 import { useEffect, useMemo } from "react";
 import { useApp } from "../app-context";
 import { uiText, useT } from "../ui-strings";
@@ -8,9 +7,9 @@ import { uiText, useT } from "../ui-strings";
 export function Learned() {
   const app = useApp();
   const translate = useT();
-  const { memory, lang } = app;
+  const { memory, lang, content } = app;
   const { passed } = useMemo(() => scenarioProgress(memory), [memory]);
-  const lessons = scenarios.filter((scenario) => passed.includes(scenario.id));
+  const lessons = content.scenarios.filter((scenario) => passed.includes(scenario.id));
 
   useEffect(() => {
     app.say(uiText("learnedSay"));

@@ -1,8 +1,9 @@
-import type { Lang, LearnerProfile } from "@saarthi/core";
+import { localize, type Lang, type LearnerProfile } from "@saarthi/core";
 import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
 import { AVATAR_IDS, DEFAULT_PREFS, DEMO_SHORTCUT, NAME_MAX_LENGTH, PIN_LENGTH } from "../config";
+import { facilitatorText } from "../facilitator/facilitator-strings";
 import { generateLearnerCode } from "../lib/learner-code";
 import { hashPin, newId } from "../services/store";
 import { uiText, useT } from "../ui-strings";
@@ -290,6 +291,9 @@ export function Welcome() {
           <span className="tile-name">{translate("newLearner")}</span>
         </button>
       </div>
+      <button type="button" className="btn small subtle teacher-entry" data-testid="teacher-entry" onClick={() => app.navigate({ name: "facilitator" })}>
+        {localize(facilitatorText("teacher"), app.lang)}
+      </button>
     </section>
   );
 }

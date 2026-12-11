@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { UpdateManager } from "./manager";
 import { MemoryPackStore, MemorySource } from "./memory";
 import { verifyPack } from "./verify";
-import { addPack, makeKey, type TestKey } from "./test-helpers";
+import { addPack, APP_PACK_ID, CONTENT_PACK_ID, makeKey, standardTargets, type TestKey } from "./test-helpers";
 
 let key: TestKey;
 let key2: TestKey;
@@ -16,7 +16,7 @@ beforeAll(async () => {
 function setup(options: { online?: boolean; content?: string; app?: string } = {}) {
   const store = new MemoryPackStore({ content: options.content ?? "1.0.0", app: options.app ?? "0.2.0" });
   const policy = { onlineUpdatesEnabled: options.online ?? false };
-  const updateManager = new UpdateManager({ trustedKeys: [key.trusted, key2.trusted], store, policy: () => policy, appVersion: options.app ?? "0.2.0" });
+  const updateManager = new UpdateManager({ trustedKeys: [key.trusted, key2.trusted], targets: standardTargets(store), policy: () => policy, appVersion: options.app ?? "0.2.0" });
   return { store, updateManager, policy, usb: new MemorySource("usb", "USB") };
 }
 
@@ -42,7 +42,7 @@ describe("UpdateManager", () => {
     await addPack(usb, { key, version: "1.10.0" });
     await addPack(usb, { key, version: "1.9.0" });
     const report = await updateManager.check([usb]);
-    expect(report.content?.manifest.version).toBe("1.10.0");
+    expect(report.best[CONTENT_PACK_ID]?.manifest.version).toBe("1.10.0");
     expect(report.checks).toHaveLength(3);
   });
 
@@ -60,9 +60,9 @@ describe("UpdateManager", () => {
     const packRef = await addPack(usb, { key, version: "1.1.0" });
     usb.packs.get(packRef)?.set("files/dir/b.json", new TextEncoder().encode('{"b":9}'));
     const check = await updateManager.check([usb]);
-    expect(check.content).toBeDefined();
-    if (!check.content) return;
-    const out = await updateManager.install(check.content);
+    expect(check.best[CONTENT_PACK_ID]).toBeDefined();
+    if (!check.best[CONTENT_PACK_ID]) return;
+    const out = await updateManager.install(check.best[CONTENT_PACK_ID]);
     expect(out.status).toBe("failed");
     expect(store.staging).toBeNull();
     expect(store.discardCount).toBe(1);
@@ -87,7 +87,7 @@ describe("UpdateManager", () => {
     const edited = new TextEncoder().encode(new TextDecoder().decode(bytes).replace("1.1.0", "9.9.9"));
     usb.packs.get(packRef)?.set("manifest.json", edited);
     const report = await updateManager.check([usb]);
-    expect(report.content).toBeUndefined();
+    expect(report.best[CONTENT_PACK_ID]).toBeUndefined();
     const firstCheck = report.checks[0];
     expect(firstCheck?.ok).toBe(false);
     expect(!firstCheck?.ok && firstCheck?.reason).toMatch(/signature/);
@@ -127,7 +127,7 @@ describe("UpdateManager", () => {
   test("refuses downgrade and equal version at install", async () => {
     const { store, updateManager, usb } = setup();
     const ok = await updateManager.check([usb]);
-    expect(ok.content).toBeUndefined();
+    expect(ok.best[CONTENT_PACK_ID]).toBeUndefined();
     for (const version of ["0.9.0", "1.0.0"]) {
       const packRef = await addPack(usb, { key, version, packRef: `p-${version}` });
       const check = await verifyPack(usb, packRef, [key.trusted]);
@@ -135,7 +135,7 @@ describe("UpdateManager", () => {
       expect((await updateManager.install(check)).status).toBe("failed");
     }
     expect((await store.versions()).content).toBe("1.0.0");
-    expect((await updateManager.check([usb])).content).toBeUndefined();
+    expect((await updateManager.check([usb])).best[CONTENT_PACK_ID]).toBeUndefined();
   });
 
   test("skips packs whose minAppVersion is too high", async () => {
@@ -143,7 +143,7 @@ describe("UpdateManager", () => {
     await addPack(usb, { key, version: "1.1.0", minAppVersion: "0.3.0" });
     await addPack(usb, { key, version: "1.0.5", minAppVersion: "0.2.0" });
     const report = await updateManager.check([usb]);
-    expect(report.content?.manifest.version).toBe("1.0.5");
+    expect(report.best[CONTENT_PACK_ID]?.manifest.version).toBe("1.0.5");
   });
 
   test("never touches an online source when disabled; uses it when enabled", async () => {
@@ -154,11 +154,11 @@ describe("UpdateManager", () => {
     const report = await updateManager.check([online, usb]);
     expect(online.listCalls).toBe(0);
     expect(online.readCalls).toBe(0);
-    expect(report.content?.manifest.version).toBe("1.1.0");
+    expect(report.best[CONTENT_PACK_ID]?.manifest.version).toBe("1.1.0");
     policy.onlineUpdatesEnabled = true;
     const secondReport = await updateManager.check([online, usb]);
     expect(online.listCalls).toBe(1);
-    expect(secondReport.content?.manifest.version).toBe("2.0.0");
+    expect(secondReport.best[CONTENT_PACK_ID]?.manifest.version).toBe("2.0.0");
   });
 
   test("install refuses an online candidate if policy was switched off", async () => {
@@ -167,9 +167,9 @@ describe("UpdateManager", () => {
     await addPack(online, { key, version: "2.0.0" });
     const report = await updateManager.check([online]);
     policy.onlineUpdatesEnabled = false;
-    if (!report.content) throw new Error("setup");
+    if (!report.best[CONTENT_PACK_ID]) throw new Error("setup");
     const reads = online.readCalls;
-    expect((await updateManager.install(report.content)).status).toBe("failed");
+    expect((await updateManager.install(report.best[CONTENT_PACK_ID])).status).toBe("failed");
     expect(online.readCalls).toBe(reads);
     expect((await store.versions()).content).toBe("1.0.0");
   });
@@ -197,7 +197,7 @@ describe("UpdateManager", () => {
     const broken = new MemorySource("usb", "broken");
     broken.listPacks = () => Promise.reject(new Error("unplugged"));
     await addPack(usb, { key, version: "1.1.0" });
-    expect((await updateManager.check([broken, usb])).content?.manifest.version).toBe("1.1.0");
+    expect((await updateManager.check([broken, usb])).best[CONTENT_PACK_ID]?.manifest.version).toBe("1.1.0");
   });
 
   test("malformed manifest in pack yields failed check", async () => {
@@ -207,7 +207,102 @@ describe("UpdateManager", () => {
     await addPack(usb, { key, kind: "app", version: "0.3.0", packRef: "c", tweak: (manifest) => { delete manifest.installer; } });
     const report = await updateManager.check([usb]);
     expect(report.checks.every((check) => !check.ok)).toBe(true);
-    expect(report.content).toBeUndefined();
-    expect(report.app).toBeUndefined();
+    expect(report.best[CONTENT_PACK_ID]).toBeUndefined();
+    expect(report.best[APP_PACK_ID]).toBeUndefined();
+  });
+});
+
+describe("UpdateManager platform app pack id", () => {
+  const platformId = "saarthi-app-windows11-x64";
+  function setupWithPlatform() {
+    const store = new MemoryPackStore({ content: "1.0.0", app: "0.2.0" });
+    const updateManager = new UpdateManager({ trustedKeys: [key.trusted], targets: standardTargets(store, platformId), policy: () => ({ onlineUpdatesEnabled: false }), appVersion: "0.2.0" });
+    return { store, updateManager, usb: new MemorySource("usb", "USB") };
+  }
+
+  test("an app pack for another platform is skipped with a reason and cannot be installed", async () => {
+    const { updateManager, usb } = setupWithPlatform();
+    await addPack(usb, { key, kind: "app", version: "0.3.0", tweak: (manifest) => { manifest.id = "saarthi-app-macos-arm64"; } });
+    const report = await updateManager.check([usb]);
+    expect(report.best[platformId]).toBeUndefined();
+    expect(report.skipped).toHaveLength(1);
+    expect(report.skipped[0]?.reason).toContain("saarthi-app-macos-arm64");
+    const forced = report.checks[0];
+    if (!forced || !forced.ok) throw new Error("expected a verified check");
+    expect((await updateManager.install(forced)).status).toBe("failed");
+  });
+
+  test("an app pack with the platform id is offered", async () => {
+    const { updateManager, usb } = setupWithPlatform();
+    await addPack(usb, { key, kind: "app", version: "0.3.0", tweak: (manifest) => { manifest.id = platformId; } });
+    const report = await updateManager.check([usb]);
+    expect(report.best[platformId]?.manifest.version).toBe("0.3.0");
+    expect(report.skipped).toEqual([]);
+  });
+
+  test("content packs are not affected by the platform id", async () => {
+    const { updateManager, usb } = setupWithPlatform();
+    await addPack(usb, { key, version: "1.1.0" });
+    expect((await updateManager.check([usb])).best[CONTENT_PACK_ID]?.manifest.version).toBe("1.1.0");
+  });
+});
+
+describe("UpdateManager targets", () => {
+  const VOICE_PACK_ID = "saarthi-voice";
+  function setupWithVoice() {
+    const mainStore = new MemoryPackStore({ content: "1.0.0", app: "0.2.0" });
+    const voiceStore = new MemoryPackStore({ content: "0.0.0", app: "0.2.0" });
+    const updateManager = new UpdateManager({
+      trustedKeys: [key.trusted],
+      targets: [...standardTargets(mainStore), { packId: VOICE_PACK_ID, kind: "content", store: voiceStore }],
+      policy: () => ({ onlineUpdatesEnabled: false }),
+      appVersion: "0.2.0",
+    });
+    return { mainStore, voiceStore, updateManager, usb: new MemorySource("usb", "USB") };
+  }
+
+  test("a voice pack is picked separately from the lessons and installs into the voice store", async () => {
+    const { mainStore, voiceStore, updateManager, usb } = setupWithVoice();
+    await addPack(usb, { key, version: "1.1.0" });
+    await addPack(usb, { key, version: "2.0.0", packRef: "voice-2.0.0", tweak: (manifest) => { manifest.id = VOICE_PACK_ID; } });
+    const report = await updateManager.check([usb]);
+    expect(report.best[CONTENT_PACK_ID]?.manifest.version).toBe("1.1.0");
+    expect(report.best[VOICE_PACK_ID]?.manifest.version).toBe("2.0.0");
+    const outcomes = await updateManager.updateAll([usb]);
+    expect(outcomes).toEqual([
+      { status: "installed", kind: "content", version: "1.1.0" },
+      { status: "installed", kind: "content", version: "2.0.0" },
+    ]);
+    expect((await mainStore.versions()).content).toBe("1.1.0");
+    expect((await voiceStore.versions()).content).toBe("2.0.0");
+  });
+
+  test("a voice pack is compared with the voice store's version, not the lessons'", async () => {
+    const { voiceStore, updateManager, usb } = setupWithVoice();
+    await addPack(usb, { key, version: "0.5.0", packRef: "voice-0.5.0", tweak: (manifest) => { manifest.id = VOICE_PACK_ID; } });
+    expect((await updateManager.check([usb])).best[VOICE_PACK_ID]?.manifest.version).toBe("0.5.0");
+    await updateManager.updateAll([usb]);
+    expect((await voiceStore.versions()).content).toBe("0.5.0");
+  });
+
+  test("rollback applies to the named content target only", async () => {
+    const { voiceStore, mainStore, updateManager, usb } = setupWithVoice();
+    await addPack(usb, { key, version: "1.0.0", packRef: "v1", tweak: (manifest) => { manifest.id = VOICE_PACK_ID; } });
+    await updateManager.updateAll([usb]);
+    expect((await updateManager.rollbackContent(VOICE_PACK_ID))).toEqual({ status: "installed", kind: "content", version: "0.0.0" });
+    expect((await voiceStore.versions()).content).toBe("0.0.0");
+    expect((await mainStore.versions()).content).toBe("1.0.0");
+    expect((await updateManager.rollbackContent()).status).toBe("failed");
+  });
+
+  test("a pack with an unknown id is skipped as not for this app and cannot be installed", async () => {
+    const { updateManager, usb } = setupWithVoice();
+    await addPack(usb, { key, version: "9.0.0", packRef: "other", tweak: (manifest) => { manifest.id = "someone-elses-pack"; } });
+    const report = await updateManager.check([usb]);
+    expect(report.best).toEqual({});
+    expect(report.skipped).toEqual([{ packRef: "other", reason: "pack someone-elses-pack is not for this app" }]);
+    const check = report.checks[0];
+    if (!check || !check.ok) throw new Error("expected a verified check");
+    expect((await updateManager.install(check)).status).toBe("failed");
   });
 });

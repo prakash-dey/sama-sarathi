@@ -1,4 +1,6 @@
-import type { LearnerProfile, LearnerStore, MemoryRecord } from "@saarthi/core";
+import type { CentreSettings, LearnerProfile, LearnerStore, MemoryRecord, SettingsStore } from "@saarthi/core";
+import { CENTRE_SETTINGS_KEY } from "../config";
+import { isCentreSettings } from "../facilitator/centre-settings";
 import { generateLearnerCode } from "../lib/learner-code";
 
 const PREFIX = "saarthi:v1:";
@@ -79,6 +81,20 @@ export class LocalLearnerStore implements LearnerStore {
 
   async deleteAllMemory(learnerId: string): Promise<void> {
     this.storage.removeItem(memoryKey(learnerId));
+  }
+}
+
+/** SettingsStore over localStorage (browser dev build; the desktop build uses the encrypted store). */
+export class LocalSettingsStore implements SettingsStore {
+  constructor(private readonly storage: Storage = window.localStorage) {}
+
+  async getCentreSettings(): Promise<CentreSettings | null> {
+    const stored = readJson<unknown>(this.storage, `${PREFIX}${CENTRE_SETTINGS_KEY}`, null);
+    return isCentreSettings(stored) ? stored : null;
+  }
+
+  async saveCentreSettings(settings: CentreSettings): Promise<void> {
+    this.storage.setItem(`${PREFIX}${CENTRE_SETTINGS_KEY}`, JSON.stringify(settings));
   }
 }
 

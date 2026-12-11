@@ -1,5 +1,4 @@
 import { scenarioProgress, localize } from "@saarthi/core";
-import { scenarios } from "@saarthi/content";
 import { useEffect, useMemo } from "react";
 import { useApp } from "../app-context";
 import { CURRICULUM, unlockedIds } from "../curriculum";
@@ -8,9 +7,10 @@ import { uiText, useT } from "../ui-strings";
 export function Scenarios() {
   const app = useApp();
   const translate = useT();
-  const { lang, memory } = app;
+  const { lang, memory, content } = app;
+  const { scenarios } = content;
   const { completed, passed } = useMemo(() => scenarioProgress(memory), [memory]);
-  const unlocked = useMemo(() => unlockedIds(scenarios, passed), [passed]);
+  const unlocked = useMemo(() => unlockedIds(scenarios, passed), [scenarios, passed]);
 
   useEffect(() => {
     app.say(uiText("scenariosSay"));

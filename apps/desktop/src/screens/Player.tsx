@@ -1,5 +1,4 @@
 import { startScenario, stepScenario, localize, type Scenario, type ScenarioEffect, type ScenarioEvent, type ScenarioNode, type ScenarioResult, type ScenarioRunState } from "@saarthi/core";
-import { scenarios } from "@saarthi/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RUKO_DURATION_MS } from "../config";
 import { useApp, type Route } from "../app-context";
@@ -15,9 +14,10 @@ function hintEffects(effects: ScenarioEffect[]): ScenarioEffect[] {
 }
 
 export function Player({ id }: { id: string }) {
-  const scenario = scenarios.find((candidate) => candidate.id === id);
   const translate = useT();
   const app = useApp();
+  const { scenarios } = app.content;
+  const scenario = scenarios.find((candidate) => candidate.id === id);
   if (!scenario) {
     return (
       <section className="screen" data-testid="screen-player-missing">
@@ -35,6 +35,7 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
   const app = useApp();
   const translate = useT();
   const { lang, learner, memory } = app;
+  const { scenarios } = app.content;
   const [run, setRun] = useState<ScenarioRunState | null>(null);
   const [node, setNode] = useState<ScenarioNode | null>(null);
   const [ruko, setRuko] = useState(false);

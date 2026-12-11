@@ -1,0 +1,6 @@
+/* Facilitator view only. Reuses the base tokens from styles.css. */
+.facilitator-table { width: 100%; border-collapse: collapse; }
+.facilitator-table th, .facilitator-table td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.facilitator-table th { font-size: 0.9rem; color: var(--muted); }
+.chip.ok { background: var(--primary); color: var(--primary-ink); }
+.teacher-entry { margin-top: 2rem; }

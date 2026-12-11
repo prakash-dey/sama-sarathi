@@ -72,3 +72,44 @@ export const DEMO_CHOICE_PAUSE_MS = 3000;
 
 /** Spoken answers shorter than this are not matched against option labels (a stray "a" must not pick one). */
 export const SPOKEN_MATCH_MIN_CHARS = 4;
+
+// --- Facilitator, export and runtime content (WO-14) -------------------------------------------
+
+/** Where the parts of an installed content pack live, relative to the pack's `files/` folder. */
+export const CONTENT_PACK_PATHS = {
+  scenarios: "scenarios/",
+  tasks: "tasks/",
+  guideLexicon: "lexicon/guide.json",
+  matcherLexicon: "lexicon/matcher.json",
+  quiz: "quiz.json",
+} as const;
+
+/** Version label of the content built into the app (what the shell reports before any pack is installed). */
+export const BUNDLED_CONTENT_VERSION = "0.0.0";
+
+export const FACILITATOR_PASSWORD_MIN_LENGTH = 6;
+export const CENTRE_NAME_MAX_LENGTH = 60;
+
+/** App pack id of this platform (see UpdateManagerOptions.appPackId). */
+export const APP_PACK_ID = "saarthi-app-windows11-x64";
+
+/** The fixed phrases of the mic and speaker check. */
+export const AUDIO_CHECK_PHRASE = "Namaste Saarthi";
+
+/** Export file names: `<centre>-<date>.json`; the names-file adds this suffix. */
+export const EXPORT_NAMES_SUFFIX = "-names";
+export const EXPORT_FILE_EXTENSION = ".json";
+/** Longest centre-name part of an export file name. */
+export const EXPORT_NAME_PART_MAX = 40;
+
+/** localStorage key for the facilitator's centre settings in the browser build (after the store's prefix). */
+export const CENTRE_SETTINGS_KEY = "centre";
+/** Shell setting key for the centre settings. */
+export const CENTRE_SETTINGS_NATIVE_KEY = "centre";
+
+/** Version label shown for the app in the browser build, which has no installer. */
+export const BROWSER_APP_VERSION = "web";
+
+/** Manifest ids of the packs this app installs (see UpdateTarget in @saarthi/updates). */
+export const CONTENT_PACK_ID = "saarthi-content";
+export const VOICE_PACK_ID = "saarthi-voice";

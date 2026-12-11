@@ -8,6 +8,7 @@ import type { UpdateSource } from "@saarthi/core";
 import { base64ToBytes } from "./crypto";
 import { UpdateManager } from "./manager";
 import { MemoryPackStore } from "./memory";
+import { CONTENT_PACK_ID, standardTargets } from "./test-helpers";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const script = join(repoRoot, "scripts/pack.mjs");
@@ -42,7 +43,7 @@ describe("pack.mjs CLI <-> runtime", () => {
     "--in", input, "--include", "scenarios,tasks", "--key", join(tempDirectory, "keys/dev.key"), "--out", packs);
 
   const updateManager = (store: MemoryPackStore, key = publicKey) =>
-    new UpdateManager({ trustedKeys: [{ keyId, publicKey: key }], store, policy: () => ({ onlineUpdatesEnabled: false }), appVersion: "0.1.0" });
+    new UpdateManager({ trustedKeys: [{ keyId, publicKey: key }], targets: standardTargets(store, "saarthi-app-windows11-x64"), policy: () => ({ onlineUpdatesEnabled: false }), appVersion: "0.1.0" });
 
   test("keygen prints a 16-hex keyId used in the manifest", () => {
     expect(keyId).toHaveLength(16);
@@ -66,7 +67,7 @@ describe("pack.mjs CLI <-> runtime", () => {
     const store = new MemoryPackStore({ content: "1.0.0", app: "0.1.0" });
     const otherPub = base64ToBytes(readFileSync(`${other}.pub`, "utf8"));
     const result = await updateManager(store, otherPub).check([fsSource(packs)]);
-    expect(result.content).toBeUndefined();
+    expect(result.best[CONTENT_PACK_ID]).toBeUndefined();
   });
 
   test("CLI builds an app pack that the runtime schedules", async () => {

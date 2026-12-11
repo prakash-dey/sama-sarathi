@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { COMPANION_MAX_WIDTH_PX } from "../config";
 import { createBrowserRuntime } from "../native/runtime";
-import { LocalLearnerStore } from "../services/store";
+import { LocalLearnerStore, LocalSettingsStore } from "../services/store";
 import { renderApp, TEST_LEARNER } from "../test-helpers";
 
 const COMPANION_HEIGHT_PX = 560;
@@ -18,6 +18,8 @@ describe("Task screen", () => {
 
   it("companion layout at 400x560: Saarthi bubble, step counter, Help, Practise instead, Pause watching, Stop; no practice desktop", async () => {
     setWindowSize(COMPANION_MAX_WIDTH_PX - 20, COMPANION_HEIGHT_PX);
+    // An installed desktop app has finished the facilitator set-up; otherwise the first-launch gate would open it.
+    await new LocalSettingsStore().saveCentreSettings({ centreName: "Pune", defaultLang: "en", facilitatorPasswordHash: "unused", onlineUpdatesEnabled: false, createdAt: "2026-01-01T00:00:00.000Z" });
     const realDesktopRuntime = { ...createBrowserRuntime(new LocalLearnerStore()), guidesRealDesktop: true };
     renderApp({ name: "task", id: "files.create-folder" }, { runtime: realDesktopRuntime });
     const task = await screen.findByTestId("screen-task");

@@ -1,5 +1,4 @@
 import { localize, startScenario, stepScenario, type Scenario, type ScenarioEffect, type ScenarioNode, type ScenarioRunState } from "@saarthi/core";
-import { scenarios } from "@saarthi/content";
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
 import { useApp } from "../app-context";
 import { RukoOverlay } from "../components/RukoOverlay";
@@ -42,6 +41,7 @@ export function Demo() {
 function DemoPicker({ onStart, onExit }: { onStart(queue: Scenario[]): void; onExit(): void }) {
   const app = useApp();
   const translate = useT();
+  const { scenarios } = app.content;
   const [picked, setPicked] = useState<Set<string>>(() => new Set(scenarios.map((scenario) => scenario.id)));
 
   useEffect(() => {
