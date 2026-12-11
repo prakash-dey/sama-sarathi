@@ -1,0 +1,31 @@
+[package]
+name = "saarthi-store"
+description = "Encrypted learner store (SQLite + AES-256-GCM), DPAPI key protection, atomic pack store and USB pack source."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+saarthi-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite = { version = "0.37", features = ["bundled"] }
+aes-gcm = "0.10"
+rand = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Memory",
+    "Win32_System_WindowsProgramming",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+sha2 = "0.10"
+
+[lints]
+workspace = true

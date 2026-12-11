@@ -286,6 +286,53 @@ pub trait LearnerStore: Send + Sync {
     fn delete_all_memory(&self, learner_id: &str) -> Result<(), StoreError>;
 }
 
+// ---------------------------------------------------------------------------------------------
+// Update packs (TS: update-types.ts)
+// ---------------------------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum PackKind {
+    Content,
+    App,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PackFile {
+    /// POSIX relative path under `files/`.
+    pub path: String,
+    /// Lowercase hex SHA-256 of the file bytes.
+    pub sha256: String,
+    pub size: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PackManifest {
+    pub format: u32,
+    pub kind: PackKind,
+    pub id: String,
+    pub version: String,
+    pub min_app_version: String,
+    pub key_id: String,
+    pub created_at: String,
+    pub files: Vec<PackFile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<LocalizedText>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub installer: Option<String>,
+}
+
+/// What is installed right now (TS `InstalledVersions`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InstalledVersions {
+    pub app: String,
+    pub content: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub previous_content: Option<String>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -335,6 +382,11 @@ mod tests {
     #[test]
     fn system_events_fixture_round_trips() {
         assert_round_trips::<SystemEvent>(include_str!("../fixtures/system-events.json"));
+    }
+
+    #[test]
+    fn pack_manifests_fixture_round_trips() {
+        assert_round_trips::<PackManifest>(include_str!("../fixtures/pack-manifests.json"));
     }
 
     #[test]

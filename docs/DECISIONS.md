@@ -26,3 +26,6 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - DONE: practise retry from the result card (bug found by e2e).
 - Recorded audio (`AudioRef`) is ignored by the UI; TTS only until voice-over is recorded.
 - Questions the learner asks Saarthi are stored as `question` memory: allowed by the PRD memory table ("Questions asked"); the "never store typed text" rule covers text typed into other apps.
+- Risk (reviewer, M3): if the DPAPI-protected data key can't be unprotected (Windows profile reset, disk moved), the learner store can't be opened. Mitigation to build in M5: facilitator export/backup; on failure the shell must not silently create a new key over the old DB — it should keep the old DB aside and tell the facilitator.
+- Follow-up (reviewer, M3): reject Windows reserved names (CON, NUL, COM1…) in pack paths.
+- CI needs `gcc-mingw-w64-x86-64` for the Windows cross-check (rusqlite builds bundled SQLite C code).

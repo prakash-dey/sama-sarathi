@@ -1,0 +1,14 @@
+[
+  {
+    "format": 1, "kind": "content", "id": "saarthi-content", "version": "1.2.0", "minAppVersion": "0.1.0",
+    "keyId": "889dc49c79603830", "createdAt": "2026-12-11T10:00:00.000Z",
+    "files": [{ "path": "scenarios/s06-bank-otp.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "size": 120 }],
+    "notes": { "en": "Two new stories", "hi": "दो नई कहानियाँ" }
+  },
+  {
+    "format": 1, "kind": "app", "id": "saarthi-app-windows11-x64", "version": "0.2.0", "minAppVersion": "0.1.0",
+    "keyId": "889dc49c79603830", "createdAt": "2026-12-11T10:00:00.000Z",
+    "files": [{ "path": "installer/saarthi-setup.exe", "sha256": "1111111111111111111111111111111111111111111111111111111111111111", "size": 1000 }],
+    "installer": "installer/saarthi-setup.exe"
+  }
+]
