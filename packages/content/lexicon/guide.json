@@ -1,18 +1,19 @@
 {
   "places": {
-    "documents": { "en": "Documents", "hi": "डॉक्यूमेंट्स" },
-    "desktop": { "en": "Desktop", "hi": "डेस्कटॉप" },
-    "downloads": { "en": "Downloads", "hi": "डाउनलोड्स" },
-    "pictures": { "en": "Pictures", "hi": "पिक्चर्स" },
-    "home": { "en": "your home folder", "hi": "होम फ़ोल्डर" },
-    "other": { "en": "another place", "hi": "किसी और जगह" }
+    "documents": { "en": "Documents", "hi": "डॉक्यूमेंट्स", "hinglish": "Documents" },
+    "desktop": { "en": "Desktop", "hi": "डेस्कटॉप", "hinglish": "Desktop" },
+    "downloads": { "en": "Downloads", "hi": "डाउनलोड्स", "hinglish": "Downloads" },
+    "pictures": { "en": "Pictures", "hi": "पिक्चर्स", "hinglish": "Pictures" },
+    "home": { "en": "your home folder", "hi": "होम फ़ोल्डर", "hinglish": "home folder" },
+    "other": { "en": "another place", "hi": "किसी और जगह", "hinglish": "kisi aur jagah" }
   },
   "itemTypes": {
-    "file": { "en": "file", "hi": "फ़ाइल" },
-    "folder": { "en": "folder", "hi": "फ़ोल्डर" }
+    "file": { "en": "file", "hi": "फ़ाइल", "hinglish": "file" },
+    "folder": { "en": "folder", "hi": "फ़ोल्डर", "hinglish": "folder" }
   },
   "offTrackCreated": {
     "en": "Your ${itemType} \"${name}\" was made in ${wrongPlace} instead of ${rightPlace}. Let's move it — or try again in ${rightPlace}.",
-    "hi": "आपका ${itemType} \"${name}\" ${rightPlace} की जगह ${wrongPlace} में बन गया है। चलिए इसे ${rightPlace} में ले चलें, या ${rightPlace} में फिर से बनाइए।"
+    "hi": "आपका ${itemType} \"${name}\" ${rightPlace} की जगह ${wrongPlace} में बन गया है। चलिए इसे ${rightPlace} में ले चलें, या ${rightPlace} में फिर से बनाइए।",
+    "hinglish": "Aapka ${itemType} \"${name}\" ${rightPlace} ki jagah ${wrongPlace} mein ban gaya hai. Chaliye ise ${rightPlace} mein le chalein, ya ${rightPlace} mein phir se banaiye."
   }
 }

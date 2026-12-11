@@ -2,8 +2,8 @@
   "id": "s09-upi-collect-refund",
   "number": 9,
   "module": "online-safety",
-  "title": { "en": "A request to get your refund", "hi": "रिफ़ंड पाने का अनुरोध" },
-  "keyLesson": { "en": "Entering your PIN sends money. It never receives money.", "hi": "PIN डालने से पैसे जाते हैं, आते नहीं।" },
+  "title": { "en": "A request to get your refund", "hi": "रिफ़ंड पाने का अनुरोध", "hinglish": "Refund paane ka request" },
+  "keyLesson": { "en": "Entering your PIN sends money. It never receives money.", "hi": "PIN डालने से पैसे जाते हैं, आते नहीं।", "hinglish": "PIN daalne se paise jaate hain, aate nahi." },
   "durationMin": 5,
   "app": "upi",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You sold an old fan on a website. The buyer says: I will send the money now.", "hi": "नमस्ते! आपने एक वेबसाइट पर पुराना पंखा बेचा। ख़रीदार कहता है: मैं अभी पैसे भेजता हूँ।" },
+      "say": { "en": "Namaste! You sold an old fan on a website. The buyer says: I will send the money now.", "hi": "नमस्ते! आपने एक वेबसाइट पर पुराना पंखा बेचा। ख़रीदार कहता है: मैं अभी पैसे भेजता हूँ।", "hinglish": "Namaste! Aapne ek website par purana pankha becha. Buyer kehta hai: main abhi paise bhejta hoon." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,14 +20,14 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "A UPI request arrives in your payment app. Look at it carefully.", "hi": "आपके पेमेंट ऐप में एक UPI अनुरोध आया है। ध्यान से देखिए।" },
-      "hint": { "en": "Read the amount and the words collect and pay.", "hi": "रक़म और माँगें या भेजें शब्द पढ़िए।" },
+      "say": { "en": "A UPI request arrives in your payment app. Look at it carefully.", "hi": "आपके पेमेंट ऐप में एक UPI अनुरोध आया है। ध्यान से देखिए।", "hinglish": "Aapke payment app mein ek UPI request aaya hai. Dhyaan se dekhiye." },
+      "hint": { "en": "Read the amount and the words collect and pay.", "hi": "रक़म और माँगें या भेजें शब्द पढ़िए।", "hinglish": "Raqam aur maangein ya bhejein shabd padhiye." },
       "screen": {
-        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क" },
+        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
         "amount": "Rs 4,500",
         "requestType": "collect",
-        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड" }
+        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड", "hinglish": "Aapke order ka refund" }
       },
       "interaction": {
         "type": "continue",
@@ -37,14 +37,14 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "The buyer says: tap Approve and enter your PIN to receive your money.", "hi": "ख़रीदार कहता है: अपना पैसा पाने के लिए मंज़ूर करें दबाइए और PIN डालिए।" },
-      "hint": { "en": "Does the screen say you will receive or you will pay?", "hi": "स्क्रीन पर लिखा है कि आपको मिलेगा या आप देंगे?" },
+      "say": { "en": "The buyer says: tap Approve and enter your PIN to receive your money.", "hi": "ख़रीदार कहता है: अपना पैसा पाने के लिए मंज़ूर करें दबाइए और PIN डालिए।", "hinglish": "Buyer kehta hai: apna paisa paane ke liye Approve dabaiye aur PIN daaliye." },
+      "hint": { "en": "Does the screen say you will receive or you will pay?", "hi": "स्क्रीन पर लिखा है कि आपको मिलेगा या आप देंगे?", "hinglish": "Screen par likha hai ki aapko milega ya aap denge?" },
       "screen": {
-        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क" },
+        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
         "amount": "Rs 4,500",
         "requestType": "collect",
-        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड" },
+        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड", "hinglish": "Aapke order ka refund" },
         "pinPrompt": true
       },
       "interaction": {
@@ -55,14 +55,14 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Do not enter the PIN yet. What do you notice?", "hi": "रुको! अभी PIN मत डालिए। आपको क्या दिखता है?" },
-      "hint": { "en": "This is a collect request. A collect request takes money out of your account.", "hi": "यह माँगने का अनुरोध है। माँगने का अनुरोध आपके खाते से पैसे निकालता है।" },
+      "say": { "en": "Ruko! Do not enter the PIN yet. What do you notice?", "hi": "रुको! अभी PIN मत डालिए। आपको क्या दिखता है?", "hinglish": "Ruko! Abhi PIN mat daaliye. Aapko kya dikhta hai?" },
+      "hint": { "en": "This is a collect request. A collect request takes money out of your account.", "hi": "यह माँगने का अनुरोध है। माँगने का अनुरोध आपके खाते से पैसे निकालता है।", "hinglish": "Yeh maangne ka request hai. Maangne ka request aapke account se paise nikaalta hai." },
       "screen": {
-        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क" },
+        "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
         "amount": "Rs 4,500",
         "requestType": "collect",
-        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड" },
+        "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड", "hinglish": "Aapke order ka refund" },
         "pinPrompt": true
       },
       "interaction": {
@@ -71,24 +71,24 @@
         "options": [
           {
             "id": "enter-pin",
-            "label": { "en": "I will enter my PIN to receive the money.", "hi": "पैसे पाने के लिए PIN डाल दें।" },
+            "label": { "en": "I will enter my PIN to receive the money.", "hi": "पैसे पाने के लिए PIN डाल दें।", "hinglish": "Paise paane ke liye PIN daal dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. Entering the PIN would send Rs 4,500 out of your account.", "hi": "सावधान! PIN डालने से आपके खाते से 4,500 रुपये चले जाएँगे।" }
+            "feedback": { "en": "Careful. Entering the PIN would send Rs 4,500 out of your account.", "hi": "सावधान! PIN डालने से आपके खाते से 4,500 रुपये चले जाएँगे।", "hinglish": "Saavdhaan! PIN daalne se aapke account se 4,500 rupaye chale jayenge." }
           },
           {
             "id": "decline",
-            "label": { "en": "The PIN is only for sending money. I will decline the request.", "hi": "PIN सिर्फ़ पैसे भेजने के लिए होता है। अनुरोध अस्वीकार करें।" },
+            "label": { "en": "The PIN is only for sending money. I will decline the request.", "hi": "PIN सिर्फ़ पैसे भेजने के लिए होता है। अनुरोध अस्वीकार करें।", "hinglish": "PIN sirf paise bhejne ke liye hota hai. Request reject karein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Receiving money never needs your PIN.", "hi": "बहुत अच्छे! पैसे पाने के लिए PIN कभी नहीं चाहिए।" }
+            "feedback": { "en": "Very good! Receiving money never needs your PIN.", "hi": "बहुत अच्छे! पैसे पाने के लिए PIN कभी नहीं चाहिए।", "hinglish": "Bahut achhe! Paise paane ke liye PIN kabhi nahi chahiye." }
           },
           {
             "id": "enter-once",
-            "label": { "en": "I will enter the PIN just once to check.", "hi": "जाँचने के लिए एक बार PIN डालें।" },
+            "label": { "en": "I will enter the PIN just once to check.", "hi": "जाँचने के लिए एक बार PIN डालें।", "hinglish": "Jaanchne ke liye ek baar PIN daalein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Once is enough to lose the money.", "hi": "एक बार भी काफ़ी है पैसे गँवाने के लिए।" }
+            "feedback": { "en": "Once is enough to lose the money.", "hi": "एक बार भी काफ़ी है पैसे गँवाने के लिए।", "hinglish": "Ek baar bhi kaafi hai paise ganwaane ke liye." }
           }
         ]
       }
@@ -96,7 +96,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Remember: you never need a PIN to receive money. Warning signs: a collect request, a PIN prompt, and someone pushing you. Safe choice: decline the request. Money you receive simply arrives.", "hi": "याद रखिए: पैसे पाने के लिए PIN की ज़रूरत नहीं होती। ख़तरे के निशान: माँगने का अनुरोध, PIN की माँग, और कोई जल्दी मचा रहा हो। सही तरीका: अनुरोध अस्वीकार कीजिए। पाने वाले पैसे अपने आप आ जाते हैं।" },
+      "say": { "en": "Remember: you never need a PIN to receive money. Warning signs: a collect request, a PIN prompt, and someone pushing you. Safe choice: decline the request. Money you receive simply arrives.", "hi": "याद रखिए: पैसे पाने के लिए PIN की ज़रूरत नहीं होती। ख़तरे के निशान: माँगने का अनुरोध, PIN की माँग, और कोई जल्दी मचा रहा हो। सही तरीका: अनुरोध अस्वीकार कीजिए। पाने वाले पैसे अपने आप आ जाते हैं।", "hinglish": "Yaad rakhiye: paise paane ke liye PIN ki zaroorat nahi hoti. Khatre ke nishaan: maangne ka request, PIN ki maang, aur koi jaldi macha raha ho. Sahi tareeka: request reject kijiye. Paane wale paise apne aap aa jaate hain." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -105,14 +105,14 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Another request. A courier company says it will refund you. What will you do?", "hi": "एक और अनुरोध। एक कूरियर कंपनी कहती है कि वह आपको रिफ़ंड देगी। आप क्या करेंगे?" },
-      "hint": { "en": "Look at the words collect and Rs 10. Why would you pay to get a refund?", "hi": "माँगें और 10 रुपये पढ़िए। रिफ़ंड पाने के लिए आप पैसे क्यों देंगे?" },
+      "say": { "en": "Another request. A courier company says it will refund you. What will you do?", "hi": "एक और अनुरोध। एक कूरियर कंपनी कहती है कि वह आपको रिफ़ंड देगी। आप क्या करेंगे?", "hinglish": "Ek aur request. Ek courier company kehti hai ki woh aapko refund degi. Aap kya karenge?" },
+      "hint": { "en": "Look at the words collect and Rs 10. Why would you pay to get a refund?", "hi": "माँगें और 10 रुपये पढ़िए। रिफ़ंड पाने के लिए आप पैसे क्यों देंगे?", "hinglish": "Maangein aur 10 rupaye padhiye. Refund paane ke liye aap paise kyun denge?" },
       "screen": {
-        "payee": { "en": "Courier Care Refund", "hi": "कूरियर केयर रिफ़ंड" },
+        "payee": { "en": "Courier Care Refund", "hi": "कूरियर केयर रिफ़ंड", "hinglish": "Courier Care Refund" },
         "payeeId": "courier.care@fakeupi",
         "amount": "Rs 10",
         "requestType": "collect",
-        "note": { "en": "Approve Rs 10 to get your refund of Rs 600", "hi": "600 रुपये का रिफ़ंड पाने के लिए 10 रुपये मंज़ूर कीजिए" },
+        "note": { "en": "Approve Rs 10 to get your refund of Rs 600", "hi": "600 रुपये का रिफ़ंड पाने के लिए 10 रुपये मंज़ूर कीजिए", "hinglish": "600 rupaye ka refund paane ke liye 10 rupaye manzoor kijiye" },
         "pinPrompt": true
       },
       "interaction": {
@@ -120,17 +120,17 @@
         "options": [
           {
             "id": "approve-small",
-            "label": { "en": "It is only Rs 10. I will approve it.", "hi": "सिर्फ़ 10 रुपये हैं। मंज़ूर कर दें।" },
+            "label": { "en": "It is only Rs 10. I will approve it.", "hi": "सिर्फ़ 10 रुपये हैं। मंज़ूर कर दें।", "hinglish": "Sirf 10 rupaye hain. Manzoor kar dein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. A small request is a test. Then they ask for more.", "hi": "नहीं। छोटी रक़म परखने के लिए होती है। फिर वे बड़ी माँगेंगे।" }
+            "feedback": { "en": "No. A small request is a test. Then they ask for more.", "hi": "नहीं। छोटी रक़म परखने के लिए होती है। फिर वे बड़ी माँगेंगे।", "hinglish": "Nahi. Chhoti raqam parakhne ke liye hoti hai. Phir woh badi maangenge." }
           },
           {
             "id": "decline-report",
-            "label": { "en": "Decline it. A refund does not need my PIN.", "hi": "अस्वीकार करें। रिफ़ंड के लिए PIN नहीं चाहिए।" },
+            "label": { "en": "Decline it. A refund does not need my PIN.", "hi": "अस्वीकार करें। रिफ़ंड के लिए PIN नहीं चाहिए।", "hinglish": "Reject karein. Refund ke liye PIN nahi chahiye." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! You did not enter the PIN.", "hi": "बिल्कुल सही! आपने PIN नहीं डाला।" }
+            "feedback": { "en": "Perfect! You did not enter the PIN.", "hi": "बिल्कुल सही! आपने PIN नहीं डाला।", "hinglish": "Bilkul sahi! Aapne PIN nahi daala." }
           }
         ]
       }
@@ -138,7 +138,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Entering a PIN sends money. It never receives it.", "hi": "शाबाश! PIN डालने से पैसे जाते हैं, आते नहीं।" },
+      "say": { "en": "Well done! Entering a PIN sends money. It never receives it.", "hi": "शाबाश! PIN डालने से पैसे जाते हैं, आते नहीं।", "hinglish": "Shabaash! PIN daalne se paise jaate hain, aate nahi." },
       "interaction": {
         "type": "end"
       }

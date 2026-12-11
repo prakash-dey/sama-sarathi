@@ -1,5 +1,9 @@
 /** Shared plumbing for the content validators: problem collection and primitive guards. */
 import type { LocalizedText } from "@saarthi/core";
+import { templateVars } from "@saarthi/core";
+
+/** Languages every shipped LocalizedText must have. (Packs written before Hinglish still load; they fail this check.) */
+const REQUIRED_LANGS = ["en", "hi", "hinglish"] as const;
 
 export class ContentError extends Error {
   readonly problems: string[];
@@ -48,20 +52,29 @@ export class Collector {
   booleanField(record: JsonObject, key: string, path: string): void {
     if (typeof record[key] !== "boolean") this.add(`${path}.${key}`, "expected a boolean");
   }
-  /** LocalizedText with non-empty en AND hi. Returns it when valid. */
+  /** LocalizedText with non-empty en, hi AND hinglish and the same ${placeholders} in each. Returns it when valid. */
   localizedText(value: unknown, path: string): LocalizedText | undefined {
     if (!isJsonObject(value)) {
-      this.add(path, "expected { en, hi }");
+      this.add(path, "expected { en, hi, hinglish }");
       return undefined;
     }
     let ok = true;
-    for (const lang of ["en", "hi"] as const) {
+    for (const lang of REQUIRED_LANGS) {
       if (!nonEmpty(value[lang])) {
-        this.add(`${path}.${lang}`, "missing or empty (both en and hi are required)");
+        this.add(`${path}.${lang}`, "missing or empty (en, hi and hinglish are required)");
         ok = false;
       }
     }
-    return ok ? { en: value["en"] as string, hi: value["hi"] as string } : undefined;
+    if (!ok) return undefined;
+    const text = { en: value["en"] as string, hi: value["hi"] as string, hinglish: value["hinglish"] as string };
+    const expectedVars = [...new Set(templateVars(text.en))].sort().join(",");
+    for (const lang of ["hi", "hinglish"] as const) {
+      if ([...new Set(templateVars(text[lang]))].sort().join(",") !== expectedVars) {
+        // Recorded but not fatal: callers still check the text's variables, so one mistake shows all its problems.
+        this.add(`${path}.${lang}`, `placeholders differ from en (expected: ${expectedVars || "none"})`);
+      }
+    }
+    return text;
   }
   optionalLocalizedText(record: JsonObject, key: string, path: string): void {
     if (record[key] !== undefined) this.localizedText(record[key], `${path}.${key}`);

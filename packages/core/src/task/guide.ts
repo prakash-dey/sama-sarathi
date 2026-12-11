@@ -6,12 +6,13 @@
  * `hintsUsed` as well as `failuresThisStep`. `unaided` is therefore simply
  * `hintsUsed === 0`.
  */
-import { fillLocalized } from "../i18n";
+import { fill, fillLocalized, localize } from "../i18n";
 import {
   STUCK_AFTER_MS,
   type CheckSpec,
   type GuideLexicon,
   type KnownFolder,
+  type Lang,
   type LocalizedText,
   type OsId,
   type TaskDef,
@@ -165,14 +166,14 @@ function offTrackSpeech(
   const wrongPlace = placeName(lexicon, created.wrongFolder);
   const rightPlace = placeName(lexicon, created.rightFolder);
   const itemType = lexicon.itemTypes[created.itemType];
-  const perLanguage = (lang: "en" | "hi"): string =>
-    fillLocalized(lexicon.offTrackCreated, {
-      itemType: itemType[lang],
+  const perLanguage = (lang: Lang): string =>
+    fill(localize(lexicon.offTrackCreated, lang), {
+      itemType: localize(itemType, lang),
       name: created.name,
-      wrongPlace: wrongPlace[lang],
-      rightPlace: rightPlace[lang],
-    })[lang];
-  return { en: perLanguage("en"), hi: perLanguage("hi") };
+      wrongPlace: localize(wrongPlace, lang),
+      rightPlace: localize(rightPlace, lang),
+    });
+  return { en: perLanguage("en"), hi: perLanguage("hi"), hinglish: perLanguage("hinglish") };
 }
 
 export function stepTask(

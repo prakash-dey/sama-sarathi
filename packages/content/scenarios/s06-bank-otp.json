@@ -2,8 +2,8 @@
   "id": "s06-bank-otp",
   "number": 6,
   "module": "online-safety",
-  "title": { "en": "A message asks for your OTP", "hi": "संदेश में OTP माँगा गया" },
-  "keyLesson": { "en": "A bank never asks for your OTP. Never share it with anyone.", "hi": "बैंक कभी OTP नहीं माँगता। OTP किसी को न बताएँ।" },
+  "title": { "en": "A message asks for your OTP", "hi": "संदेश में OTP माँगा गया", "hinglish": "Message mein OTP maanga gaya" },
+  "keyLesson": { "en": "A bank never asks for your OTP. Never share it with anyone.", "hi": "बैंक कभी OTP नहीं माँगता। OTP किसी को न बताएँ।", "hinglish": "Bank kabhi OTP nahi maangta. OTP kisi ko na bataein." },
   "durationMin": 4,
   "app": "chat",
   "start": "setup",
@@ -11,8 +11,8 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! Today a message will come on your phone. Let us see what you do.", "hi": "नमस्ते! आज आपके फ़ोन पर एक संदेश आएगा। देखते हैं, आप क्या करते हैं।" },
-      "hint": { "en": "Just tap Next when you are ready.", "hi": "तैयार हों तो बस आगे दबाइए।" },
+      "say": { "en": "Namaste! Today a message will come on your phone. Let us see what you do.", "hi": "नमस्ते! आज आपके फ़ोन पर एक संदेश आएगा। देखते हैं, आप क्या करते हैं।", "hinglish": "Namaste! Aaj aapke phone par ek message aayega. Dekhte hain, aap kya karte hain." },
+      "hint": { "en": "Just tap Next when you are ready.", "hi": "तैयार हों तो बस आगे दबाइए।", "hinglish": "Taiyaar hon toh bas Next dabaiye." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -21,18 +21,18 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "Look. A message from \"your bank\" has come. Read it slowly.", "hi": "देखिए। \"आपके बैंक\" से एक संदेश आया है। धीरे-धीरे पढ़िए।" },
-      "hint": { "en": "Read what the message wants you to do.", "hi": "पढ़िए कि संदेश आपसे क्या करवाना चाहता है।" },
+      "say": { "en": "Look. A message from \"your bank\" has come. Read it slowly.", "hi": "देखिए। \"आपके बैंक\" से एक संदेश आया है। धीरे-धीरे पढ़िए।", "hinglish": "Dekhiye. \"Aapke bank\" se ek message aaya hai. Dheere-dheere padhiye." },
+      "hint": { "en": "Read what the message wants you to do.", "hi": "पढ़िए कि संदेश आपसे क्या करवाना चाहता है।", "hinglish": "Padhiye ki message aapse kya karwana chahta hai." },
       "screen": {
-        "contact": "SBl-Alert",
+        "contact": "PRAYAS-ALRT",
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active.", "hi": "प्रिय ग्राहक, आपका खाता आज बंद हो जाएगा! खाता चालू रखने के लिए अभी आया 6 अंक का OTP भेजिए।" }
+            "text": { "en": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active.", "hi": "प्रिय ग्राहक, आपका खाता आज बंद हो जाएगा! खाता चालू रखने के लिए अभी आया 6 अंक का OTP भेजिए।", "hinglish": "Priya customer, aapka account aaj band ho jayega! Account chaalu rakhne ke liye abhi aaya 6 ank ka OTP bhejiye." }
           },
           {
             "from": "contact",
-            "text": { "en": "Reply fast. Only 10 minutes left.", "hi": "जल्दी जवाब दीजिए। सिर्फ़ 10 मिनट बचे हैं।" }
+            "text": { "en": "Reply fast. Only 10 minutes left.", "hi": "जल्दी जवाब दीजिए। सिर्फ़ 10 मिनट बचे हैं।", "hinglish": "Jaldi jawab dijiye. Sirf 10 minute bache hain." }
           }
         ]
       },
@@ -44,18 +44,18 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Before you reply, stop. What do you notice about this message?", "hi": "रुको! जवाब देने से पहले रुकिए। इस संदेश में आपको क्या अजीब लगता है?" },
-      "hint": { "en": "Think: would a real bank ask you for your OTP?", "hi": "सोचिए: क्या असली बैंक आपसे OTP माँगेगा?" },
+      "say": { "en": "Ruko! Before you reply, stop. What do you notice about this message?", "hi": "रुको! जवाब देने से पहले रुकिए। इस संदेश में आपको क्या अजीब लगता है?", "hinglish": "Ruko! Jawab dene se pehle rukiye. Is message mein aapko kya ajeeb lagta hai?" },
+      "hint": { "en": "Think: would a real bank ask you for your OTP?", "hi": "सोचिए: क्या असली बैंक आपसे OTP माँगेगा?", "hinglish": "Sochiye: kya asli bank aapse OTP maangega?" },
       "screen": {
-        "contact": "SBl-Alert",
+        "contact": "PRAYAS-ALRT",
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active.", "hi": "प्रिय ग्राहक, आपका खाता आज बंद हो जाएगा! खाता चालू रखने के लिए अभी आया 6 अंक का OTP भेजिए।" }
+            "text": { "en": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active.", "hi": "प्रिय ग्राहक, आपका खाता आज बंद हो जाएगा! खाता चालू रखने के लिए अभी आया 6 अंक का OTP भेजिए।", "hinglish": "Priya customer, aapka account aaj band ho jayega! Account chaalu rakhne ke liye abhi aaya 6 ank ka OTP bhejiye." }
           },
           {
             "from": "contact",
-            "text": { "en": "Reply fast. Only 10 minutes left.", "hi": "जल्दी जवाब दीजिए। सिर्फ़ 10 मिनट बचे हैं।" }
+            "text": { "en": "Reply fast. Only 10 minutes left.", "hi": "जल्दी जवाब दीजिए। सिर्फ़ 10 मिनट बचे हैं।", "hinglish": "Jaldi jawab dijiye. Sirf 10 minute bache hain." }
           }
         ]
       },
@@ -65,24 +65,24 @@
         "options": [
           {
             "id": "reply-otp",
-            "label": { "en": "It looks real. I will send the OTP.", "hi": "यह असली लगता है। OTP भेज दें।" },
+            "label": { "en": "It looks real. I will send the OTP.", "hi": "यह असली लगता है। OTP भेज दें।", "hinglish": "Yeh asli lagta hai. OTP bhej dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. With the OTP, a thief can take your money.", "hi": "सावधान! OTP से चोर आपके पैसे निकाल सकता है।" }
+            "feedback": { "en": "Careful. With the OTP, a thief can take your money.", "hi": "सावधान! OTP से चोर आपके पैसे निकाल सकता है।", "hinglish": "Saavdhaan! OTP se chor aapke paise nikaal sakta hai." }
           },
           {
             "id": "no-otp",
-            "label": { "en": "It asks for my OTP and it is rushing me. I will not send it.", "hi": "यह OTP माँग रहा है और जल्दी मचा रहा है। OTP नहीं भेजें।" },
+            "label": { "en": "It asks for my OTP and it is rushing me. I will not send it.", "hi": "यह OTP माँग रहा है और जल्दी मचा रहा है। OTP नहीं भेजें।", "hinglish": "Yeh OTP maang raha hai aur jaldi macha raha hai. OTP nahi bhejein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! You noticed the OTP and the hurry.", "hi": "बहुत अच्छे! आपने OTP और जल्दबाज़ी पर ध्यान दिया।" }
+            "feedback": { "en": "Very good! You noticed the OTP and the hurry.", "hi": "बहुत अच्छे! आपने OTP और जल्दबाज़ी पर ध्यान दिया।", "hinglish": "Bahut achhe! Aapne OTP aur jaldbaazi par dhyaan diya." }
           },
           {
             "id": "ask-friend-send",
-            "label": { "en": "I will send it, then ask my son if it was right.", "hi": "पहले भेज दें, फिर घर में पूछें कि ठीक था या नहीं।" },
+            "label": { "en": "I will send it, then ask my son if it was right.", "hi": "पहले भेज दें, फिर घर में पूछें कि ठीक था या नहीं।", "hinglish": "Pehle bhej dein, phir ghar mein poochein ki theek tha ya nahi." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Ask first, not after. Once sent, it cannot be taken back.", "hi": "पहले पूछिए, बाद में नहीं। एक बार भेज दिया तो वापस नहीं आता।" }
+            "feedback": { "en": "Ask first, not after. Once sent, it cannot be taken back.", "hi": "पहले पूछिए, बाद में नहीं। एक बार भेज दिया तो वापस नहीं आता।", "hinglish": "Pehle poochhiye, baad mein nahi. Ek baar bhej diya toh wapas nahi aata." }
           }
         ]
       }
@@ -90,7 +90,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Remember: a bank never asks for your OTP, PIN or password. Not by message, not by call. Warning signs: fear, hurry, and an OTP request. The safe thing: do not reply. Call your bank on the number on your card.", "hi": "याद रखिए: बैंक कभी OTP, PIN या पासवर्ड नहीं माँगता। न संदेश में, न फ़ोन पर। ख़तरे के निशान: डर, जल्दबाज़ी और OTP की माँग। सही तरीका: जवाब मत दीजिए। अपने कार्ड पर लिखे नंबर पर बैंक को फ़ोन कीजिए।" },
+      "say": { "en": "Remember: a bank never asks for your OTP, PIN or password. Not by message, not by call. Warning signs: fear, hurry, and an OTP request. The safe thing: do not reply. Call your bank on the number on your card.", "hi": "याद रखिए: बैंक कभी OTP, PIN या पासवर्ड नहीं माँगता। न संदेश में, न फ़ोन पर। ख़तरे के निशान: डर, जल्दबाज़ी और OTP की माँग। सही तरीका: जवाब मत दीजिए। अपने कार्ड पर लिखे नंबर पर बैंक को फ़ोन कीजिए।", "hinglish": "Yaad rakhiye: bank kabhi OTP, PIN ya password nahi maangta. Na message mein, na phone par. Khatre ke nishaan: dar, jaldbaazi aur OTP ki maang. Sahi tareeka: jawab mat dijiye. Apne card par likhe number par bank ko phone kijiye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -99,14 +99,14 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Now another one. A new message has come. What will you do?", "hi": "अब एक और संदेश आया है। आप क्या करेंगे?" },
-      "hint": { "en": "Remember what a bank never asks for.", "hi": "याद कीजिए, बैंक क्या कभी नहीं माँगता।" },
+      "say": { "en": "Now another one. A new message has come. What will you do?", "hi": "अब एक और संदेश आया है। आप क्या करेंगे?", "hinglish": "Ab ek aur message aaya hai. Aap kya karenge?" },
+      "hint": { "en": "Remember what a bank never asks for.", "hi": "याद कीजिए, बैंक क्या कभी नहीं माँगता।", "hinglish": "Yaad kijiye, bank kya kabhi nahi maangta." },
       "screen": {
-        "contact": "+91 90000 0xxxx",
+        "contact": "+91 7X XXX XX431",
         "messages": [
           {
             "from": "contact",
-            "text": { "en": "Hello sir, I am calling from your bank's customer care. We are sending a code to update your KYC. Please read me the code.", "hi": "नमस्ते सर, मैं आपके बैंक के ग्राहक सेवा से बोल रहा हूँ। KYC अपडेट के लिए हम एक कोड भेज रहे हैं। कृपया वह कोड मुझे बताइए।" }
+            "text": { "en": "Hello sir, I am calling from your bank's customer care. We are sending a code to update your KYC. Please read me the code.", "hi": "नमस्ते सर, मैं आपके बैंक के ग्राहक सेवा से बोल रहा हूँ। KYC अपडेट के लिए हम एक कोड भेज रहे हैं। कृपया वह कोड मुझे बताइए।", "hinglish": "Namaste sir, main aapke bank ke customer service se bol raha hoon. KYC update ke liye hum ek code bhej rahe hain. Kripya woh code mujhe bataiye." }
           }
         ]
       },
@@ -115,17 +115,17 @@
         "options": [
           {
             "id": "share-code",
-            "label": { "en": "Share the code. It is only for KYC.", "hi": "कोड बता दें। यह तो KYC के लिए है।" },
+            "label": { "en": "Share the code. It is only for KYC.", "hi": "कोड बता दें। यह तो KYC के लिए है।", "hinglish": "Code bata dein. Yeh toh KYC ke liye hai." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. That code is your OTP. Never share it, even for KYC.", "hi": "नहीं। वह कोड आपका OTP है। KYC के लिए भी कभी न बताएँ।" }
+            "feedback": { "en": "No. That code is your OTP. Never share it, even for KYC.", "hi": "नहीं। वह कोड आपका OTP है। KYC के लिए भी कभी न बताएँ।", "hinglish": "Nahi. Woh code aapka OTP hai. KYC ke liye bhi kabhi na bataein." }
           },
           {
             "id": "ignore-block",
-            "label": { "en": "Do not share. Block the number.", "hi": "कोड न बताएँ। नंबर ब्लॉक कर दें।" },
+            "label": { "en": "Do not share. Block the number.", "hi": "कोड न बताएँ। नंबर ब्लॉक कर दें।", "hinglish": "Code na bataein. Number block kar dein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! You did not share it.", "hi": "बिल्कुल सही! आपने कोड नहीं बताया।" }
+            "feedback": { "en": "Perfect! You did not share it.", "hi": "बिल्कुल सही! आपने कोड नहीं बताया।", "hinglish": "Bilkul sahi! Aapne code nahi bataaya." }
           }
         ]
       }
@@ -133,7 +133,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Remember: a bank never asks for your OTP.", "hi": "शाबाश! याद रखिए: बैंक कभी OTP नहीं माँगता।" },
+      "say": { "en": "Well done! Remember: a bank never asks for your OTP.", "hi": "शाबाश! याद रखिए: बैंक कभी OTP नहीं माँगता।", "hinglish": "Shabaash! Yaad rakhiye: bank kabhi OTP nahi maangta." },
       "interaction": {
         "type": "end"
       }

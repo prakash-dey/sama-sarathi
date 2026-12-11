@@ -1,40 +1,40 @@
 {
   "id": "files.rename-file",
   "category": "files",
-  "title": { "en": "Rename a file", "hi": "फ़ाइल का नाम बदलना" },
+  "title": { "en": "Rename a file", "hi": "फ़ाइल का नाम बदलना", "hinglish": "File ka naam badalna" },
   "aliases": {
     "en": ["rename a file", "rename file", "change file name", "change the name of a file", "file ka naam kaise badle", "file rename karna hai"],
-    "hi": ["फ़ाइल का नाम बदलना", "फाइल का नाम बदलना", "नाम बदलना", "फ़ाइल का नाम कैसे बदलें", "file ka naam badalna hai"]
+    "hi": ["फ़ाइल का नाम बदलना", "फाइल का नाम बदलना", "नाम बदलना", "फ़ाइल का नाम कैसे बदलें", "file ka naam badalna hai", "file ka naam badlo", "file rename kaise kare", "naam kaise badle"]
   },
-  "done": { "en": "Done! Your file is now called ${newName}.", "hi": "हो गया! फ़ाइल का नाम अब ${newName} है।" },
+  "done": { "en": "Done! Your file is now called ${newName}.", "hi": "हो गया! फ़ाइल का नाम अब ${newName} है।", "hinglish": "Ho gaya! File ka naam ab ${newName} hai." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "select-file",
-      "say": { "en": "Open File Explorer and Documents, then click once on the file you want to rename.", "hi": "फ़ाइल एक्सप्लोरर और दस्तावेज़ खोलिए, फिर जिस फ़ाइल का नाम बदलना है उस पर एक बार क्लिक कीजिए।" },
-      "hint": { "en": "Click only once. The file will turn blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।" },
+      "say": { "en": "Open File Explorer and Documents, then click once on the file you want to rename.", "hi": "फ़ाइल एक्सप्लोरर और दस्तावेज़ खोलिए, फिर जिस फ़ाइल का नाम बदलना है उस पर एक बार क्लिक कीजिए।", "hinglish": "File Explorer aur Documents kholiye, phir jis file ka naam badalna hai us par ek baar click kijiye." },
+      "hint": { "en": "Click only once. The file will turn blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।", "hinglish": "Bas ek baar click kijiye. File neeli ya grey ho jayegi." },
       "check": { "kind": "selected", "in": "documents", "itemType": "file", "captureAs": "fileName" },
       "platforms": {
         "windows11": {
-          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" }, "app": "taskbar" }
+          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर", "hinglish": "File Explorer" }, "app": "taskbar" }
         }
       }
     },
     {
       "id": "start-rename",
-      "say": { "en": "Press the F2 key. Or right-click the file and choose Rename.", "hi": "कीबोर्ड पर F2 दबाइए। या फ़ाइल पर राइट-क्लिक करके नाम बदलें चुनिए।" },
-      "hint": { "en": "F2 is in the top row of the keyboard.", "hi": "F2 कीबोर्ड की सबसे ऊपर वाली पंक्ति में है।" },
-      "check": { "kind": "uiVisible", "target": { "role": "edit", "name": { "en": "Name", "hi": "नाम" }, "app": "file-explorer" } },
+      "say": { "en": "Press the F2 key. Or right-click the file and choose Rename.", "hi": "कीबोर्ड पर F2 दबाइए। या फ़ाइल पर राइट-क्लिक करके नाम बदलें चुनिए।", "hinglish": "Keyboard par F2 dabaiye. Ya file par right-click karke Rename chuniye." },
+      "hint": { "en": "F2 is in the top row of the keyboard.", "hi": "F2 कीबोर्ड की सबसे ऊपर वाली पंक्ति में है।", "hinglish": "F2 keyboard ki sabse upar wali line mein hai." },
+      "check": { "kind": "uiVisible", "target": { "role": "edit", "name": { "en": "Name", "hi": "नाम", "hinglish": "Name" }, "app": "file-explorer" } },
       "platforms": {
         "windows11": {
-          "target": { "role": "menuitem", "name": { "en": "Rename", "hi": "नाम बदलें" }, "app": "file-explorer" }
+          "target": { "role": "menuitem", "name": { "en": "Rename", "hi": "नाम बदलें", "hinglish": "Rename" }, "app": "file-explorer" }
         }
       }
     },
     {
       "id": "type-new-name",
-      "say": { "en": "Type the new name for the file, then press Enter.", "hi": "फ़ाइल का नया नाम लिखिए, फिर Enter दबाइए।" },
-      "hint": { "en": "The old name is highlighted. Just start typing and it will be replaced.", "hi": "पुराना नाम चुना हुआ है। बस लिखना शुरू कीजिए, वह बदल जाएगा।" },
+      "say": { "en": "Type the new name for the file, then press Enter.", "hi": "फ़ाइल का नया नाम लिखिए, फिर Enter दबाइए।", "hinglish": "File ka naya naam likhiye, phir Enter dabaiye." },
+      "hint": { "en": "The old name is highlighted. Just start typing and it will be replaced.", "hi": "पुराना नाम चुना हुआ है। बस लिखना शुरू कीजिए, वह बदल जाएगा।", "hinglish": "Purana naam chuna hua hai. Bas likhna shuru kijiye, woh badal jayega." },
       "check": { "kind": "renamed", "in": "documents", "itemType": "file", "captureAs": "newName" },
       "platforms": {
         "windows11": { "target": null }

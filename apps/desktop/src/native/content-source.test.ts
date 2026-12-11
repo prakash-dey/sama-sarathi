@@ -35,10 +35,17 @@ describe("buildContentBundle", () => {
     expect(bundle.tasks).toHaveLength(1);
     expect(bundle.guideLexicon).toBe(BUNDLED_CONTENT.guideLexicon);
     expect(bundle.matcherLexicon).toBe(BUNDLED_CONTENT.matcherLexicon);
+    expect(bundle.hinglishSpeechLexicon).toBe(BUNDLED_CONTENT.hinglishSpeechLexicon);
+  });
+
+  it("reads the Hinglish speech lexicon from the pack when present", () => {
+    const lexicon = { words: { ruko: "रुको" }, keepAsEnglish: ["OTP"] };
+    const bundle = buildContentBundle(packFiles({ [CONTENT_PACK_PATHS.hinglishSpeechLexicon]: JSON.stringify(lexicon) }), BUNDLED_CONTENT);
+    expect(bundle.hinglishSpeechLexicon).toEqual(lexicon);
   });
 
   it("reads lexicons from the pack when present", () => {
-    const guide = { ...BUNDLED_CONTENT.guideLexicon, offTrackCreated: { en: "Pack text ${name}", hi: "पैक ${name}" } };
+    const guide = { ...BUNDLED_CONTENT.guideLexicon, offTrackCreated: { en: "Pack text ${name}", hi: "पैक ${name}", hinglish: "Pack ka text ${name}" } };
     const bundle = buildContentBundle(packFiles({ [CONTENT_PACK_PATHS.guideLexicon]: JSON.stringify(guide) }), BUNDLED_CONTENT);
     expect(bundle.guideLexicon.offTrackCreated.en).toBe("Pack text ${name}");
   });

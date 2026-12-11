@@ -1,23 +1,23 @@
 {
   "id": "settings.unmute-sound",
   "category": "settings",
-  "title": { "en": "Turn the sound back on", "hi": "आवाज़ फिर चालू करना" },
+  "title": { "en": "Turn the sound back on", "hi": "आवाज़ फिर चालू करना", "hinglish": "Awaaz phir chaalu karna" },
   "aliases": {
     "en": ["unmute the sound", "turn on sound", "unmute volume", "there is no sound", "awaaz chalu karni hai"],
-    "hi": ["आवाज़ फिर चालू करना", "आवाज़ अनम्यूट करना", "आवाज़ नहीं आ रही", "awaaz chalu karni hai", "sound nahi aa raha"]
+    "hi": ["आवाज़ फिर चालू करना", "आवाज़ अनम्यूट करना", "आवाज़ नहीं आ रही", "awaaz chalu karni hai", "sound nahi aa raha", "awaaz chalu karo", "sound unmute karna hai", "awaaz nahi aa rahi", "volume chalu kaise kare"]
   },
-  "done": { "en": "Done! The sound is on.", "hi": "हो गया! आवाज़ चालू है।" },
+  "done": { "en": "Done! The sound is on.", "hi": "हो गया! आवाज़ चालू है।", "hinglish": "Ho gaya! Awaaz chaalu hai." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "click-speaker",
-      "say": { "en": "Click the small speaker picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे स्पीकर के निशान पर क्लिक कीजिए।" },
-      "hint": { "en": "It is next to the clock.", "hi": "यह घड़ी के पास है।" },
+      "say": { "en": "Click the small speaker picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे स्पीकर के निशान पर क्लिक कीजिए।", "hinglish": "Screen ke neeche daayein taraf chhote speaker ke nishaan par click kijiye." },
+      "hint": { "en": "It is next to the clock.", "hi": "यह घड़ी के पास है।", "hinglish": "Yeh ghadi ke paas hai." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "slider",
-          "name": { "en": "Volume", "hi": "वॉल्यूम" },
+          "name": { "en": "Volume", "hi": "वॉल्यूम", "hinglish": "Volume" },
           "app": "taskbar"
         }
       },
@@ -25,7 +25,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Volume", "hi": "वॉल्यूम" },
+            "name": { "en": "Volume", "hi": "वॉल्यूम", "hinglish": "Volume" },
             "app": "taskbar"
           }
         }
@@ -33,8 +33,8 @@
     },
     {
       "id": "click-unmute",
-      "say": { "en": "Click the speaker picture that has a line on it, next to the dot.", "hi": "बिंदु के पास आड़ी रेखा वाले स्पीकर के निशान पर क्लिक कीजिए।" },
-      "hint": { "en": "After you click, the line goes away.", "hi": "क्लिक करने पर रेखा हट जाती है।" },
+      "say": { "en": "Click the speaker picture that has a line on it, next to the dot.", "hi": "बिंदु के पास आड़ी रेखा वाले स्पीकर के निशान पर क्लिक कीजिए।", "hinglish": "Bindu ke paas aadi line wale speaker ke nishaan par click kijiye." },
+      "hint": { "en": "After you click, the line goes away.", "hi": "क्लिक करने पर रेखा हट जाती है।", "hinglish": "Click karne par line hat jaati hai." },
       "check": {
         "kind": "setting",
         "key": "audio.muted",
@@ -44,7 +44,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Unmute", "hi": "अनम्यूट करें" },
+            "name": { "en": "Unmute", "hi": "अनम्यूट करें", "hinglish": "Unmute" },
             "app": "taskbar"
           }
         }

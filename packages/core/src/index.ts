@@ -1,7 +1,7 @@
 export * from "./types";
 export * from "./update-types";
 export { compareText } from "./compare";
-export { localize, fill, fillLocalized, templateVars, TEMPLATE_VAR_PATTERN } from "./i18n";
+export { localize, fill, fillLocalized, templateVars, hinglishForSpeech, TEMPLATE_VAR_PATTERN } from "./i18n";
 export { startScenario, stepScenario, scenarioResult, validateScenarioGraph } from "./scenario/engine";
 export { startTask, stepTask, resolveStep } from "./task/guide";
 export {

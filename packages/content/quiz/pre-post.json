@@ -4,21 +4,21 @@
     {
       "id": "q01-lock-screen",
       "module": "computer-basics",
-      "prompt": { "en": "You must leave a shared laptop for a moment. What should you do?", "hi": "आपको साझा लैपटॉप से थोड़ी देर के लिए उठना है। क्या करना चाहिए?" },
+      "prompt": { "en": "You must leave a shared laptop for a moment. What should you do?", "hi": "आपको साझा लैपटॉप से थोड़ी देर के लिए उठना है। क्या करना चाहिए?", "hinglish": "Aapko shared laptop se thodi der ke liye uthna hai. Kya karna chahiye?" },
       "options": [
         {
           "id": "leave-open",
-          "label": { "en": "Just walk away", "hi": "बस उठकर चले जाएँ" },
+          "label": { "en": "Just walk away", "hi": "बस उठकर चले जाएँ", "hinglish": "Bas uthkar chale jaayein" },
           "correct": false
         },
         {
           "id": "lock",
-          "label": { "en": "Lock the screen, or log out", "hi": "स्क्रीन लॉक करें, या लॉग आउट करें" },
+          "label": { "en": "Lock the screen, or log out", "hi": "स्क्रीन लॉक करें, या लॉग आउट करें", "hinglish": "Screen lock karein, ya logout karein" },
           "correct": true
         },
         {
           "id": "dim",
-          "label": { "en": "Make the screen dark", "hi": "स्क्रीन को अँधेरा कर दें" },
+          "label": { "en": "Make the screen dark", "hi": "स्क्रीन को अँधेरा कर दें", "hinglish": "Screen ko andhera kar dein" },
           "correct": false
         }
       ]
@@ -26,21 +26,21 @@
     {
       "id": "q02-trusted-source",
       "module": "computer-basics",
-      "prompt": { "en": "Where is it safest to get a new app?", "hi": "नया ऐप कहाँ से लेना सबसे सुरक्षित है?" },
+      "prompt": { "en": "Where is it safest to get a new app?", "hi": "नया ऐप कहाँ से लेना सबसे सुरक्षित है?", "hinglish": "Naya app kahan se lena sabse surakshit hai?" },
       "options": [
         {
           "id": "any-site",
-          "label": { "en": "Any website that says free", "hi": "कोई भी वेबसाइट जो मुफ़्त लिखे" },
+          "label": { "en": "Any website that says free", "hi": "कोई भी वेबसाइट जो मुफ़्त लिखे", "hinglish": "Koi bhi website jo muft likhe" },
           "correct": false
         },
         {
           "id": "popup",
-          "label": { "en": "A pop-up that says install now", "hi": "अभी इंस्टॉल करें कहने वाला पॉपअप" },
+          "label": { "en": "A pop-up that says install now", "hi": "अभी इंस्टॉल करें कहने वाला पॉपअप", "hinglish": "Abhi install karein kehne wala popup" },
           "correct": false
         },
         {
           "id": "official",
-          "label": { "en": "The official store or the maker's website", "hi": "आधिकारिक स्टोर या बनाने वाले की वेबसाइट" },
+          "label": { "en": "The official store or the maker's website", "hi": "आधिकारिक स्टोर या बनाने वाले की वेबसाइट", "hinglish": "Official store ya banane wale ki website" },
           "correct": true
         }
       ]
@@ -48,21 +48,21 @@
     {
       "id": "q03-virus-popup",
       "module": "computer-basics",
-      "prompt": { "en": "A red box says: Virus found! Call this number. What do you do?", "hi": "एक लाल डिब्बे में लिखा है: वायरस मिला! इस नंबर पर फ़ोन करें। आप क्या करेंगे?" },
+      "prompt": { "en": "A red box says: Virus found! Call this number. What do you do?", "hi": "एक लाल डिब्बे में लिखा है: वायरस मिला! इस नंबर पर फ़ोन करें। आप क्या करेंगे?", "hinglish": "Ek laal dabbe mein likha hai: Virus found! Is number par phone karein. Aap kya karenge?" },
       "options": [
         {
           "id": "call",
-          "label": { "en": "Call the number", "hi": "उस नंबर पर फ़ोन करें" },
+          "label": { "en": "Call the number", "hi": "उस नंबर पर फ़ोन करें", "hinglish": "Us number par phone karein" },
           "correct": false
         },
         {
           "id": "close-tab",
-          "label": { "en": "Close the tab. Do not call", "hi": "टैब बंद करें। फ़ोन न करें" },
+          "label": { "en": "Close the tab. Do not call", "hi": "टैब बंद करें। फ़ोन न करें", "hinglish": "Tab band karein. Phone na karein" },
           "correct": true
         },
         {
           "id": "click-fix",
-          "label": { "en": "Click the Fix now button", "hi": "अभी ठीक करें बटन दबाएँ" },
+          "label": { "en": "Click the Fix now button", "hi": "अभी ठीक करें बटन दबाएँ", "hinglish": "Fix now button dabaein" },
           "correct": false
         }
       ]
@@ -70,21 +70,21 @@
     {
       "id": "q04-bank-otp",
       "module": "online-safety",
-      "prompt": { "en": "A message from your bank asks for your OTP. What do you do?", "hi": "बैंक के नाम से आए संदेश में OTP माँगा गया है। आप क्या करेंगे?" },
+      "prompt": { "en": "A message from your bank asks for your OTP. What do you do?", "hi": "बैंक के नाम से आए संदेश में OTP माँगा गया है। आप क्या करेंगे?", "hinglish": "Bank ke naam se aaye message mein OTP maanga gaya hai. Aap kya karenge?" },
       "options": [
         {
           "id": "send-otp",
-          "label": { "en": "Send it quickly so the account stays safe", "hi": "खाता बचाने के लिए जल्दी भेज दें" },
+          "label": { "en": "Send it quickly so the account stays safe", "hi": "खाता बचाने के लिए जल्दी भेज दें", "hinglish": "Account bachaane ke liye jaldi bhej dein" },
           "correct": false
         },
         {
           "id": "send-half",
-          "label": { "en": "Send only half of it", "hi": "सिर्फ़ आधा भेजें" },
+          "label": { "en": "Send only half of it", "hi": "सिर्फ़ आधा भेजें", "hinglish": "Sirf aadha bhejein" },
           "correct": false
         },
         {
           "id": "no-otp",
-          "label": { "en": "Do not share it. Call the bank on the number on your card", "hi": "न बताएँ। कार्ड पर लिखे नंबर पर बैंक को फ़ोन करें" },
+          "label": { "en": "Do not share it. Call the bank on the number on your card", "hi": "न बताएँ। कार्ड पर लिखे नंबर पर बैंक को फ़ोन करें", "hinglish": "Na bataein. Card par likhe number par bank ko phone karein" },
           "correct": true
         }
       ]
@@ -92,21 +92,21 @@
     {
       "id": "q05-upi-pin",
       "module": "online-safety",
-      "prompt": { "en": "A UPI request says: enter your PIN to receive Rs 2,000. What is true?", "hi": "UPI अनुरोध में लिखा है: 2,000 रुपये पाने के लिए PIN डालिए। सही बात क्या है?" },
+      "prompt": { "en": "A UPI request says: enter your PIN to receive Rs 2,000. What is true?", "hi": "UPI अनुरोध में लिखा है: 2,000 रुपये पाने के लिए PIN डालिए। सही बात क्या है?", "hinglish": "UPI request mein likha hai: 2,000 rupaye paane ke liye PIN daaliye. Sahi baat kya hai?" },
       "options": [
         {
           "id": "pin-sends",
-          "label": { "en": "Entering a PIN sends money. It never receives it", "hi": "PIN डालने से पैसे जाते हैं, आते नहीं" },
+          "label": { "en": "Entering a PIN sends money. It never receives it", "hi": "PIN डालने से पैसे जाते हैं, आते नहीं", "hinglish": "PIN daalne se paise jaate hain, aate nahi" },
           "correct": true
         },
         {
           "id": "pin-receives",
-          "label": { "en": "The PIN is needed to receive money", "hi": "पैसे पाने के लिए PIN चाहिए" },
+          "label": { "en": "The PIN is needed to receive money", "hi": "पैसे पाने के लिए PIN चाहिए", "hinglish": "Paise paane ke liye PIN chahiye" },
           "correct": false
         },
         {
           "id": "small-ok",
-          "label": { "en": "Small amounts are safe to approve", "hi": "छोटी रक़म मंज़ूर करना सुरक्षित है" },
+          "label": { "en": "Small amounts are safe to approve", "hi": "छोटी रक़म मंज़ूर करना सुरक्षित है", "hinglish": "Chhoti raqam manzoor karna surakshit hai" },
           "correct": false
         }
       ]
@@ -114,21 +114,21 @@
     {
       "id": "q06-job-fee",
       "module": "online-safety",
-      "prompt": { "en": "A job message asks you to pay a fee before you start. What is it?", "hi": "नौकरी के संदेश में काम शुरू करने से पहले फ़ीस माँगी गई है। यह क्या है?" },
+      "prompt": { "en": "A job message asks you to pay a fee before you start. What is it?", "hi": "नौकरी के संदेश में काम शुरू करने से पहले फ़ीस माँगी गई है। यह क्या है?", "hinglish": "Naukri ke message mein kaam shuru karne se pehle fees maangi gayi hai. Yeh kya hai?" },
       "options": [
         {
           "id": "normal",
-          "label": { "en": "Normal for all jobs", "hi": "सब नौकरियों में होता है" },
+          "label": { "en": "Normal for all jobs", "hi": "सब नौकरियों में होता है", "hinglish": "Sab naukriyon mein hota hai" },
           "correct": false
         },
         {
           "id": "big-only",
-          "label": { "en": "Only for big companies", "hi": "सिर्फ़ बड़ी कंपनियों में होता है" },
+          "label": { "en": "Only for big companies", "hi": "सिर्फ़ बड़ी कंपनियों में होता है", "hinglish": "Sirf badi companiyon mein hota hai" },
           "correct": false
         },
         {
           "id": "fake",
-          "label": { "en": "A sign of a fake job", "hi": "नक़ली नौकरी की निशानी" },
+          "label": { "en": "A sign of a fake job", "hi": "नक़ली नौकरी की निशानी", "hinglish": "Nakli naukri ki nishaani" },
           "correct": true
         }
       ]
@@ -136,21 +136,21 @@
     {
       "id": "q07-ai-wrong",
       "module": "ai-wisely",
-      "prompt": { "en": "Which is true about an AI chat helper?", "hi": "AI चैट सहायक के बारे में कौन-सी बात सही है?" },
+      "prompt": { "en": "Which is true about an AI chat helper?", "hi": "AI चैट सहायक के बारे में कौन-सी बात सही है?", "hinglish": "AI chat assistant ke baare mein kaun-si baat sahi hai?" },
       "options": [
         {
           "id": "always-right",
-          "label": { "en": "It is always right", "hi": "वह हमेशा सही होता है" },
+          "label": { "en": "It is always right", "hi": "वह हमेशा सही होता है", "hinglish": "Woh hamesha sahi hota hai" },
           "correct": false
         },
         {
           "id": "sure-wrong",
-          "label": { "en": "It can sound sure and still be wrong", "hi": "वह पक्का लगकर भी ग़लत हो सकता है" },
+          "label": { "en": "It can sound sure and still be wrong", "hi": "वह पक्का लगकर भी ग़लत हो सकता है", "hinglish": "Woh pakka lagkar bhi galat ho sakta hai" },
           "correct": true
         },
         {
           "id": "knows-you",
-          "label": { "en": "It knows everything about you", "hi": "वह आपके बारे में सब जानता है" },
+          "label": { "en": "It knows everything about you", "hi": "वह आपके बारे में सब जानता है", "hinglish": "Woh aapke baare mein sab jaanta hai" },
           "correct": false
         }
       ]
@@ -158,21 +158,21 @@
     {
       "id": "q08-ai-private",
       "module": "ai-wisely",
-      "prompt": { "en": "What is safe to type into an AI chatbot?", "hi": "AI चैटबॉट में क्या लिखना सुरक्षित है?" },
+      "prompt": { "en": "What is safe to type into an AI chatbot?", "hi": "AI चैटबॉट में क्या लिखना सुरक्षित है?", "hinglish": "AI chatbot mein kya likhna surakshit hai?" },
       "options": [
         {
           "id": "aadhaar",
-          "label": { "en": "My Aadhaar number", "hi": "मेरा आधार नंबर" },
+          "label": { "en": "My Aadhaar number", "hi": "मेरा आधार नंबर", "hinglish": "Mera Aadhaar number" },
           "correct": false
         },
         {
           "id": "general",
-          "label": { "en": "A general question, like which papers a bank form needs", "hi": "कोई सामान्य सवाल, जैसे बैंक फ़ॉर्म में कौन से काग़ज़ चाहिए" },
+          "label": { "en": "A general question, like which papers a bank form needs", "hi": "कोई सामान्य सवाल, जैसे बैंक फ़ॉर्म में कौन से काग़ज़ चाहिए", "hinglish": "Koi saamanya sawaal, jaise bank form mein kaun se kaagaz chahiye" },
           "correct": true
         },
         {
           "id": "password",
-          "label": { "en": "My bank password", "hi": "मेरा बैंक पासवर्ड" },
+          "label": { "en": "My bank password", "hi": "मेरा बैंक पासवर्ड", "hinglish": "Mera bank password" },
           "correct": false
         }
       ]
@@ -180,21 +180,21 @@
     {
       "id": "q09-voice-copy",
       "module": "ai-wisely",
-      "prompt": { "en": "A voice message from a new number sounds like your brother and asks for money. What first?", "hi": "नए नंबर से आए आवाज़ संदेश में भाई जैसी आवाज़ पैसे माँग रही है। पहले क्या करें?" },
+      "prompt": { "en": "A voice message from a new number sounds like your brother and asks for money. What first?", "hi": "नए नंबर से आए आवाज़ संदेश में भाई जैसी आवाज़ पैसे माँग रही है। पहले क्या करें?", "hinglish": "Naye number se aaye awaaz message mein bhai jaisi awaaz paise maang rahi hai. Pehle kya karein?" },
       "options": [
         {
           "id": "send",
-          "label": { "en": "Send the money, it is his voice", "hi": "पैसे भेज दें, यह उसी की आवाज़ है" },
+          "label": { "en": "Send the money, it is his voice", "hi": "पैसे भेज दें, यह उसी की आवाज़ है", "hinglish": "Paise bhej dein, yeh usi ki awaaz hai" },
           "correct": false
         },
         {
           "id": "ask-reply",
-          "label": { "en": "Reply with questions", "hi": "जवाब देकर सवाल पूछें" },
+          "label": { "en": "Reply with questions", "hi": "जवाब देकर सवाल पूछें", "hinglish": "Jawab dekar sawaal poochein" },
           "correct": false
         },
         {
           "id": "call-back",
-          "label": { "en": "Call him on the number I already have", "hi": "जो नंबर मेरे पास पहले से है उस पर उसे फ़ोन करें" },
+          "label": { "en": "Call him on the number I already have", "hi": "जो नंबर मेरे पास पहले से है उस पर उसे फ़ोन करें", "hinglish": "Jo number mere paas pehle se hai us par use phone karein" },
           "correct": true
         }
       ]
@@ -202,21 +202,21 @@
     {
       "id": "q10-stop-and-check",
       "module": "capstone",
-      "prompt": { "en": "A message has a link, a prize and a hurry. What is the best habit?", "hi": "एक संदेश में लिंक, इनाम और जल्दी है। सबसे अच्छी आदत क्या है?" },
+      "prompt": { "en": "A message has a link, a prize and a hurry. What is the best habit?", "hi": "एक संदेश में लिंक, इनाम और जल्दी है। सबसे अच्छी आदत क्या है?", "hinglish": "Ek message mein link, inaam aur jaldi hai. Sabse achhi aadat kya hai?" },
       "options": [
         {
           "id": "click-fast",
-          "label": { "en": "Click fast before the prize ends", "hi": "इनाम ख़त्म होने से पहले जल्दी क्लिक करें" },
+          "label": { "en": "Click fast before the prize ends", "hi": "इनाम ख़त्म होने से पहले जल्दी क्लिक करें", "hinglish": "Inaam khatam hone se pehle jaldi click karein" },
           "correct": false
         },
         {
           "id": "forward",
-          "label": { "en": "Forward it to friends", "hi": "दोस्तों को आगे भेज दें" },
+          "label": { "en": "Forward it to friends", "hi": "दोस्तों को आगे भेज दें", "hinglish": "Doston ko aage bhej dein" },
           "correct": false
         },
         {
           "id": "stop-check",
-          "label": { "en": "Stop, look for warning signs, then choose the safe step", "hi": "रुकें, ख़तरे के निशान देखें, फिर सुरक्षित कदम चुनें" },
+          "label": { "en": "Stop, look for warning signs, then choose the safe step", "hi": "रुकें, ख़तरे के निशान देखें, फिर सुरक्षित कदम चुनें", "hinglish": "Rukein, khatre ke nishaan dekhein, phir surakshit kadam chunein" },
           "correct": true
         }
       ]

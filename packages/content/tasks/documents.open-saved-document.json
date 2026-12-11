@@ -1,18 +1,18 @@
 {
   "id": "documents.open-saved-document",
   "category": "documents",
-  "title": { "en": "Open a saved file", "hi": "सहेजी हुई फ़ाइल खोलना" },
+  "title": { "en": "Open a saved file", "hi": "सहेजी हुई फ़ाइल खोलना", "hinglish": "Saved hui file kholna" },
   "aliases": {
     "en": ["open a saved file", "open my file", "open a document", "find my saved document", "meri file kholni hai"],
-    "hi": ["सहेजी हुई फ़ाइल खोलना", "अपनी फ़ाइल खोलना", "दस्तावेज़ खोलना", "meri file kholni hai", "saved file kaise khole"]
+    "hi": ["सहेजी हुई फ़ाइल खोलना", "अपनी फ़ाइल खोलना", "दस्तावेज़ खोलना", "meri file kholni hai", "saved file kaise khole", "meri saved file kholo", "apni file kholni hai", "document kholna hai", "save ki hui file kahan hai"]
   },
-  "done": { "en": "Done! ${fileName} is open.", "hi": "हो गया! ${fileName} खुल गई।" },
+  "done": { "en": "Done! ${fileName} is open.", "hi": "हो गया! ${fileName} खुल गई।", "hinglish": "Ho gaya! ${fileName} khul gayi." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-documents",
-      "say": { "en": "Open File Explorer, then click Documents on the left side.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।" },
-      "hint": { "en": "File Explorer is the yellow folder on the bottom bar.", "hi": "फ़ाइल एक्सप्लोरर नीचे की पट्टी पर पीला फ़ोल्डर है।" },
+      "say": { "en": "Open File Explorer, then click Documents on the left side.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।", "hinglish": "File Explorer kholiye, phir baayein taraf Documents par click kijiye." },
+      "hint": { "en": "File Explorer is the yellow folder on the bottom bar.", "hi": "फ़ाइल एक्सप्लोरर नीचे की पट्टी पर पीला फ़ोल्डर है।", "hinglish": "File Explorer neeche ki patti par peela folder hai." },
       "check": {
         "kind": "folderShowing",
         "app": "file-explorer",
@@ -22,7 +22,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर", "hinglish": "File Explorer" },
             "app": "taskbar"
           }
         }
@@ -30,8 +30,8 @@
     },
     {
       "id": "select-file",
-      "say": { "en": "Click once on the file you want.", "hi": "जो फ़ाइल चाहिए उस पर एक बार क्लिक कीजिए।" },
-      "hint": { "en": "Click only once. The file turns blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।" },
+      "say": { "en": "Click once on the file you want.", "hi": "जो फ़ाइल चाहिए उस पर एक बार क्लिक कीजिए।", "hinglish": "Jo file chahiye us par ek baar click kijiye." },
+      "hint": { "en": "Click only once. The file turns blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।", "hinglish": "Bas ek baar click kijiye. File neeli ya grey ho jayegi." },
       "check": {
         "kind": "selected",
         "in": "documents",
@@ -46,8 +46,8 @@
     },
     {
       "id": "double-click",
-      "say": { "en": "Now double-click the file to open it.", "hi": "अब फ़ाइल खोलने के लिए उस पर दो बार क्लिक कीजिए।" },
-      "hint": { "en": "Click twice quickly.", "hi": "जल्दी-जल्दी दो बार क्लिक कीजिए।" },
+      "say": { "en": "Now double-click the file to open it.", "hi": "अब फ़ाइल खोलने के लिए उस पर दो बार क्लिक कीजिए।", "hinglish": "Ab file kholne ke liye us par do baar click kijiye." },
+      "hint": { "en": "Click twice quickly.", "hi": "जल्दी-जल्दी दो बार क्लिक कीजिए।", "hinglish": "Jaldi-jaldi do baar click kijiye." },
       "check": {
         "kind": "askLearner"
       },

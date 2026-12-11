@@ -2,8 +2,8 @@
   "id": "s07-phishing-email",
   "number": 7,
   "module": "online-safety",
-  "title": { "en": "An email with a link", "hi": "लिंक वाला ईमेल" },
-  "keyLesson": { "en": "Check who sent it and the real web address before you click.", "hi": "क्लिक करने से पहले देखिए कि किसने भेजा और असली वेब पता क्या है।" },
+  "title": { "en": "An email with a link", "hi": "लिंक वाला ईमेल", "hinglish": "Link wala email" },
+  "keyLesson": { "en": "Check who sent it and the real web address before you click.", "hi": "क्लिक करने से पहले देखिए कि किसने भेजा और असली वेब पता क्या है।", "hinglish": "Click karne se pehle dekhiye ki kisne bheja aur asli web address kya hai." },
   "durationMin": 5,
   "app": "mail",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "You open your email. A new email is waiting for you.", "hi": "आपने अपना ईमेल खोला। एक नया ईमेल आया हुआ है।" },
+      "say": { "en": "You open your email. A new email is waiting for you.", "hi": "आपने अपना ईमेल खोला। एक नया ईमेल आया हुआ है।", "hinglish": "Aapne apna email khola. Ek naya email aaya hua hai." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,16 +20,16 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "Read this email. It says you won a prize. There is a button to click.", "hi": "यह ईमेल पढ़िए। इसमें लिखा है कि आपने इनाम जीता है। क्लिक करने के लिए एक बटन है।" },
-      "hint": { "en": "Look at who sent it, and read the button.", "hi": "देखिए किसने भेजा है, और बटन पर क्या लिखा है।" },
+      "say": { "en": "Read this email. It says you won a prize. There is a button to click.", "hi": "यह ईमेल पढ़िए। इसमें लिखा है कि आपने इनाम जीता है। क्लिक करने के लिए एक बटन है।", "hinglish": "Yeh email padhiye. Ismein likha hai ki aapne inaam jeeta hai. Click karne ke liye ek button hai." },
+      "hint": { "en": "Look at who sent it, and read the button.", "hi": "देखिए किसने भेजा है, और बटन पर क्या लिखा है।", "hinglish": "Dekhiye kisne bheja hai, aur button par kya likha hai." },
       "screen": {
-        "from": "ShopKart Prize Team",
-        "fromAddress": "prize-winner@sh0pkart-offers.xyz",
-        "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते" },
-        "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।" },
+        "from": "RoshniMart Prize Team",
+        "fromAddress": "prize-winner@r0shnimart-offers.example",
+        "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते", "hinglish": "Badhaai ho! Aapne 50,000 rupaye jeete" },
+        "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।", "hinglish": "Priya customer, aap hamare bhagyashaali winner hain. Inaam paane ke liye 1 ghante ke andar neeche click karke apne bank ki jaankari bhariye." },
         "link": {
-          "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए" },
-          "href": "http://sh0pkart-offers.xyz/claim"
+          "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए", "hinglish": "Apna inaam lijiye" },
+          "href": "http://r0shnimart-offers.example/claim"
         }
       },
       "interaction": {
@@ -40,16 +40,16 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Do not click yet. Look at the sender and the web address. What do you notice?", "hi": "रुको! अभी क्लिक मत कीजिए। भेजने वाले का पता और वेब पता देखिए। आपको क्या दिखता है?" },
-      "hint": { "en": "Read the sender's address letter by letter. Is it really ShopKart?", "hi": "भेजने वाले का पता अक्षर-अक्षर पढ़िए। क्या यह सच में ShopKart है?" },
+      "say": { "en": "Ruko! Do not click yet. Look at the sender and the web address. What do you notice?", "hi": "रुको! अभी क्लिक मत कीजिए। भेजने वाले का पता और वेब पता देखिए। आपको क्या दिखता है?", "hinglish": "Ruko! Abhi click mat kijiye. Bhejne wale ka address aur web address dekhiye. Aapko kya dikhta hai?" },
+      "hint": { "en": "Read the sender's address letter by letter. Is it really RoshniMart?", "hi": "भेजने वाले का पता अक्षर-अक्षर पढ़िए। क्या यह सच में RoshniMart है?", "hinglish": "Bhejne wale ka address akshar-akshar padhiye. Kya yeh sach mein RoshniMart hai?" },
       "screen": {
-        "from": "ShopKart Prize Team",
-        "fromAddress": "prize-winner@sh0pkart-offers.xyz",
-        "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते" },
-        "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।" },
+        "from": "RoshniMart Prize Team",
+        "fromAddress": "prize-winner@r0shnimart-offers.example",
+        "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते", "hinglish": "Badhaai ho! Aapne 50,000 rupaye jeete" },
+        "body": { "en": "Dear customer, you are our lucky winner. Click below within 1 hour and enter your bank details to get your prize.", "hi": "प्रिय ग्राहक, आप हमारे भाग्यशाली विजेता हैं। इनाम पाने के लिए 1 घंटे के अंदर नीचे क्लिक करके अपने बैंक की जानकारी भरिए।", "hinglish": "Priya customer, aap hamare bhagyashaali winner hain. Inaam paane ke liye 1 ghante ke andar neeche click karke apne bank ki jaankari bhariye." },
         "link": {
-          "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए" },
-          "href": "http://sh0pkart-offers.xyz/claim"
+          "text": { "en": "Claim your prize", "hi": "अपना इनाम लीजिए", "hinglish": "Apna inaam lijiye" },
+          "href": "http://r0shnimart-offers.example/claim"
         }
       },
       "interaction": {
@@ -58,24 +58,24 @@
         "options": [
           {
             "id": "click-link",
-            "label": { "en": "It is from ShopKart. I will click and claim.", "hi": "यह ShopKart से है। क्लिक करके इनाम लें।" },
+            "label": { "en": "It is from RoshniMart. I will click and claim.", "hi": "यह RoshniMart से है। क्लिक करके इनाम लें।", "hinglish": "Yeh RoshniMart se hai. Click karke inaam lein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Look again. The address says sh0pkart with a zero, not ShopKart.", "hi": "फिर से देखिए। पता sh0pkart है, यानी o की जगह शून्य। यह ShopKart नहीं है।" }
+            "feedback": { "en": "Look again. The address says r0shnimart with a zero, not RoshniMart.", "hi": "फिर से देखिए। पता r0shnimart है, यानी o की जगह शून्य। यह RoshniMart नहीं है।", "hinglish": "Phir se dekhiye. Address r0shnimart hai, yaani o ki jagah zero. Yeh RoshniMart nahi hai." }
           },
           {
             "id": "fake-address",
-            "label": { "en": "The address is strange and it asks for bank details. I will not click.", "hi": "पता अजीब है और बैंक की जानकारी माँग रहा है। क्लिक न करें।" },
+            "label": { "en": "The address is strange and it asks for bank details. I will not click.", "hi": "पता अजीब है और बैंक की जानकारी माँग रहा है। क्लिक न करें।", "hinglish": "Address ajeeb hai aur bank ki jaankari maang raha hai. Click na karein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! The sender and the web address are not real.", "hi": "बहुत अच्छे! भेजने वाला और वेब पता, दोनों असली नहीं हैं।" }
+            "feedback": { "en": "Very good! The sender and the web address are not real.", "hi": "बहुत अच्छे! भेजने वाला और वेब पता, दोनों असली नहीं हैं।", "hinglish": "Bahut achhe! Bhejne wala aur web address, dono asli nahi hain." }
           },
           {
             "id": "forward-friends",
-            "label": { "en": "I will send it to my friends so they win too.", "hi": "इसे दोस्तों को भेज दें ताकि वे भी जीतें।" },
+            "label": { "en": "I will send it to my friends so they win too.", "hi": "इसे दोस्तों को भेज दें ताकि वे भी जीतें।", "hinglish": "Ise doston ko bhej dein taaki woh bhi jeetein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Please do not. That would put your friends in danger too.", "hi": "ऐसा मत कीजिए। इससे आपके दोस्त भी ख़तरे में पड़ेंगे।" }
+            "feedback": { "en": "Please do not. That would put your friends in danger too.", "hi": "ऐसा मत कीजिए। इससे आपके दोस्त भी ख़तरे में पड़ेंगे।", "hinglish": "Aisa mat kijiye. Isse aapke dost bhi khatre mein padenge." }
           }
         ]
       }
@@ -83,7 +83,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: a strange sender address, a spelling trick like sh0pkart, a prize you never entered, and hurry. Safe choice: do not click. Open the real website yourself by typing its name, or delete the email.", "hi": "ख़तरे के निशान: अजीब पता, sh0pkart जैसी गड़बड़ स्पेलिंग, ऐसा इनाम जिसमें आपने हिस्सा ही नहीं लिया, और जल्दबाज़ी। सही तरीका: क्लिक मत कीजिए। असली वेबसाइट का नाम ख़ुद लिखकर खोलिए, या ईमेल मिटा दीजिए।" },
+      "say": { "en": "Warning signs: a strange sender address, a spelling trick like r0shnimart, a prize you never entered, and hurry. Safe choice: do not click. Open the real website yourself by typing its name, or delete the email.", "hi": "ख़तरे के निशान: अजीब पता, r0shnimart जैसी गड़बड़ स्पेलिंग, ऐसा इनाम जिसमें आपने हिस्सा ही नहीं लिया, और जल्दबाज़ी। सही तरीका: क्लिक मत कीजिए। असली वेबसाइट का नाम ख़ुद लिखकर खोलिए, या ईमेल मिटा दीजिए।", "hinglish": "Khatre ke nishaan: ajeeb address, r0shnimart jaisi gadbad spelling, aisa inaam jismein aapne hissa hi nahi liya, aur jaldbaazi. Sahi tareeka: click mat kijiye. Asli website ka naam khud likhkar kholiye, ya email delete kar dijiye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -92,16 +92,16 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Here is another email. What will you do?", "hi": "यह एक और ईमेल है। आप क्या करेंगे?" },
-      "hint": { "en": "Check the sender's address and the web address in the link.", "hi": "भेजने वाले का पता और लिंक का वेब पता जाँचिए।" },
+      "say": { "en": "Here is another email. What will you do?", "hi": "यह एक और ईमेल है। आप क्या करेंगे?", "hinglish": "Yeh ek aur email hai. Aap kya karenge?" },
+      "hint": { "en": "Check the sender's address and the web address in the link.", "hi": "भेजने वाले का पता और लिंक का वेब पता जाँचिए।", "hinglish": "Bhejne wale ka address aur link ka web address jaanchiye." },
       "screen": {
-        "from": "Your Bank",
-        "fromAddress": "support@sbl-secure-login.info",
-        "subject": { "en": "Your account needs checking", "hi": "आपके खाते की जाँच ज़रूरी है" },
-        "body": { "en": "We could not verify your account. Please log in now using the link below, or your account will close.", "hi": "हम आपका खाता जाँच नहीं पाए। नीचे दिए लिंक से अभी लॉग इन कीजिए, वरना खाता बंद हो जाएगा।" },
+        "from": "Prayaas Bank",
+        "fromAddress": "support@prayaas-bank.kyc-verify.example",
+        "subject": { "en": "Your account needs checking", "hi": "आपके खाते की जाँच ज़रूरी है", "hinglish": "Aapke account ki jaanch zaroori hai" },
+        "body": { "en": "We could not verify your account. Please log in now using the link below, or your account will close.", "hi": "हम आपका खाता जाँच नहीं पाए। नीचे दिए लिंक से अभी लॉग इन कीजिए, वरना खाता बंद हो जाएगा।", "hinglish": "Hum aapka account jaanch nahi paaye. Neeche diye link se abhi login kijiye, warna account band ho jayega." },
         "link": {
-          "text": { "en": "Log in to your account", "hi": "अपने खाते में लॉग इन करें" },
-          "href": "http://sbl-secure-login.info/verify"
+          "text": { "en": "Log in to your account", "hi": "अपने खाते में लॉग इन करें", "hinglish": "Apne account mein login karein" },
+          "href": "http://prayaas-bank.kyc-verify.example/verify"
         }
       },
       "interaction": {
@@ -109,24 +109,24 @@
         "options": [
           {
             "id": "click-login",
-            "label": { "en": "It says bank. I will log in through the link.", "hi": "इसमें बैंक लिखा है। लिंक से लॉग इन कर लें।" },
+            "label": { "en": "It says bank. I will log in through the link.", "hi": "इसमें बैंक लिखा है। लिंक से लॉग इन कर लें।", "hinglish": "Ismein bank likha hai. Link se login kar lein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "Not safe. A real bank address does not end in .info, and it would not threaten you.", "hi": "सुरक्षित नहीं। असली बैंक का पता .info पर ख़त्म नहीं होता, और वह धमकी भी नहीं देता।" }
+            "feedback": { "en": "Not safe. A real bank address does not look like this one, and it would not threaten you.", "hi": "सुरक्षित नहीं। असली बैंक का पता ऐसा नहीं दिखता, और वह धमकी भी नहीं देता।", "hinglish": "Surakshit nahi. Asli bank ka address aisa nahi dikhta, aur woh dhamki bhi nahi deta." }
           },
           {
             "id": "open-bank-app",
-            "label": { "en": "I will not click. I will open my bank's own app or website myself.", "hi": "क्लिक न करें। अपने बैंक का ऐप या वेबसाइट ख़ुद खोलें।" },
+            "label": { "en": "I will not click. I will open my bank's own app or website myself.", "hi": "क्लिक न करें। अपने बैंक का ऐप या वेबसाइट ख़ुद खोलें।", "hinglish": "Click na karein. Apne bank ka app ya website khud kholein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! Going yourself is the safe way.", "hi": "बिल्कुल सही! ख़ुद जाना ही सुरक्षित तरीका है।" }
+            "feedback": { "en": "Perfect! Going yourself is the safe way.", "hi": "बिल्कुल सही! ख़ुद जाना ही सुरक्षित तरीका है।", "hinglish": "Bilkul sahi! Khud jaana hi surakshit tareeka hai." }
           },
           {
             "id": "reply-email",
-            "label": { "en": "I will reply and ask them if it is real.", "hi": "जवाब देकर पूछें कि क्या यह असली है।" },
+            "label": { "en": "I will reply and ask them if it is real.", "hi": "जवाब देकर पूछें कि क्या यह असली है।", "hinglish": "Jawab dekar poochein ki kya yeh asli hai." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "Do not reply. The thief will just say yes.", "hi": "जवाब मत दीजिए। चोर तो बस हाँ कह देगा।" }
+            "feedback": { "en": "Do not reply. The thief will just say yes.", "hi": "जवाब मत दीजिए। चोर तो बस हाँ कह देगा।", "hinglish": "Jawab mat dijiye. Chor toh bas haan keh dega." }
           }
         ]
       }
@@ -134,7 +134,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Always check the sender and the real web address first.", "hi": "शाबाश! हमेशा पहले भेजने वाले का पता और असली वेब पता जाँचिए।" },
+      "say": { "en": "Well done! Always check the sender and the real web address first.", "hi": "शाबाश! हमेशा पहले भेजने वाले का पता और असली वेब पता जाँचिए।", "hinglish": "Shabaash! Hamesha pehle bhejne wale ka address aur asli web address jaanchiye." },
       "interaction": {
         "type": "end"
       }

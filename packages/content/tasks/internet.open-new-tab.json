@@ -1,18 +1,18 @@
 {
   "id": "internet.open-new-tab",
   "category": "internet",
-  "title": { "en": "Open a new tab", "hi": "नया टैब खोलना" },
+  "title": { "en": "Open a new tab", "hi": "नया टैब खोलना", "hinglish": "Naya tab kholna" },
   "aliases": {
     "en": ["open a new tab", "new tab", "open another page", "open tab in browser", "naya tab kholna hai"],
-    "hi": ["नया टैब खोलना", "नया पन्ना खोलना", "दूसरा टैब खोलना", "naya tab kholna hai", "new tab kaise khole"]
+    "hi": ["नया टैब खोलना", "नया पन्ना खोलना", "दूसरा टैब खोलना", "naya tab kholna hai", "new tab kaise khole", "naya tab kholo", "dusra page kholna hai", "ek aur tab chahiye"]
   },
-  "done": { "en": "Done! You opened a new tab.", "hi": "हो गया! आपने नया टैब खोल लिया।" },
+  "done": { "en": "Done! You opened a new tab.", "hi": "हो गया! आपने नया टैब खोल लिया।", "hinglish": "Ho gaya! Aapne naya tab khol liya." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-edge",
-      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
-      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।", "hinglish": "Neeche ki patti par neele-hare Edge ke nishaan par click kijiye. Isse internet khulta hai." },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।", "hinglish": "Screen ke neeche gol neele-hare nishaan ko dhundhiye." },
       "check": {
         "kind": "appActive",
         "app": "edge"
@@ -21,7 +21,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge", "hinglish": "Microsoft Edge" },
             "app": "taskbar"
           }
         }
@@ -29,13 +29,13 @@
     },
     {
       "id": "click-plus",
-      "say": { "en": "Click the plus sign next to the tabs at the top.", "hi": "ऊपर टैब के पास प्लस के निशान पर क्लिक कीजिए।" },
-      "hint": { "en": "You can also press Ctrl and T together.", "hi": "Ctrl और T एक साथ भी दबा सकते हैं।" },
+      "say": { "en": "Click the plus sign next to the tabs at the top.", "hi": "ऊपर टैब के पास प्लस के निशान पर क्लिक कीजिए।", "hinglish": "Upar tab ke paas plus ke nishaan par click kijiye." },
+      "hint": { "en": "You can also press Ctrl and T together.", "hi": "Ctrl और T एक साथ भी दबा सकते हैं।", "hinglish": "Ctrl aur T ek saath bhi daba sakte hain." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "tab",
-          "name": { "en": "New tab", "hi": "नया टैब" },
+          "name": { "en": "New tab", "hi": "नया टैब", "hinglish": "New tab" },
           "app": "edge"
         }
       },
@@ -43,7 +43,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "New tab", "hi": "नया टैब" },
+            "name": { "en": "New tab", "hi": "नया टैब", "hinglish": "New tab" },
             "app": "edge"
           }
         }

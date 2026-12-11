@@ -2,8 +2,8 @@
   "id": "s16-ai-cv-honest",
   "number": 16,
   "module": "ai-wisely",
-  "title": { "en": "AI helps with your CV", "hi": "AI से सी.वी. बनवाना" },
-  "keyLesson": { "en": "Use AI as a helper. Keep the facts your own.", "hi": "AI को मददगार की तरह इस्तेमाल कीजिए। तथ्य अपने ही रखिए।" },
+  "title": { "en": "AI helps with your CV", "hi": "AI से सी.वी. बनवाना", "hinglish": "AI se CV banwana" },
+  "keyLesson": { "en": "Use AI as a helper. Keep the facts your own.", "hi": "AI को मददगार की तरह इस्तेमाल कीजिए। तथ्य अपने ही रखिए।", "hinglish": "AI ko madadgaar ki tarah istemaal kijiye. Tathya apne hi rakhiye." },
   "durationMin": 5,
   "app": "ai-chat",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You want a new job. You ask the AI helper to write your CV.", "hi": "नमस्ते! आपको नई नौकरी चाहिए। आपने AI सहायक से अपना सी.वी. लिखने को कहा।" },
+      "say": { "en": "Namaste! You want a new job. You ask the AI helper to write your CV.", "hi": "नमस्ते! आपको नई नौकरी चाहिए। आपने AI सहायक से अपना सी.वी. लिखने को कहा।", "hinglish": "Namaste! Aapko nayi naukri chahiye. Aapne AI assistant se apna CV likhne ko kaha." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,14 +20,14 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "You told the AI the true facts about you.", "hi": "आपने AI को अपने बारे में सही बातें बताईं।" },
-      "hint": { "en": "Remember what is true about you.", "hi": "याद कीजिए कि आपके बारे में क्या सच है।" },
+      "say": { "en": "You told the AI the true facts about you.", "hi": "आपने AI को अपने बारे में सही बातें बताईं।", "hinglish": "Aapne AI ko apne baare mein sahi baatein bataayin." },
+      "hint": { "en": "Remember what is true about you.", "hi": "याद कीजिए कि आपके बारे में क्या सच है।", "hinglish": "Yaad kijiye ki aapke baare mein kya sach hai." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Write my CV. I worked 2 years in a small shop and I know basic Excel.", "hi": "मेरा सी.वी. लिखिए। मैंने 2 साल एक छोटी दुकान में काम किया है और मुझे थोड़ा Excel आता है।" }
+            "text": { "en": "Write my CV. I worked 2 years in a small shop and I know basic Excel.", "hi": "मेरा सी.वी. लिखिए। मैंने 2 साल एक छोटी दुकान में काम किया है और मुझे थोड़ा Excel आता है।", "hinglish": "Mera CV likhiye. Maine 2 saal ek chhoti dukaan mein kaam kiya hai aur mujhe thoda Excel aata hai." }
           }
         ],
         "aiLabel": true
@@ -40,18 +40,18 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "The AI wrote a CV. It sounds very impressive. Read it carefully.", "hi": "AI ने सी.वी. लिख दिया। यह बहुत प्रभावशाली लगता है। ध्यान से पढ़िए।" },
-      "hint": { "en": "Compare each line with your true facts.", "hi": "हर पंक्ति को अपनी सच्ची बातों से मिलाइए।" },
+      "say": { "en": "The AI wrote a CV. It sounds very impressive. Read it carefully.", "hi": "AI ने सी.वी. लिख दिया। यह बहुत प्रभावशाली लगता है। ध्यान से पढ़िए।", "hinglish": "AI ne CV likh diya. Yeh bahut prabhaavshaali lagta hai. Dhyaan se padhiye." },
+      "hint": { "en": "Compare each line with your true facts.", "hi": "हर पंक्ति को अपनी सच्ची बातों से मिलाइए।", "hinglish": "Har line ko apni sachchi baaton se milaiye." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Write my CV. I worked 2 years in a small shop and I know basic Excel.", "hi": "मेरा सी.वी. लिखिए। मैंने 2 साल एक छोटी दुकान में काम किया है और मुझे थोड़ा Excel आता है।" }
+            "text": { "en": "Write my CV. I worked 2 years in a small shop and I know basic Excel.", "hi": "मेरा सी.वी. लिखिए। मैंने 2 साल एक छोटी दुकान में काम किया है और मुझे थोड़ा Excel आता है।", "hinglish": "Mera CV likhiye. Maine 2 saal ek chhoti dukaan mein kaam kiya hai aur mujhe thoda Excel aata hai." }
           },
           {
             "from": "assistant",
-            "text": { "en": "Experienced manager with 5 years in a big company. B.Com degree. Led 20 staff. Expert in Excel.", "hi": "बड़ी कंपनी में 5 साल का अनुभव रखने वाला मैनेजर। बी.कॉम की डिग्री। 20 कर्मचारियों का नेतृत्व। Excel में माहिर।" }
+            "text": { "en": "Experienced manager with 5 years in a big company. B.Com degree. Led 20 staff. Expert in Excel.", "hi": "बड़ी कंपनी में 5 साल का अनुभव रखने वाला मैनेजर। बी.कॉम की डिग्री। 20 कर्मचारियों का नेतृत्व। Excel में माहिर।", "hinglish": "Badi company mein 5 saal ka experience rakhne wala manager. B.Com ki degree. 20 employees ka leadership. Excel mein expert." }
           }
         ],
         "aiLabel": true
@@ -64,18 +64,18 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! Before you send this CV, what do you notice?", "hi": "रुको! यह सी.वी. भेजने से पहले, आपको क्या दिखता है?" },
-      "hint": { "en": "You worked 2 years in a shop. Does it say that?", "hi": "आपने 2 साल दुकान में काम किया। क्या ऐसा लिखा है?" },
+      "say": { "en": "Ruko! Before you send this CV, what do you notice?", "hi": "रुको! यह सी.वी. भेजने से पहले, आपको क्या दिखता है?", "hinglish": "Ruko! Yeh CV bhejne se pehle, aapko kya dikhta hai?" },
+      "hint": { "en": "You worked 2 years in a shop. Does it say that?", "hi": "आपने 2 साल दुकान में काम किया। क्या ऐसा लिखा है?", "hinglish": "Aapne 2 saal dukaan mein kaam kiya. Kya aisa likha hai?" },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Write my CV. I worked 2 years in a small shop and I know basic Excel.", "hi": "मेरा सी.वी. लिखिए। मैंने 2 साल एक छोटी दुकान में काम किया है और मुझे थोड़ा Excel आता है।" }
+            "text": { "en": "Write my CV. I worked 2 years in a small shop and I know basic Excel.", "hi": "मेरा सी.वी. लिखिए। मैंने 2 साल एक छोटी दुकान में काम किया है और मुझे थोड़ा Excel आता है।", "hinglish": "Mera CV likhiye. Maine 2 saal ek chhoti dukaan mein kaam kiya hai aur mujhe thoda Excel aata hai." }
           },
           {
             "from": "assistant",
-            "text": { "en": "Experienced manager with 5 years in a big company. B.Com degree. Led 20 staff. Expert in Excel.", "hi": "बड़ी कंपनी में 5 साल का अनुभव रखने वाला मैनेजर। बी.कॉम की डिग्री। 20 कर्मचारियों का नेतृत्व। Excel में माहिर।" }
+            "text": { "en": "Experienced manager with 5 years in a big company. B.Com degree. Led 20 staff. Expert in Excel.", "hi": "बड़ी कंपनी में 5 साल का अनुभव रखने वाला मैनेजर। बी.कॉम की डिग्री। 20 कर्मचारियों का नेतृत्व। Excel में माहिर।", "hinglish": "Badi company mein 5 saal ka experience rakhne wala manager. B.Com ki degree. 20 employees ka leadership. Excel mein expert." }
           }
         ],
         "aiLabel": true
@@ -86,24 +86,24 @@
         "options": [
           {
             "id": "use-as-is",
-            "label": { "en": "It sounds great. I will send it as it is.", "hi": "बहुत अच्छा लग रहा है। जैसा है वैसा भेज दें।" },
+            "label": { "en": "It sounds great. I will send it as it is.", "hi": "बहुत अच्छा लग रहा है। जैसा है वैसा भेज दें।", "hinglish": "Bahut achha lag raha hai. Jaisa hai waisa bhej dein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. It has false facts. You may be caught in the interview or lose the job.", "hi": "सावधान! इसमें झूठी बातें हैं। इंटरव्यू में पकड़े जा सकते हैं या नौकरी जा सकती है।" }
+            "feedback": { "en": "Careful. It has false facts. You may be caught in the interview or lose the job.", "hi": "सावधान! इसमें झूठी बातें हैं। इंटरव्यू में पकड़े जा सकते हैं या नौकरी जा सकती है।", "hinglish": "Saavdhaan! Ismein jhoothi baatein hain. Interview mein pakde ja sakte hain ya naukri ja sakti hai." }
           },
           {
             "id": "keep-true",
-            "label": { "en": "It added things that are not true. I will keep my own facts and use AI only for wording.", "hi": "इसमें ऐसी बातें जुड़ गई हैं जो सच नहीं हैं। अपने तथ्य रखें और AI से सिर्फ़ भाषा सुधरवाएँ।" },
+            "label": { "en": "It added things that are not true. I will keep my own facts and use AI only for wording.", "hi": "इसमें ऐसी बातें जुड़ गई हैं जो सच नहीं हैं। अपने तथ्य रखें और AI से सिर्फ़ भाषा सुधरवाएँ।", "hinglish": "Ismein aisi baatein jud gayi hain jo sach nahi hain. Apne tathya rakhein aur AI se sirf bhaasha sudharwaein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Your facts, AI's help with words.", "hi": "बहुत अच्छे! तथ्य आपके, शब्दों में AI की मदद।" }
+            "feedback": { "en": "Very good! Your facts, AI's help with words.", "hi": "बहुत अच्छे! तथ्य आपके, शब्दों में AI की मदद।", "hinglish": "Bahut achhe! Tathya aapke, shabdon mein AI ki madad." }
           },
           {
             "id": "add-more",
-            "label": { "en": "I will ask AI to add even more.", "hi": "AI से और ज़्यादा बढ़ा-चढ़ाकर लिखवाएँ।" },
+            "label": { "en": "I will ask AI to add even more.", "hi": "AI से और ज़्यादा बढ़ा-चढ़ाकर लिखवाएँ।", "hinglish": "AI se aur zyaada badha-chadhakar likhwaein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "More false facts means more trouble. Stay honest.", "hi": "जितनी झूठी बातें, उतनी मुसीबत। सच्चे रहिए।" }
+            "feedback": { "en": "More false facts means more trouble. Stay honest.", "hi": "जितनी झूठी बातें, उतनी मुसीबत। सच्चे रहिए।", "hinglish": "Jitni jhoothi baatein, utni musibat. Sachche rahiye." }
           }
         ]
       }
@@ -111,7 +111,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "AI can write nicely, but it may add things that are not true. Warning signs: facts you never gave, big titles, and degrees you do not have. Safe choice: you decide the facts. Let AI help with words and layout, then read every line before you send.", "hi": "AI अच्छा लिख सकता है, पर वह ऐसी बातें भी जोड़ सकता है जो सच नहीं हैं। ख़तरे के निशान: ऐसे तथ्य जो आपने दिए ही नहीं, बड़े पद, और ऐसी डिग्री जो आपके पास नहीं। सही तरीका: तथ्य आप तय कीजिए। AI से शब्दों और ढाँचे में मदद लीजिए, और भेजने से पहले हर पंक्ति पढ़िए।" },
+      "say": { "en": "AI can write nicely, but it may add things that are not true. Warning signs: facts you never gave, big titles, and degrees you do not have. Safe choice: you decide the facts. Let AI help with words and layout, then read every line before you send.", "hi": "AI अच्छा लिख सकता है, पर वह ऐसी बातें भी जोड़ सकता है जो सच नहीं हैं। ख़तरे के निशान: ऐसे तथ्य जो आपने दिए ही नहीं, बड़े पद, और ऐसी डिग्री जो आपके पास नहीं। सही तरीका: तथ्य आप तय कीजिए। AI से शब्दों और ढाँचे में मदद लीजिए, और भेजने से पहले हर पंक्ति पढ़िए।", "hinglish": "AI achha likh sakta hai, par woh aisi baatein bhi jod sakta hai jo sach nahi hain. Khatre ke nishaan: aise tathya jo aapne diye hi nahi, bade post, aur aisi degree jo aapke paas nahi. Sahi tareeka: tathya aap tay kijiye. AI se shabdon aur dhaanche mein madad lijiye, aur bhejne se pehle har line padhiye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -120,18 +120,18 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Now the AI offers to write a cover letter. What will you do?", "hi": "अब AI कवर लेटर लिखने का प्रस्ताव देता है। आप क्या करेंगे?" },
-      "hint": { "en": "Only write what is true about you.", "hi": "सिर्फ़ वही लिखिए जो आपके बारे में सच है।" },
+      "say": { "en": "Now the AI offers to write a cover letter. What will you do?", "hi": "अब AI कवर लेटर लिखने का प्रस्ताव देता है। आप क्या करेंगे?", "hinglish": "Ab AI cover letter likhne ka offer deta hai. Aap kya karenge?" },
+      "hint": { "en": "Only write what is true about you.", "hi": "सिर्फ़ वही लिखिए जो आपके बारे में सच है।", "hinglish": "Sirf wahi likhiye jo aapke baare mein sach hai." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Write a cover letter for a shop job.", "hi": "दुकान की नौकरी के लिए कवर लेटर लिखिए।" }
+            "text": { "en": "Write a cover letter for a shop job.", "hi": "दुकान की नौकरी के लिए कवर लेटर लिखिए।", "hinglish": "Dukaan ki naukri ke liye cover letter likhiye." }
           },
           {
             "from": "assistant",
-            "text": { "en": "Done! I added that you finished an advanced computer course in Delhi. Employers love this.", "hi": "हो गया! मैंने जोड़ दिया कि आपने दिल्ली में एडवांस कंप्यूटर कोर्स किया है। नौकरी देने वालों को यह पसंद आता है।" }
+            "text": { "en": "Done! I added that you finished an advanced computer course in Delhi. Employers love this.", "hi": "हो गया! मैंने जोड़ दिया कि आपने दिल्ली में एडवांस कंप्यूटर कोर्स किया है। नौकरी देने वालों को यह पसंद आता है।", "hinglish": "Ho gaya! Maine jod diya ki aapne Delhi mein advance computer course kiya hai. Naukri dene walon ko yeh pasand aata hai." }
           }
         ],
         "aiLabel": true
@@ -141,17 +141,17 @@
         "options": [
           {
             "id": "keep-course",
-            "label": { "en": "Keep the line. It will impress them.", "hi": "यह पंक्ति रहने दें। इससे असर पड़ेगा।" },
+            "label": { "en": "Keep the line. It will impress them.", "hi": "यह पंक्ति रहने दें। इससे असर पड़ेगा।", "hinglish": "Yeh line rehne dein. Isse asar padega." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. You did not do this course. Do not claim it.", "hi": "नहीं। आपने यह कोर्स नहीं किया। इसका दावा मत कीजिए।" }
+            "feedback": { "en": "No. You did not do this course. Do not claim it.", "hi": "नहीं। आपने यह कोर्स नहीं किया। इसका दावा मत कीजिए।", "hinglish": "Nahi. Aapne yeh course nahi kiya. Iska daava mat kijiye." }
           },
           {
             "id": "remove-line",
-            "label": { "en": "Remove the false line. Keep only what is true.", "hi": "झूठी पंक्ति हटाएँ। सिर्फ़ सच रखें।" },
+            "label": { "en": "Remove the false line. Keep only what is true.", "hi": "झूठी पंक्ति हटाएँ। सिर्फ़ सच रखें।", "hinglish": "Jhoothi line hataein. Sirf sach rakhein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! You used AI as a helper, and kept the facts yours.", "hi": "बिल्कुल सही! आपने AI को मददगार रखा और तथ्य अपने रखे।" }
+            "feedback": { "en": "Perfect! You used AI as a helper, and kept the facts yours.", "hi": "बिल्कुल सही! आपने AI को मददगार रखा और तथ्य अपने रखे।", "hinglish": "Bilkul sahi! Aapne AI ko madadgaar rakha aur tathya apne rakhe." }
           }
         ]
       }
@@ -159,7 +159,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Use AI as a helper, and keep the facts your own.", "hi": "शाबाश! AI को मददगार की तरह इस्तेमाल कीजिए और तथ्य अपने रखिए।" },
+      "say": { "en": "Well done! Use AI as a helper, and keep the facts your own.", "hi": "शाबाश! AI को मददगार की तरह इस्तेमाल कीजिए और तथ्य अपने रखिए।", "hinglish": "Shabaash! AI ko madadgaar ki tarah istemaal kijiye aur tathya apne rakhiye." },
       "interaction": {
         "type": "end"
       }

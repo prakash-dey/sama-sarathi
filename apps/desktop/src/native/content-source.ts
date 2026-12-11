@@ -1,4 +1,4 @@
-import { ContentError, loadGuideLexicon, loadMatcherLexicon, loadQuiz, loadScenario, loadTask } from "@saarthi/content";
+import { ContentError, loadGuideLexicon, loadHinglishSpeechLexicon, loadMatcherLexicon, loadQuiz, loadScenario, loadTask } from "@saarthi/content";
 import { BUNDLED_CONTENT, type ContentBundle } from "../content-bundle";
 import { CONTENT_PACK_PATHS } from "../config";
 import type { ActiveContentFiles, ContentFeed } from "./ports";
@@ -31,6 +31,7 @@ export function buildContentBundle(active: ActiveContentFiles, fallback: Content
   const tasks = taskFiles.map(([path, text]) => loadTask(parseJson(path, text)));
   const guideText = files[CONTENT_PACK_PATHS.guideLexicon];
   const matcherText = files[CONTENT_PACK_PATHS.matcherLexicon];
+  const hinglishSpeechText = files[CONTENT_PACK_PATHS.hinglishSpeechLexicon];
   const quizText = files[CONTENT_PACK_PATHS.quiz];
   return {
     version: active.version,
@@ -39,6 +40,8 @@ export function buildContentBundle(active: ActiveContentFiles, fallback: Content
     quiz: quizText === undefined ? fallback.quiz : loadQuiz(parseJson(CONTENT_PACK_PATHS.quiz, quizText)),
     guideLexicon: guideText === undefined ? fallback.guideLexicon : loadGuideLexicon(parseJson(CONTENT_PACK_PATHS.guideLexicon, guideText)),
     matcherLexicon: matcherText === undefined ? fallback.matcherLexicon : loadMatcherLexicon(parseJson(CONTENT_PACK_PATHS.matcherLexicon, matcherText)),
+    hinglishSpeechLexicon:
+      hinglishSpeechText === undefined ? fallback.hinglishSpeechLexicon : loadHinglishSpeechLexicon(parseJson(CONTENT_PACK_PATHS.hinglishSpeechLexicon, hinglishSpeechText)),
   };
 }
 

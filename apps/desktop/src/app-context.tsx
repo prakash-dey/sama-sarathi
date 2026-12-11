@@ -1,9 +1,9 @@
-import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord, type Transcript } from "@saarthi/core";
+import { hinglishForSpeech, localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord, type Transcript } from "@saarthi/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BUNDLED_CONTENT, type ContentBundle } from "./content-bundle";
 import { loadContentBundle } from "./native/content-source";
 import { uiText, type UiKey } from "./ui-strings";
-import { SPEAKING_MS_MAX, SPEAKING_MS_PADDING, SPEAKING_MS_PER_CHAR, DEFAULT_PREFS } from "./config";
+import { HTML_LANG, SPEAKING_MS_MAX, SPEAKING_MS_PADDING, SPEAKING_MS_PER_CHAR, DEFAULT_PREFS } from "./config";
 import { createBrowserRuntime } from "./native/runtime";
 import type { NativeRuntime } from "./native/ports";
 import type { AppWarningCode } from "./native/bridge-names";
@@ -123,7 +123,7 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
 
   // Document-level preferences: language, text size, contrast.
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = HTML_LANG[lang];
     document.documentElement.style.setProperty("--text-scale", String(textScale));
     document.body.classList.toggle("high-contrast", highContrast);
   }, [lang, textScale, highContrast]);
@@ -136,6 +136,7 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
     void reload();
   }, [reload]);
 
+  const hinglishSpeechLexicon = content.hinglishSpeechLexicon;
   const speakLines = useCallback(
     (texts: string[], speechLang: Lang) => {
       speaker.stop();
@@ -144,12 +145,14 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
         setSpeaking(false);
         return;
       }
-      for (const text of texts) speaker.speak(text, speechLang, rate);
+      // Hinglish is converted here, once, and spoken with the Hindi voice; the speakers below never see "hinglish".
+      const voiceLang: Lang = speechLang === "hinglish" ? "hi" : speechLang;
+      for (const text of texts) speaker.speak(speechLang === "hinglish" ? hinglishForSpeech(text, hinglishSpeechLexicon) : text, voiceLang, rate);
       setSpeaking(true);
       const speakingMs = Math.min(SPEAKING_MS_MAX, texts.join(" ").length * SPEAKING_MS_PER_CHAR + SPEAKING_MS_PADDING);
       speakTimer.current = setTimeout(() => setSpeaking(false), speakingMs);
     },
-    [speaker, audio, rate],
+    [speaker, audio, rate, hinglishSpeechLexicon],
   );
 
   useEffect(

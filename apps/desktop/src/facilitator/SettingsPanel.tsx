@@ -1,15 +1,11 @@
-import type { CentreSettings, Lang } from "@saarthi/core";
+import type { CentreSettings } from "@saarthi/core";
 import { useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
-import { CENTRE_NAME_MAX_LENGTH, FACILITATOR_PASSWORD_MIN_LENGTH } from "../config";
+import { CENTRE_NAME_MAX_LENGTH, FACILITATOR_PASSWORD_MIN_LENGTH, LANG_CHOICES } from "../config";
 import { useFT, type FacilitatorKey } from "./facilitator-strings";
 import { hashPassword, verifyPassword } from "./password";
 import { passwordProblem } from "./setup-validation";
 
-const LANG_CHOICES: { lang: Lang; label: string }[] = [
-  { lang: "hi", label: "हिन्दी" },
-  { lang: "en", label: "English" },
-];
 
 interface SettingsPanelProps {
   settings: CentreSettings;

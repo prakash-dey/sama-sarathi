@@ -2,8 +2,8 @@
   "id": "s02-lock-shared-laptop",
   "number": 2,
   "module": "computer-basics",
-  "title": { "en": "Leaving a shared laptop", "hi": "साझा लैपटॉप छोड़ते समय" },
-  "keyLesson": { "en": "Log out and lock the screen before you leave.", "hi": "जाने से पहले लॉग आउट कीजिए और स्क्रीन लॉक कीजिए।" },
+  "title": { "en": "Leaving a shared laptop", "hi": "साझा लैपटॉप छोड़ते समय", "hinglish": "Shared laptop chhodte samay" },
+  "keyLesson": { "en": "Log out and lock the screen before you leave.", "hi": "जाने से पहले लॉग आउट कीजिए और स्क्रीन लॉक कीजिए।", "hinglish": "Jaane se pehle logout kijiye aur screen lock kijiye." },
   "durationMin": 4,
   "app": "desktop",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! You are using a shared laptop at the library. You were checking your email.", "hi": "नमस्ते! पुस्तकालय के साझा लैपटॉप पर आपने अपना ईमेल खोला है।" },
+      "say": { "en": "Namaste! You are using a shared laptop at the library. You were checking your email.", "hi": "नमस्ते! पुस्तकालय के साझा लैपटॉप पर आपने अपना ईमेल खोला है।", "hinglish": "Namaste! Library ke shared laptop par aapne apna email khola hai." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,16 +20,16 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "Your email is open on the screen. Someone calls you to the door for a moment.", "hi": "आपका ईमेल स्क्रीन पर खुला है। कोई आपको एक पल के लिए दरवाज़े पर बुला रहा है।" },
-      "hint": { "en": "Look at what is open on the screen.", "hi": "देखिए कि स्क्रीन पर क्या-क्या खुला है।" },
+      "say": { "en": "Your email is open on the screen. Someone calls you to the door for a moment.", "hi": "आपका ईमेल स्क्रीन पर खुला है। कोई आपको एक पल के लिए दरवाज़े पर बुला रहा है।", "hinglish": "Aapka email screen par khula hai. Koi aapko ek pal ke liye darwaaze par bula raha hai." },
+      "hint": { "en": "Look at what is open on the screen.", "hi": "देखिए कि स्क्रीन पर क्या-क्या खुला है।", "hinglish": "Dekhiye ki screen par kya-kya khula hai." },
       "screen": {
         "wallpaper": "default",
         "windows": [
           {
-            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स" }
+            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स", "hinglish": "Email - Inbox" }
           },
           {
-            "title": { "en": "My photos", "hi": "मेरी तस्वीरें" }
+            "title": { "en": "My photos", "hi": "मेरी तस्वीरें", "hinglish": "Meri tasveerein" }
           }
         ]
       },
@@ -41,18 +41,18 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "A new message arrives. Many people use this laptop. Anyone can sit here after you leave.", "hi": "एक नया संदेश आया है। इस लैपटॉप को कई लोग इस्तेमाल करते हैं। आपके जाने के बाद कोई भी यहाँ बैठ सकता है।" },
-      "hint": { "en": "Who can sit at this laptop when you walk away?", "hi": "आपके जाने पर इस लैपटॉप पर कौन बैठ सकता है?" },
+      "say": { "en": "A new message arrives. Many people use this laptop. Anyone can sit here after you leave.", "hi": "एक नया संदेश आया है। इस लैपटॉप को कई लोग इस्तेमाल करते हैं। आपके जाने के बाद कोई भी यहाँ बैठ सकता है।", "hinglish": "Ek naya message aaya hai. Is laptop ko kai log istemaal karte hain. Aapke jaane ke baad koi bhi yahan baith sakta hai." },
+      "hint": { "en": "Who can sit at this laptop when you walk away?", "hi": "आपके जाने पर इस लैपटॉप पर कौन बैठ सकता है?", "hinglish": "Aapke jaane par is laptop par kaun baith sakta hai?" },
       "screen": {
         "wallpaper": "default",
         "notification": {
-          "app": { "en": "Email", "hi": "ईमेल" },
-          "title": { "en": "New message", "hi": "नया संदेश" },
-          "body": { "en": "Your bank statement is ready.", "hi": "आपका बैंक स्टेटमेंट तैयार है।" }
+          "app": { "en": "Email", "hi": "ईमेल", "hinglish": "Email" },
+          "title": { "en": "New message", "hi": "नया संदेश", "hinglish": "Naya message" },
+          "body": { "en": "Your bank statement is ready.", "hi": "आपका बैंक स्टेटमेंट तैयार है।", "hinglish": "Aapka bank statement taiyaar hai." }
         },
         "windows": [
           {
-            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स" }
+            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स", "hinglish": "Email - Inbox" }
           }
         ]
       },
@@ -64,13 +64,13 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! You are about to walk away. What do you notice?", "hi": "रुको! अब उठकर जाने का समय है। आपको क्या दिखता है?" },
-      "hint": { "en": "Think: what can a stranger do if your email stays open?", "hi": "सोचिए: अगर आपका ईमेल खुला रहा तो अजनबी क्या कर सकता है?" },
+      "say": { "en": "Ruko! You are about to walk away. What do you notice?", "hi": "रुको! अब उठकर जाने का समय है। आपको क्या दिखता है?", "hinglish": "Ruko! Ab uthkar jaane ka samay hai. Aapko kya dikhta hai?" },
+      "hint": { "en": "Think: what can a stranger do if your email stays open?", "hi": "सोचिए: अगर आपका ईमेल खुला रहा तो अजनबी क्या कर सकता है?", "hinglish": "Sochiye: agar aapka email khula raha toh ajnabi kya kar sakta hai?" },
       "screen": {
         "wallpaper": "default",
         "windows": [
           {
-            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स" }
+            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स", "hinglish": "Email - Inbox" }
           }
         ]
       },
@@ -80,24 +80,24 @@
         "options": [
           {
             "id": "walk-away",
-            "label": { "en": "Nothing. I will just walk away.", "hi": "कुछ नहीं। बस उठकर चले जाएँ।" },
+            "label": { "en": "Nothing. I will just walk away.", "hi": "कुछ नहीं। बस उठकर चले जाएँ।", "hinglish": "Kuch nahi. Bas uthkar chale jaayein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. Anyone can read your email and your bank message.", "hi": "सावधान! कोई भी आपका ईमेल और बैंक का संदेश पढ़ सकता है।" }
+            "feedback": { "en": "Careful. Anyone can read your email and your bank message.", "hi": "सावधान! कोई भी आपका ईमेल और बैंक का संदेश पढ़ सकता है।", "hinglish": "Saavdhaan! Koi bhi aapka email aur bank ka message padh sakta hai." }
           },
           {
             "id": "lock-first",
-            "label": { "en": "Anyone can read my email. I will lock the screen first.", "hi": "कोई भी मेरा ईमेल पढ़ सकता है। पहले स्क्रीन लॉक करें।" },
+            "label": { "en": "Anyone can read my email. I will lock the screen first.", "hi": "कोई भी मेरा ईमेल पढ़ सकता है। पहले स्क्रीन लॉक करें।", "hinglish": "Koi bhi mera email padh sakta hai. Pehle screen lock karein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Locked means nobody can open it without your password.", "hi": "बहुत अच्छे! लॉक होने पर आपके पासवर्ड के बिना कोई नहीं खोल सकता।" }
+            "feedback": { "en": "Very good! Locked means nobody can open it without your password.", "hi": "बहुत अच्छे! लॉक होने पर आपके पासवर्ड के बिना कोई नहीं खोल सकता।", "hinglish": "Bahut achhe! Lock hone par aapke password ke bina koi nahi khol sakta." }
           },
           {
             "id": "two-minutes",
-            "label": { "en": "It is only two minutes. Nothing will happen.", "hi": "बस दो मिनट की बात है। कुछ नहीं होगा।" },
+            "label": { "en": "It is only two minutes. Nothing will happen.", "hi": "बस दो मिनट की बात है। कुछ नहीं होगा।", "hinglish": "Bas do minute ki baat hai. Kuch nahi hoga." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Two minutes is enough for a thief to send mail or look at your photos.", "hi": "दो मिनट में भी कोई आपका मेल भेज सकता है या तस्वीरें देख सकता है।" }
+            "feedback": { "en": "Two minutes is enough for a thief to send mail or look at your photos.", "hi": "दो मिनट में भी कोई आपका मेल भेज सकता है या तस्वीरें देख सकता है।", "hinglish": "Do minute mein bhi koi aapka mail bhej sakta hai ya tasveerein dekh sakta hai." }
           }
         ]
       }
@@ -105,7 +105,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "Warning signs: a shared laptop, your account still open, and you are leaving. Safe choice: press the Windows key and L together to lock. When you are finished for good, sign out of every account.", "hi": "ख़तरे के निशान: साझा लैपटॉप, आपका खाता खुला हुआ, और जाने का समय। सही तरीका: Windows की और L एक साथ दबाकर लॉक कीजिए। काम पूरा हो जाए तो हर खाते से लॉग आउट कीजिए।" },
+      "say": { "en": "Warning signs: a shared laptop, your account still open, and you are leaving. Safe choice: press the Windows key and L together to lock. When you are finished for good, sign out of every account.", "hi": "ख़तरे के निशान: साझा लैपटॉप, आपका खाता खुला हुआ, और जाने का समय। सही तरीका: Windows की और L एक साथ दबाकर लॉक कीजिए। काम पूरा हो जाए तो हर खाते से लॉग आउट कीजिए।", "hinglish": "Khatre ke nishaan: shared laptop, aapka account khula hua, aur jaane ka samay. Sahi tareeka: Windows key aur L ek saath dabakar lock kijiye. Kaam poora ho jaaye toh har account se logout kijiye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -114,13 +114,13 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Now a cyber cafe. You finished checking your bank balance and your time is over. What will you do?", "hi": "अब एक साइबर कैफ़े। आपने बैंक का बैलेंस देख लिया और आपका समय पूरा हो गया। आप क्या करेंगे?" },
-      "hint": { "en": "Closing a window is not the same as signing out.", "hi": "विंडो बंद करना और लॉग आउट करना एक बात नहीं है।" },
+      "say": { "en": "Now a cyber cafe. You finished checking your bank balance and your time is over. What will you do?", "hi": "अब एक साइबर कैफ़े। आपने बैंक का बैलेंस देख लिया और आपका समय पूरा हो गया। आप क्या करेंगे?", "hinglish": "Ab ek cyber cafe. Aapne bank ka balance dekh liya aur aapka samay poora ho gaya. Aap kya karenge?" },
+      "hint": { "en": "Closing a window is not the same as signing out.", "hi": "विंडो बंद करना और लॉग आउट करना एक बात नहीं है।", "hinglish": "Window band karna aur logout karna ek baat nahi hai." },
       "screen": {
         "wallpaper": "plain",
         "windows": [
           {
-            "title": { "en": "Online banking - My account", "hi": "ऑनलाइन बैंकिंग - मेरा खाता" }
+            "title": { "en": "Online banking - My account", "hi": "ऑनलाइन बैंकिंग - मेरा खाता", "hinglish": "Online banking - My account" }
           }
         ]
       },
@@ -129,24 +129,24 @@
         "options": [
           {
             "id": "leave-open",
-            "label": { "en": "Leave the page open and go.", "hi": "पन्ना खुला छोड़कर चले जाएँ।" },
+            "label": { "en": "Leave the page open and go.", "hi": "पन्ना खुला छोड़कर चले जाएँ।", "hinglish": "Page khula chhodkar chale jaayein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. The next person can use your bank account.", "hi": "नहीं। अगला व्यक्ति आपका बैंक खाता इस्तेमाल कर सकता है।" }
+            "feedback": { "en": "No. The next person can use your bank account.", "hi": "नहीं। अगला व्यक्ति आपका बैंक खाता इस्तेमाल कर सकता है।", "hinglish": "Nahi. Agla vyakti aapka bank account istemaal kar sakta hai." }
           },
           {
             "id": "only-close",
-            "label": { "en": "Only close the window.", "hi": "बस विंडो बंद कर दें।" },
+            "label": { "en": "Only close the window.", "hi": "बस विंडो बंद कर दें।", "hinglish": "Bas window band kar dein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "Not enough. You may still be signed in. Log out first.", "hi": "काफ़ी नहीं। हो सकता है आप अभी भी लॉग इन हों। पहले लॉग आउट कीजिए।" }
+            "feedback": { "en": "Not enough. You may still be signed in. Log out first.", "hi": "काफ़ी नहीं। हो सकता है आप अभी भी लॉग इन हों। पहले लॉग आउट कीजिए।", "hinglish": "Kaafi nahi. Ho sakta hai aap abhi bhi login hon. Pehle logout kijiye." }
           },
           {
             "id": "sign-out",
-            "label": { "en": "Log out of the bank page, then close it.", "hi": "बैंक के पन्ने से लॉग आउट करें, फिर उसे बंद करें।" },
+            "label": { "en": "Log out of the bank page, then close it.", "hi": "बैंक के पन्ने से लॉग आउट करें, फिर उसे बंद करें।", "hinglish": "Bank ke page se logout karein, phir use band karein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! Log out first, then close.", "hi": "बिल्कुल सही! पहले लॉग आउट, फिर बंद।" }
+            "feedback": { "en": "Perfect! Log out first, then close.", "hi": "बिल्कुल सही! पहले लॉग आउट, फिर बंद।", "hinglish": "Bilkul sahi! Pehle logout, phir band." }
           }
         ]
       }
@@ -154,7 +154,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! Log out and lock before you leave a shared computer.", "hi": "शाबाश! साझा कंप्यूटर छोड़ने से पहले लॉग आउट और लॉक कीजिए।" },
+      "say": { "en": "Well done! Log out and lock before you leave a shared computer.", "hi": "शाबाश! साझा कंप्यूटर छोड़ने से पहले लॉग आउट और लॉक कीजिए।", "hinglish": "Shabaash! Shared computer chhodne se pehle logout aur lock kijiye." },
       "interaction": {
         "type": "end"
       }

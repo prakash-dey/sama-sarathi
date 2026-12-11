@@ -1,18 +1,18 @@
 {
   "id": "internet.check-padlock",
   "category": "internet",
-  "title": { "en": "Check that a website is safe", "hi": "वेबसाइट सुरक्षित है या नहीं जाँचना" },
+  "title": { "en": "Check that a website is safe", "hi": "वेबसाइट सुरक्षित है या नहीं जाँचना", "hinglish": "Website surakshit hai ya nahi jaanchna" },
   "aliases": {
     "en": ["is this website safe", "check website is safe", "check the padlock", "how do i know a site is real", "website safe hai ya nahi"],
-    "hi": ["वेबसाइट सुरक्षित है या नहीं", "ताला का निशान देखना", "असली वेबसाइट कैसे पहचानें", "website safe hai ya nahi", "padlock kaise dekhe"]
+    "hi": ["वेबसाइट सुरक्षित है या नहीं", "ताला का निशान देखना", "असली वेबसाइट कैसे पहचानें", "website safe hai ya nahi", "padlock kaise dekhe", "website safe hai kya", "website asli hai ya nakli", "taala ka nishaan kaise dekhe", "website ki jaanch kaise kare"]
   },
-  "done": { "en": "Done! You know how to check a website.", "hi": "हो गया! अब आपको वेबसाइट जाँचना आ गया।" },
+  "done": { "en": "Done! You know how to check a website.", "hi": "हो गया! अब आपको वेबसाइट जाँचना आ गया।", "hinglish": "Ho gaya! Ab aapko website jaanchna aa gaya." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "page-open",
-      "say": { "en": "Open the website you want to check.", "hi": "जिस वेबसाइट को जाँचना है उसे खोलिए।" },
-      "hint": { "en": "Open the internet first if it is not open.", "hi": "इंटरनेट खुला न हो तो पहले उसे खोलिए।" },
+      "say": { "en": "Open the website you want to check.", "hi": "जिस वेबसाइट को जाँचना है उसे खोलिए।", "hinglish": "Jis website ko jaanchna hai use kholiye." },
+      "hint": { "en": "Open the internet first if it is not open.", "hi": "इंटरनेट खुला न हो तो पहले उसे खोलिए।", "hinglish": "Internet khula na ho toh pehle use kholiye." },
       "check": {
         "kind": "appActive",
         "app": "edge"
@@ -25,13 +25,13 @@
     },
     {
       "id": "find-padlock",
-      "say": { "en": "Look at the left end of the address bar. Do you see a small padlock?", "hi": "पता वाली पट्टी के बाएँ सिरे को देखिए। क्या एक छोटा ताला दिखता है?" },
-      "hint": { "en": "Click the padlock to see more.", "hi": "और जानने के लिए ताले पर क्लिक कीजिए।" },
+      "say": { "en": "Look at the left end of the address bar. Do you see a small padlock?", "hi": "पता वाली पट्टी के बाएँ सिरे को देखिए। क्या एक छोटा ताला दिखता है?", "hinglish": "Address wali patti ke baayein sire ko dekhiye. Kya ek chhota taala dikhta hai?" },
+      "hint": { "en": "Click the padlock to see more.", "hi": "और जानने के लिए ताले पर क्लिक कीजिए।", "hinglish": "Aur jaanne ke liye taale par click kijiye." },
       "check": {
         "kind": "uiVisible",
         "target": {
           "role": "button",
-          "name": { "en": "View site information", "hi": "साइट की जानकारी देखें" },
+          "name": { "en": "View site information", "hi": "साइट की जानकारी देखें", "hinglish": "View site information" },
           "app": "edge"
         }
       },
@@ -39,7 +39,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "View site information", "hi": "साइट की जानकारी देखें" },
+            "name": { "en": "View site information", "hi": "साइट की जानकारी देखें", "hinglish": "View site information" },
             "app": "edge"
           }
         }
@@ -47,8 +47,8 @@
     },
     {
       "id": "read-name",
-      "say": { "en": "Read the address letter by letter. Is it the name you expected?", "hi": "पता अक्षर-अक्षर पढ़िए। क्या यह वही नाम है जो आप सोच रहे थे?" },
-      "hint": { "en": "Tricks like sh0pkart with a zero are a warning sign.", "hi": "sh0pkart जैसी शून्य वाली चालें ख़तरे का निशान हैं।" },
+      "say": { "en": "Read the address letter by letter. Is it the name you expected?", "hi": "पता अक्षर-अक्षर पढ़िए। क्या यह वही नाम है जो आप सोच रहे थे?", "hinglish": "Address akshar-akshar padhiye. Kya yeh wahi naam hai jo aap soch rahe the?" },
+      "hint": { "en": "Tricks like r0shnimart with a zero are a warning sign.", "hi": "r0shnimart जैसी शून्य वाली चालें ख़तरे का निशान हैं।", "hinglish": "r0shnimart jaisi zero wali chaalein khatre ka nishaan hain." },
       "check": {
         "kind": "askLearner"
       },
@@ -56,7 +56,7 @@
         "windows11": {
           "target": {
             "role": "edit",
-            "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+            "name": { "en": "Address and search bar", "hi": "पता और खोज बार", "hinglish": "Address and search bar" },
             "app": "edge"
           }
         }

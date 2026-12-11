@@ -1,13 +1,9 @@
 import type { Lang } from "@saarthi/core";
 import { useEffect } from "react";
 import { useApp } from "../app-context";
-import { TEXT_SCALES, VOICE_RATES } from "../config";
+import { LANG_CHOICES, TEXT_SCALES, VOICE_RATES } from "../config";
 import { uiText, useT, type UiKey } from "../ui-strings";
 
-const LANG_CHOICES: { lang: Lang; label: string }[] = [
-  { lang: "hi", label: "हिन्दी" },
-  { lang: "en", label: "English" },
-];
 const RATE_LABELS: Record<(typeof VOICE_RATES)[number], UiKey> = { 0.75: "slow", 1: "normal", 1.25: "fast" };
 
 export function Settings() {

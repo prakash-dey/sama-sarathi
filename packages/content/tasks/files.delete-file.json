@@ -1,43 +1,43 @@
 {
   "id": "files.delete-file",
   "category": "files",
-  "title": { "en": "Delete a file", "hi": "फ़ाइल मिटाना" },
+  "title": { "en": "Delete a file", "hi": "फ़ाइल मिटाना", "hinglish": "File delete karna" },
   "aliases": {
     "en": ["delete a file", "delete file", "remove a file", "remove file", "file kaise delete kare", "file delete karna hai"],
-    "hi": ["फ़ाइल मिटाना", "फाइल मिटाना", "फ़ाइल हटाना", "फ़ाइल डिलीट करना", "file delete karna hai", "file hatana hai"]
+    "hi": ["फ़ाइल मिटाना", "फाइल मिटाना", "फ़ाइल हटाना", "फ़ाइल डिलीट करना", "file delete karna hai", "file hatana hai", "file delete kaise kare", "file hatao", "file mitana hai", "file delete karo"]
   },
   "risky": {
-    "tip": { "en": "Be careful. A deleted file goes to the Recycle Bin, so you can still get it back for a while. But check the file name before you delete.", "hi": "सावधान रहिए। मिटाई हुई फ़ाइल रिसाइकिल बिन में जाती है, इसलिए कुछ समय तक वापस मिल सकती है। फिर भी मिटाने से पहले फ़ाइल का नाम ज़रूर देख लीजिए।" }
+    "tip": { "en": "Be careful. A deleted file goes to the Recycle Bin, so you can still get it back for a while. But check the file name before you delete.", "hi": "सावधान रहिए। मिटाई हुई फ़ाइल रिसाइकिल बिन में जाती है, इसलिए कुछ समय तक वापस मिल सकती है। फिर भी मिटाने से पहले फ़ाइल का नाम ज़रूर देख लीजिए।", "hinglish": "Saavdhaan rahiye. Delete ki hui file Recycle Bin mein jaati hai, isliye kuch samay tak wapas mil sakti hai. Phir bhi delete karne se pehle file ka naam zaroor dekh lijiye." }
   },
-  "done": { "en": "Done. ${fileName} is in the Recycle Bin.", "hi": "हो गया। ${fileName} रिसाइकिल बिन में है।" },
+  "done": { "en": "Done. ${fileName} is in the Recycle Bin.", "hi": "हो गया। ${fileName} रिसाइकिल बिन में है।", "hinglish": "Ho gaya. ${fileName} Recycle Bin mein hai." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "select-file",
-      "say": { "en": "Open File Explorer and Documents, then click once on the file you want to delete.", "hi": "फ़ाइल एक्सप्लोरर और दस्तावेज़ खोलिए, फिर जिस फ़ाइल को मिटाना है उस पर एक बार क्लिक कीजिए।" },
-      "hint": { "en": "Click only once, and read the file name carefully.", "hi": "बस एक बार क्लिक कीजिए, और फ़ाइल का नाम ध्यान से पढ़िए।" },
+      "say": { "en": "Open File Explorer and Documents, then click once on the file you want to delete.", "hi": "फ़ाइल एक्सप्लोरर और दस्तावेज़ खोलिए, फिर जिस फ़ाइल को मिटाना है उस पर एक बार क्लिक कीजिए।", "hinglish": "File Explorer aur Documents kholiye, phir jis file ko delete karna hai us par ek baar click kijiye." },
+      "hint": { "en": "Click only once, and read the file name carefully.", "hi": "बस एक बार क्लिक कीजिए, और फ़ाइल का नाम ध्यान से पढ़िए।", "hinglish": "Bas ek baar click kijiye, aur file ka naam dhyaan se padhiye." },
       "check": { "kind": "selected", "in": "documents", "itemType": "file", "captureAs": "fileName" },
       "platforms": {
         "windows11": {
-          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" }, "app": "taskbar" }
+          "target": { "role": "button", "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर", "hinglish": "File Explorer" }, "app": "taskbar" }
         }
       }
     },
     {
       "id": "click-delete",
-      "say": { "en": "Check the name once more. Then click the Delete button, the small picture of a bin, at the top.", "hi": "नाम एक बार फिर देख लीजिए। फिर ऊपर मिटाएँ बटन पर क्लिक कीजिए, यानी कूड़ेदान की छोटी तस्वीर।" },
-      "hint": { "en": "You can also press the Delete key on the keyboard.", "hi": "कीबोर्ड पर Delete की भी दबा सकते हैं।" },
-      "check": { "kind": "uiVisible", "target": { "role": "button", "name": { "en": "Delete", "hi": "मिटाएँ" }, "app": "file-explorer" } },
+      "say": { "en": "Check the name once more. Then click the Delete button, the small picture of a bin, at the top.", "hi": "नाम एक बार फिर देख लीजिए। फिर ऊपर मिटाएँ बटन पर क्लिक कीजिए, यानी कूड़ेदान की छोटी तस्वीर।", "hinglish": "Naam ek baar phir dekh lijiye. Phir upar Delete button par click kijiye, yaani dustbin ki chhoti tasveer." },
+      "hint": { "en": "You can also press the Delete key on the keyboard.", "hi": "कीबोर्ड पर Delete की भी दबा सकते हैं।", "hinglish": "Keyboard par Delete key bhi daba sakte hain." },
+      "check": { "kind": "uiVisible", "target": { "role": "button", "name": { "en": "Delete", "hi": "मिटाएँ", "hinglish": "Delete" }, "app": "file-explorer" } },
       "platforms": {
         "windows11": {
-          "target": { "role": "button", "name": { "en": "Delete", "hi": "मिटाएँ" }, "app": "file-explorer" }
+          "target": { "role": "button", "name": { "en": "Delete", "hi": "मिटाएँ", "hinglish": "Delete" }, "app": "file-explorer" }
         }
       }
     },
     {
       "id": "confirm-gone",
-      "say": { "en": "Look at the folder. Is ${fileName} gone from the list?", "hi": "फ़ोल्डर को देखिए। क्या ${fileName} सूची से हट गई?" },
-      "hint": { "en": "If the file is still there, try the Delete button again.", "hi": "अगर फ़ाइल अभी भी है, तो मिटाएँ बटन फिर दबाइए।" },
+      "say": { "en": "Look at the folder. Is ${fileName} gone from the list?", "hi": "फ़ोल्डर को देखिए। क्या ${fileName} सूची से हट गई?", "hinglish": "Folder ko dekhiye. Kya ${fileName} list se hat gayi?" },
+      "hint": { "en": "If the file is still there, try the Delete button again.", "hi": "अगर फ़ाइल अभी भी है, तो मिटाएँ बटन फिर दबाइए।", "hinglish": "Agar file abhi bhi hai, toh Delete button phir dabaiye." },
       "check": { "kind": "deleted", "in": "documents", "name": "${fileName}", "itemType": "file" },
       "platforms": {
         "windows11": { "target": null }

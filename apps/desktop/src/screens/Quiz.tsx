@@ -1,4 +1,5 @@
 import { localize, type LocalizedText, type MemoryRecord, type Quiz as QuizData, type QuizAnswer, type QuizQuestion } from "@saarthi/core";
+import { buildLocalized } from "../lib/localized-text";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "../app-context";
 import { matchSpokenOption } from "../lib/spoken-answer";
@@ -15,7 +16,7 @@ interface QuizProps {
 
 /** The numbered, spoken form of a question: the prompt, then "1. first answer", "2. ...". */
 function questionLines(question: QuizQuestion): LocalizedText[] {
-  return [question.prompt, ...question.options.map((option, index) => ({ en: `${index + 1}. ${option.label.en}`, hi: `${index + 1}. ${option.label.hi}` }))];
+  return [question.prompt, ...question.options.map((option, index) => buildLocalized((language) => `${index + 1}. ${localize(option.label, language)}`))];
 }
 
 /**

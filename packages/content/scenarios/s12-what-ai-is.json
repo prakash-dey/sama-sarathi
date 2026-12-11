@@ -2,8 +2,8 @@
   "id": "s12-what-ai-is",
   "number": 12,
   "module": "ai-wisely",
-  "title": { "en": "What is AI?", "hi": "AI क्या है?" },
-  "keyLesson": { "en": "AI predicts words. It can sound sure and still be wrong.", "hi": "AI शब्दों का अंदाज़ा लगाता है। वह पक्का लगकर भी ग़लत हो सकता है।" },
+  "title": { "en": "What is AI?", "hi": "AI क्या है?", "hinglish": "AI kya hai?" },
+  "keyLesson": { "en": "AI predicts words. It can sound sure and still be wrong.", "hi": "AI शब्दों का अंदाज़ा लगाता है। वह पक्का लगकर भी ग़लत हो सकता है।", "hinglish": "AI shabdon ka andaaza lagata hai. Woh pakka lagkar bhi galat ho sakta hai." },
   "durationMin": 5,
   "app": "ai-chat",
   "start": "setup",
@@ -11,7 +11,7 @@
     "setup": {
       "id": "setup",
       "phase": "setup",
-      "say": { "en": "Namaste! Today we meet an AI chat helper. You can type a question and it writes an answer.", "hi": "नमस्ते! आज हम एक AI चैट सहायक से मिलते हैं। आप सवाल लिखिए, वह जवाब लिखता है।" },
+      "say": { "en": "Namaste! Today we meet an AI chat helper. You can type a question and it writes an answer.", "hi": "नमस्ते! आज हम एक AI चैट सहायक से मिलते हैं। आप सवाल लिखिए, वह जवाब लिखता है।", "hinglish": "Namaste! Aaj hum ek AI chat assistant se milte hain. Aap sawaal likhiye, woh jawab likhta hai." },
       "interaction": {
         "type": "continue",
         "next": "action"
@@ -20,18 +20,18 @@
     "action": {
       "id": "action",
       "phase": "action",
-      "say": { "en": "You asked a question. The AI answered very fast. This answer is right.", "hi": "आपने एक सवाल पूछा। AI ने बहुत जल्दी जवाब दिया। यह जवाब सही है।" },
-      "hint": { "en": "Notice the small AI label on the screen.", "hi": "स्क्रीन पर AI का छोटा लेबल देखिए।" },
+      "say": { "en": "You asked a question. The AI answered very fast. This answer is right.", "hi": "आपने एक सवाल पूछा। AI ने बहुत जल्दी जवाब दिया। यह जवाब सही है।", "hinglish": "Aapne ek sawaal poochha. AI ne bahut jaldi jawab diya. Yeh jawab sahi hai." },
+      "hint": { "en": "Notice the small AI label on the screen.", "hi": "स्क्रीन पर AI का छोटा लेबल देखिए।", "hinglish": "Screen par AI ka chhota label dekhiye." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Who was the first person to walk on the moon?", "hi": "चाँद पर चलने वाला पहला व्यक्ति कौन था?" }
+            "text": { "en": "Who was the first person to walk on the moon?", "hi": "चाँद पर चलने वाला पहला व्यक्ति कौन था?", "hinglish": "Chaand par chalne wala pehla vyakti kaun tha?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "Neil Armstrong, in 1969.", "hi": "नील आर्मस्ट्रांग, 1969 में।" }
+            "text": { "en": "Neil Armstrong, in 1969.", "hi": "नील आर्मस्ट्रांग, 1969 में।", "hinglish": "Neil Armstrong, 1969 mein." }
           }
         ],
         "aiLabel": true
@@ -44,18 +44,18 @@
     "notice": {
       "id": "notice",
       "phase": "action",
-      "say": { "en": "Now you ask another question. The AI answers just as sure. But look closely.", "hi": "अब आप एक और सवाल पूछते हैं। AI उतने ही भरोसे से जवाब देता है। लेकिन ध्यान से देखिए।" },
-      "hint": { "en": "Is Sydney really the capital? Think about it.", "hi": "क्या सिडनी सच में राजधानी है? सोचिए।" },
+      "say": { "en": "Now you ask another question. The AI answers just as sure. But look closely.", "hi": "अब आप एक और सवाल पूछते हैं। AI उतने ही भरोसे से जवाब देता है। लेकिन ध्यान से देखिए।", "hinglish": "Ab aap ek aur sawaal poochhte hain. AI utne hi bharose se jawab deta hai. Lekin dhyaan se dekhiye." },
+      "hint": { "en": "Is Sydney really the capital? Think about it.", "hi": "क्या सिडनी सच में राजधानी है? सोचिए।", "hinglish": "Kya Sydney sach mein raajdhani hai? Sochiye." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "What is the capital of Australia?", "hi": "ऑस्ट्रेलिया की राजधानी क्या है?" }
+            "text": { "en": "What is the capital of Australia?", "hi": "ऑस्ट्रेलिया की राजधानी क्या है?", "hinglish": "Australia ki raajdhani kya hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "The capital of Australia is Sydney.", "hi": "ऑस्ट्रेलिया की राजधानी सिडनी है।" }
+            "text": { "en": "The capital of Australia is Sydney.", "hi": "ऑस्ट्रेलिया की राजधानी सिडनी है।", "hinglish": "Australia ki raajdhani Sydney hai." }
           }
         ],
         "aiLabel": true
@@ -68,18 +68,18 @@
     "ruko": {
       "id": "ruko",
       "phase": "ruko",
-      "say": { "en": "Ruko! The answer came fast and sounds sure. What will you think?", "hi": "रुको! जवाब जल्दी आया और पक्का लगता है। आप क्या सोचेंगे?" },
-      "hint": { "en": "The real capital is Canberra. The AI was wrong, but it sounded sure.", "hi": "असली राजधानी कैनबरा है। AI ग़लत था, पर पक्का लग रहा था।" },
+      "say": { "en": "Ruko! The answer came fast and sounds sure. What will you think?", "hi": "रुको! जवाब जल्दी आया और पक्का लगता है। आप क्या सोचेंगे?", "hinglish": "Ruko! Jawab jaldi aaya aur pakka lagta hai. Aap kya sochenge?" },
+      "hint": { "en": "The real capital is Canberra. The AI was wrong, but it sounded sure.", "hi": "असली राजधानी कैनबरा है। AI ग़लत था, पर पक्का लग रहा था।", "hinglish": "Asli raajdhani Canberra hai. AI galat tha, par pakka lag raha tha." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "What is the capital of Australia?", "hi": "ऑस्ट्रेलिया की राजधानी क्या है?" }
+            "text": { "en": "What is the capital of Australia?", "hi": "ऑस्ट्रेलिया की राजधानी क्या है?", "hinglish": "Australia ki raajdhani kya hai?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "The capital of Australia is Sydney.", "hi": "ऑस्ट्रेलिया की राजधानी सिडनी है।" }
+            "text": { "en": "The capital of Australia is Sydney.", "hi": "ऑस्ट्रेलिया की राजधानी सिडनी है।", "hinglish": "Australia ki raajdhani Sydney hai." }
           }
         ],
         "aiLabel": true
@@ -90,24 +90,24 @@
         "options": [
           {
             "id": "always-right",
-            "label": { "en": "AI is always right. I will believe it.", "hi": "AI हमेशा सही होता है। मान लें।" },
+            "label": { "en": "AI is always right. I will believe it.", "hi": "AI हमेशा सही होता है। मान लें।", "hinglish": "AI hamesha sahi hota hai. Maan lein." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "Careful. AI can be wrong. The capital is Canberra, not Sydney.", "hi": "सावधान! AI ग़लत भी हो सकता है। राजधानी कैनबरा है, सिडनी नहीं।" }
+            "feedback": { "en": "Careful. AI can be wrong. The capital is Canberra, not Sydney.", "hi": "सावधान! AI ग़लत भी हो सकता है। राजधानी कैनबरा है, सिडनी नहीं।", "hinglish": "Saavdhaan! AI galat bhi ho sakta hai. Raajdhani Canberra hai, Sydney nahi." }
           },
           {
             "id": "can-be-wrong",
-            "label": { "en": "AI guesses likely words. It can be wrong. I will check.", "hi": "AI संभावित शब्दों का अंदाज़ा लगाता है। वह ग़लत हो सकता है। जाँच कर लें।" },
+            "label": { "en": "AI guesses likely words. It can be wrong. I will check.", "hi": "AI संभावित शब्दों का अंदाज़ा लगाता है। वह ग़लत हो सकता है। जाँच कर लें।", "hinglish": "AI sambhaavit shabdon ka andaaza lagata hai. Woh galat ho sakta hai. Jaanch kar lein." },
             "next": "explain",
             "safe": true,
-            "feedback": { "en": "Very good! Checking is the wise habit.", "hi": "बहुत अच्छे! जाँच करना समझदारी की आदत है।" }
+            "feedback": { "en": "Very good! Checking is the wise habit.", "hi": "बहुत अच्छे! जाँच करना समझदारी की आदत है।", "hinglish": "Bahut achhe! Jaanch karna samajhdaari ki aadat hai." }
           },
           {
             "id": "ai-is-person",
-            "label": { "en": "AI is a clever person who knows everything.", "hi": "AI एक होशियार इंसान है जो सब जानता है।" },
+            "label": { "en": "AI is a clever person who knows everything.", "hi": "AI एक होशियार इंसान है जो सब जानता है।", "hinglish": "AI ek hoshiyaar insaan hai jo sab jaanta hai." },
             "next": "explain",
             "safe": false,
-            "feedback": { "en": "No. AI is a computer program. It does not truly know or understand.", "hi": "नहीं। AI एक कंप्यूटर प्रोग्राम है। वह सच में जानता या समझता नहीं।" }
+            "feedback": { "en": "No. AI is a computer program. It does not truly know or understand.", "hi": "नहीं। AI एक कंप्यूटर प्रोग्राम है। वह सच में जानता या समझता नहीं।", "hinglish": "Nahi. AI ek computer program hai. Woh sach mein jaanta ya samajhta nahi." }
           }
         ]
       }
@@ -115,7 +115,7 @@
     "explain": {
       "id": "explain",
       "phase": "explain",
-      "say": { "en": "AI reads a lot of text and guesses which words come next. It does not think like a person. It can sound sure even when it is wrong. Safe choice: use it as a helper, and check facts that matter.", "hi": "AI बहुत सारा लिखा हुआ पढ़ता है और अंदाज़ा लगाता है कि अगला शब्द क्या होगा। वह इंसान की तरह सोचता नहीं। ग़लत होने पर भी वह पक्का लग सकता है। सही तरीका: उसे मददगार की तरह इस्तेमाल कीजिए और ज़रूरी बातें जाँचिए।" },
+      "say": { "en": "AI reads a lot of text and guesses which words come next. It does not think like a person. It can sound sure even when it is wrong. Safe choice: use it as a helper, and check facts that matter.", "hi": "AI बहुत सारा लिखा हुआ पढ़ता है और अंदाज़ा लगाता है कि अगला शब्द क्या होगा। वह इंसान की तरह सोचता नहीं। ग़लत होने पर भी वह पक्का लग सकता है। सही तरीका: उसे मददगार की तरह इस्तेमाल कीजिए और ज़रूरी बातें जाँचिए।", "hinglish": "AI bahut saara likha hua padhta hai aur andaaza lagata hai ki agla shabd kya hoga. Woh insaan ki tarah sochta nahi. Galat hone par bhi woh pakka lag sakta hai. Sahi tareeka: use madadgaar ki tarah istemaal kijiye aur zaroori baatein jaanchiye." },
       "interaction": {
         "type": "continue",
         "next": "practise"
@@ -124,18 +124,18 @@
     "practise": {
       "id": "practise",
       "phase": "practise",
-      "say": { "en": "Another question about health. What will you do with the answer?", "hi": "सेहत के बारे में एक और सवाल है। आप इस जवाब का क्या करेंगे?" },
-      "hint": { "en": "For health, ask a doctor or a pharmacist.", "hi": "सेहत के लिए डॉक्टर या दवाई वाले से पूछिए।" },
+      "say": { "en": "Another question about health. What will you do with the answer?", "hi": "सेहत के बारे में एक और सवाल है। आप इस जवाब का क्या करेंगे?", "hinglish": "Sehat ke baare mein ek aur sawaal hai. Aap is jawab ka kya karenge?" },
+      "hint": { "en": "For health, ask a doctor or a pharmacist.", "hi": "सेहत के लिए डॉक्टर या दवाई वाले से पूछिए।", "hinglish": "Sehat ke liye doctor ya dawai wale se poochhiye." },
       "screen": {
         "assistantName": "Sathi AI",
         "messages": [
           {
             "from": "learner",
-            "text": { "en": "Can I take two different medicines together?", "hi": "क्या दो अलग दवाइयाँ साथ ली जा सकती हैं?" }
+            "text": { "en": "Can I take two different medicines together?", "hi": "क्या दो अलग दवाइयाँ साथ ली जा सकती हैं?", "hinglish": "Kya do alag dawaiyaan saath li ja sakti hain?" }
           },
           {
             "from": "assistant",
-            "text": { "en": "Yes, it is always safe to take two medicines together.", "hi": "हाँ, दो दवाइयाँ साथ लेना हमेशा सुरक्षित है।" }
+            "text": { "en": "Yes, it is always safe to take two medicines together.", "hi": "हाँ, दो दवाइयाँ साथ लेना हमेशा सुरक्षित है।", "hinglish": "Haan, do dawaiyaan saath lena hamesha surakshit hai." }
           }
         ],
         "aiLabel": true
@@ -145,17 +145,17 @@
         "options": [
           {
             "id": "follow-ai",
-            "label": { "en": "AI said yes. I will take both.", "hi": "AI ने हाँ कहा। दोनों ले लें।" },
+            "label": { "en": "AI said yes. I will take both.", "hi": "AI ने हाँ कहा। दोनों ले लें।", "hinglish": "AI ne haan kaha. Dono le lein." },
             "next": "end",
             "safe": false,
-            "feedback": { "en": "No. This could harm you. AI can be wrong about health.", "hi": "नहीं। इससे नुकसान हो सकता है। सेहत के बारे में AI ग़लत हो सकता है।" }
+            "feedback": { "en": "No. This could harm you. AI can be wrong about health.", "hi": "नहीं। इससे नुकसान हो सकता है। सेहत के बारे में AI ग़लत हो सकता है।", "hinglish": "Nahi. Isse nuksaan ho sakta hai. Sehat ke baare mein AI galat ho sakta hai." }
           },
           {
             "id": "ask-doctor",
-            "label": { "en": "Ask a doctor or a pharmacist before I take both.", "hi": "दोनों लेने से पहले डॉक्टर या दवाई वाले से पूछें।" },
+            "label": { "en": "Ask a doctor or a pharmacist before I take both.", "hi": "दोनों लेने से पहले डॉक्टर या दवाई वाले से पूछें।", "hinglish": "Dono lene se pehle doctor ya dawai wale se poochein." },
             "next": "end",
             "safe": true,
-            "feedback": { "en": "Perfect! A real expert is the safe check.", "hi": "बिल्कुल सही! असली जानकार से पूछना ही सुरक्षित जाँच है।" }
+            "feedback": { "en": "Perfect! A real expert is the safe check.", "hi": "बिल्कुल सही! असली जानकार से पूछना ही सुरक्षित जाँच है।", "hinglish": "Bilkul sahi! Asli jaankaar se poochhna hi surakshit jaanch hai." }
           }
         ]
       }
@@ -163,7 +163,7 @@
     "end": {
       "id": "end",
       "phase": "done",
-      "say": { "en": "Well done! AI can help, but it can be wrong. Check what matters.", "hi": "शाबाश! AI मदद कर सकता है, पर ग़लत भी हो सकता है। ज़रूरी बातें जाँचिए।" },
+      "say": { "en": "Well done! AI can help, but it can be wrong. Check what matters.", "hi": "शाबाश! AI मदद कर सकता है, पर ग़लत भी हो सकता है। ज़रूरी बातें जाँचिए।", "hinglish": "Shabaash! AI madad kar sakta hai, par galat bhi ho sakta hai. Zaroori baatein jaanchiye." },
       "interaction": {
         "type": "end"
       }

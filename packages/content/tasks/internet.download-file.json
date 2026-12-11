@@ -1,21 +1,21 @@
 {
   "id": "internet.download-file",
   "category": "internet",
-  "title": { "en": "Download a file", "hi": "फ़ाइल डाउनलोड करना" },
+  "title": { "en": "Download a file", "hi": "फ़ाइल डाउनलोड करना", "hinglish": "File download karna" },
   "aliases": {
     "en": ["download a file", "download file", "download a pdf", "save a file from internet", "file download karni hai"],
-    "hi": ["फ़ाइल डाउनलोड करना", "इंटरनेट से फ़ाइल लेना", "पीडीएफ़ डाउनलोड करना", "file download karni hai", "download kaise kare"]
+    "hi": ["फ़ाइल डाउनलोड करना", "इंटरनेट से फ़ाइल लेना", "पीडीएफ़ डाउनलोड करना", "file download karni hai", "download kaise kare", "file download karo", "internet se file kaise le", "pdf download karni hai"]
   },
   "risky": {
-    "tip": { "en": "Download only from websites you trust. Never open a file that ends in .exe unless you are sure. If a website asks you to install something, stop and ask someone you trust.", "hi": "डाउनलोड सिर्फ़ भरोसेमंद वेबसाइट से कीजिए। जब तक पक्का न हो, .exe पर ख़त्म होने वाली फ़ाइल कभी मत खोलिए। अगर वेबसाइट कुछ इंस्टॉल करने को कहे तो रुककर किसी भरोसेमंद से पूछिए।" }
+    "tip": { "en": "Download only from websites you trust. Never open a file that ends in .exe unless you are sure. If a website asks you to install something, stop and ask someone you trust.", "hi": "डाउनलोड सिर्फ़ भरोसेमंद वेबसाइट से कीजिए। जब तक पक्का न हो, .exe पर ख़त्म होने वाली फ़ाइल कभी मत खोलिए। अगर वेबसाइट कुछ इंस्टॉल करने को कहे तो रुककर किसी भरोसेमंद से पूछिए।", "hinglish": "Download sirf bharosemand website se kijiye. Jab tak pakka na ho, .exe par khatam hone wali file kabhi mat kholiye. Agar website kuch install karne ko kahe toh rukkar kisi bharosemand se poochhiye." }
   },
-  "done": { "en": "Done! ${downloadName} is in your Downloads folder.", "hi": "हो गया! ${downloadName} आपके डाउनलोड फ़ोल्डर में है।" },
+  "done": { "en": "Done! ${downloadName} is in your Downloads folder.", "hi": "हो गया! ${downloadName} आपके डाउनलोड फ़ोल्डर में है।", "hinglish": "Ho gaya! ${downloadName} aapke Downloads folder mein hai." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-edge",
-      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
-      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।", "hinglish": "Neeche ki patti par neele-hare Edge ke nishaan par click kijiye. Isse internet khulta hai." },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।", "hinglish": "Screen ke neeche gol neele-hare nishaan ko dhundhiye." },
       "check": {
         "kind": "appActive",
         "app": "edge"
@@ -24,7 +24,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge", "hinglish": "Microsoft Edge" },
             "app": "taskbar"
           }
         }
@@ -32,8 +32,8 @@
     },
     {
       "id": "click-download",
-      "say": { "en": "On a website you trust, click the Download link or button.", "hi": "किसी भरोसेमंद वेबसाइट पर डाउनलोड के लिंक या बटन पर क्लिक कीजिए।" },
-      "hint": { "en": "Check the file name first. A safe file ends with .pdf or .jpg, not .exe.", "hi": "पहले फ़ाइल का नाम देखिए। सुरक्षित फ़ाइल .pdf या .jpg पर ख़त्म होती है, .exe पर नहीं।" },
+      "say": { "en": "On a website you trust, click the Download link or button.", "hi": "किसी भरोसेमंद वेबसाइट पर डाउनलोड के लिंक या बटन पर क्लिक कीजिए।", "hinglish": "Kisi bharosemand website par Download link ya button par click kijiye." },
+      "hint": { "en": "Check the file name first. A safe file ends with .pdf or .jpg, not .exe.", "hi": "पहले फ़ाइल का नाम देखिए। सुरक्षित फ़ाइल .pdf या .jpg पर ख़त्म होती है, .exe पर नहीं।", "hinglish": "Pehle file ka naam dekhiye. Surakshit file .pdf ya .jpg par khatam hoti hai, .exe par nahi." },
       "check": {
         "kind": "created",
         "in": "downloads",
@@ -48,8 +48,8 @@
     },
     {
       "id": "find-download",
-      "say": { "en": "Open File Explorer and click Downloads on the left. Is your file there?", "hi": "फ़ाइल एक्सप्लोरर खोलिए और बाईं तरफ़ डाउनलोड पर क्लिक कीजिए। क्या आपकी फ़ाइल वहाँ है?" },
-      "hint": { "en": "The file has the same name you saw.", "hi": "फ़ाइल का नाम वही है जो आपने देखा था।" },
+      "say": { "en": "Open File Explorer and click Downloads on the left. Is your file there?", "hi": "फ़ाइल एक्सप्लोरर खोलिए और बाईं तरफ़ डाउनलोड पर क्लिक कीजिए। क्या आपकी फ़ाइल वहाँ है?", "hinglish": "File Explorer kholiye aur baayein taraf Downloads par click kijiye. Kya aapki file wahan hai?" },
+      "hint": { "en": "The file has the same name you saw.", "hi": "फ़ाइल का नाम वही है जो आपने देखा था।", "hinglish": "File ka naam wahi hai jo aapne dekha tha." },
       "check": {
         "kind": "folderShowing",
         "app": "file-explorer",
@@ -59,7 +59,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर", "hinglish": "File Explorer" },
             "app": "taskbar"
           }
         }

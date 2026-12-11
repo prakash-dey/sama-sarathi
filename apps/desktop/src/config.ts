@@ -1,4 +1,4 @@
-import type { KnownFolder, Lang, LearnerPrefs } from "@saarthi/core";
+import { DEFAULT_LANG, type KnownFolder, type Lang, type LearnerPrefs } from "@saarthi/core";
 
 /** All tunable values in one place. */
 
@@ -28,7 +28,18 @@ export const TEXT_SCALES = [1, 1.25, 1.5] as const;
 export const PIN_LENGTH = 4;
 export const NAME_MAX_LENGTH = 24;
 
-export const DEFAULT_LANG: Lang = "hi";
+/** A learner's language when nothing else is chosen: Hinglish (shared with the contracts). */
+export { DEFAULT_LANG };
+
+/** Value of the document's `lang` attribute per learner language (Hinglish is Hindi written in Latin script). */
+export const HTML_LANG: Record<Lang, string> = { en: "en", hi: "hi", hinglish: "hi-Latn" };
+
+/** Language pickers, in display order (Hinglish first). Names are written in their own language, whatever the UI language. */
+export const LANG_CHOICES: readonly { lang: Lang; label: string }[] = [
+  { lang: "hinglish", label: "Hinglish" },
+  { lang: "hi", label: "हिन्दी" },
+  { lang: "en", label: "English" },
+];
 export const DEFAULT_PREFS: LearnerPrefs = { lang: DEFAULT_LANG, voiceRate: 1, textScale: 1, audio: true, highContrast: false };
 
 /** The eight bundled avatar pictures (art lives in components/Avatars.tsx). */
@@ -76,6 +87,14 @@ export const DEMO_CHOICE_PAUSE_MS = 3000;
 /** Spoken answers shorter than this are not matched against option labels (a stray "a" must not pick one). */
 export const SPOKEN_MATCH_MIN_CHARS = 4;
 
+/**
+ * Languages a spoken answer is compared against, per learner language. Whisper hears Hinglish as Hindi and
+ * writes Devanagari or Latin, so a Hinglish learner is matched against the Hinglish AND Hindi labels,
+ * and may use Hindi or English number words.
+ */
+export const SPOKEN_LABEL_LANGS: Record<Lang, readonly Lang[]> = { en: ["en"], hi: ["hi"], hinglish: ["hinglish", "hi"] };
+export const SPOKEN_NUMBER_LANGS: Record<Lang, readonly Lang[]> = { en: ["en", "hi"], hi: ["hi", "en"], hinglish: ["hinglish", "hi", "en"] };
+
 // --- Facilitator, export and runtime content (WO-14) -------------------------------------------
 
 /** Where the parts of an installed content pack live, relative to the pack's `files/` folder. */
@@ -84,6 +103,7 @@ export const CONTENT_PACK_PATHS = {
   tasks: "tasks/",
   guideLexicon: "lexicon/guide.json",
   matcherLexicon: "lexicon/matcher.json",
+  hinglishSpeechLexicon: "lexicon/hinglish-speech.json",
   quiz: "quiz.json",
 } as const;
 

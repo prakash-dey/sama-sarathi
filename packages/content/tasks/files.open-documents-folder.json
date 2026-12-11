@@ -1,18 +1,18 @@
 {
   "id": "files.open-documents-folder",
   "category": "files",
-  "title": { "en": "Open your Documents folder", "hi": "दस्तावेज़ फ़ोल्डर खोलना" },
+  "title": { "en": "Open your Documents folder", "hi": "दस्तावेज़ फ़ोल्डर खोलना", "hinglish": "Documents folder kholna" },
   "aliases": {
     "en": ["open documents folder", "open my documents", "where are my documents", "show my documents", "documents folder kholo"],
-    "hi": ["दस्तावेज़ फ़ोल्डर खोलना", "डॉक्यूमेंट फ़ोल्डर खोलना", "मेरे दस्तावेज़ कहाँ हैं", "documents folder kholna hai", "mere documents kahan hain"]
+    "hi": ["दस्तावेज़ फ़ोल्डर खोलना", "डॉक्यूमेंट फ़ोल्डर खोलना", "मेरे दस्तावेज़ कहाँ हैं", "documents folder kholna hai", "mere documents kahan hain", "documents folder kholo", "document folder kaise khole", "documents dikhao"]
   },
-  "done": { "en": "Done! This is your Documents folder.", "hi": "हो गया! यह आपका दस्तावेज़ फ़ोल्डर है।" },
+  "done": { "en": "Done! This is your Documents folder.", "hi": "हो गया! यह आपका दस्तावेज़ फ़ोल्डर है।", "hinglish": "Ho gaya! Yeh aapka Documents folder hai." },
   "supportedOs": ["windows11"],
   "steps": [
     {
       "id": "open-file-explorer",
-      "say": { "en": "Click the yellow folder picture on the bottom bar. It is File Explorer.", "hi": "नीचे की पट्टी पर पीले फ़ोल्डर के निशान पर क्लिक कीजिए। यह फ़ाइल एक्सप्लोरर है।" },
-      "hint": { "en": "Look at the bottom of the screen for the yellow folder.", "hi": "स्क्रीन के सबसे नीचे पीला फ़ोल्डर ढूँढिए।" },
+      "say": { "en": "Click the yellow folder picture on the bottom bar. It is File Explorer.", "hi": "नीचे की पट्टी पर पीले फ़ोल्डर के निशान पर क्लिक कीजिए। यह फ़ाइल एक्सप्लोरर है।", "hinglish": "Neeche ki patti par peele folder ke nishaan par click kijiye. Yeh File Explorer hai." },
+      "hint": { "en": "Look at the bottom of the screen for the yellow folder.", "hi": "स्क्रीन के सबसे नीचे पीला फ़ोल्डर ढूँढिए।", "hinglish": "Screen ke sabse neeche peela folder dhundhiye." },
       "check": {
         "kind": "appActive",
         "app": "file-explorer"
@@ -21,7 +21,7 @@
         "windows11": {
           "target": {
             "role": "button",
-            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर", "hinglish": "File Explorer" },
             "app": "taskbar"
           }
         }
@@ -29,8 +29,8 @@
     },
     {
       "id": "click-documents",
-      "say": { "en": "Click Documents on the left side.", "hi": "बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।" },
-      "hint": { "en": "The list on the left has Documents in it.", "hi": "बाईं तरफ़ की सूची में दस्तावेज़ लिखा है।" },
+      "say": { "en": "Click Documents on the left side.", "hi": "बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।", "hinglish": "Baayein taraf Documents par click kijiye." },
+      "hint": { "en": "The list on the left has Documents in it.", "hi": "बाईं तरफ़ की सूची में दस्तावेज़ लिखा है।", "hinglish": "Baayein taraf ki list mein Documents likha hai." },
       "check": {
         "kind": "folderShowing",
         "app": "file-explorer",
@@ -40,7 +40,7 @@
         "windows11": {
           "target": {
             "role": "treeitem",
-            "name": { "en": "Documents", "hi": "दस्तावेज़" },
+            "name": { "en": "Documents", "hi": "दस्तावेज़", "hinglish": "Documents" },
             "app": "file-explorer"
           }
         }
