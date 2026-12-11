@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useApp } from "../app-context";
 import { describeMemory } from "../lib/memory-text";
 import { uiText, useT } from "../ui-strings";
+import { Icon } from "../components/icons";
 
 export function Memory() {
   const app = useApp();
@@ -22,7 +23,7 @@ export function Memory() {
       <div className="screen-head">
         <h1>{translate("memoryTitle")}</h1>
         <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
-          ← {translate("home")}
+          <Icon name="back" /> {translate("home")}
         </button>
       </div>
 
@@ -39,7 +40,7 @@ export function Memory() {
                   </span>
                   {skill.learned && (
                     <span className="chip" data-testid={`learned-${skill.taskId}`}>
-                      ⭐ {translate("learned")}
+                      <Icon name="star" size={1} /> {translate("learned")}
                     </span>
                   )}
                 </li>

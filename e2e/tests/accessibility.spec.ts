@@ -52,12 +52,14 @@ test("high contrast: first-run screens, quiz and simulated screens stay readable
   await page.getByTestId("back-home").click();
   await page.getByTestId("suggested-scenario").click();
   await page.getByTestId("next-button").click();
-  // The simulated page keeps dark text on a light screen; the frame turns white and thick.
+  // The simulated page keeps dark text on a light screen; the practice computer's frame turns white and thick.
   const frame = await page.getByTestId("sim-browser").evaluate((element) => {
     const style = getComputedStyle(element);
-    return { color: style.color, background: style.backgroundColor, border: style.borderTopColor };
+    return { color: style.color, background: style.backgroundColor };
   });
   expect(frame.background).toBe("rgb(255, 255, 255)");
   expect(frame.color).toBe("rgb(28, 28, 28)");
-  expect(frame.border).toBe("rgb(255, 255, 255)");
+  // The practice computer around the screen carries the bold white frame (markup changed in WO-19).
+  const shellBorder = await page.getByTestId("practice-shell").evaluate((element) => getComputedStyle(element).borderTopColor);
+  expect(shellBorder).toBe("rgb(255, 255, 255)");
 });

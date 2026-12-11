@@ -5,6 +5,7 @@ import { Avatar } from "../components/Avatars";
 import { TOTAL_SCENARIOS, unlockedIds } from "../curriculum";
 import { useTranscriptHandler } from "../services/speech-hooks";
 import { uiText, useT } from "../ui-strings";
+import { Icon } from "../components/icons";
 
 /** Plain-language "last time" line from the most recent finished task. */
 function lastTimeLine(memory: MemoryRecord[], tasks: TaskDef[]): LocalizedText | null {
@@ -84,30 +85,30 @@ export function Home() {
 
       {unfinished && unfinishedTask && (
         <button type="button" className="btn primary big wide" data-testid="continue-task" onClick={() => app.navigate({ name: "task", id: unfinished.taskId, startStepIndex: unfinished.stepIndex })}>
-          ▶ {translate("continueTask", { task: localize(unfinishedTask.title, lang) })}
+          <Icon name="play" /> {translate("continueTask", { task: localize(unfinishedTask.title, lang) })}
         </button>
       )}
 
       {suggested && (
         <button type="button" className="btn big wide suggested" data-testid="suggested-scenario" onClick={() => app.navigate({ name: "player", id: suggested.id })}>
-          🛡️ {translate("suggestedNext", { title: localize(suggested.title, lang) })}
+          <Icon name="shield" /> {translate("suggestedNext", { title: localize(suggested.title, lang) })}
         </button>
       )}
 
       {!hasPreCheck && (
         <button type="button" className="btn big wide" data-testid="go-precheck" onClick={() => app.navigate({ name: "quiz", quizId: "pre" })}>
-          📝 {translate("preCheckCta")}
+          <Icon name="pencil" /> {translate("preCheckCta")}
         </button>
       )}
 
       {allPassed && !postCheck && (
         <button type="button" className="btn primary big wide" data-testid="go-postcheck" onClick={() => app.navigate({ name: "quiz", quizId: "post" })}>
-          🎓 {translate("postCheckCta")}
+          <Icon name="star" /> {translate("postCheckCta")}
         </button>
       )}
       {postCheck?.kind === "quiz" && (
         <p className="notice" data-testid="postcheck-score">
-          🎓 {translate("postCheckDone", { score: String(postCheck.score), total: String(postCheck.total) })}
+          <Icon name="star" /> {translate("postCheckDone", { score: String(postCheck.score), total: String(postCheck.total) })}
         </p>
       )}
 
@@ -140,19 +141,19 @@ export function Home() {
 
       <div className="home-buttons">
         <button type="button" className="btn big home-btn" data-testid="go-scenarios" onClick={() => app.navigate({ name: "scenarios" })}>
-          <span aria-hidden="true">🛡️</span> {translate("scenarios")}
+          <Icon name="shield" /> {translate("scenarios")}
         </button>
         <button type="button" className="btn big home-btn" data-testid="go-learned" onClick={() => app.navigate({ name: "learned" })}>
-          <span aria-hidden="true">💡</span> {translate("learnedButton")}
+          <Icon name="hint" /> {translate("learnedButton")}
         </button>
         <button type="button" className="btn big home-btn" data-testid="go-memory" onClick={() => app.navigate({ name: "memory" })}>
-          <span aria-hidden="true">🧠</span> {translate("memory")}
+          <Icon name="memory" /> {translate("memory")}
         </button>
         <button type="button" className="btn big home-btn" data-testid="go-settings" onClick={() => app.navigate({ name: "settings" })}>
-          <span aria-hidden="true">⚙️</span> {translate("settings")}
+          <Icon name="gear" /> {translate("settings")}
         </button>
         <button type="button" className="btn big home-btn" data-testid="switch-learner" onClick={() => app.signOut()}>
-          <span aria-hidden="true">👥</span> {translate("switchLearner")}
+          <Icon name="users" /> {translate("switchLearner")}
         </button>
       </div>
 
@@ -169,7 +170,7 @@ export function Home() {
           {passedScenarios.length === 0 && <span className="muted">{translate("noBadges")}</span>}
           {passedScenarios.map((scenario) => (
             <span key={scenario.id} className="badge" data-testid={`badge-${scenario.id}`} title={`${localize(scenario.title, lang)}: ${localize(scenario.keyLesson, lang)}`} role="img" aria-label={`${translate("badgeFor", { title: localize(scenario.title, lang) })}. ${localize(scenario.keyLesson, lang)}`}>
-              <span aria-hidden="true">🏅</span>
+              <Icon name="medal" size={2.4} />
               <b>{scenario.number}</b>
             </span>
           ))}

@@ -1,0 +1,101 @@
+/* The generic practice computer: wallpaper, one window with a title bar, a taskbar. No real product's logo or font. */
+.practice-shell {
+  position: relative; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden;
+  border: 3px solid var(--os-wallpaper-a); background: var(--os-wallpaper-a); margin-bottom: 1rem; max-width: 48rem;
+  font-family: var(--font-body); color: var(--os-ink);
+}
+.practice-shell.is-bare { display: block; }
+.shell-wallpaper {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 22% 28%, var(--os-wallpaper-glow) 0, transparent 42%), linear-gradient(140deg, var(--os-wallpaper-a), var(--os-wallpaper-b));
+}
+.shell-stage { position: relative; flex: 1; padding: 1.1rem 1.3rem 0.9rem; min-height: 17rem; }
+.shell-window {
+  position: relative; display: flex; flex-direction: column; background: var(--os-surface); border-radius: 12px;
+  box-shadow: var(--shadow-lift); overflow: hidden; border: 1px solid var(--os-line);
+}
+.shell-titlebar {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0 0 0 0.8rem; min-height: 2.2rem; background: var(--os-chrome);
+  border-bottom: 1px solid var(--os-line); color: var(--os-ink); font-size: 0.85rem; font-weight: 600;
+}
+.shell-title { flex: 1; }
+.shell-window-controls { display: inline-flex; }
+.shell-window-control { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.2rem; color: var(--os-ink); }
+.shell-window-control.is-close { color: var(--os-ink); }
+.shell-window-body { position: relative; flex: 1; min-height: 14rem; overflow: hidden; display: flex; flex-direction: column; }
+.shell-window-body > .sim { flex: 1; display: flex; flex-direction: column; }
+.shell-window-body > .sim .chat-body, .shell-window-body > .sim .aichat-body, .shell-window-body > .sim .browser-page { flex: 1; }
+
+.shell-taskbar {
+  position: relative; display: flex; align-items: center; gap: 0.6rem; min-height: 2.8rem; padding: 0.2rem 0.8rem;
+  background: var(--os-taskbar); color: var(--os-ink); border-top: 1px solid var(--os-line);
+}
+.shell-taskbar-apps { list-style: none; margin: 0 auto 0 0; padding: 0; display: flex; gap: 0.3rem; }
+.shell-taskbar-app { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.3rem; height: 2.3rem; border-radius: 8px; color: var(--os-ink-soft); }
+.shell-taskbar-app.is-active { background: var(--os-selected); color: var(--os-ink); }
+.shell-taskbar-app.is-active::after { content: ""; position: absolute; bottom: 2px; left: 32%; right: 32%; height: 3px; border-radius: 3px; background: var(--os-accent); }
+.shell-privacy-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.7rem; border-radius: var(--radius-pill);
+  background: var(--green-wash); color: var(--green-ink); border: 1px solid var(--green); font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+}
+.shell-clock { font-size: 0.8rem; color: var(--os-ink); font-weight: 600; }
+.sim.desk .shell-taskbar { margin-top: 0; }
+
+/* Ruko, in context: a pulsing pink ring on the risky element and a short caption. Nothing covers the choices. */
+.ruko-spot {
+  position: absolute; z-index: 20; pointer-events: none; inset: 0; border: 4px solid var(--danger-ring); border-radius: 14px;
+  box-shadow: var(--shadow-ring); animation: ruko-pulse 0.9s ease-in-out infinite;
+}
+.ruko-spot.is-measuring { opacity: 0; }
+.ruko-caption {
+  position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+  padding: 0.35rem 0.9rem; border-radius: var(--radius-pill); background: var(--pink-ink); color: var(--white); font-family: var(--font-display);
+  font-weight: 800; font-size: 1.05rem; box-shadow: var(--shadow-soft);
+}
+.ruko-spot[data-placement="above"] .ruko-caption { bottom: calc(100% + 8px); }
+.ruko-spot[data-placement="below"] .ruko-caption { top: calc(100% + 8px); }
+.ruko-spot[data-placement="inside"] .ruko-caption { top: 0.7rem; }
+@keyframes ruko-pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--danger-ring) 20%, transparent); } }
+
+/* the file-explorer practice desktop (guided tasks) */
+.practice-desktop { position: relative; height: 26rem; border-radius: var(--radius); overflow: hidden; border: 3px solid var(--os-wallpaper-a); background: var(--os-wallpaper-a); color: var(--os-ink); font-size: 0.9rem; }
+.wallpaper { position: absolute; inset: 0; background: radial-gradient(circle at 25% 30%, var(--os-wallpaper-glow) 0, transparent 40%), linear-gradient(135deg, var(--os-wallpaper-a), var(--os-wallpaper-b)); }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: var(--os-taskbar); display: flex; align-items: center; justify-content: center; gap: 0.4rem; backdrop-filter: blur(6px); }
+.taskbar .shell-privacy-chip { position: absolute; left: 12px; }
+.task-icon { position: relative; width: 48px; height: 48px; border: 0; background: transparent; color: var(--os-ink); border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.task-icon:hover { background: var(--os-hover); }
+.task-icon.running::after { content: ""; position: absolute; bottom: 2px; left: 30%; right: 30%; height: 4px; border-radius: 4px; background: var(--os-accent); }
+.clock { position: absolute; right: 14px; font-size: 0.8rem; color: var(--os-ink); }
+.explorer { position: absolute; left: 6%; right: 6%; top: 14px; bottom: 66px; background: var(--os-surface); border-radius: 12px; box-shadow: var(--shadow-lift); display: flex; flex-direction: column; overflow: hidden; }
+.explorer-title { display: flex; justify-content: space-between; align-items: center; background: var(--os-chrome); padding: 0 0 0 0.8rem; font-weight: 600; }
+.explorer-title-name { display: inline-flex; align-items: center; gap: 0.4rem; }
+.win-close { width: 48px; height: 36px; border: 0; background: transparent; color: var(--os-ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.win-close:hover { background: var(--os-close-hover); color: var(--white); }
+.explorer-toolbar { display: flex; gap: 0.5rem; padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--os-line); }
+.tool-btn { font: inherit; min-height: 48px; padding: 0 0.9rem; border: 1px solid transparent; background: var(--os-chrome); color: var(--os-ink); border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+.tool-btn:hover:not(:disabled) { background: var(--os-hover); }
+.tool-btn:disabled { opacity: 0.45; cursor: default; }
+.menu-anchor { position: relative; }
+.menu { position: absolute; z-index: 5; top: 100%; left: 0; min-width: 11rem; background: var(--os-surface); border: 1px solid var(--os-line); border-radius: 8px; box-shadow: var(--shadow-lift); padding: 0.25rem; display: flex; flex-direction: column; }
+.menu-item { font: inherit; min-height: 48px; text-align: left; border: 0; background: transparent; color: var(--os-ink); padding: 0 0.7rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; }
+.menu-item:hover { background: var(--os-hover); }
+.item-menu { top: 70%; left: 30%; }
+.explorer-body { flex: 1; display: flex; min-height: 0; }
+.nav-pane { list-style: none; margin: 0; padding: 0.4rem; width: 12rem; background: var(--os-chrome); border-right: 1px solid var(--os-line); display: flex; flex-direction: column; gap: 2px; overflow: auto; }
+.nav-item { font: inherit; width: 100%; min-height: 48px; text-align: left; border: 0; background: transparent; color: var(--os-ink); padding: 0 0.6rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; }
+.nav-item:hover { background: var(--os-hover); }
+.nav-item.active { background: var(--os-selected); font-weight: 600; }
+.file-pane { flex: 1; padding: 0.6rem; overflow: auto; color: var(--os-ink-soft); }
+.pane-hint { margin: 0.5rem; color: var(--os-ink-soft); }
+.file-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start; }
+.file-wrap { position: relative; }
+.file-tile { font: inherit; width: 6.5rem; min-height: 6rem; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; background: transparent; border: 2px solid transparent; border-radius: 8px; cursor: pointer; padding: 0.3rem; color: var(--os-ink); }
+.file-tile:hover { background: var(--os-hover); }
+.file-tile.selected { background: var(--os-selected); border-color: var(--os-selected-line); }
+.file-icon { display: inline-flex; color: var(--sim-folder); }
+.file-name { word-break: break-all; text-align: center; font-size: 0.85rem; }
+.name-edit { font: inherit; width: 100%; min-height: 36px; border: 2px solid var(--os-selected-line); border-radius: 4px; padding: 0 0.3rem; color: var(--os-ink); background: var(--os-surface); }
+
+/* high contrast: the simulated computer keeps its light screens inside a bold white frame */
+body.high-contrast .practice-shell { border: 4px solid var(--line); }

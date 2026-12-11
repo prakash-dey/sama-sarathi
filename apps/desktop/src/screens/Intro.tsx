@@ -1,10 +1,11 @@
 import type { LocalizedText } from "@saarthi/core";
 import { useEffect, useState } from "react";
 import { useApp } from "../app-context";
+import { Icon, type IconName } from "../components/icons";
 import { uiText, useT, type UiKey } from "../ui-strings";
 
 interface IntroSlide {
-  icon: string;
+  icon: IconName;
   title: UiKey;
   body: UiKey;
   /** Label for the icon when it carries meaning (the eye is what the learner will see on the Task screen). */
@@ -13,9 +14,9 @@ interface IntroSlide {
 
 /** Three short slides, about ten seconds spoken each: what Saarthi watches, remembers, and how to pause her. */
 const INTRO_SLIDES: readonly IntroSlide[] = [
-  { icon: "👁️", title: "introTitleWatch", body: "introBodyWatch", iconLabel: "introEyeLabel" },
-  { icon: "🧠", title: "introTitleMemory", body: "introBodyMemory" },
-  { icon: "⏸️", title: "introTitlePause", body: "introBodyPause" },
+  { icon: "eye", title: "introTitleWatch", body: "introBodyWatch", iconLabel: "introEyeLabel" },
+  { icon: "memory", title: "introTitleMemory", body: "introBodyMemory" },
+  { icon: "pause", title: "introTitlePause", body: "introBodyPause" },
 ];
 
 /** The heading is on screen; Saarthi speaks (and captions) the explanation itself. */
@@ -44,7 +45,7 @@ export function Intro() {
       </p>
       <div className="intro-slide">
         <span className="intro-icon" data-testid={`intro-icon-${slideIndex + 1}`} {...(slide.iconLabel ? { role: "img", "aria-label": translate(slide.iconLabel) } : { "aria-hidden": true })}>
-          {slide.icon}
+          <Icon name={slide.icon} size={5} />
         </span>
         <h1 data-testid="intro-title">{translate(slide.title)}</h1>
         <p className="lead" data-testid="intro-body">
@@ -80,11 +81,11 @@ export function Intro() {
         )}
         {last ? (
           <button type="button" className="btn primary huge" data-testid="intro-start" autoFocus onClick={() => app.navigate({ name: "quiz", quizId: "pre", firstRun: true })}>
-            {translate("startLearning")} ▶
+            {translate("startLearning")} <Icon name="play" />
           </button>
         ) : (
           <button type="button" className="btn primary huge" data-testid="intro-next" autoFocus onClick={() => setSlideIndex(slideIndex + 1)}>
-            {translate("next")} ▶
+            {translate("next")} <Icon name="play" />
           </button>
         )}
       </div>

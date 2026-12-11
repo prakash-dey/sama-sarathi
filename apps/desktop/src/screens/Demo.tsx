@@ -1,8 +1,9 @@
 import { localize, startScenario, stepScenario, type Scenario, type ScenarioEffect, type ScenarioNode, type ScenarioRunState } from "@saarthi/core";
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
 import { useApp } from "../app-context";
-import { RukoOverlay } from "../components/RukoOverlay";
+import { Icon } from "../components/icons";
 import { SimApp } from "../components/SimApps";
+import { useScreenMood } from "../lib/mascot-context";
 import { DEMO_ADVANCE_MS, DEMO_CHOICE_PAUSE_MS, RUKO_DURATION_MS } from "../config";
 import { useStickyScreen } from "../lib/sticky-screen";
 import { playBeep } from "../services/beep";
@@ -82,7 +83,7 @@ function DemoPicker({ onStart, onExit }: { onStart(queue: Scenario[]): void; onE
       {picked.size === 0 && <p className="notice">{translate("demoNothingPicked")}</p>}
       <div className="row">
         <button type="button" className="btn primary huge" data-testid="demo-start" disabled={picked.size === 0} onClick={() => onStart(scenarios.filter((scenario) => picked.has(scenario.id)))}>
-          ▶ {translate("demoStart")}
+          <Icon name="play" /> {translate("demoStart")}
         </button>
         <button type="button" className="btn big" data-testid="demo-exit" onClick={onExit}>
           {translate("demoExit")}
@@ -125,19 +126,19 @@ function DemoStage({ queue, onExit, onPickAgain }: { queue: Scenario[]; onExit()
   const legend = (
     <div className="demo-bar" data-testid="demo-bar">
       <button type="button" className="btn small" data-testid="demo-pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? `▶ ${translate("demoResume")}` : `⏸ ${translate("demoPause")}`}
+        {paused ? <Icon name="play" /> : <Icon name="pause" />} {paused ? translate("demoResume") : translate("demoPause")}
       </button>
       <button type="button" className="btn small" data-testid="demo-next" onClick={() => controls.current?.advance()}>
-        {translate("demoNextNode")} ▶
+        {translate("demoNextNode")} <Icon name="next" />
       </button>
       <button type="button" className="btn small" data-testid="demo-previous" onClick={() => setPosition(Math.max(0, position - 1))}>
-        ◀ {translate("demoPreviousStory")}
+        <Icon name="back" /> {translate("demoPreviousStory")}
       </button>
       <button type="button" className="btn small" data-testid="demo-restart" onClick={() => setRestartCount(restartCount + 1)}>
-        ↺ {translate("demoRestart")}
+        <Icon name="replay" /> {translate("demoRestart")}
       </button>
       <button type="button" className="btn small" data-testid="demo-exit" onClick={onExit}>
-        ✕ {translate("demoExit")}
+        <Icon name="close" /> {translate("demoExit")}
       </button>
       {paused && (
         <strong className="chip" data-testid="demo-paused">
@@ -155,7 +156,7 @@ function DemoStage({ queue, onExit, onPickAgain }: { queue: Scenario[]; onExit()
         <p className="notice">{translate("demoDone")}</p>
         <div className="row">
           <button type="button" className="btn primary big" data-testid="demo-again" onClick={onPickAgain}>
-            ↺ {translate("demoStart")}
+            <Icon name="replay" /> {translate("demoStart")}
           </button>
           <button type="button" className="btn big" data-testid="demo-exit" onClick={onExit}>
             {translate("demoExit")}
@@ -189,6 +190,7 @@ function DemoScenario({ scenario, paused, controls, onFinished }: DemoScenarioPr
   const runRef = useRef<ScenarioRunState | null>(null);
   const rukoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const screen = useStickyScreen(node);
+  useScreenMood(ruko ? "concerned" : null);
 
   const apply = useCallback(
     (out: { state: ScenarioRunState; effects: ScenarioEffect[] }) => {
@@ -249,14 +251,13 @@ function DemoScenario({ scenario, paused, controls, onFinished }: DemoScenarioPr
       <div className="screen-head">
         <h1>{localize(scenario.title, app.lang)}</h1>
       </div>
-      <SimApp app={scenario.app} screen={screen} />
-      {ruko && <RukoOverlay />}
+      <SimApp app={scenario.app} screen={screen} ruko={ruko} />
       {!ruko && choice && (
         <div className="options" data-testid="demo-options">
           <h2>{translate("chooseAnswer")}</h2>
           {choice.options.map((option) => (
             <div key={option.id} className={`option demo-option${option.safe ? " demo-safe" : ""}`} data-testid={`demo-option-${option.id}`}>
-              {option.safe && <span aria-hidden="true">✔ </span>}
+              {option.safe && <Icon name="check" /> }
               {localize(option.label, app.lang)}
             </div>
           ))}

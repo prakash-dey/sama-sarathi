@@ -1,0 +1,158 @@
+/* Design tokens: the ONLY place colours, type and sizes are written down. Every other stylesheet uses var(--token).
+   Palette and type follow the product owner's reference prototype (purple Saarthi, pink for alarms, green for good,
+   a pale-green page). Fonts are bundled with the app (no network at run time). */
+@import "@fontsource/baloo-2/700.css";
+@import "@fontsource/baloo-2/800.css";
+@import "@fontsource/hind/400.css";
+@import "@fontsource/hind/600.css";
+
+:root {
+  /* type */
+  --font-body: "Hind", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Baloo 2", "Hind", "Nirmala UI", system-ui, sans-serif;
+  --text-scale: 1;
+
+  /* brand palette */
+  --purple: #9347dd;
+  --purple-deep: #7e3cbe;
+  --purple-soft: #c9a8ee;
+  --purple-edge: #b182e8;
+  --lilac: #ede2fa;
+  --lilac-soft: #f5eefd;
+  --pink: #ff3181;
+  --pink-ink: #b8134f;
+  --pink-wash: #ffe4ee;
+  --green: #68b506;
+  --green-ink: #437a00;
+  --green-wash: #eaf6da;
+  --orange: #ff7a00;
+  --orange-ink: #8f4600;
+  --orange-wash: #fff0dd;
+  --deep: #2a1145;
+  --white: #ffffff;
+  --black: #000000;
+
+  /* neutrals */
+  --ink: #262626;
+  --ink-soft: #565656;
+  --page: #f3f9eb;
+  --hairline: #d9d2e6;
+  --hairline-strong: #8b80a6;
+
+  /* semantic roles used by components */
+  --bg: var(--page);
+  --surface: var(--white);
+  --surface-quiet: var(--lilac-soft);
+  --muted: var(--ink-soft);
+  --primary: var(--purple-deep);
+  --primary-ink: var(--white);
+  --primary-wash: var(--lilac);
+  --accent: var(--purple-edge);
+  --accent-ink: var(--deep);
+  --danger: var(--pink-ink);
+  --danger-ring: var(--pink);
+  --success: var(--green-ink);
+  --warn: var(--orange-ink);
+  --line: var(--hairline);
+  --focus: var(--purple-deep);
+  --track: var(--lilac);
+  --bubble-bg: var(--white);
+  --bubble-line: var(--purple-edge);
+  --control-line: var(--hairline-strong);
+  --notice-bg: var(--orange-wash);
+  --notice-line: var(--orange);
+  --wash-ink: var(--purple-deep);
+  --scrim: rgb(26 18 56 / 92%);
+  --pointer-ring: #ffb703;
+
+  /* shape, space, depth */
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --dock-width: 340px;
+  --shadow-soft: 0 6px 18px rgb(42 17 69 / 14%);
+  --shadow-lift: 0 16px 40px rgb(42 17 69 / 28%);
+  --shadow-ring: 0 0 0 4px rgb(255 49 129 / 35%);
+
+  /* the generic practice computer (not a real brand: neutral greys and a calm blue-violet wallpaper) */
+  --os-ink: #1d1d22;
+  --os-ink-soft: #55555e;
+  --os-chrome: #f1f1f4;
+  --os-chrome-strong: #e2e2e8;
+  --os-line: #d4d4dc;
+  --os-surface: #ffffff;
+  --os-accent: #3d5afe;
+  --os-close-hover: #d93025;
+  --os-wallpaper-a: #1e2a5a;
+  --os-wallpaper-b: #4527a0;
+  --os-wallpaper-glow: #29b6f6;
+  --os-taskbar: rgb(241 241 244 / 94%);
+  --os-hover: #e5e9f7;
+  --os-selected: #d6dcf6;
+  --os-selected-line: #5c6bc0;
+
+  /* faces of the simulated apps: each skin stays light so dark text is always readable, whatever the theme */
+  --sim-bg: #ffffff;
+  --sim-ink: #1c1c1c;
+  --sim-muted: #555555;
+  --sim-line: #c4cadb;
+  --sim-bar: #e9edf5;
+  --sim-bar-ink: #1c2a4a;
+  --sim-link: #1a56db;
+  --sim-danger: #b3261e;
+  --sim-danger-wash: #fff4f4;
+  --sim-danger-solid: #c92a2a;
+  --sim-warn-wash: #fff8e6;
+  --sim-warn-line: #f59e0b;
+  --sim-ok: #137333;
+  --sim-chat-bar: #075e54;
+  --sim-chat-bar-soft: #d6f0e8;
+  --sim-chat-bg: #ece5dd;
+  --sim-chat-mine: #dcf8c6;
+  --sim-chat-theirs: #ffffff;
+  --sim-chat-dot: #b7e4c7;
+  --sim-verified: #1d9bf0;
+  --sim-attachment-a: #cfe3f6;
+  --sim-attachment-b: #e4f2e2;
+  --sim-pay-bar: #5b2e91;
+  --sim-pay-wash: #f1ecf8;
+  --sim-pay-line: #d8cdea;
+  --sim-ai-bar: #1f2937;
+  --sim-ai-bg: #f7f7f8;
+  --sim-ai-line: #d6d9e0;
+  --sim-ai-user: #dbeafe;
+  --sim-ai-accent: #7c3aed;
+  --sim-ai-wash: #faf5ff;
+  --sim-folder: #e0a000;
+  --sim-file: #5a6b8c;
+  --sim-image: #2e8b57;
+  --sim-switch-off: #9aa3ad;
+}
+
+/* Large print and high contrast are learner options; they only swap tokens, never component rules. */
+body.high-contrast {
+  --bg: var(--black);
+  --surface: #0b0b0b;
+  --surface-quiet: #141414;
+  --ink: var(--white);
+  --muted: #e6e6e6;
+  --primary: #ffe600;
+  --primary-ink: var(--black);
+  --primary-wash: #222222;
+  --accent: #00e5ff;
+  --accent-ink: var(--black);
+  --danger: #ff8a8a;
+  --danger-ring: #ff8a8a;
+  --success: #7dff7d;
+  --warn: #ffc266;
+  --line: var(--white);
+  --focus: #00e5ff;
+  --track: #333333;
+  --bubble-bg: #0b0b0b;
+  --bubble-line: var(--white);
+  --control-line: var(--white);
+  --notice-bg: #1a1a1a;
+  --notice-line: #ffc266;
+  --wash-ink: var(--white);
+  --scrim: rgb(0 0 0 / 92%);
+}

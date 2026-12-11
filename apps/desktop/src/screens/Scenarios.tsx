@@ -2,6 +2,7 @@ import { scenarioProgress, localize } from "@saarthi/core";
 import { useEffect, useMemo } from "react";
 import { useApp } from "../app-context";
 import { CURRICULUM, unlockedIds } from "../curriculum";
+import { Icon, type IconName } from "../components/icons";
 import { uiText, useT } from "../ui-strings";
 
 export function Scenarios() {
@@ -21,7 +22,7 @@ export function Scenarios() {
       <div className="screen-head">
         <h1>{translate("scenariosTitle")}</h1>
         <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
-          ← {translate("home")}
+          <Icon name="back" /> {translate("home")}
         </button>
       </div>
       <ol className="scenario-list">
@@ -42,7 +43,8 @@ export function Scenarios() {
           const isUnlocked = unlocked.has(content.id);
           const status = isPassed ? "passed" : completed.includes(content.id) ? "done" : isUnlocked ? "new" : "locked";
           const label = { passed: translate("statusPassed"), done: translate("statusDone"), new: translate("statusNew"), locked: translate("statusLocked") }[status];
-          const icon = { passed: "🏅", done: "✔️", new: "▶", locked: "🔒" }[status];
+          const STATUS_ICONS: Record<typeof status, IconName> = { passed: "medal", done: "check", new: "play", locked: "lock" };
+          const icon = STATUS_ICONS[status];
           return (
             <li key={content.id} className={`scenario-row ${status}`} data-testid={`slot-${slot.number}`} data-status={status}>
               <span className="slot-num">{content.number}</span>
@@ -60,7 +62,7 @@ export function Scenarios() {
                 aria-label={`${translate("storyNumber", { n: String(content.number) })}: ${localize(content.title, lang)}. ${label}`}
                 onClick={() => app.navigate({ name: "player", id: content.id })}
               >
-                <span aria-hidden="true">{icon}</span> {status === "locked" ? translate("statusLocked") : translate("start")}
+                <Icon name={icon} /> {status === "locked" ? translate("statusLocked") : translate("start")}
               </button>
             </li>
           );

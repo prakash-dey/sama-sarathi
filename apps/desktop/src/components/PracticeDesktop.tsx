@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, 
 import { useApp } from "../app-context";
 import { EXPLORER_APP, SEED_FILES, TASKBAR_APP, type SeedEntry } from "../config";
 import { useElementRegistry } from "../lib/element-registry";
+import { Icon, type IconName } from "./icons";
+import { SHELL_CLOCK_TEXT } from "../lib/shell-apps";
 import { prepareActions, type PrepareAction, type PrepareVocabulary } from "../lib/practice-prepare";
 import { uiText, useT, type UiKey } from "../ui-strings";
 
@@ -19,11 +21,11 @@ export function createPracticeAdapter(): MockAdapter {
   return adapter;
 }
 
-const NAV: { folder: KnownFolder; key: UiKey; icon: string }[] = [
-  { folder: "desktop", key: "desktop", icon: "🖥️" },
-  { folder: "downloads", key: "downloads", icon: "⬇️" },
-  { folder: "documents", key: "documents", icon: "📄" },
-  { folder: "pictures", key: "pictures", icon: "🖼️" },
+const NAV: { folder: KnownFolder; key: UiKey; icon: IconName }[] = [
+  { folder: "desktop", key: "desktop", icon: "desktop" },
+  { folder: "downloads", key: "downloads", icon: "download" },
+  { folder: "documents", key: "documents", icon: "file" },
+  { folder: "pictures", key: "pictures", icon: "image" },
 ];
 
 /** Attributes that let the registry publish an element's role/name/rect to the MockAdapter. */
@@ -39,9 +41,9 @@ const PREPARE_VOCABULARY: PrepareVocabulary = {
   editRole: "edit",
 };
 
-function iconFor(entry: SeedEntry): string {
-  if (entry.type === "folder") return "📁";
-  return /\.(jpe?g|png)$/i.test(entry.name) ? "🖼️" : "📄";
+function iconFor(entry: SeedEntry): IconName {
+  if (entry.type === "folder") return "folder";
+  return /\.(jpe?g|png)$/i.test(entry.name) ? "image" : "file";
 }
 
 interface PracticeDesktopProps {
@@ -202,9 +204,11 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
       {open && (
         <div className="explorer" role="application" aria-label={translate("fileExplorer")} data-testid="explorer-window" onKeyDown={onKey}>
           <div className="explorer-title">
-            <span>📁 {translate("fileExplorer")}</span>
+            <span className="explorer-title-name">
+              <Icon name="folderOpen" /> {translate("fileExplorer")}
+            </span>
             <button type="button" className="win-close" data-testid="explorer-close" aria-label={translate("closeWindow")} onClick={closeExplorer}>
-              ✕
+              <Icon name="close" size={1} />
             </button>
           </div>
           <div className="explorer-toolbar">
@@ -220,7 +224,7 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
                 {...uiAttrs("button", "newBtn", EXPLORER_APP)}
                 onClick={() => setMenu(menu === "new" ? null : "new")}
               >
-                ➕ {translate("newBtn")}
+                <Icon name="plus" /> {translate("newBtn")}
               </button>
               {menu === "new" && (
                 <div className="menu" role="menu" aria-label={translate("newBtn")} data-testid="new-menu" {...uiAttrs("menu", "newBtn", EXPLORER_APP)}>
@@ -236,13 +240,13 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
                       setEditing({ mode: "new" });
                     }}
                   >
-                    📁 {translate("folder")}
+                    <Icon name="folder" /> {translate("folder")}
                   </button>
                 </div>
               )}
             </div>
             <button type="button" className="tool-btn" data-testid="delete-button" aria-label={translate("delete")} disabled={!selected} {...uiAttrs("button", "delete", EXPLORER_APP)} onClick={deleteSelected}>
-              🗑️ {translate("delete")}
+              <Icon name="trash" /> {translate("delete")}
             </button>
           </div>
           <div className="explorer-body">
@@ -259,7 +263,7 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
                     {...uiAttrs("treeitem", nav.key, EXPLORER_APP)}
                     onClick={() => openFolder(nav.folder)}
                   >
-                    <span aria-hidden="true">{nav.icon}</span> {translate(nav.key)}
+                    <Icon name={nav.icon} /> {translate(nav.key)}
                   </button>
                 </li>
               ))}
@@ -283,18 +287,18 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
                         }}
                         onContextMenu={(event) => onContext(event, entry.name)}
                       >
-                        <span className="file-icon" aria-hidden="true">
-                          {iconFor(entry)}
+                        <span className="file-icon">
+                          <Icon name={iconFor(entry)} size={2.4} />
                         </span>
                         <span className="file-name">{entry.name}</span>
                       </button>
                       {menu === "item" && selected === entry.name && (
                         <div className="menu item-menu" role="menu" aria-label={entry.name} data-testid="item-menu" {...uiAttrs("menu", "rename", EXPLORER_APP)}>
                           <button type="button" role="menuitem" className="menu-item" data-testid="menu-rename" {...uiAttrs("menuitem", "rename", EXPLORER_APP)} onClick={() => startRename(entry.name)}>
-                            ✏️ {translate("rename")}
+                            <Icon name="pencil" /> {translate("rename")}
                           </button>
                           <button type="button" role="menuitem" className="menu-item" data-testid="menu-delete" {...uiAttrs("menuitem", "delete", EXPLORER_APP)} onClick={deleteSelected}>
-                            🗑️ {translate("delete")}
+                            <Icon name="trash" /> {translate("delete")}
                           </button>
                         </div>
                       )}
@@ -304,8 +308,8 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
                 {editing && (
                   <div className="file-wrap">
                     <div className="file-tile editing">
-                      <span className="file-icon" aria-hidden="true">
-                        {editing.mode === "new" ? "📁" : "✏️"}
+                      <span className="file-icon">
+                        <Icon name={editing.mode === "new" ? "folder" : "pencil"} size={2.4} />
                       </span>
                       <input
                         ref={inputRef}
@@ -335,11 +339,9 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
           </div>
         </div>
       )}
-      <div className="taskbar" role="toolbar" aria-label="Taskbar">
+      <div className="taskbar" role="toolbar" aria-label={translate("taskbarLabel")}>
         <button type="button" className="task-icon" aria-label={translate("startButton")} data-testid="start-button" tabIndex={-1}>
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-            <path fill="#4cc2ff" d="M2 4l9-1.2v8.2H2zM12 2.6L22 1v10H12zM2 12h9v8.2L2 19zM12 12h10v10l-10-1.4z" />
-          </svg>
+          <Icon name="menuGrid" size={1.5} />
         </button>
         <button
           type="button"
@@ -350,12 +352,14 @@ export function PracticeDesktop({ adapter, onElementsChanged, resumeChecks }: Pr
           {...uiAttrs("button", "fileExplorer", TASKBAR_APP)}
           onClick={openExplorer}
         >
-          <span aria-hidden="true" className="folder-glyph">
-            📁
-          </span>
+          <Icon name="folderOpen" size={1.5} />
         </button>
+        <span className="shell-privacy-chip" data-testid="privacy-chip">
+          <Icon name="shield" size={1} />
+          <span>{translate("privacyChip")}</span>
+        </span>
         <span className="clock" aria-hidden="true">
-          10:30
+          {SHELL_CLOCK_TEXT}
         </span>
       </div>
     </div>

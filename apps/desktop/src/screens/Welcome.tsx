@@ -2,6 +2,7 @@ import { localize, type Lang, type LearnerProfile } from "@saarthi/core";
 import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
+import { Icon } from "../components/icons";
 import { AVATAR_IDS, DEFAULT_PREFS, DEMO_SHORTCUT, NAME_MAX_LENGTH, PIN_LENGTH } from "../config";
 import { facilitatorText } from "../facilitator/facilitator-strings";
 import { generateLearnerCode } from "../lib/learner-code";
@@ -114,7 +115,7 @@ export function Welcome() {
 
   const langToggle = (
     <button type="button" className="btn small lang-toggle" data-testid="lang-toggle" onClick={() => setGuestLang(app.lang === "hi" ? "en" : "hi")}>
-      🌐 {translate("switchLang")}
+      <Icon name="browser" /> {translate("switchLang")}
     </button>
   );
 
@@ -265,7 +266,7 @@ export function Welcome() {
             <button type="button" className="tile" data-testid={`profile-${learner.name}`} onClick={() => select(learner)}>
               <Avatar id={learner.avatar} size={96} />
               <span className="tile-name">{learner.name}</span>
-              {learner.pinHash && <span aria-hidden="true">🔒</span>}
+              {learner.pinHash && <Icon name="lock" />}
             </button>
             {confirmDelete === learner.id ? (
               <div className="confirm-inline" role="alert">

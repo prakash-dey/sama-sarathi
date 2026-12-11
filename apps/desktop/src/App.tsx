@@ -1,5 +1,6 @@
 import { useApp } from "./app-context";
 import { Saarthi } from "./components/Saarthi";
+import { MascotStateProvider } from "./lib/mascot-context";
 import { Demo } from "./screens/Demo";
 import { Home } from "./screens/Home";
 import { Intro } from "./screens/Intro";
@@ -50,12 +51,14 @@ function Screen() {
 
 export function App() {
   return (
-    <div className="app-shell">
-      <main className="app-main" id="main">
-        <Screen />
-      </main>
-      <Saarthi />
-      <FirstLaunchGate />
-    </div>
+    <MascotStateProvider>
+      <div className="app-shell">
+        <main className="app-main" id="main">
+          <Screen />
+        </main>
+        <Saarthi />
+        <FirstLaunchGate />
+      </div>
+    </MascotStateProvider>
   );
 }

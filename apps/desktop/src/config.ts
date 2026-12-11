@@ -8,7 +8,7 @@ export const TICK_INTERVAL_MS = 1000;
 export const POINTER_POLL_MS = 250;
 /** How often the practice desktop publishes element rectangles to the adapter. */
 export const ELEMENT_SYNC_MS = 250;
-/** Full-screen pause (Ruko effect) before the choice appears. */
+/** How long the Ruko spotlight stays up (and the choice is held back) before the choice appears. */
 export const RUKO_DURATION_MS = 1200;
 export const RUKO_BEEP_HZ = 660;
 export const RUKO_BEEP_SECONDS = 0.4;
@@ -116,3 +116,12 @@ export const BROWSER_APP_VERSION = "web";
 /** Manifest ids of the packs this app installs (see UpdateTarget in @saarthi/updates). */
 export const CONTENT_PACK_ID = "saarthi-content";
 export const VOICE_PACK_ID = "saarthi-voice";
+
+// --- Practice desktop look and in-context Ruko (WO-19) -----------------------------------------
+
+/** Space a Ruko caption needs above the ringed element; with less room it goes below. */
+export const RUKO_CAPTION_HEIGHT_PX = 56;
+/** Gap between a ringed element and its Ruko ring. */
+export const RUKO_RING_PADDING_PX = 6;
+/** How long the mascot keeps its "thinking" face after the practice desktop changes and Saarthi checks it again. */
+export const THINKING_HOLD_MS = 700;

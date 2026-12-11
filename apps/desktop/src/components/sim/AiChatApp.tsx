@@ -1,5 +1,7 @@
+import { RUKO_TARGET_PROPS } from "../../lib/shell-apps";
 import { useT } from "../../ui-strings";
-import { readList, readRecord, readText } from "../../lib/screen-props";
+import { Icon } from "../icons";
+import { lastIndexWhere, readList, readRecord, readText } from "../../lib/screen-props";
 import { useScreenText, type SimAppProps } from "./shared";
 
 const ASSISTANT_SENDER = "assistant";
@@ -10,20 +12,24 @@ export function AiChatApp({ screen }: SimAppProps) {
   const text = useScreenText();
   const showLabel = screen["aiLabel"] === true;
   const draft = text(screen["draft"]);
+  const messages = readList(screen["messages"]);
+  // Ring the draft if there is one, else what the learner just typed (that is what could leak), else the last message.
+  const lastLearner = lastIndexWhere(messages, (message) => readText(readRecord(message)["from"]) !== ASSISTANT_SENDER);
+  const riskyIndex = draft !== "" ? -1 : lastLearner >= 0 ? lastLearner : messages.length - 1;
   return (
     <div className="sim aichat" data-testid="sim-ai-chat">
       <div className="aichat-bar">
-        <span className="aichat-logo" aria-hidden="true">
-          ✨
+        <span className="aichat-logo">
+          <Icon name="assistant" size={1.2} />
         </span>
         <strong>{readText(screen["assistantName"])}</strong>
       </div>
       <div className="aichat-body">
-        {readList(screen["messages"]).map((rawMessage, index) => {
+        {messages.map((rawMessage, index) => {
           const message = readRecord(rawMessage);
           const fromAssistant = readText(message["from"]) === ASSISTANT_SENDER;
           return (
-            <div key={index} className={`ai-row ${fromAssistant ? "assistant" : "learner"}`} data-testid={fromAssistant ? "ai-assistant-message" : "ai-learner-message"}>
+            <div key={index} className={`ai-row ${fromAssistant ? "assistant" : "learner"}`} data-testid={fromAssistant ? "ai-assistant-message" : "ai-learner-message"} {...(index === riskyIndex ? RUKO_TARGET_PROPS : {})}>
               {fromAssistant && showLabel && (
                 <span className="ai-chip" data-testid="ai-label" title={translate("aiLabelFull")} aria-label={translate("aiLabelFull")}>
                   {translate("aiLabel")}
@@ -35,7 +41,7 @@ export function AiChatApp({ screen }: SimAppProps) {
         })}
       </div>
       {draft !== "" && (
-        <div className="ai-draft" data-testid="ai-draft">
+        <div className="ai-draft" data-testid="ai-draft" {...RUKO_TARGET_PROPS}>
           <span className="ai-draft-label">{translate("aiDraft")}</span>
           <p>{draft}</p>
         </div>

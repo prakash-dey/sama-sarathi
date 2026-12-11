@@ -4,6 +4,7 @@ import { useApp } from "../app-context";
 import { matchSpokenOption } from "../lib/spoken-answer";
 import { useTranscriptHandler } from "../services/speech-hooks";
 import { uiText, useT } from "../ui-strings";
+import { Icon } from "../components/icons";
 
 interface QuizProps {
   quizId: "pre" | "post";
@@ -107,7 +108,7 @@ export function Quiz({ quizId, firstRun = false, quizOverride }: QuizProps) {
         <div className="row">
           {firstRun && firstScenario ? (
             <button type="button" className="btn primary huge" data-testid="quiz-continue" autoFocus onClick={() => app.navigate({ name: "player", id: firstScenario.id })}>
-              {translate("quizStartStory")} ▶
+              {translate("quizStartStory")} <Icon name="play" />
             </button>
           ) : (
             <button type="button" className="btn primary huge" data-testid="quiz-continue" autoFocus onClick={() => app.navigate({ name: "home" })}>

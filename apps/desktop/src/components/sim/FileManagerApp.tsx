@@ -1,8 +1,10 @@
+import { RUKO_TARGET_PROPS } from "../../lib/shell-apps";
 import { useT, type UiKey } from "../../ui-strings";
+import { Icon, type IconName } from "../icons";
 import { readList, readRecord, readText } from "../../lib/screen-props";
 import { useScreenText, type SimAppProps } from "./shared";
 
-const KIND_ICONS: Record<string, string> = { folder: "📁", file: "📄", app: "⚙️", drive: "💾" };
+const KIND_ICONS: Record<string, IconName> = { folder: "folder", file: "file", app: "gear", drive: "drive" };
 const KIND_LABELS: Record<string, UiKey> = { folder: "fmKindFolder", file: "fmKindFile", app: "fmKindApp", drive: "fmKindDrive" };
 const DEFAULT_KIND = "file";
 
@@ -11,23 +13,27 @@ export function FileManagerApp({ screen }: SimAppProps) {
   const text = useScreenText();
   const dialog = readRecord(screen["dialog"]);
   const hasDialog = text(dialog["title"]) !== "";
+  const items = readList(screen["items"]);
+  // Ring the first item marked with a warning, else the dialog, else the first item.
+  const warningIndex = items.findIndex((rawItem) => readRecord(rawItem)["warning"] === true);
+  const riskyIndex = warningIndex >= 0 ? warningIndex : hasDialog ? -1 : 0;
   return (
     <div className="sim files" data-testid="sim-files">
       <div className="files-bar">
-        <span aria-hidden="true">📂</span> <span data-testid="fm-location">{text(screen["location"])}</span>
+        <Icon name="folderOpen" /> <span data-testid="fm-location">{text(screen["location"])}</span>
       </div>
       <ul className="files-grid">
-        {readList(screen["items"]).map((rawItem, index) => {
+        {items.map((rawItem, index) => {
           const item = readRecord(rawItem);
           const kind = readText(item["kind"]) in KIND_ICONS ? readText(item["kind"]) : DEFAULT_KIND;
           const warning = item["warning"] === true;
           return (
-            <li key={index} className={`fm-item${warning ? " warn" : ""}`} data-testid="fm-item" data-kind={kind}>
-              <span className="fm-icon" aria-hidden="true">
-                {KIND_ICONS[kind]}
+            <li key={index} className={`fm-item${warning ? " warn" : ""}`} data-testid="fm-item" data-kind={kind} {...(index === riskyIndex ? RUKO_TARGET_PROPS : {})}>
+              <span className="fm-icon">
+                <Icon name={KIND_ICONS[kind] ?? "file"} size={2.4} />
                 {warning && (
                   <span className="fm-warning" data-testid="fm-warning" role="img" aria-label={translate("fmWarning")}>
-                    ⚠️
+                    <Icon name="warning" size={1.2} />
                   </span>
                 )}
               </span>
@@ -38,7 +44,7 @@ export function FileManagerApp({ screen }: SimAppProps) {
         })}
       </ul>
       {hasDialog && (
-        <div className="fm-dialog" data-testid="fm-dialog" role="img" aria-label={text(dialog["title"])}>
+        <div className="fm-dialog" data-testid="fm-dialog" role="img" aria-label={text(dialog["title"])} {...(warningIndex < 0 ? RUKO_TARGET_PROPS : {})}>
           <strong className="fm-dialog-title">{text(dialog["title"])}</strong>
           <p>{text(dialog["body"])}</p>
         </div>

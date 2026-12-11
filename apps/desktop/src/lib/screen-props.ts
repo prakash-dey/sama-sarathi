@@ -24,3 +24,12 @@ export function readRecord(value: unknown): ScreenProps {
 export function readList(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
+
+/** Index of the last item the test accepts, or -1 (the ES2022 target has no `findLastIndex`). */
+export function lastIndexWhere<Item>(list: readonly Item[], accepts: (item: Item) => boolean): number {
+  for (let index = list.length - 1; index >= 0; index--) {
+    const item = list[index];
+    if (item !== undefined && accepts(item)) return index;
+  }
+  return -1;
+}

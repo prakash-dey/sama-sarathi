@@ -2,7 +2,10 @@ import { resolveStep, localize, type LocalizedText, type MemoryItem, type Screen
 import { TaskDriver } from "@saarthi/platform";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../app-context";
-import { POINTER_POLL_MS, TICK_INTERVAL_MS } from "../config";
+import { POINTER_POLL_MS, THINKING_HOLD_MS, TICK_INTERVAL_MS } from "../config";
+import { Icon } from "../components/icons";
+import { useScreenMood } from "../lib/mascot-context";
+import { taskMood } from "../lib/mascot-mood";
 import { PointerRing } from "../components/PointerRing";
 import { PracticeDesktop, createPracticeAdapter } from "../components/PracticeDesktop";
 import { PausableAdapter } from "../services/pausable";
@@ -46,6 +49,9 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   const [paused, setPaused] = useState(false);
   const [target, setTarget] = useState<UiTarget | null>(null);
   const [rect, setRect] = useState<ScreenRect | null>(null);
+  // Saarthi "thinks" for a moment each time the practice desktop changes and she looks at it again.
+  const [checking, setChecking] = useState(false);
+  const checkingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savedStep = useRef(-1);
   // Every help moment (hint button, stuck for 20 s, off-track) is remembered as "stepHelp" for the facilitator's stuck points.
   const helpCount = useRef(0);
@@ -166,6 +172,18 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
     [runtime],
   );
 
+  const showChecking = () => {
+    setChecking(true);
+    if (checkingTimer.current) clearTimeout(checkingTimer.current);
+    checkingTimer.current = setTimeout(() => setChecking(false), THINKING_HOLD_MS);
+  };
+  useEffect(
+    () => () => {
+      if (checkingTimer.current) clearTimeout(checkingTimer.current);
+    },
+    [],
+  );
+
   const togglePause = () => {
     const next = !paused;
     pausable.paused = next;
@@ -189,13 +207,21 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   const running = snap.status === "running" && !finished;
   const check = running ? resolveStep(task, pausable.os, Math.min(snap.stepIndex, task.steps.length - 1)).check : null;
   const needsAsk = check?.kind === "askLearner";
+  useScreenMood(
+    taskMood({
+      paused,
+      confirmingRisk: snap.status === "confirming-risk",
+      finishedOk: finished !== null && !finished.cancelled,
+      checking,
+    }),
+  );
 
   return (
     <section className={`screen task${compact ? " compact" : ""}`} data-testid="screen-task" data-task={task.id}>
       <div className="screen-head">
         <h1>{localize(task.title, lang)}</h1>
         <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
-          ← {translate("home")}
+          <Icon name="back" /> {translate("home")}
         </button>
       </div>
 
@@ -208,15 +234,15 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
         <div className="watch">
           {!paused ? (
             <span className="eye" data-testid="eye-icon" role="img" aria-label={translate("watching")} title={translate("watching")}>
-              👁️
+              <Icon name="eye" size={1.8} />
             </span>
           ) : (
             <span className="eye off" data-testid="eye-off-icon" role="img" aria-label={translate("notWatching")} title={translate("notWatching")}>
-              🙈
+              <Icon name="eyeOff" size={1.8} />
             </span>
           )}
           <button type="button" className="btn small" data-testid="pause-toggle" aria-pressed={paused} onClick={togglePause}>
-            {paused ? `▶ ${translate("resume")}` : `⏸ ${translate("pause")}`}
+            {paused ? <Icon name="play" /> : <Icon name="pause" />} {paused ? translate("resume") : translate("pause")}
           </button>
         </div>
         {running && !practice && (
@@ -226,19 +252,21 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
         )}
         {running && (
           <button type="button" className="btn small" data-testid="task-help" onClick={askForHelp}>
-            💡 {translate("help")}
+            <Icon name="hint" /> {translate("help")}
           </button>
         )}
         {running && (
           <button type="button" className="btn small" data-testid="task-stop" onClick={() => driver?.send({ type: "cancel" })}>
-            ⏹ {translate("stopTask")}
+            <Icon name="stop" /> {translate("stopTask")}
           </button>
         )}
       </div>
 
       {snap.status === "confirming-risk" && task.risky && !finished && (
         <div className="panel risk" data-testid="risk-panel" role="alertdialog" aria-label={translate("riskTitle")}>
-          <h2>⚠️ {translate("riskTitle")}</h2>
+          <h2>
+            <Icon name="warning" /> {translate("riskTitle")}
+          </h2>
           <p>{localize(task.risky.tip, lang)}</p>
           <p className="lead">{translate("areYouSure")}</p>
           <div className="row">
@@ -271,13 +299,15 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
 
       {needsAsk && (
         <button type="button" className="btn primary huge" data-testid="i-did-it" onClick={() => driver?.send({ type: "checkResult", result: { status: "pass" }, at: Date.now() })}>
-          ✔ {translate("iDidIt")}
+          <Icon name="check" /> {translate("iDidIt")}
         </button>
       )}
 
       {finished && (
         <div className="panel done" data-testid="task-finished" role="status">
-          <h2>{finished.cancelled ? translate("taskCancelled") : `🎉 ${translate("taskFinished")}`}</h2>
+          <h2>
+            {finished.cancelled ? translate("taskCancelled") : <><Icon name="sparkle" /> {translate("taskFinished")}</>}
+          </h2>
           <div className="row">
             <button type="button" className="btn primary big" data-testid="go-home" onClick={() => app.navigate({ name: "home" })}>
               {translate("home")}
@@ -289,7 +319,10 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
         </div>
       )}
 
-      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} {...(resumeChecks ? { resumeChecks } : {})} />}
+      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => {
+          driverRef.current?.tick();
+          showChecking();
+        }} {...(resumeChecks ? { resumeChecks } : {})} />}
 
       {practice && overlayRect && <PointerRing rect={overlayRect} />}
     </section>

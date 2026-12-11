@@ -2,13 +2,15 @@ import { startScenario, stepScenario, localize, type Scenario, type ScenarioEffe
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RUKO_DURATION_MS } from "../config";
 import { useApp, type Route } from "../app-context";
-import { RukoOverlay } from "../components/RukoOverlay";
 import { SimApp } from "../components/SimApps";
+import { useScreenMood } from "../lib/mascot-context";
+import { scenarioMood } from "../lib/mascot-mood";
 import { matchSpokenOption } from "../lib/spoken-answer";
 import { useStickyScreen } from "../lib/sticky-screen";
 import { playBeep } from "../services/beep";
 import { useTranscriptHandler } from "../services/speech-hooks";
 import { useT } from "../ui-strings";
+import { Icon } from "../components/icons";
 
 /** After a retry the learner hears the choice again, then its hint (spoken only: asking for it is not counted as help). */
 function hintEffects(effects: ScenarioEffect[]): ScenarioEffect[] {
@@ -117,6 +119,17 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
 
   const choice = node?.interaction.type === "choice" ? node.interaction : null;
 
+  const lastDecision = run?.decisions[run.decisions.length - 1];
+  useScreenMood(
+    scenarioMood({
+      ruko,
+      finished: run?.status === "completed" && result !== null,
+      badgeEarned: result?.practisePassed === true,
+      lastAnswerUnsafe: lastDecision !== undefined && !lastDecision.safe,
+      choosing: choice !== null,
+    }),
+  );
+
   // Saying a choice picks it, exactly like tapping it. Not while the Ruko warning is showing.
   useTranscriptHandler((transcript) => {
     if (ruko || !choice) return;
@@ -134,17 +147,15 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
       <div className="screen-head">
         <h1>{localize(scenario.title, lang)}</h1>
         <button type="button" className="btn" data-testid="back-scenarios" onClick={() => leaveTo({ name: "scenarios" })}>
-          ← {translate("allStories")}
+          <Icon name="back" /> {translate("allStories")}
         </button>
       </div>
 
-      <SimApp app={scenario.app} screen={screen} />
-
-      {ruko && <RukoOverlay />}
+      <SimApp app={scenario.app} screen={screen} ruko={ruko} />
 
       {!ruko && node.interaction.type === "continue" && (
         <button type="button" className="btn primary huge" data-testid="next-button" onClick={() => send({ type: "continue" })}>
-          {translate("next")} ▶
+          {translate("next")} <Icon name="play" />
         </button>
       )}
 
@@ -163,7 +174,7 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
         <div className="result-card" data-testid="scenario-result">
           {result.practisePassed ? (
             <div className="badge big-badge" data-testid="badge-earned" role="img" aria-label={translate("badgeEarned")}>
-              <span aria-hidden="true">🏅</span>
+              <Icon name="medal" size={3.4} />
               <b>{scenario.number}</b>
             </div>
           ) : (
@@ -179,12 +190,12 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
           <div className="row">
             {!result.practisePassed && (
               <button type="button" className="btn primary big" data-testid="retry-practise" onClick={() => send({ type: "retry" })}>
-                ↩ {translate("retry")}
+                <Icon name="retry" /> {translate("retry")}
               </button>
             )}
             {nextScenario && (
               <button type="button" className="btn primary big" data-testid="next-scenario" onClick={() => leaveTo({ name: "player", id: nextScenario.id })}>
-                {translate("nextScenario")} ▶
+                {translate("nextScenario")} <Icon name="play" />
               </button>
             )}
             <button type="button" className="btn big" data-testid="go-home" onClick={() => leaveTo({ name: "home" })}>
@@ -197,16 +208,16 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
       {!finished && (
         <div className="controls" data-testid="player-controls">
           <button type="button" className="btn" data-testid="hint" disabled={!node.hint} onClick={() => send({ type: "hint" })}>
-            💡 {translate("hint")}
+            <Icon name="hint" /> {translate("hint")}
           </button>
           <button type="button" className="btn" data-testid="replay-line" onClick={() => app.replay()}>
-            🔁 {translate("replay")}
+            <Icon name="replay" /> {translate("replay")}
           </button>
           <button type="button" className="btn" data-testid="retry" onClick={() => send({ type: "retry" })}>
-            ↩ {translate("retry")}
+            <Icon name="retry" /> {translate("retry")}
           </button>
           <button type="button" className="btn subtle" data-testid="skip" onClick={() => send({ type: "skip" })}>
-            ⏭ {translate("skip")}
+            <Icon name="skip" /> {translate("skip")}
           </button>
         </div>
       )}

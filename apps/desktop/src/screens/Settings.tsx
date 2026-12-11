@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useApp } from "../app-context";
 import { TEXT_SCALES, VOICE_RATES } from "../config";
 import { uiText, useT, type UiKey } from "../ui-strings";
+import { Icon } from "../components/icons";
 
 const LANG_CHOICES: { lang: Lang; label: string }[] = [
   { lang: "hi", label: "हिन्दी" },
@@ -31,7 +32,7 @@ export function Settings() {
       <div className="screen-head">
         <h1>{translate("settingsTitle")}</h1>
         <button type="button" className="btn" data-testid="back-home" onClick={() => app.navigate({ name: "home" })}>
-          ← {translate("home")}
+          <Icon name="back" /> {translate("home")}
         </button>
       </div>
 

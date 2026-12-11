@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useApp } from "../app-context";
 import { TALK_LEVEL_POLL_MS } from "../config";
+import { useMascotState } from "../lib/mascot-context";
 import { uiText, useT } from "../ui-strings";
+import { Icon } from "./icons";
 
 type TalkState = "idle" | "listening" | "working";
 
@@ -18,9 +20,16 @@ export function TalkButton() {
   const input = runtime.speechInput;
   const [state, setState] = useState<TalkState>("idle");
   const [level, setLevel] = useState(0);
+  const { setListening } = useMascotState();
   // The microphone may take a moment to open; a release before that must still stop it.
   const starting = useRef<Promise<void> | null>(null);
   const holding = useRef(false);
+
+  // The mascot perks up its ears while the learner is being heard.
+  useEffect(() => {
+    setListening(state === "listening");
+    return () => setListening(false);
+  }, [state, setListening]);
 
   useEffect(() => {
     if (state !== "listening") {
@@ -92,7 +101,7 @@ export function TalkButton() {
         onKeyDown={onKeyDown}
         onKeyUp={onKeyUp}
       >
-        <span aria-hidden="true">🎤</span>
+        <Icon name="mic" size={1.6} />
       </button>
       <span className="talk-label" data-testid="talk-label" aria-live="polite">
         {label}
