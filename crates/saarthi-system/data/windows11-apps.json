@@ -1,0 +1,44 @@
+{
+  "frameHost": {
+    "process": "applicationframehost.exe",
+    "windowClass": "ApplicationFrameWindow",
+    "contentWindowClass": "Windows.UI.Core.CoreWindow"
+  },
+  "folderViewApps": [
+    "file-explorer"
+  ],
+  "apps": {
+    "file-explorer": {
+      "process": "explorer.exe",
+      "windowClass": "CabinetWClass"
+    },
+    "taskbar": {
+      "process": "explorer.exe",
+      "windowClass": "Shell_TrayWnd"
+    },
+    "notepad": {
+      "process": "notepad.exe"
+    },
+    "edge": {
+      "process": "msedge.exe"
+    },
+    "chrome": {
+      "process": "chrome.exe"
+    },
+    "settings": {
+      "process": "systemsettings.exe"
+    },
+    "calculator": {
+      "process": "calculatorapp.exe"
+    },
+    "paint": {
+      "process": "mspaint.exe"
+    },
+    "word": {
+      "process": "winword.exe"
+    },
+    "excel": {
+      "process": "excel.exe"
+    }
+  }
+}

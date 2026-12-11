@@ -29,3 +29,4 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - Risk (reviewer, M3): if the DPAPI-protected data key can't be unprotected (Windows profile reset, disk moved), the learner store can't be opened. Mitigation to build in M5: facilitator export/backup; on failure the shell must not silently create a new key over the old DB — it should keep the old DB aside and tell the facilitator.
 - Follow-up (reviewer, M3): reject Windows reserved names (CON, NUL, COM1…) in pack paths.
 - CI needs `gcc-mingw-w64-x86-64` for the Windows cross-check (rusqlite builds bundled SQLite C code).
+- Known limit (reviewer, M3): one hung UIA/COM call on the Windows watcher's single STA thread delays later checks (each answers "unknown" after 2 s) until it returns. Revisit if field tests show hangs.

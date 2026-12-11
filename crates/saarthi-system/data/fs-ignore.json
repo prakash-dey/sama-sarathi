@@ -1,0 +1,6 @@
+{
+  "comment": "Names that applications create as scratch files; they are never what a learner did, so file checks skip them (compared case-insensitively).",
+  "prefixes": ["~$", ".~lock"],
+  "suffixes": [".tmp", ".part", ".crdownload"],
+  "names": ["desktop.ini", "thumbs.db"]
+}

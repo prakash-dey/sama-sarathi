@@ -1,0 +1,12 @@
+{
+  "button": 50000,
+  "checkbox": 50002,
+  "edit": 50004,
+  "hyperlink": 50005,
+  "listitem": 50007,
+  "menu": 50009,
+  "menuitem": 50011,
+  "tabitem": 50019,
+  "treeitem": 50024,
+  "window": 50032
+}
