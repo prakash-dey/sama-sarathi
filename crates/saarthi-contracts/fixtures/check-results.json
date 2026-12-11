@@ -1,0 +1,6 @@
+[
+  { "status": "pass" },
+  { "status": "pass", "captured": { "folderName": "Photos" } },
+  { "status": "fail", "observed": "folder \"Photos\" created in desktop" },
+  { "status": "unknown", "observed": "no accessibility data" }
+]

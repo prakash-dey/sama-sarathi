@@ -1,0 +1,16 @@
+[
+  { "kind": "appActive", "app": "file-explorer" },
+  { "kind": "folderShowing", "app": "file-explorer", "folder": "documents" },
+  { "kind": "uiVisible", "target": { "role": "menu", "name": { "en": "New", "hi": "नया" }, "app": "file-explorer" } },
+  { "kind": "uiVisible", "target": { "role": "button", "name": { "en": "OK", "hi": "ठीक है" } } },
+  { "kind": "created", "in": "documents", "itemType": "folder", "captureAs": "folderName" },
+  { "kind": "created", "in": "desktop", "itemType": "file" },
+  { "kind": "exists", "in": "documents", "name": "${folderName}", "itemType": "folder" },
+  { "kind": "selected", "in": "documents", "itemType": "file", "captureAs": "fileName" },
+  { "kind": "renamed", "in": "documents", "itemType": "file", "captureAs": "newName" },
+  { "kind": "deleted", "in": "documents", "name": "${fileName}", "itemType": "file" },
+  { "kind": "setting", "key": "audio.volume", "equals": 50 },
+  { "kind": "setting", "key": "wifi.connected", "equals": true },
+  { "kind": "setting", "key": "display.language", "equals": "hi-IN" },
+  { "kind": "askLearner" }
+]

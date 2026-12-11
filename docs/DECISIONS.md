@@ -10,6 +10,9 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 | 2026-12-10 | Sample scenario content is drafted by engineering as placeholders; titles/order to be matched to the demo's 17 stories | The demo repo (sama-learning-os) is not accessible from this session | Needs demo repo access |
 | 2026-12-10 | Hindi strings in sample content are engineering drafts, marked for review by the content team | PRD: content team owns Hindi review | Content team |
 | 2026-12-10 | Auto-update: one signed pack format (Ed25519 + SHA-256) for content and app, from USB or online; own format instead of Tauri's updater | Same flow works offline by USB (most centres); Tauri updater is online-only. Online download lives in the Rust shell | M3 |
+| 2026-12-11 | Learner store: plain SQLite + AES-256-GCM per JSON record (pure Rust), not SQLCipher | SQLCipher needs OpenSSL builds on Windows; pure-Rust crypto keeps one simple installer. Row ids/learner ids stay plaintext for indexing (random ids, not personal) | Security review |
+| 2026-12-11 | DB key protected by Windows DPAPI (current user) | No password for learners to remember; key never stored in clear on Windows | Shared Windows accounts in centres: all learners share one OS user, so DPAPI protects against other machines/users, not other learners — PIN + app-level profiles do that |
+| 2026-12-11 | Windows checks: UI Automation for generic UI, Shell COM for Explorer folder/selection | Explorer's folder path and selection are exact through IShellWindows/IFolderView; UIA labels are localised | Test on Hindi Windows |
 
 ## Open questions for the product owner
 - Access to the `sama-learning-os` demo repo, to port its 17 stories and HTML/CSS.

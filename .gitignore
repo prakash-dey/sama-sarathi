@@ -10,3 +10,4 @@ keys/
 *.key
 *.pem
 e2e/test-results/
+target/

@@ -52,13 +52,38 @@ One signed **pack** format carries content updates and app updates (`packages/co
 - Versions must go up (no downgrade, except explicit rollback) and respect `minAppVersion`.
 - `scripts/pack.mjs` generates keys, builds and signs packs. Private keys live outside the repo.
 
+## M3: desktop shell (Tauri 2) and native side
+
+```
+crates/saarthi-contracts   Rust mirror of the TS contracts (serde, same JSON). Shared fixtures prove both
+                           sides agree. Owned by the reviewer.
+crates/saarthi-store       Learner store: SQLite (WAL, synchronous=FULL) with every profile/memory JSON
+                           encrypted by AES-256-GCM. The data key is random per install, protected by
+                           Windows DPAPI (user scope); 0600 key file elsewhere (dev only).
+                           Also FsPackStore (atomic staged install via directory rename) and UsbSource.
+crates/saarthi-system      SystemWatcher implementations. Portable part: known folders + file-system
+                           watching (notify) and the created/renamed/deleted/exists bookkeeping.
+                           windows11: UI Automation for appActive/uiVisible/locate; Shell COM
+                           (IShellWindows/IFolderView) for folderShowing/selected; settings readers.
+                           linux: file checks work, UI checks answer "unknown" (AT-SPI later).
+apps/desktop/src-tauri     Tauri shell: IPC commands, "system-event" forwarding, pointer overlay window
+                           (transparent, always on top, click-through), compact companion mode while
+                           guiding real tasks, strict CSP, no network capability in the webview.
+apps/desktop/src/native    TS side: TauriAdapter (SystemAdapter), TauriLearnerStore, TauriPackStore,
+                           UsbUpdateSource; chosen at runtime when running inside Tauri.
+```
+
+Rules: absolute paths never cross IPC (only known-folder ids and item names). The webview gets only the
+commands it needs (Tauri capabilities). Windows code is compile-checked in CI with
+`cargo check --target x86_64-pc-windows-gnu` and must be tested on real Windows 11 laptops.
+
 ## Milestones
 
 | # | Milestone | Status |
 |---|-----------|--------|
-| M1 | Walking skeleton: contracts, scenario engine, task-guide engine, mock adapter, sample content, UI shell (profiles, home, scenarios, player, task helper, memory page) | in progress |
+| M1 | Walking skeleton: contracts, scenario engine, task-guide engine, mock adapter, sample content, UI shell (profiles, home, scenarios, player, task helper, memory page), e2e | done |
 | M2 | All 17 scenarios as content; simulated apps (mail, browser, chat, UPI, files, AI chat); quizzes | |
-| M3 | Tauri shell + encrypted SQLite store + Windows 11 adapter (Rust) + overlay pointer | |
+| M3 | Tauri shell + encrypted SQLite store + Windows 11 adapter (Rust) + overlay pointer | in progress |
 | M4 | Speech: Piper TTS, whisper.cpp STT, push-to-talk; local LLM matcher (post Phase 0 benchmark) | |
-| M1u | Update system: pack format, verification, update manager, pack CLI | in progress |
+| M1u | Update system: pack format, verification, update manager, pack CLI | done |
 | M5 | Facilitator view, export, demo mode, installer; shell-side USB/online sources wired to M1u | |

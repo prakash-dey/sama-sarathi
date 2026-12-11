@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "UNLICENSED"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+saarthi-contracts = { path = "crates/saarthi-contracts" }
+
+[workspace.lints.clippy]
+many_single_char_names = "deny"
+min_ident_chars = "deny"

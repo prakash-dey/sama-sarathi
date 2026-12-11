@@ -1,0 +1,6 @@
+[
+  { "type": "fs", "change": "created", "itemType": "folder", "in": "documents", "name": "Photos", "at": 1765400000000 },
+  { "type": "fs", "change": "renamed", "itemType": "file", "in": "other", "name": "notes.txt", "at": 1765400000001 },
+  { "type": "appActive", "app": "file-explorer", "at": 1765400000002 },
+  { "type": "learnerInput", "at": 1765400000003 }
+]
