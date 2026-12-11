@@ -26,6 +26,11 @@ const APP_COMMANDS: &[&str] = &[
     "pointer_show",
     "pointer_hide",
     "companion_mode",
+    "settings_get",
+    "settings_save",
+    "export_write_usb",
+    "content_read_active",
+    "app_dev_trusted_key",
 ];
 
 fn main() {

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-content-read-active"
+description = "Enables the content_read_active command without any pre-configured scope."
+commands.allow = ["content_read_active"]
+
+[[permission]]
+identifier = "deny-content-read-active"
+description = "Denies the content_read_active command without any pre-configured scope."
+commands.deny = ["content_read_active"]

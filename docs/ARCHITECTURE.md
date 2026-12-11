@@ -77,6 +77,14 @@ Rules: absolute paths never cross IPC (only known-folder ids and item names). Th
 commands it needs (Tauri capabilities). Windows code is compile-checked in CI with
 `cargo check --target x86_64-pc-windows-gnu` and must be tested on real Windows 11 laptops.
 
+## M5: facilitator side
+
+`apps/desktop/src/facilitator/` holds set-up (password, centre name, language, speaker/mic check), the facilitator view
+(learner table, per-learner detail, stuck points, consent, delete, settings, export, updates). Pure logic (anonymised
+export, learner overview, stuck points) is in `packages/core/src/facilitator/`. Centre settings use `SettingsStore`
+(localStorage in the browser, sealed SQLite table in the shell). The app reads learning content from a `ContentBundle`
+in the app context (`content-bundle.ts`, `native/content-source.ts`) so installed content packs take effect.
+
 ## Milestones
 
 | # | Milestone | Status |

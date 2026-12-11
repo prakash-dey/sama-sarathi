@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PREVIEW_PORT = 4173;
+const DEFAULT_PREVIEW_PORT = 4173;
+const PREVIEW_PORT = Number(process.env["E2E_PORT"] ?? DEFAULT_PREVIEW_PORT);
 const BASE_URL = `http://localhost:${PREVIEW_PORT}`;
 const SERVER_START_TIMEOUT_MS = 120_000;
 const VIEWPORT = { width: 1366, height: 768 };

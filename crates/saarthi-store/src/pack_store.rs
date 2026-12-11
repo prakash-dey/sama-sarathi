@@ -18,6 +18,7 @@ use crate::pack_types::{InstalledVersions, PackKind, PackManifest};
 use crate::support::{invalid_error, safe_join, storage_error, sync_directory, write_atomically};
 use saarthi_contracts::StoreError;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -31,6 +32,18 @@ const PENDING_APP_DIRECTORY: &str = "pending-app";
 const SUPPORTED_MANIFEST_FORMAT: u32 = 1;
 /// Content version reported before any content pack was installed (the content bundled in the app).
 const BUNDLED_CONTENT_VERSION: &str = "0.0.0";
+
+/// Content files are read into memory to hand to the webview; refuse packs bigger than this in total.
+pub const ACTIVE_CONTENT_MAX_TOTAL_BYTES: u64 = 16 * 1024 * 1024;
+/// Only data files are served to the webview; nothing else under the content directory.
+const ACTIVE_CONTENT_EXTENSION: &str = "json";
+
+/// The installed content pack as text, keyed by pack-relative path (POSIX separators).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct ActiveContent {
+    pub version: String,
+    pub files: BTreeMap<String, String>,
+}
 
 /// An app installer that was verified and handed to the shell; it runs on the next restart.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -68,6 +81,28 @@ fn validate_version(version: &str) -> Result<(), StoreError> {
     }
 }
 
+fn collect_json_files(
+    directory: &Path,
+    prefix: &str,
+    files: &mut BTreeMap<String, String>,
+    remaining_bytes: &mut u64,
+) -> Result<(), StoreError> {
+    for entry in fs::read_dir(directory).map_err(storage_error)? {
+        let entry = entry.map_err(storage_error)?;
+        let name = entry.file_name().to_string_lossy().to_string();
+        let relative = if prefix.is_empty() { name.clone() } else { format!("{prefix}/{name}") };
+        let file_type = entry.file_type().map_err(storage_error)?;
+        if file_type.is_dir() {
+            collect_json_files(&entry.path(), &relative, files, remaining_bytes)?;
+        } else if file_type.is_file() && entry.path().extension().is_some_and(|extension| extension == ACTIVE_CONTENT_EXTENSION) {
+            let size = entry.metadata().map_err(storage_error)?.len();
+            *remaining_bytes = remaining_bytes.checked_sub(size).ok_or_else(|| invalid_error("content pack is too large"))?;
+            files.insert(relative, fs::read_to_string(entry.path()).map_err(storage_error)?);
+        }
+    }
+    Ok(())
+}
+
 fn remove_directory_if_present(directory: &Path) -> Result<(), StoreError> {
     match fs::remove_dir_all(directory) {
         Ok(()) => Ok(()),
@@ -88,6 +123,20 @@ impl FsPackStore {
         let _guard = self.lock()?;
         let state = self.read_state()?;
         Ok(self.existing_content_directory(&state.installed.content))
+    }
+
+    /// Every `.json` file of the active content version as text, or None while only the bundled
+    /// content is in use. Fails (rather than truncating) when the pack exceeds the size cap.
+    pub fn read_active_content(&self, max_total_bytes: u64) -> Result<Option<ActiveContent>, StoreError> {
+        let _guard = self.lock()?;
+        let state = self.read_state()?;
+        let Some(directory) = self.existing_content_directory(&state.installed.content) else {
+            return Ok(None);
+        };
+        let mut files = BTreeMap::new();
+        let mut remaining = max_total_bytes;
+        collect_json_files(&directory, "", &mut files, &mut remaining)?;
+        Ok(Some(ActiveContent { version: state.installed.content, files }))
     }
 
     /// Absolute path of the pending installer for the shell to run, if one is scheduled.
@@ -320,6 +369,30 @@ mod tests {
     fn active_text(store: &FsPackStore) -> String {
         let directory = store.active_content_dir().expect("dir").expect("active");
         fs::read_to_string(directory.join("scenarios").join("a.json")).expect("read")
+    }
+
+    #[test]
+    fn active_content_lists_only_json_files_and_is_none_for_bundled() {
+        let directory = tempfile::tempdir().expect("tempdir");
+        let store = open_store(directory.path());
+        assert_eq!(store.read_active_content(1024).expect("read"), None);
+        store.begin_staging(&manifest(PackKind::Content, "1.0.0")).expect("begin");
+        store.write_staged("scenarios/a.json", b"{\"a\":1}").expect("write");
+        store.write_staged("lexicon/guide.json", b"{}").expect("write");
+        store.write_staged("notes.txt", b"ignore me").expect("write");
+        store.commit_content().expect("commit");
+        let content = store.read_active_content(1024).expect("read").expect("active");
+        assert_eq!(content.version, "1.0.0");
+        assert_eq!(content.files.keys().map(String::as_str).collect::<Vec<_>>(), ["lexicon/guide.json", "scenarios/a.json"]);
+        assert_eq!(content.files["scenarios/a.json"], "{\"a\":1}");
+    }
+
+    #[test]
+    fn active_content_over_the_size_cap_is_refused() {
+        let directory = tempfile::tempdir().expect("tempdir");
+        let store = open_store(directory.path());
+        install_content(&store, "1.0.0", "0123456789");
+        assert!(store.read_active_content(5).is_err());
     }
 
     #[test]

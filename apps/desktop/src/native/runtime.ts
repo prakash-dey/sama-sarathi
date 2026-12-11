@@ -1,14 +1,19 @@
-import { localize, type LearnerStore } from "@saarthi/core";
+import { localize, type LearnerStore, type SettingsStore } from "@saarthi/core";
 import { MockAdapter } from "@saarthi/platform";
 import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
-import { DEFAULT_LANG } from "../config";
-import { LocalLearnerStore } from "../services/store";
+import { APP_PACK_ID, DEFAULT_LANG } from "../config";
+import { LocalLearnerStore, LocalSettingsStore } from "../services/store";
 import { uiText } from "../ui-strings";
 import { COMMANDS, EVENTS, type AppWarningCode } from "./bridge-names";
-import type { CompanionWindow, NativeRuntime, PointerPresenter, WarningFeed } from "./ports";
+import { DownloadExportSink } from "./download-export-sink";
+import { readDevTrustedKeys } from "./dev-trusted-keys";
+import type { CompanionWindow, ContentFeed, NativeRuntime, PointerPresenter, WarningFeed } from "./ports";
 import { TauriAdapter } from "./tauri-adapter";
+import { TauriContentFeed } from "./tauri-content-feed";
+import { TauriExportSink } from "./tauri-export-sink";
 import { TauriLearnerStore } from "./tauri-learner-store";
+import { TauriSettingsStore } from "./tauri-settings-store";
 import { TauriPackStore } from "./tauri-pack-store";
 import { TauriCompanion, TauriPointer } from "./tauri-pointer";
 import { UsbUpdateSource } from "./usb-update-source";
@@ -22,9 +27,10 @@ export function isNativeShell(): boolean {
 const inPagePointer: PointerPresenter = { point: async () => undefined };
 const noCompanion: CompanionWindow = { enter: async () => undefined, leave: async () => undefined };
 const noWarnings: WarningFeed = { take: async () => [], subscribe: () => () => undefined };
+const bundledContentOnly: ContentFeed = { readActive: async () => null };
 
 /** Browser / test runtime: mock desktop, localStorage store, nothing native. */
-export function createBrowserRuntime(store: LearnerStore = new LocalLearnerStore()): NativeRuntime {
+export function createBrowserRuntime(store: LearnerStore = new LocalLearnerStore(), settings: SettingsStore = new LocalSettingsStore()): NativeRuntime {
   return {
     adapter: new MockAdapter({ os: "windows11" }),
     store,
@@ -33,6 +39,11 @@ export function createBrowserRuntime(store: LearnerStore = new LocalLearnerStore
     pointer: inPagePointer,
     companion: noCompanion,
     warnings: noWarnings,
+    settings,
+    content: bundledContentOnly,
+    exporter: new DownloadExportSink(),
+    devTrustedKeys: async () => [],
+    appPackId: APP_PACK_ID,
     guidesRealDesktop: false,
   };
 }
@@ -65,6 +76,11 @@ async function createNativeRuntime(): Promise<NativeRuntime> {
     pointer: new TauriPointer(),
     companion: new TauriCompanion(),
     warnings: createTauriWarningFeed(),
+    settings: new TauriSettingsStore(),
+    content: new TauriContentFeed(),
+    exporter: new TauriExportSink(),
+    devTrustedKeys: readDevTrustedKeys,
+    appPackId: APP_PACK_ID,
     guidesRealDesktop: true,
   };
 }

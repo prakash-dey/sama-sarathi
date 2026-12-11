@@ -3,6 +3,7 @@
 //! None of these APIs return absolute paths to the webview.
 
 pub mod crypto;
+pub mod export;
 pub mod key;
 pub mod learner_store;
 pub mod pack_store;
@@ -14,6 +15,6 @@ pub use key::{load_or_create_data_key, DataKey, KeyProtector, PlainFileKeyProtec
 #[cfg(windows)]
 pub use key::DpapiKeyProtector;
 pub use learner_store::SqliteLearnerStore;
-pub use pack_store::{FsPackStore, PendingAppInstall};
+pub use pack_store::{ActiveContent, FsPackStore, PendingAppInstall, ACTIVE_CONTENT_MAX_TOTAL_BYTES};
 pub use pack_types::{InstalledVersions, PackFile, PackKind, PackManifest};
 pub use usb_source::{removable_drive_roots, UsbPackSource};

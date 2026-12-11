@@ -12,7 +12,7 @@ use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 
 /// Each entry upgrades the schema by one version; `PRAGMA user_version` records how many ran.
-const MIGRATIONS: [&str; 1] = ["
+const MIGRATIONS: [&str; 2] = ["
     CREATE TABLE profiles (
         id TEXT PRIMARY KEY,
         sealed BLOB NOT NULL
@@ -25,6 +25,11 @@ const MIGRATIONS: [&str; 1] = ["
         PRIMARY KEY (learner_id, id)
     );
     CREATE INDEX memory_by_learner_and_time ON memory (learner_id, at);
+", "
+    CREATE TABLE settings (
+        key TEXT PRIMARY KEY,
+        sealed BLOB NOT NULL
+    );
 "];
 
 const PROFILE_ID_FIELD: &str = "id";
@@ -43,6 +48,10 @@ fn profile_associated_data(profile_id: &str) -> Vec<u8> {
 
 fn memory_associated_data(learner_id: &str, record_id: &str) -> Vec<u8> {
     format!("memory:{learner_id}:{record_id}").into_bytes()
+}
+
+fn setting_associated_data(key: &str) -> Vec<u8> {
+    format!("setting:{key}").into_bytes()
 }
 
 fn required_string<'value>(record: &'value Value, field: &str) -> Result<&'value str, StoreError> {
@@ -93,6 +102,37 @@ impl SqliteLearnerStore {
     fn open_json(&self, sealed: &[u8], associated_data: &[u8]) -> Result<Value, StoreError> {
         let plaintext = open(&self.data_key, sealed, associated_data)?;
         serde_json::from_slice(&plaintext).map_err(|error| StoreError::Storage(format!("stored record is not JSON: {error}")))
+    }
+}
+
+/// Centre settings (facilitator hash, centre name, ...) live next to learner data, sealed the same way.
+impl SqliteLearnerStore {
+    pub fn get_setting(&self, key: &str) -> Result<Option<Value>, StoreError> {
+        let sealed: Option<Vec<u8>> = {
+            let connection = self.lock()?;
+            let mut statement = connection.prepare("SELECT sealed FROM settings WHERE key = ?1").map_err(storage_error)?;
+            let mut rows = statement.query(params![key]).map_err(storage_error)?;
+            match rows.next().map_err(storage_error)? {
+                Some(row) => Some(row.get(0).map_err(storage_error)?),
+                None => None,
+            }
+        };
+        sealed.map(|bytes| self.open_json(&bytes, &setting_associated_data(key))).transpose()
+    }
+
+    pub fn save_setting(&self, key: &str, value: &Value) -> Result<(), StoreError> {
+        if key.is_empty() {
+            return Err(invalid_error("setting key is empty"));
+        }
+        let sealed = self.seal_json(value, &setting_associated_data(key))?;
+        self.lock()?
+            .execute(
+                "INSERT INTO settings (key, sealed) VALUES (?1, ?2)
+                 ON CONFLICT(key) DO UPDATE SET sealed = excluded.sealed",
+                params![key, sealed],
+            )
+            .map_err(storage_error)?;
+        Ok(())
     }
 }
 
@@ -197,6 +237,34 @@ mod tests {
 
     fn memory(id: &str, learner_id: &str, at: &str) -> Value {
         json!({ "id": id, "learnerId": learner_id, "at": at, "note": "learned to attach a file" })
+    }
+
+    #[test]
+    fn settings_round_trip_are_sealed_and_survive_reopening() {
+        let directory = tempfile::tempdir().expect("tempdir");
+        {
+            let store = open_store(directory.path());
+            assert_eq!(store.get_setting("centre").expect("get"), None);
+            store.save_setting("centre", &json!({ "centreName": "Pune Centre" })).expect("save");
+            store.save_setting("centre", &json!({ "centreName": "Pune Centre 2" })).expect("update");
+        }
+        let reopened = open_store(directory.path());
+        assert_eq!(reopened.get_setting("centre").expect("get"), Some(json!({ "centreName": "Pune Centre 2" })));
+        let raw = std::fs::read(directory.path().join("learner.db")).expect("db bytes");
+        assert!(!raw.windows(10).any(|window| window == b"Pune Centr"), "setting must not be stored in plaintext");
+    }
+
+    #[test]
+    fn a_setting_cannot_be_moved_to_another_key() {
+        let directory = tempfile::tempdir().expect("tempdir");
+        let store = open_store(directory.path());
+        store.save_setting("one", &json!(1)).expect("save");
+        store
+            .lock()
+            .expect("lock")
+            .execute("UPDATE settings SET key = 'two' WHERE key = 'one'", [])
+            .expect("move");
+        assert!(store.get_setting("two").is_err());
     }
 
     #[test]

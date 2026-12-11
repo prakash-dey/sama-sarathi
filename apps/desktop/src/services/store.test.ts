@@ -9,6 +9,8 @@ const profile = (id: string, name: string): LearnerProfile => ({
   avatar: "owl",
   prefs: DEFAULT_PREFS,
   createdAt: "2026-01-01T00:00:00.000Z",
+  code: `L-${id}`,
+  allowFacilitatorDetail: false,
 });
 const record = (id: string, learnerId: string): MemoryRecord => ({
   id,

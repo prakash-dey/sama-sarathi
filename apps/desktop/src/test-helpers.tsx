@@ -12,6 +12,8 @@ export const TEST_LEARNER: LearnerProfile = {
   avatar: "cat",
   prefs: { ...DEFAULT_PREFS, lang: "en" },
   createdAt: "2026-01-01T00:00:00.000Z",
+  code: "L-TEST",
+  allowFacilitatorDetail: false,
 };
 
 export function renderApp(route: Route) {

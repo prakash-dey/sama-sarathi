@@ -41,8 +41,18 @@
     ],
     "windows": {
       "nsis": {
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "startMenuFolder": "Saarthi",
+        "languages": [
+          "English"
+        ],
+        "displayLanguageSelector": false
       }
-    }
+    },
+    "publisher": "NavGurukul",
+    "shortDescription": "Saarthi, a voice-first computer learning companion",
+    "longDescription": "Saarthi teaches computer basics, online safety and wise use of AI, offline, in Hindi and English.",
+    "category": "Education",
+    "copyright": "NavGurukul"
   }
 }

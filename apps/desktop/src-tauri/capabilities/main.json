@@ -30,6 +30,11 @@
     "allow-usb-read-file",
     "allow-pointer-show",
     "allow-pointer-hide",
-    "allow-companion-mode"
+    "allow-companion-mode",
+    "allow-settings-get",
+    "allow-settings-save",
+    "allow-export-write-usb",
+    "allow-content-read-active",
+    "allow-app-dev-trusted-key"
   ]
 }

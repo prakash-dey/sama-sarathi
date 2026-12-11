@@ -4,11 +4,12 @@
 use crate::app_state::{AppState, AppWarning};
 use crate::errors::{store_message, task_message};
 use crate::overlay::{self, CompanionMemory};
-use crate::usb;
+use crate::{dev_keys, usb};
 use saarthi_contracts::{
     CheckContext, CheckResult, CheckSpec, InstalledVersions, Lang, LearnerStore, OsId, PackManifest, ScreenRect, UiTarget,
 };
-use saarthi_store::removable_drive_roots;
+use saarthi_store::export::write_export;
+use saarthi_store::{removable_drive_roots, ActiveContent, ACTIVE_CONTENT_MAX_TOTAL_BYTES};
 use serde_json::Value;
 use tauri::ipc::{InvokeBody, Request, Response};
 use tauri::{AppHandle, Manager, State};
@@ -134,6 +135,36 @@ pub async fn usb_list_packs() -> Result<Vec<String>, String> {
 #[tauri::command]
 pub async fn usb_read_file(pack_ref: String, relative_path: String) -> Result<Response, String> {
     usb::read_file(&removable_drive_roots(), &pack_ref, &relative_path).map(Response::new).map_err(store_message)
+}
+
+// --- Facilitator: settings, export, runtime content, dev key --------------------------------------
+
+#[tauri::command]
+pub async fn settings_get(state: State<'_, AppState>, key: String) -> Result<Option<Value>, String> {
+    state.learner_store.get_setting(&key).map_err(store_message)
+}
+
+#[tauri::command]
+pub async fn settings_save(state: State<'_, AppState>, key: String, value: Value) -> Result<(), String> {
+    state.learner_store.save_setting(&key, &value).map_err(store_message)
+}
+
+/// Returns the index of the drive written to, or None if no USB drive is connected. No path leaves Rust.
+#[tauri::command]
+pub async fn export_write_usb(file_name: String, json: String) -> Result<Option<usize>, String> {
+    write_export(&removable_drive_roots(), &file_name, &json).map_err(store_message)
+}
+
+/// The installed content pack's JSON files, or None while only the bundled content is in use.
+#[tauri::command]
+pub async fn content_read_active(state: State<'_, AppState>) -> Result<Option<ActiveContent>, String> {
+    state.pack_store.read_active_content(ACTIVE_CONTENT_MAX_TOTAL_BYTES).map_err(store_message)
+}
+
+/// Debug builds only: the development update-signing public key (base64), if the file exists.
+#[tauri::command]
+pub async fn app_dev_trusted_key() -> Result<Option<String>, String> {
+    Ok(dev_keys::read_dev_public_key())
 }
 
 // --- Windows: pointer overlay and companion mode -----------------------------------------------

@@ -1,5 +1,7 @@
 import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord } from "@saarthi/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BUNDLED_CONTENT, type ContentBundle } from "./content-bundle";
+import { loadContentBundle } from "./native/content-source";
 import { uiText, type UiKey } from "./ui-strings";
 import { SPEAKING_MS_MAX, SPEAKING_MS_PADDING, SPEAKING_MS_PER_CHAR, DEFAULT_PREFS } from "./config";
 import { createBrowserRuntime } from "./native/runtime";
@@ -16,7 +18,11 @@ export type Route =
   /** startStepIndex resumes a saved task (0-based). */
   | { name: "task"; id: string; startStepIndex?: number }
   | { name: "memory" }
-  | { name: "settings" };
+  | { name: "settings" }
+  /** First-run facilitator set-up (password, centre name, audio check). */
+  | { name: "setup" }
+  /** Facilitator view: asks for the password first. */
+  | { name: "facilitator" };
 
 export interface Caption {
   text: string;
@@ -48,6 +54,10 @@ export interface AppApi {
   speaking: boolean;
   replay(): void;
   speaker: Speaker;
+  /** What the app teaches: the installed content pack when valid, else the built-in content. */
+  content: ContentBundle;
+  /** Re-read the installed content pack (call after installing or rolling back a content update). */
+  reloadContent(): Promise<void>;
 }
 
 const Ctx = createContext<AppApi | null>(null);
@@ -61,6 +71,7 @@ export function useApp(): AppApi {
 /** Words for each startup problem the shell can report. */
 const WARNING_TEXT: Record<AppWarningCode, UiKey> = {
   "learner-store-unreadable": "warningLearnerStoreUnreadable",
+  "content-pack-invalid": "warningContentPackInvalid",
 };
 
 export interface AppProviderProps {
@@ -82,6 +93,7 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
   const [memory, setMemory] = useState<MemoryRecord[]>([]);
   const [caption, setCaption] = useState<Caption | null>(null);
   const [speaking, setSpeaking] = useState(false);
+  const [content, setContent] = useState<ContentBundle>(BUNDLED_CONTENT);
   const linesRef = useRef<string[]>([]);
   const speakTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -205,28 +217,37 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
     [learner, store],
   );
 
-  // Startup problems from the shell are spoken by Saarthi. A warning can arrive both ways
-  // (event and the "take" call), so each code is shown once.
+  // Problems (startup warnings from the shell, an unusable content pack) are spoken by Saarthi.
+  // A warning can arrive more than once (event and the "take" call), so each code is shown once.
   const sayRef = useRef(say);
   sayRef.current = say;
+  const shownWarnings = useRef(new Set<AppWarningCode>());
+  const showWarning = useCallback((code: AppWarningCode) => {
+    if (shownWarnings.current.has(code)) return;
+    shownWarnings.current.add(code);
+    sayRef.current(uiText(WARNING_TEXT[code]));
+  }, []);
   useEffect(() => {
-    const shown = new Set<AppWarningCode>();
-    const show = (code: AppWarningCode) => {
-      if (shown.has(code)) return;
-      shown.add(code);
-      sayRef.current(uiText(WARNING_TEXT[code]));
-    };
-    const unsubscribe = runtime.warnings.subscribe(show);
-    void runtime.warnings.take().then((codes) => codes.forEach(show));
+    const unsubscribe = runtime.warnings.subscribe(showWarning);
+    void runtime.warnings.take().then((codes) => codes.forEach(showWarning));
     return unsubscribe;
-  }, [runtime]);
+  }, [runtime, showWarning]);
+
+  const reloadContent = useCallback(async () => {
+    const loaded = await loadContentBundle(runtime.content);
+    setContent(loaded.bundle);
+    if (loaded.packRejected) showWarning("content-pack-invalid");
+  }, [runtime, showWarning]);
+  useEffect(() => {
+    void reloadContent();
+  }, [reloadContent]);
 
   const api = useMemo<AppApi>(
     () => ({
       route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, memory, remember,
-      rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker,
+      rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, content, reloadContent,
     }),
-    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker],
+    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, content, reloadContent],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

@@ -1,5 +1,4 @@
-import { lastUnfinished, matchTask, scenarioProgress, localize, type LocalizedText, type MemoryRecord } from "@saarthi/core";
-import { matcherLexicon, scenarios, tasks } from "@saarthi/content";
+import { lastUnfinished, matchTask, scenarioProgress, localize, type LocalizedText, type MemoryRecord, type TaskDef } from "@saarthi/core";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
@@ -7,7 +6,7 @@ import { TOTAL_SCENARIOS } from "../curriculum";
 import { uiText, useT } from "../ui-strings";
 
 /** Plain-language "last time" line from the most recent finished task. */
-function lastTimeLine(memory: MemoryRecord[]): LocalizedText | null {
+function lastTimeLine(memory: MemoryRecord[], tasks: TaskDef[]): LocalizedText | null {
   const latest = [...memory].sort((first, second) => (first.at < second.at ? 1 : -1)).find((record) => record.item.kind === "taskDone");
   const done = latest?.item;
   if (!done || done.kind !== "taskDone") return null;
@@ -21,13 +20,14 @@ function lastTimeLine(memory: MemoryRecord[]): LocalizedText | null {
 export function Home() {
   const app = useApp();
   const translate = useT();
-  const { learner, memory, lang } = app;
+  const { learner, memory, lang, content } = app;
+  const { matcherLexicon, scenarios, tasks } = content;
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState(false);
 
   const unfinished = useMemo(() => lastUnfinished(memory), [memory]);
   const unfinishedTask = unfinished ? tasks.find((x) => x.id === unfinished.taskId) : undefined;
-  const last = useMemo(() => lastTimeLine(memory), [memory]);
+  const last = useMemo(() => lastTimeLine(memory, tasks), [memory, tasks]);
   const { passed } = useMemo(() => scenarioProgress(memory), [memory]);
   const passedScenarios = scenarios.filter((scenario) => passed.includes(scenario.id));
 

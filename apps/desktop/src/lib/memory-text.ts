@@ -1,8 +1,8 @@
 import type { LocalizedText, MemoryRecord } from "@saarthi/core";
-import { scenarios, tasks } from "@saarthi/content";
+import type { ContentBundle } from "../content-bundle";
 import { uiText } from "../ui-strings";
 
-function taskTitle(taskId: string | undefined): LocalizedText {
+function taskTitle(tasks: ContentBundle["tasks"], taskId: string | undefined): LocalizedText {
   return tasks.find((task) => task.id === taskId)?.title ?? uiText("memUnknownTask");
 }
 
@@ -14,19 +14,20 @@ function withTitle(key: Parameters<typeof uiText>[0], title: LocalizedText, extr
 }
 
 /** One remembered record in plain language (both languages). Never shows anything that is not stored. */
-export function describeMemory(record: MemoryRecord): LocalizedText {
+export function describeMemory(record: MemoryRecord, content: Pick<ContentBundle, "scenarios" | "tasks">): LocalizedText {
+  const { scenarios, tasks } = content;
   const item = record.item;
   switch (item.kind) {
     case "lastSession":
       return item.scenarioId
         ? withTitle("memLastSessionStory", scenarios.find((scenario) => scenario.id === item.scenarioId)?.title ?? uiText("memUnknownTask"))
-        : withTitle("memLastSession", taskTitle(item.taskId));
+        : withTitle("memLastSession", taskTitle(tasks, item.taskId));
     case "taskDone": {
       const detail = Object.values(item.vars)[0];
-      return detail ? withTitle("memTaskDoneWith", taskTitle(item.taskId), { name: detail }) : withTitle("memTaskDone", taskTitle(item.taskId));
+      return detail ? withTitle("memTaskDoneWith", taskTitle(tasks, item.taskId), { name: detail }) : withTitle("memTaskDone", taskTitle(tasks, item.taskId));
     }
     case "struggle":
-      return withTitle("memStruggle", taskTitle(item.taskId));
+      return withTitle("memStruggle", taskTitle(tasks, item.taskId));
     case "question":
       return uiText("memQuestion", { text: item.text });
     case "scenario": {
@@ -36,5 +37,7 @@ export function describeMemory(record: MemoryRecord): LocalizedText {
     }
     case "quiz":
       return uiText("memQuiz", { score: String(item.score), total: String(item.total) });
+    case "stepHelp":
+      return withTitle("memStepHelp", taskTitle(tasks, item.taskId));
   }
 }

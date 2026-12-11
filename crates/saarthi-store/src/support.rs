@@ -65,6 +65,26 @@ pub(crate) fn sync_directory(directory: &Path) {
 /// Resolve `relative_path` (POSIX style, as written in pack manifests) under `base_directory`,
 /// rejecting anything that could escape it: empty paths or segments, `.`/`..`, absolute paths,
 /// backslashes, drive letters (`:`) and NUL.
+/// Device names Windows refuses as file names, with or without an extension.
+const WINDOWS_RESERVED_NAMES: [&str; 4] = ["CON", "PRN", "AUX", "NUL"];
+/// COM/LPT are reserved only with a single digit 1-9 after them.
+const RESERVED_NUMBERED_PREFIXES: [&str; 2] = ["COM", "LPT"];
+
+/// True for a path segment Windows cannot create safely: reserved device names (any case, any
+/// extension: `con.txt`) and names ending in a dot or space (Windows silently strips them).
+pub(crate) fn is_windows_unsafe_segment(segment: &str) -> bool {
+    if segment.ends_with('.') || segment.ends_with(' ') {
+        return true;
+    }
+    let stem = segment.split('.').next().unwrap_or(segment).trim_end().to_ascii_uppercase();
+    if WINDOWS_RESERVED_NAMES.contains(&stem.as_str()) {
+        return true;
+    }
+    RESERVED_NUMBERED_PREFIXES.iter().any(|prefix| {
+        stem.strip_prefix(prefix).is_some_and(|rest| rest.len() == 1 && rest.chars().all(|digit| ('1'..='9').contains(&digit)))
+    })
+}
+
 pub(crate) fn safe_join(base_directory: &Path, relative_path: &str) -> Result<PathBuf, StoreError> {
     if relative_path.is_empty() {
         return Err(invalid_error("path is empty"));
@@ -74,7 +94,7 @@ pub(crate) fn safe_join(base_directory: &Path, relative_path: &str) -> Result<Pa
     }
     let mut joined = base_directory.to_path_buf();
     for segment in relative_path.split('/') {
-        if segment.is_empty() || segment == "." || segment == ".." {
+        if segment.is_empty() || segment == "." || segment == ".." || is_windows_unsafe_segment(segment) {
             return Err(invalid_error(format!("unsafe path: {relative_path}")));
         }
         joined.push(segment);
@@ -96,6 +116,16 @@ mod tests {
     fn safe_join_rejects_unsafe_paths() {
         for unsafe_path in ["", "..", "../x", "a/../x", "/abs", "a//b", "a/", "./a", "a\\b", "C:/x", "a/\0b"] {
             assert!(safe_join(Path::new("base"), unsafe_path).is_err(), "{unsafe_path:?} must be rejected");
+        }
+    }
+
+    #[test]
+    fn safe_join_rejects_windows_reserved_names_and_trailing_dots_or_spaces() {
+        for unsafe_path in ["CON", "con", "a/Nul.txt", "aux.json", "PRN", "com1", "a/LPT9.txt", "Com5.x.y", "a.", "a/b ", "a/b./c"] {
+            assert!(safe_join(Path::new("base"), unsafe_path).is_err(), "{unsafe_path:?} must be rejected");
+        }
+        for safe_path in ["com", "com0", "com10", "lpt", "console.json", "a/auxiliary.json", "nul-set/x.json"] {
+            assert!(safe_join(Path::new("base"), safe_path).is_ok(), "{safe_path:?} must be accepted");
         }
     }
 

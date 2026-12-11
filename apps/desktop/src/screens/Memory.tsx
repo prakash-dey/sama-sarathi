@@ -1,5 +1,4 @@
 import { localize, summariseSkills } from "@saarthi/core";
-import { tasks } from "@saarthi/content";
 import { useEffect, useMemo, useState } from "react";
 import { useApp } from "../app-context";
 import { describeMemory } from "../lib/memory-text";
@@ -8,7 +7,8 @@ import { uiText, useT } from "../ui-strings";
 export function Memory() {
   const app = useApp();
   const translate = useT();
-  const { memory, lang } = app;
+  const { memory, lang, content } = app;
+  const { tasks } = content;
   const [confirming, setConfirming] = useState(false);
   const skills = useMemo(() => summariseSkills(memory), [memory]);
   const visible = useMemo(() => memory.filter((record) => record.item.kind !== "lastSession" || record.item.taskId !== undefined || record.item.scenarioId !== undefined), [memory]);
@@ -57,7 +57,7 @@ export function Memory() {
         <ul className="plain-list" data-testid="memory-list">
           {visible.map((record) => (
             <li key={record.id} className="memory-row" data-testid="memory-item">
-              <span>{localize(describeMemory(record), lang)}</span>
+              <span>{localize(describeMemory(record, content), lang)}</span>
               <button type="button" className="btn small danger" data-testid="memory-delete" onClick={() => void app.forget(record.id)}>
                 {translate("delete")}
               </button>

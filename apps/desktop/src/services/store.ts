@@ -1,4 +1,6 @@
-import type { LearnerProfile, LearnerStore, MemoryRecord } from "@saarthi/core";
+import type { CentreSettings, LearnerProfile, LearnerStore, MemoryRecord, SettingsStore } from "@saarthi/core";
+import { CENTRE_SETTINGS_KEY, LEARNER_CODE_ALPHABET, LEARNER_CODE_LENGTH, LEARNER_CODE_PREFIX } from "../config";
+import { isCentreSettings } from "../facilitator/centre-settings";
 
 const PREFIX = "saarthi:v1:";
 const PROFILES_KEY = `${PREFIX}profiles`;
@@ -58,6 +60,20 @@ export class LocalLearnerStore implements LearnerStore {
   }
 }
 
+/** SettingsStore over localStorage (browser dev build; the desktop build uses the encrypted store). */
+export class LocalSettingsStore implements SettingsStore {
+  constructor(private readonly storage: Storage = window.localStorage) {}
+
+  async getCentreSettings(): Promise<CentreSettings | null> {
+    const stored = readJson<unknown>(this.storage, `${PREFIX}${CENTRE_SETTINGS_KEY}`, null);
+    return isCentreSettings(stored) ? stored : null;
+  }
+
+  async saveCentreSettings(settings: CentreSettings): Promise<void> {
+    this.storage.setItem(`${PREFIX}${CENTRE_SETTINGS_KEY}`, JSON.stringify(settings));
+  }
+}
+
 export function getActiveLearnerId(storage: Storage = window.localStorage): string | null {
   return storage.getItem(ACTIVE_KEY);
 }
@@ -82,4 +98,12 @@ export function newId(prefix: string): string {
   const cryptoApi = globalThis.crypto;
   const rand = typeof cryptoApi?.randomUUID === "function" ? cryptoApi.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
   return `${prefix}_${rand}`;
+}
+
+/** Pseudonymous code for exports, e.g. "L-7K2Q". Random, so it says nothing about the learner. */
+export function newLearnerCode(): string {
+  const bytes = new Uint8Array(LEARNER_CODE_LENGTH);
+  globalThis.crypto.getRandomValues(bytes);
+  const letters = Array.from(bytes, (byte) => LEARNER_CODE_ALPHABET[byte % LEARNER_CODE_ALPHABET.length]).join("");
+  return `${LEARNER_CODE_PREFIX}${letters}`;
 }

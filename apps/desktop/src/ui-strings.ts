@@ -49,6 +49,10 @@ export const STRINGS = {
     en: "I could not open the saved learner data on this computer. It has been kept safely aside. Please ask your facilitator. You can start again for now.",
     hi: "इस कंप्यूटर पर सेव किया हुआ डेटा मैं खोल नहीं पाई। उसे सुरक्षित अलग रख दिया गया है। कृपया अपने सहायक से कहिए। अभी आप नए सिरे से शुरू कर सकते हैं।",
   },
+  warningContentPackInvalid: {
+    en: "The new lessons on this computer could not be used, so I am using the built-in lessons. Please ask your facilitator.",
+    hi: "इस कंप्यूटर के नए पाठ इस्तेमाल नहीं हो पाए, इसलिए मैं पहले से मौजूद पाठ इस्तेमाल कर रही हूँ। कृपया अपने सहायक से कहिए।",
+  },
   usbSourceLabel: { en: "USB drive", hi: "यूएसबी ड्राइव" },
 
   hello: { en: "Namaste ${name}!", hi: "नमस्ते ${name}!" },
@@ -151,6 +155,7 @@ export const STRINGS = {
   memScenarioDone: { en: "Story ${title}: finished", hi: "कहानी ${title}: पूरी" },
   memScenarioSkipped: { en: "Story ${title}: skipped", hi: "कहानी ${title}: छोड़ी" },
   memQuiz: { en: "Quiz: ${score} of ${total}", hi: "क्विज़: ${total} में से ${score}" },
+  memStepHelp: { en: "You needed a little help with: ${task}", hi: "आपको थोड़ी मदद चाहिए थी: ${task}" },
   memUnknownTask: { en: "a task", hi: "एक काम" },
 
   settingsTitle: { en: "Settings", hi: "सेटिंग" },

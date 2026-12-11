@@ -12,3 +12,4 @@ keys/
 e2e/test-results/
 target/
 apps/desktop/src-tauri/gen/
+apps/desktop/dev-keys/

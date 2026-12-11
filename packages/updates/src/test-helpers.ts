@@ -1,4 +1,5 @@
-import type { PackManifest, TrustedKey } from "@saarthi/core";
+import type { PackManifest, PackStore, TrustedKey } from "@saarthi/core";
+import type { UpdateTarget } from "./manager";
 import { bytesToBase64, sha256Hex } from "./crypto";
 import { MemorySource } from "./memory";
 
@@ -46,3 +47,14 @@ export async function addPack(source: MemorySource, options: BuildOpts): Promise
 }
 
 export type { PackManifest };
+
+export const CONTENT_PACK_ID = "saarthi-content";
+export const APP_PACK_ID = "saarthi-app";
+
+/** The usual targets: lessons and app into one store. */
+export function standardTargets(store: PackStore, appPackId: string = APP_PACK_ID): UpdateTarget[] {
+  return [
+    { packId: CONTENT_PACK_ID, kind: "content", store },
+    { packId: appPackId, kind: "app", store },
+  ];
+}

@@ -52,6 +52,36 @@ per user (`installMode: currentUser`), so it needs no administrator rights. The 
 Smoke test on the laptop: start Saarthi and create a learner. For the native self-test run
 `cargo run -p saarthi-desktop -- --self-test` from a terminal (a release `.exe` has no console, so it prints nothing).
 
+## Release checklist
+
+1. Bump the version in `apps/desktop/package.json` (the only place) and update notes.
+2. `pnpm run ci` is green on `main` (the GitHub workflow `ci.yml` runs it on Linux and builds the installer on Windows).
+3. On a Windows 11 machine: `pnpm install` then `pnpm tauri build`. Output:
+   `target\release\bundle\nsis\Saarthi_<version>_x64-setup.exe`. The installer is per-user (no admin rights),
+   creates a Start-menu entry (folder "Saarthi") and a desktop shortcut, and is English only (the NSIS bundler offers no
+   Hindi installer language; the app itself is Hindi and English).
+4. **Sign the installer** with the organisation's code-signing certificate so SmartScreen does not warn, for example
+   `signtool sign /fd SHA256 /tr <timestamp-url> /td SHA256 /f <cert.pfx> Saarthi_<version>_x64-setup.exe`
+   (or use a hardware token). The certificate and its password never go in the repository.
+5. Build the signed **app pack** for USB updates (the pack signing key is separate from the code-signing certificate):
+   `node scripts/pack.mjs build --kind app --id saarthi-app-windows11-x64 --version <version> --min-app <oldest> --installer <signed setup.exe> --in <folder> --include <files> --key keys/prod.key --out dist/packs`
+   then `node scripts/pack.mjs verify dist/packs/saarthi-app-windows11-x64-<version> --pub keys/prod.pub`.
+6. Build the content pack the same way (`--kind content --id saarthi-content`, see `docs/UPDATES.md`); voice models go in
+   `--id saarthi-voice`.
+7. **USB image layout** (what a facilitator copies to a drive):
+
+   ```
+   saarthi-packs/
+     saarthi-content-<version>/       manifest.json  manifest.sig  files/...
+     saarthi-voice-<version>/         ...
+     saarthi-app-windows11-x64-<version>/   ...   (installer inside, under installer/)
+   Saarthi_<version>_x64-setup.exe     (for a fresh install on a new PC)
+   ```
+
+   Exports written by the app go to `saarthi-exports/` on the first removable drive.
+8. Smoke test on a clean Windows 11 laptop: install, set up the centre (password, audio check), create a learner, install a
+   content pack from USB (Teacher, Updates), export to USB.
+
 ## How CI checks Windows code without Windows
 
 The Linux CI machine installs `gcc-mingw-w64-x86-64` and the Rust target `x86_64-pc-windows-gnu`, then runs
@@ -71,4 +101,4 @@ cannot run it. Behaviour on Windows must be tested by hand: see `crates/saarthi-
 ## Updating the trusted signing key
 
 `apps/desktop/src/trusted-keys.ts` is empty: until the production public key is added, the app refuses
-every update pack. See the comment in that file.
+every update pack (debug builds also trust `apps/desktop/dev-keys/dev.pub`, see `docs/UPDATES.md`). See the comment in that file.

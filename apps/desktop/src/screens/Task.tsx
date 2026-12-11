@@ -1,5 +1,4 @@
 import { resolveStep, localize, type LocalizedText, type ScreenRect, type TaskDef, type TaskEffect, type TaskRunResult, type TaskRunState, type UiTarget } from "@saarthi/core";
-import { guideLexicon, tasks } from "@saarthi/content";
 import { TaskDriver } from "@saarthi/platform";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../app-context";
@@ -10,9 +9,10 @@ import { PausableAdapter } from "../services/pausable";
 import { uiText, useT } from "../ui-strings";
 
 export function Task({ id, startStepIndex = 0 }: { id: string; startStepIndex?: number }) {
-  const task = tasks.find((x) => x.id === id);
   const translate = useT();
   const app = useApp();
+  const { tasks } = app.content;
+  const task = tasks.find((x) => x.id === id);
   if (!task) {
     return (
       <section className="screen" data-testid="screen-task-missing">
@@ -37,6 +37,7 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   // Real desktop first when the shell can guide it; the learner may switch to the safe practice desktop.
   const [practice, setPractice] = useState(!app.runtime.guidesRealDesktop);
   const { runtime } = app;
+  const { guideLexicon } = app.content;
   const pausable = useMemo(() => new PausableAdapter(practice ? mock : runtime.adapter), [practice, mock, runtime]);
   const driverRef = useRef<TaskDriver | null>(null);
   const [snap, setSnap] = useState<Pick<TaskRunState, "stepIndex" | "status">>({ stepIndex: 0, status: "running" });

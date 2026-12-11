@@ -3,6 +3,7 @@
 
 mod app_state;
 mod commands;
+mod dev_keys;
 mod errors;
 mod overlay;
 mod self_test;
@@ -60,6 +61,11 @@ pub fn run() {
             commands::pointer_show,
             commands::pointer_hide,
             commands::companion_mode,
+            commands::settings_get,
+            commands::settings_save,
+            commands::export_write_usb,
+            commands::content_read_active,
+            commands::app_dev_trusted_key,
         ])
         .run(tauri::generate_context!())
         .expect("error while running the Saarthi desktop shell");

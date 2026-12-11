@@ -7,10 +7,16 @@ import { Scenarios } from "./screens/Scenarios";
 import { Settings } from "./screens/Settings";
 import { Task } from "./screens/Task";
 import { Welcome } from "./screens/Welcome";
+import { Facilitator } from "./facilitator/Facilitator";
+import { FirstLaunchGate } from "./facilitator/FirstLaunchGate";
+import { Setup } from "./facilitator/Setup";
 
 /** Tiny state-based router: the current Route decides which screen shows. */
 function Screen() {
   const { route, learner } = useApp();
+  // Facilitator screens are not learner screens: no learner needs to be signed in.
+  if (route.name === "setup") return <Setup />;
+  if (route.name === "facilitator") return <Facilitator />;
   if (route.name !== "welcome" && !learner) return <Welcome />;
   switch (route.name) {
     case "welcome":
@@ -37,6 +43,7 @@ export function App() {
         <Screen />
       </main>
       <Saarthi />
+      <FirstLaunchGate />
     </div>
   );
 }

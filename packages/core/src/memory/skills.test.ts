@@ -148,7 +148,7 @@ describe("forgetOlderThan", () => {
       makeRecord(old, { kind: "lastSession", taskId: "a", stepIndex: 1 }),
       makeRecord(old, { kind: "taskDone", taskId: "a", vars: { name: "secret" }, unaided: true }),
       makeRecord(old, { kind: "scenario", result: makeResult("s1") }),
-      makeRecord(old, { kind: "quiz", quizId: "pre", score: 1, total: 2 }),
+      makeRecord(old, { kind: "quiz", quizId: "pre", score: 1, total: 2, answers: [] }),
       makeRecord(fresh, { kind: "question", text: "q2" }),
     ];
     const kept = forgetOlderThan(records, now, 30).map((record) => record.item.kind);

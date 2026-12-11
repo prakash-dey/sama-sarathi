@@ -19,3 +19,17 @@ export {
   isScenarioUnlocked,
   forgetOlderThan,
 } from "./memory/skills";
+export {
+  buildAnonymisedExport,
+  buildNamesFile,
+  learnerOverview,
+  stuckPoints,
+  safeChoiceRates,
+  latestQuiz,
+  type ExportVersions,
+  type LearnerDetail,
+  type NamesFile,
+  type LearnerOverview,
+  type QuizScore,
+  type StuckPoint,
+} from "./facilitator";

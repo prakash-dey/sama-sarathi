@@ -39,6 +39,35 @@ layout, only when the facilitator has switched on online updates.
   Any mismatch discards staging and leaves the installed version untouched.
 - Online sources are never contacted unless online updates are enabled.
 
+## Pack ids and where each pack goes
+
+`UpdateManager` is given a list of **targets**: `{ packId, kind, store }`. Selection is per pack id, so the best
+candidate is picked for each target separately:
+
+| Pack id | Kind | Installed into |
+|---------|------|----------------|
+| `saarthi-content` | content | main pack store (the lessons) |
+| `saarthi-voice` | content | voice pack store (own `FsPackStore`, provided by the speech work as `runtime.voicePackStore`) |
+| `saarthi-app-windows11-x64` (`runtime.appPackId`) | app | main store, `scheduleAppInstall` |
+
+A verified pack whose id matches no target is listed in `checks` and in `skipped` as "not for this app" and can never
+be installed (this also covers an app pack built for another platform). Versions are compared with the target's own
+store, so the voice pack's version is independent of the lessons'.
+
+The facilitator's **Updates** screen shows one status per pack: newer (installable), already installed, older,
+bad signature, unknown signing key, damaged, needs a newer app, not for this app. Install shows "installing" while files
+are copied; content (lessons) is reloaded without a restart; an app pack is installed on the next restart. "Go back to the
+previous lessons" rolls back one step. Online sources are not implemented yet: with online updates switched on the screen
+says so and USB still works.
+
+## Development key (debug builds only)
+
+For testing packs without the production key: create a pair with
+`node scripts/pack.mjs keygen --out apps/desktop/dev-keys/dev` and keep `apps/desktop/dev-keys/dev.pub`
+(base64, gitignored). A **debug** build of the shell (`pnpm tauri dev`) returns that public key from the
+`app_dev_trusted_key` command and the app trusts it in addition to `trusted-keys.ts`. The command is compiled to always
+answer "none" when `debug_assertions` is off, so a release build can never trust a dev key, whatever files exist.
+
 ## Rollback
 
 The previous content version is kept. `UpdateManager.rollbackContent()` re-activates it (one step only).
@@ -50,6 +79,15 @@ Rollback is the only way to go to a lower version. App installers are not rolled
 trusted-key list contains both old and new keys. 3. Once all PCs have it, sign packs with the new key.
 4. A later app release may drop the old key. A pack signed by a key the app does not trust is rejected as
 "unknown signing key". If a key is compromised, ship an app release without it (installed by USB).
+
+## Runtime content
+
+After a content pack is installed the app reads it (no restart): the shell command `content_read_active` returns the
+`.json` files of the active content version (capped at 16 MB), and `src/native/content-source.ts` validates them with the
+`@saarthi/content` loaders. Layout under the pack's `files/`: `scenarios/*.json`, `tasks/*.json`,
+`lexicon/guide.json`, `lexicon/matcher.json`, `quiz.json`. A part the pack does not carry (for example lexicons in a pack
+built with `--include scenarios,tasks`) comes from the content built into the app. If any file is invalid the whole
+pack is ignored, the built-in content is used and Saarthi says so once.
 
 ## Left for the shell (Rust, not part of the TS package)
 
