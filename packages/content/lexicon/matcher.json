@@ -11,7 +11,9 @@
     "banaen": "create", "banaiye": "create", "banayein": "create", "bnao": "create",
     "बनाओ": "create", "बनाना": "create", "बनाएं": "create", "बनाएँ": "create",
     "बनाये": "create", "बनाइए": "create", "बनाऊं": "create", "बनाऊँ": "create",
-    "नाम": "name", "naam": "name"
+    "नाम": "name", "naam": "name",
+    "kholo": "open", "kholna": "open", "khole": "open", "kholni": "open", "kholen": "open",
+    "खोलो": "open", "खोलना": "open", "खोलें": "open", "खोलिए": "open", "खोलनी": "open"
   },
   "minScore": 0.5,
   "maxResults": 3

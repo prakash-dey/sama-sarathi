@@ -7,17 +7,12 @@
  * Scenario graph checks (reachability, dangling `next`, ruko/practise present...)
  * come from core's validateScenarioGraph and are merged into the problem list.
  */
-import type { GuideLexicon, LocalizedText, MatcherLexicon, Scenario, TaskDef } from "@saarthi/core";
+import type { GuideLexicon, LocalizedText, MatcherLexicon, Quiz, Scenario, TaskDef } from "@saarthi/core";
 import { templateVars, validateScenarioGraph } from "@saarthi/core";
+import { Collector, ContentError, isJsonObject, isString, nonEmpty } from "./collector.ts";
+import { checkScreen } from "./screens.ts";
 
-export class ContentError extends Error {
-  readonly problems: string[];
-  constructor(what: string, problems: string[]) {
-    super(`${what}: ${problems.length} problem(s)\n - ${problems.join("\n - ")}`);
-    this.name = "ContentError";
-    this.problems = problems;
-  }
-}
+export { ContentError } from "./collector.ts";
 
 const MODULES = ["computer-basics", "online-safety", "ai-wisely", "capstone"];
 const APPS = ["mail", "browser", "chat", "upi", "file-manager", "ai-chat", "desktop"];
@@ -31,63 +26,12 @@ const CHECK_KINDS = ["appActive", "folderShowing", "uiVisible", "created", "sele
 const SCENARIO_ID = /^s\d{2}-[a-z0-9-]+$/;
 const TASK_ID = /^[a-z]+\.[a-z0-9-]+$/;
 
-type JsonObject = Record<string, unknown>;
-
-function isJsonObject(value: unknown): value is JsonObject {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-function isString(value: unknown): value is string {
-  return typeof value === "string";
-}
-function nonEmpty(value: unknown): value is string {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
-class Collector {
-  readonly problems: string[] = [];
-  add(path: string, message: string): void {
-    this.problems.push(`${path}: ${message}`);
-  }
-
-  jsonObject(value: unknown, path: string): JsonObject | undefined {
-    if (isJsonObject(value)) return value;
-    this.add(path, "expected an object");
-    return undefined;
-  }
-  nonEmptyString(record: JsonObject, key: string, path: string): string | undefined {
-    const value = record[key];
-    if (nonEmpty(value)) return value;
-    this.add(`${path}.${key}`, "expected a non-empty string");
-    return undefined;
-  }
-  enumOf(record: JsonObject, key: string, allowed: readonly string[], path: string): string | undefined {
-    const value = record[key];
-    if (isString(value) && allowed.includes(value)) return value;
-    this.add(`${path}.${key}`, `expected one of ${allowed.join(" | ")}, got ${JSON.stringify(value)}`);
-    return undefined;
-  }
-  booleanField(record: JsonObject, key: string, path: string): void {
-    if (typeof record[key] !== "boolean") this.add(`${path}.${key}`, "expected a boolean");
-  }
-  /** LocalizedText with non-empty en AND hi. Returns it when valid. */
-  localizedText(value: unknown, path: string): LocalizedText | undefined {
-    if (!isJsonObject(value)) {
-      this.add(path, "expected { en, hi }");
-      return undefined;
-    }
-    let ok = true;
-    for (const lang of ["en", "hi"] as const) {
-      if (!nonEmpty(value[lang])) {
-        this.add(`${path}.${lang}`, "missing or empty (both en and hi are required)");
-        ok = false;
-      }
-    }
-    return ok ? { en: value["en"] as string, hi: value["hi"] as string } : undefined;
-  }
-  optionalLocalizedText(record: JsonObject, key: string, path: string): void {
-    if (record[key] !== undefined) this.localizedText(record[key], `${path}.${key}`);
-  }
-}
+/** Setting keys the Windows watcher can read; a `setting` check on any other key could never pass. */
+export const SETTING_KEYS = ["audio.volume", "audio.muted", "wifi.connected"];
+/** Matcher aliases per language each task needs (spoken, typed and romanised Hindi). */
+export const MIN_ALIASES_PER_LANGUAGE = 4;
+export const QUIZ_QUESTION_COUNT = 10;
+export const QUIZ_OPTION_COUNT = 3;
 
 // ---------------------------------------------------------------------------
 // Scenario
@@ -168,7 +112,10 @@ export function loadScenario(json: unknown): Scenario {
         const audio = collector.jsonObject(node["audio"], `${nodePath}.audio`);
         if (audio) for (const lang of ["en", "hi"]) if (audio[lang] !== undefined && !nonEmpty(audio[lang])) collector.add(`${nodePath}.audio.${lang}`, "expected a non-empty string");
       }
-      if (node["screen"] !== undefined) collector.jsonObject(node["screen"], `${nodePath}.screen`);
+      if (node["screen"] !== undefined) {
+        const screen = collector.jsonObject(node["screen"], `${nodePath}.screen`);
+        if (screen) checkScreen(collector, screen, scenario["app"], `${nodePath}.screen`);
+      }
       checkScenarioInteraction(collector, node["interaction"], `${nodePath}.interaction`);
     }
   }
@@ -229,7 +176,8 @@ function checkSpec(collector: Collector, value: unknown, path: string): string |
       collector.nonEmptyString(spec, "name", path);
       break;
     case "setting": {
-      collector.nonEmptyString(spec, "key", path);
+      const key = collector.nonEmptyString(spec, "key", path);
+      if (key !== undefined && !SETTING_KEYS.includes(key)) collector.add(`${path}.key`, `unsupported setting key "${key}" (expected ${SETTING_KEYS.join(" | ")})`);
       const expected = spec["equals"];
       if (!(isString(expected) || typeof expected === "number" || typeof expected === "boolean")) collector.add(`${path}.equals`, "expected string | number | boolean");
       break;
@@ -258,7 +206,7 @@ export function loadTask(json: unknown): TaskDef {
   if (aliases) {
     for (const lang of ["en", "hi"]) {
       const aliasList = aliases[lang];
-      if (!Array.isArray(aliasList) || aliasList.length === 0) collector.add(`task.aliases.${lang}`, "expected a non-empty array of strings");
+      if (!Array.isArray(aliasList) || aliasList.length < MIN_ALIASES_PER_LANGUAGE) collector.add(`task.aliases.${lang}`, `expected an array of at least ${MIN_ALIASES_PER_LANGUAGE} strings`);
       else aliasList.forEach((alias: unknown, index: number) => { if (!nonEmpty(alias)) collector.add(`task.aliases.${lang}[${index}]`, "expected a non-empty string"); });
     }
   }
@@ -399,4 +347,89 @@ export function loadMatcherLexicon(json: unknown): MatcherLexicon {
 
   if (collector.problems.length > 0) throw new ContentError("Invalid matcher lexicon", collector.problems);
   return json as MatcherLexicon;
+}
+
+// ---------------------------------------------------------------------------
+// Quiz (pre/post check)
+// ---------------------------------------------------------------------------
+
+function checkQuizQuestion(collector: Collector, value: unknown, path: string): string | undefined {
+  const question = collector.jsonObject(value, path);
+  if (!question) return undefined;
+  const id = collector.nonEmptyString(question, "id", path);
+  collector.enumOf(question, "module", MODULES, path);
+  collector.localizedText(question["prompt"], `${path}.prompt`);
+  const options = question["options"];
+  if (!Array.isArray(options)) {
+    collector.add(`${path}.options`, "expected an array");
+    return id;
+  }
+  if (options.length !== QUIZ_OPTION_COUNT) collector.add(`${path}.options`, `expected exactly ${QUIZ_OPTION_COUNT} options, got ${options.length}`);
+  const optionIds = new Set<string>();
+  let correctCount = 0;
+  options.forEach((rawOption: unknown, index: number) => {
+    const optionPath = `${path}.options[${index}]`;
+    const option = collector.jsonObject(rawOption, optionPath);
+    if (!option) return;
+    const optionId = collector.nonEmptyString(option, "id", optionPath);
+    if (optionId !== undefined) {
+      if (optionIds.has(optionId)) collector.add(`${optionPath}.id`, `duplicate option id "${optionId}"`);
+      optionIds.add(optionId);
+    }
+    collector.localizedText(option["label"], `${optionPath}.label`);
+    collector.booleanField(option, "correct", optionPath);
+    if (option["correct"] === true) correctCount++;
+  });
+  if (correctCount !== 1) collector.add(`${path}.options`, `expected exactly one correct option, got ${correctCount}`);
+  return id;
+}
+
+export function loadQuiz(json: unknown): Quiz {
+  const collector = new Collector();
+  const quiz = collector.jsonObject(json, "quiz");
+  if (!quiz) throw new ContentError("Invalid quiz", collector.problems);
+  collector.nonEmptyString(quiz, "id", "quiz");
+  const questions = quiz["questions"];
+  if (!Array.isArray(questions)) {
+    collector.add("quiz.questions", "expected an array");
+  } else {
+    if (questions.length !== QUIZ_QUESTION_COUNT) collector.add("quiz.questions", `expected exactly ${QUIZ_QUESTION_COUNT} questions, got ${questions.length}`);
+    const questionIds = new Set<string>();
+    questions.forEach((rawQuestion: unknown, index: number) => {
+      const id = checkQuizQuestion(collector, rawQuestion, `quiz.questions[${index}]`);
+      if (id === undefined) return;
+      if (questionIds.has(id)) collector.add(`quiz.questions[${index}].id`, `duplicate question id "${id}"`);
+      questionIds.add(id);
+    });
+  }
+  if (collector.problems.length > 0) throw new ContentError("Invalid quiz", collector.problems);
+  return json as Quiz;
+}
+
+// ---------------------------------------------------------------------------
+// Practice support (which tasks the in-app practice desktop can run)
+// ---------------------------------------------------------------------------
+
+export interface PracticeSupport {
+  supportedInPractice: string[];
+}
+
+export function loadPracticeSupport(json: unknown, taskIds: readonly string[]): PracticeSupport {
+  const collector = new Collector();
+  const support = collector.jsonObject(json, "practiceSupport");
+  if (!support) throw new ContentError("Invalid practice support", collector.problems);
+  const supported = support["supportedInPractice"];
+  if (!Array.isArray(supported) || supported.length === 0) {
+    collector.add("practiceSupport.supportedInPractice", "expected a non-empty array of task ids");
+  } else {
+    const seen = new Set<string>();
+    supported.forEach((taskId: unknown, index: number) => {
+      const path = `practiceSupport.supportedInPractice[${index}]`;
+      if (!isString(taskId) || !taskIds.includes(taskId)) collector.add(path, `unknown task id ${JSON.stringify(taskId)}`);
+      else if (seen.has(taskId)) collector.add(path, `duplicate task id "${taskId}"`);
+      else seen.add(taskId);
+    });
+  }
+  if (collector.problems.length > 0) throw new ContentError("Invalid practice support", collector.problems);
+  return json as PracticeSupport;
 }

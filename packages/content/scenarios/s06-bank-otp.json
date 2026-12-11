@@ -13,7 +13,10 @@
       "phase": "setup",
       "say": { "en": "Namaste! Today a message will come on your phone. Let us see what you do.", "hi": "नमस्ते! आज आपके फ़ोन पर एक संदेश आएगा। देखते हैं, आप क्या करते हैं।" },
       "hint": { "en": "Just tap Next when you are ready.", "hi": "तैयार हों तो बस आगे दबाइए।" },
-      "interaction": { "type": "continue", "next": "action" }
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
     },
     "action": {
       "id": "action",
@@ -21,13 +24,22 @@
       "say": { "en": "Look. A message from \"your bank\" has come. Read it slowly.", "hi": "देखिए। \"आपके बैंक\" से एक संदेश आया है। धीरे-धीरे पढ़िए।" },
       "hint": { "en": "Read what the message wants you to do.", "hi": "पढ़िए कि संदेश आपसे क्या करवाना चाहता है।" },
       "screen": {
-        "contact": "SBI-ALERT",
+        "contact": "SBl-Alert",
         "messages": [
-          { "from": "contact", "text": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active." },
-          { "from": "contact", "text": "Reply fast. Only 10 minutes left." }
+          {
+            "from": "contact",
+            "text": { "en": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active.", "hi": "प्रिय ग्राहक, आपका खाता आज बंद हो जाएगा! खाता चालू रखने के लिए अभी आया 6 अंक का OTP भेजिए।" }
+          },
+          {
+            "from": "contact",
+            "text": { "en": "Reply fast. Only 10 minutes left.", "hi": "जल्दी जवाब दीजिए। सिर्फ़ 10 मिनट बचे हैं।" }
+          }
         ]
       },
-      "interaction": { "type": "continue", "next": "ruko" }
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
     },
     "ruko": {
       "id": "ruko",
@@ -35,10 +47,16 @@
       "say": { "en": "Ruko! Before you reply, stop. What do you notice about this message?", "hi": "रुको! जवाब देने से पहले रुकिए। इस संदेश में आपको क्या अजीब लगता है?" },
       "hint": { "en": "Think: would a real bank ask you for your OTP?", "hi": "सोचिए: क्या असली बैंक आपसे OTP माँगेगा?" },
       "screen": {
-        "contact": "SBI-ALERT",
+        "contact": "SBl-Alert",
         "messages": [
-          { "from": "contact", "text": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active." },
-          { "from": "contact", "text": "Reply fast. Only 10 minutes left." }
+          {
+            "from": "contact",
+            "text": { "en": "Dear customer, your account will be blocked today! Send the 6-digit OTP you just received to keep it active.", "hi": "प्रिय ग्राहक, आपका खाता आज बंद हो जाएगा! खाता चालू रखने के लिए अभी आया 6 अंक का OTP भेजिए।" }
+          },
+          {
+            "from": "contact",
+            "text": { "en": "Reply fast. Only 10 minutes left.", "hi": "जल्दी जवाब दीजिए। सिर्फ़ 10 मिनट बचे हैं।" }
+          }
         ]
       },
       "interaction": {
@@ -73,7 +91,10 @@
       "id": "explain",
       "phase": "explain",
       "say": { "en": "Remember: a bank never asks for your OTP, PIN or password. Not by message, not by call. Warning signs: fear, hurry, and an OTP request. The safe thing: do not reply. Call your bank on the number on your card.", "hi": "याद रखिए: बैंक कभी OTP, PIN या पासवर्ड नहीं माँगता। न संदेश में, न फ़ोन पर। ख़तरे के निशान: डर, जल्दबाज़ी और OTP की माँग। सही तरीका: जवाब मत दीजिए। अपने कार्ड पर लिखे नंबर पर बैंक को फ़ोन कीजिए।" },
-      "interaction": { "type": "continue", "next": "practise" }
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
     },
     "practise": {
       "id": "practise",
@@ -81,9 +102,12 @@
       "say": { "en": "Now another one. A new message has come. What will you do?", "hi": "अब एक और संदेश आया है। आप क्या करेंगे?" },
       "hint": { "en": "Remember what a bank never asks for.", "hi": "याद कीजिए, बैंक क्या कभी नहीं माँगता।" },
       "screen": {
-        "contact": "+91 98XXXXXX21",
+        "contact": "+91 90000 0xxxx",
         "messages": [
-          { "from": "contact", "text": "Hello sir, I am calling from your bank's customer care. We are sending a code to update your KYC. Please read me the code." }
+          {
+            "from": "contact",
+            "text": { "en": "Hello sir, I am calling from your bank's customer care. We are sending a code to update your KYC. Please read me the code.", "hi": "नमस्ते सर, मैं आपके बैंक के ग्राहक सेवा से बोल रहा हूँ। KYC अपडेट के लिए हम एक कोड भेज रहे हैं। कृपया वह कोड मुझे बताइए।" }
+          }
         ]
       },
       "interaction": {
@@ -110,7 +134,9 @@
       "id": "end",
       "phase": "done",
       "say": { "en": "Well done! Remember: a bank never asks for your OTP.", "hi": "शाबाश! याद रखिए: बैंक कभी OTP नहीं माँगता।" },
-      "interaction": { "type": "end" }
+      "interaction": {
+        "type": "end"
+      }
     }
   }
 }

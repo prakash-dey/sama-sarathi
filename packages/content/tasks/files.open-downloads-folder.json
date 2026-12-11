@@ -1,0 +1,50 @@
+{
+  "id": "files.open-downloads-folder",
+  "category": "files",
+  "title": { "en": "Find your Downloads folder", "hi": "डाउनलोड फ़ोल्डर ढूँढना" },
+  "aliases": {
+    "en": ["open downloads folder", "find my downloads", "where did my download go", "find downloaded file", "downloads folder kholo"],
+    "hi": ["डाउनलोड फ़ोल्डर खोलना", "डाउनलोड की हुई फ़ाइल कहाँ है", "मेरे डाउनलोड कहाँ हैं", "download kahan gaya", "downloads folder kholna hai"]
+  },
+  "done": { "en": "Done! Things you download land here.", "hi": "हो गया! आपके डाउनलोड की हुई चीज़ें यहाँ आती हैं।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-file-explorer",
+      "say": { "en": "Click the yellow folder picture on the bottom bar. It is File Explorer.", "hi": "नीचे की पट्टी पर पीले फ़ोल्डर के निशान पर क्लिक कीजिए। यह फ़ाइल एक्सप्लोरर है।" },
+      "hint": { "en": "Look at the bottom of the screen for the yellow folder.", "hi": "स्क्रीन के सबसे नीचे पीला फ़ोल्डर ढूँढिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "file-explorer"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "click-downloads",
+      "say": { "en": "Click Downloads on the left side.", "hi": "बाईं तरफ़ डाउनलोड पर क्लिक कीजिए।" },
+      "hint": { "en": "Look for the picture with a down arrow.", "hi": "नीचे की ओर तीर वाला निशान ढूँढिए।" },
+      "check": {
+        "kind": "folderShowing",
+        "app": "file-explorer",
+        "folder": "downloads"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "treeitem",
+            "name": { "en": "Downloads", "hi": "डाउनलोड" },
+            "app": "file-explorer"
+          }
+        }
+      }
+    }
+  ]
+}

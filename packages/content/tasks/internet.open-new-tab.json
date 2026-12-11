@@ -1,0 +1,53 @@
+{
+  "id": "internet.open-new-tab",
+  "category": "internet",
+  "title": { "en": "Open a new tab", "hi": "नया टैब खोलना" },
+  "aliases": {
+    "en": ["open a new tab", "new tab", "open another page", "open tab in browser", "naya tab kholna hai"],
+    "hi": ["नया टैब खोलना", "नया पन्ना खोलना", "दूसरा टैब खोलना", "naya tab kholna hai", "new tab kaise khole"]
+  },
+  "done": { "en": "Done! You opened a new tab.", "hi": "हो गया! आपने नया टैब खोल लिया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-edge",
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "edge"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "click-plus",
+      "say": { "en": "Click the plus sign next to the tabs at the top.", "hi": "ऊपर टैब के पास प्लस के निशान पर क्लिक कीजिए।" },
+      "hint": { "en": "You can also press Ctrl and T together.", "hi": "Ctrl और T एक साथ भी दबा सकते हैं।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "tab",
+          "name": { "en": "New tab", "hi": "नया टैब" },
+          "app": "edge"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "New tab", "hi": "नया टैब" },
+            "app": "edge"
+          }
+        }
+      }
+    }
+  ]
+}

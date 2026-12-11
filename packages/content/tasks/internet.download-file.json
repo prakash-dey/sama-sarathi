@@ -1,0 +1,69 @@
+{
+  "id": "internet.download-file",
+  "category": "internet",
+  "title": { "en": "Download a file", "hi": "फ़ाइल डाउनलोड करना" },
+  "aliases": {
+    "en": ["download a file", "download file", "download a pdf", "save a file from internet", "file download karni hai"],
+    "hi": ["फ़ाइल डाउनलोड करना", "इंटरनेट से फ़ाइल लेना", "पीडीएफ़ डाउनलोड करना", "file download karni hai", "download kaise kare"]
+  },
+  "risky": {
+    "tip": { "en": "Download only from websites you trust. Never open a file that ends in .exe unless you are sure. If a website asks you to install something, stop and ask someone you trust.", "hi": "डाउनलोड सिर्फ़ भरोसेमंद वेबसाइट से कीजिए। जब तक पक्का न हो, .exe पर ख़त्म होने वाली फ़ाइल कभी मत खोलिए। अगर वेबसाइट कुछ इंस्टॉल करने को कहे तो रुककर किसी भरोसेमंद से पूछिए।" }
+  },
+  "done": { "en": "Done! ${downloadName} is in your Downloads folder.", "hi": "हो गया! ${downloadName} आपके डाउनलोड फ़ोल्डर में है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-edge",
+      "say": { "en": "Click the blue and green Edge picture on the bottom bar. It opens the internet.", "hi": "नीचे की पट्टी पर नीले-हरे Edge के निशान पर क्लिक कीजिए। इससे इंटरनेट खुलता है।" },
+      "hint": { "en": "Look at the bottom of the screen for the round blue and green picture.", "hi": "स्क्रीन के नीचे गोल नीले-हरे निशान को ढूँढिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "edge"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Microsoft Edge", "hi": "Microsoft Edge" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "click-download",
+      "say": { "en": "On a website you trust, click the Download link or button.", "hi": "किसी भरोसेमंद वेबसाइट पर डाउनलोड के लिंक या बटन पर क्लिक कीजिए।" },
+      "hint": { "en": "Check the file name first. A safe file ends with .pdf or .jpg, not .exe.", "hi": "पहले फ़ाइल का नाम देखिए। सुरक्षित फ़ाइल .pdf या .jpg पर ख़त्म होती है, .exe पर नहीं।" },
+      "check": {
+        "kind": "created",
+        "in": "downloads",
+        "itemType": "file",
+        "captureAs": "downloadName"
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "find-download",
+      "say": { "en": "Open File Explorer and click Downloads on the left. Is your file there?", "hi": "फ़ाइल एक्सप्लोरर खोलिए और बाईं तरफ़ डाउनलोड पर क्लिक कीजिए। क्या आपकी फ़ाइल वहाँ है?" },
+      "hint": { "en": "The file has the same name you saw.", "hi": "फ़ाइल का नाम वही है जो आपने देखा था।" },
+      "check": {
+        "kind": "folderShowing",
+        "app": "file-explorer",
+        "folder": "downloads"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "app": "taskbar"
+          }
+        }
+      }
+    }
+  ]
+}

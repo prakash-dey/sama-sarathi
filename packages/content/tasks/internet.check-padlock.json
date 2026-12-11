@@ -1,0 +1,66 @@
+{
+  "id": "internet.check-padlock",
+  "category": "internet",
+  "title": { "en": "Check that a website is safe", "hi": "वेबसाइट सुरक्षित है या नहीं जाँचना" },
+  "aliases": {
+    "en": ["is this website safe", "check website is safe", "check the padlock", "how do i know a site is real", "website safe hai ya nahi"],
+    "hi": ["वेबसाइट सुरक्षित है या नहीं", "ताला का निशान देखना", "असली वेबसाइट कैसे पहचानें", "website safe hai ya nahi", "padlock kaise dekhe"]
+  },
+  "done": { "en": "Done! You know how to check a website.", "hi": "हो गया! अब आपको वेबसाइट जाँचना आ गया।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "page-open",
+      "say": { "en": "Open the website you want to check.", "hi": "जिस वेबसाइट को जाँचना है उसे खोलिए।" },
+      "hint": { "en": "Open the internet first if it is not open.", "hi": "इंटरनेट खुला न हो तो पहले उसे खोलिए।" },
+      "check": {
+        "kind": "appActive",
+        "app": "edge"
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "find-padlock",
+      "say": { "en": "Look at the left end of the address bar. Do you see a small padlock?", "hi": "पता वाली पट्टी के बाएँ सिरे को देखिए। क्या एक छोटा ताला दिखता है?" },
+      "hint": { "en": "Click the padlock to see more.", "hi": "और जानने के लिए ताले पर क्लिक कीजिए।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "button",
+          "name": { "en": "View site information", "hi": "साइट की जानकारी देखें" },
+          "app": "edge"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "View site information", "hi": "साइट की जानकारी देखें" },
+            "app": "edge"
+          }
+        }
+      }
+    },
+    {
+      "id": "read-name",
+      "say": { "en": "Read the address letter by letter. Is it the name you expected?", "hi": "पता अक्षर-अक्षर पढ़िए। क्या यह वही नाम है जो आप सोच रहे थे?" },
+      "hint": { "en": "Tricks like amaz0n with a zero are a warning sign.", "hi": "amaz0n जैसी शून्य वाली चालें ख़तरे का निशान हैं।" },
+      "check": {
+        "kind": "askLearner"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Address and search bar", "hi": "पता और खोज बार" },
+            "app": "edge"
+          }
+        }
+      }
+    }
+  ]
+}

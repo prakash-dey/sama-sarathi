@@ -1,0 +1,51 @@
+{
+  "id": "documents.open-word",
+  "category": "documents",
+  "title": { "en": "Open Word", "hi": "Word खोलना" },
+  "aliases": {
+    "en": ["open word", "start word", "open microsoft word", "i want to write a letter", "word kholo"],
+    "hi": ["Word खोलना", "वर्ड खोलना", "चिट्ठी लिखना", "word kholna hai", "word kaise khole"]
+  },
+  "done": { "en": "Done! Word is open. Click Blank document to start.", "hi": "हो गया! Word खुल गया। शुरू करने के लिए ख़ाली दस्तावेज़ पर क्लिक कीजिए।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-start",
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Search", "hi": "खोजें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "type-app-name",
+      "say": { "en": "Type Word and press the Enter key.", "hi": "Word लिखिए और Enter की दबाइए।" },
+      "hint": { "en": "Just type the name. The list will show it.", "hi": "बस नाम लिखिए। सूची में वह दिख जाएगा।" },
+      "check": {
+        "kind": "appActive",
+        "app": "word"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Search", "hi": "खोजें" }
+          }
+        }
+      }
+    }
+  ]
+}

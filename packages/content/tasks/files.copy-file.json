@@ -1,0 +1,87 @@
+{
+  "id": "files.copy-file",
+  "category": "files",
+  "title": { "en": "Copy a file to the Desktop", "hi": "फ़ाइल की कॉपी डेस्कटॉप पर रखना" },
+  "aliases": {
+    "en": ["copy a file", "copy file", "make a copy of a file", "copy file to desktop", "file ki copy banani hai"],
+    "hi": ["फ़ाइल की कॉपी बनाना", "फ़ाइल कॉपी करना", "फ़ाइल की नक़ल बनाना", "file copy karna hai", "file ki copy kaise banaye"]
+  },
+  "done": { "en": "Done! A copy of ${fileName} is now on your Desktop too.", "hi": "हो गया! ${fileName} की एक कॉपी अब आपके डेस्कटॉप पर भी है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-documents",
+      "say": { "en": "Open File Explorer, then click Documents on the left side.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।" },
+      "hint": { "en": "File Explorer is the yellow folder on the bottom bar.", "hi": "फ़ाइल एक्सप्लोरर नीचे की पट्टी पर पीला फ़ोल्डर है।" },
+      "check": {
+        "kind": "folderShowing",
+        "app": "file-explorer",
+        "folder": "documents"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "select-file",
+      "say": { "en": "Click once on the file you want.", "hi": "जो फ़ाइल चाहिए उस पर एक बार क्लिक कीजिए।" },
+      "hint": { "en": "Click only once. The file turns blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।" },
+      "check": {
+        "kind": "selected",
+        "in": "documents",
+        "itemType": "file",
+        "captureAs": "fileName"
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "copy-and-go",
+      "say": { "en": "Click the Copy button at the top, then click Desktop on the left side.", "hi": "ऊपर कॉपी बटन पर क्लिक कीजिए, फिर बाईं तरफ़ डेस्कटॉप पर क्लिक कीजिए।" },
+      "hint": { "en": "Copy has a picture of two pages.", "hi": "कॉपी बटन पर दो पन्नों की तस्वीर है।" },
+      "check": {
+        "kind": "folderShowing",
+        "app": "file-explorer",
+        "folder": "desktop"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Copy", "hi": "कॉपी करें" },
+            "app": "file-explorer"
+          }
+        }
+      }
+    },
+    {
+      "id": "paste-copy",
+      "say": { "en": "Now click the Paste button at the top.", "hi": "अब ऊपर चिपकाएँ बटन पर क्लिक कीजिए।" },
+      "hint": { "en": "Paste has a picture of a clipboard.", "hi": "चिपकाएँ बटन पर क्लिपबोर्ड की तस्वीर है।" },
+      "check": {
+        "kind": "created",
+        "in": "desktop",
+        "itemType": "file",
+        "captureAs": "copyName"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Paste", "hi": "चिपकाएँ" },
+            "app": "file-explorer"
+          }
+        }
+      }
+    }
+  ]
+}

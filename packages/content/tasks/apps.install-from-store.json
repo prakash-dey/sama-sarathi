@@ -1,0 +1,90 @@
+{
+  "id": "apps.install-from-store",
+  "category": "apps",
+  "title": { "en": "Install an app from the Store", "hi": "स्टोर से ऐप इंस्टॉल करना" },
+  "aliases": {
+    "en": ["install an app", "install app from store", "get a new app", "download an app", "app install karna hai"],
+    "hi": ["ऐप इंस्टॉल करना", "स्टोर से ऐप लेना", "नया ऐप लगाना", "app install karna hai", "app kaise install kare"]
+  },
+  "risky": {
+    "tip": { "en": "Install apps only from the Microsoft Store or the maker's own website. Never install an app because a pop-up or a stranger told you to.", "hi": "ऐप सिर्फ़ Microsoft Store या बनाने वाले की अपनी वेबसाइट से इंस्टॉल कीजिए। पॉपअप या किसी अजनबी के कहने पर कभी कोई ऐप इंस्टॉल मत कीजिए।" }
+  },
+  "done": { "en": "Done! The app is installed. Find it in the Start menu.", "hi": "हो गया! ऐप इंस्टॉल हो गया। उसे प्रारंभ मेनू में ढूँढिए।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-start",
+      "say": { "en": "Click the Start button, the Windows picture at the bottom of the screen.", "hi": "स्क्रीन के नीचे प्रारंभ बटन पर क्लिक कीजिए, यानी Windows की तस्वीर।" },
+      "hint": { "en": "It is on the bottom bar, in the middle or at the left.", "hi": "यह नीचे की पट्टी में है, बीच में या बाईं तरफ़।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Search", "hi": "खोजें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Start", "hi": "प्रारंभ" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "open-store",
+      "say": { "en": "Type Microsoft Store and press Enter. This is the safe place for apps.", "hi": "Microsoft Store लिखिए और Enter दबाइए। ऐप के लिए यही सुरक्षित जगह है।" },
+      "hint": { "en": "It has a picture of a shopping bag.", "hi": "उस पर ख़रीदारी के थैले की तस्वीर है।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "edit",
+          "name": { "en": "Search apps, games, movies and more", "hi": "ऐप्स, गेम, फ़िल्में और बहुत कुछ खोजें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "edit",
+            "name": { "en": "Search", "hi": "खोजें" }
+          }
+        }
+      }
+    },
+    {
+      "id": "pick-app",
+      "say": { "en": "Search for the app you want and click it. Check who made it.", "hi": "जो ऐप चाहिए उसे खोजकर उस पर क्लिक कीजिए। देखिए कि उसे किसने बनाया है।" },
+      "hint": { "en": "Pick apps with many good reviews.", "hi": "ऐसे ऐप चुनिए जिनकी कई अच्छी समीक्षाएँ हों।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "button",
+          "name": { "en": "Get", "hi": "प्राप्त करें" }
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "click-get",
+      "say": { "en": "Click Get, or Install. Did the app finish installing?", "hi": "प्राप्त करें या इंस्टॉल पर क्लिक कीजिए। क्या ऐप इंस्टॉल हो गया?" },
+      "hint": { "en": "Wait until the button changes to Open.", "hi": "जब तक बटन बदलकर खोलें न हो जाए, रुकिए।" },
+      "check": {
+        "kind": "askLearner"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Get", "hi": "प्राप्त करें" }
+          }
+        }
+      }
+    }
+  ]
+}

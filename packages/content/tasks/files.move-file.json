@@ -1,0 +1,87 @@
+{
+  "id": "files.move-file",
+  "category": "files",
+  "title": { "en": "Move a file to the Desktop", "hi": "फ़ाइल को डेस्कटॉप पर ले जाना" },
+  "aliases": {
+    "en": ["move a file", "move file", "move file to desktop", "cut and paste a file", "file ko move karna hai"],
+    "hi": ["फ़ाइल को दूसरी जगह ले जाना", "फ़ाइल मूव करना", "फ़ाइल काटकर चिपकाना", "file move karna hai", "file ko desktop par le jana hai"]
+  },
+  "done": { "en": "Done! ${fileName} is now on your Desktop.", "hi": "हो गया! ${fileName} अब आपके डेस्कटॉप पर है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "open-documents",
+      "say": { "en": "Open File Explorer, then click Documents on the left side.", "hi": "फ़ाइल एक्सप्लोरर खोलिए, फिर बाईं तरफ़ दस्तावेज़ पर क्लिक कीजिए।" },
+      "hint": { "en": "File Explorer is the yellow folder on the bottom bar.", "hi": "फ़ाइल एक्सप्लोरर नीचे की पट्टी पर पीला फ़ोल्डर है।" },
+      "check": {
+        "kind": "folderShowing",
+        "app": "file-explorer",
+        "folder": "documents"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "File Explorer", "hi": "फ़ाइल एक्सप्लोरर" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "select-file",
+      "say": { "en": "Click once on the file you want.", "hi": "जो फ़ाइल चाहिए उस पर एक बार क्लिक कीजिए।" },
+      "hint": { "en": "Click only once. The file turns blue or grey.", "hi": "बस एक बार क्लिक कीजिए। फ़ाइल नीली या स्लेटी हो जाएगी।" },
+      "check": {
+        "kind": "selected",
+        "in": "documents",
+        "itemType": "file",
+        "captureAs": "fileName"
+      },
+      "platforms": {
+        "windows11": {
+          "target": null
+        }
+      }
+    },
+    {
+      "id": "cut-and-go",
+      "say": { "en": "Click the Cut button at the top, then click Desktop on the left side.", "hi": "ऊपर काटें बटन पर क्लिक कीजिए, फिर बाईं तरफ़ डेस्कटॉप पर क्लिक कीजिए।" },
+      "hint": { "en": "Cut has a picture of scissors.", "hi": "काटें बटन पर कैंची की तस्वीर है।" },
+      "check": {
+        "kind": "folderShowing",
+        "app": "file-explorer",
+        "folder": "desktop"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Cut", "hi": "काटें" },
+            "app": "file-explorer"
+          }
+        }
+      }
+    },
+    {
+      "id": "paste-here",
+      "say": { "en": "Now click the Paste button at the top.", "hi": "अब ऊपर चिपकाएँ बटन पर क्लिक कीजिए।" },
+      "hint": { "en": "Paste has a picture of a clipboard.", "hi": "चिपकाएँ बटन पर क्लिपबोर्ड की तस्वीर है।" },
+      "check": {
+        "kind": "exists",
+        "in": "desktop",
+        "name": "${fileName}",
+        "itemType": "file"
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Paste", "hi": "चिपकाएँ" },
+            "app": "file-explorer"
+          }
+        }
+      }
+    }
+  ]
+}

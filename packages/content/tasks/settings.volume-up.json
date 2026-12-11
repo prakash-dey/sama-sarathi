@@ -1,0 +1,54 @@
+{
+  "id": "settings.volume-up",
+  "category": "settings",
+  "title": { "en": "Turn the volume up", "hi": "आवाज़ बढ़ाना" },
+  "aliases": {
+    "en": ["turn the volume up", "increase volume", "make the sound louder", "volume up", "awaaz badhani hai"],
+    "hi": ["आवाज़ बढ़ाना", "आवाज़ तेज़ करना", "वॉल्यूम बढ़ाना", "awaaz badhani hai", "volume kaise badhaye"]
+  },
+  "done": { "en": "Done! The sound is louder now.", "hi": "हो गया! अब आवाज़ तेज़ है।" },
+  "supportedOs": ["windows11"],
+  "steps": [
+    {
+      "id": "click-speaker",
+      "say": { "en": "Click the small speaker picture at the bottom right of the screen.", "hi": "स्क्रीन के नीचे दाईं तरफ़ छोटे स्पीकर के निशान पर क्लिक कीजिए।" },
+      "hint": { "en": "It is next to the clock.", "hi": "यह घड़ी के पास है।" },
+      "check": {
+        "kind": "uiVisible",
+        "target": {
+          "role": "slider",
+          "name": { "en": "Volume", "hi": "वॉल्यूम" },
+          "app": "taskbar"
+        }
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "button",
+            "name": { "en": "Volume", "hi": "वॉल्यूम" },
+            "app": "taskbar"
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-right",
+      "say": { "en": "Drag the round dot to the right, all the way.", "hi": "गोल बिंदु को दाईं ओर, पूरा खींचिए।" },
+      "hint": { "en": "Right is louder. Left is softer.", "hi": "दाईं ओर तेज़ है। बाईं ओर धीमा।" },
+      "check": {
+        "kind": "setting",
+        "key": "audio.volume",
+        "equals": 100
+      },
+      "platforms": {
+        "windows11": {
+          "target": {
+            "role": "slider",
+            "name": { "en": "Volume", "hi": "वॉल्यूम" },
+            "app": "taskbar"
+          }
+        }
+      }
+    }
+  ]
+}

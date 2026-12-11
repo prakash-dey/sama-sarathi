@@ -1,0 +1,163 @@
+{
+  "id": "s02-lock-shared-laptop",
+  "number": 2,
+  "module": "computer-basics",
+  "title": { "en": "Leaving a shared laptop", "hi": "साझा लैपटॉप छोड़ते समय" },
+  "keyLesson": { "en": "Log out and lock the screen before you leave.", "hi": "जाने से पहले लॉग आउट कीजिए और स्क्रीन लॉक कीजिए।" },
+  "durationMin": 4,
+  "app": "desktop",
+  "start": "setup",
+  "nodes": {
+    "setup": {
+      "id": "setup",
+      "phase": "setup",
+      "say": { "en": "Namaste! You are using a shared laptop at the library. You were checking your email.", "hi": "नमस्ते! पुस्तकालय के साझा लैपटॉप पर आपने अपना ईमेल खोला है।" },
+      "interaction": {
+        "type": "continue",
+        "next": "action"
+      }
+    },
+    "action": {
+      "id": "action",
+      "phase": "action",
+      "say": { "en": "Your email is open on the screen. Someone calls you to the door for a moment.", "hi": "आपका ईमेल स्क्रीन पर खुला है। कोई आपको एक पल के लिए दरवाज़े पर बुला रहा है।" },
+      "hint": { "en": "Look at what is open on the screen.", "hi": "देखिए कि स्क्रीन पर क्या-क्या खुला है।" },
+      "screen": {
+        "wallpaper": "default",
+        "windows": [
+          {
+            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स" }
+          },
+          {
+            "title": { "en": "My photos", "hi": "मेरी तस्वीरें" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "notice"
+      }
+    },
+    "notice": {
+      "id": "notice",
+      "phase": "action",
+      "say": { "en": "A new message arrives. Many people use this laptop. Anyone can sit here after you leave.", "hi": "एक नया संदेश आया है। इस लैपटॉप को कई लोग इस्तेमाल करते हैं। आपके जाने के बाद कोई भी यहाँ बैठ सकता है।" },
+      "hint": { "en": "Who can sit at this laptop when you walk away?", "hi": "आपके जाने पर इस लैपटॉप पर कौन बैठ सकता है?" },
+      "screen": {
+        "wallpaper": "default",
+        "notification": {
+          "app": { "en": "Email", "hi": "ईमेल" },
+          "title": { "en": "New message", "hi": "नया संदेश" },
+          "body": { "en": "Your bank statement is ready.", "hi": "आपका बैंक स्टेटमेंट तैयार है।" }
+        },
+        "windows": [
+          {
+            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "continue",
+        "next": "ruko"
+      }
+    },
+    "ruko": {
+      "id": "ruko",
+      "phase": "ruko",
+      "say": { "en": "Ruko! You are about to walk away. What do you notice?", "hi": "रुको! अब उठकर जाने का समय है। आपको क्या दिखता है?" },
+      "hint": { "en": "Think: what can a stranger do if your email stays open?", "hi": "सोचिए: अगर आपका ईमेल खुला रहा तो अजनबी क्या कर सकता है?" },
+      "screen": {
+        "wallpaper": "default",
+        "windows": [
+          {
+            "title": { "en": "Email - Inbox", "hi": "ईमेल - इनबॉक्स" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "ruko": true,
+        "options": [
+          {
+            "id": "walk-away",
+            "label": { "en": "Nothing. I will just walk away.", "hi": "कुछ नहीं। बस उठकर चले जाएँ।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Careful. Anyone can read your email and your bank message.", "hi": "सावधान! कोई भी आपका ईमेल और बैंक का संदेश पढ़ सकता है।" }
+          },
+          {
+            "id": "lock-first",
+            "label": { "en": "Anyone can read my email. I will lock the screen first.", "hi": "कोई भी मेरा ईमेल पढ़ सकता है। पहले स्क्रीन लॉक करें।" },
+            "next": "explain",
+            "safe": true,
+            "feedback": { "en": "Very good! Locked means nobody can open it without your password.", "hi": "बहुत अच्छे! लॉक होने पर आपके पासवर्ड के बिना कोई नहीं खोल सकता।" }
+          },
+          {
+            "id": "two-minutes",
+            "label": { "en": "It is only two minutes. Nothing will happen.", "hi": "बस दो मिनट की बात है। कुछ नहीं होगा।" },
+            "next": "explain",
+            "safe": false,
+            "feedback": { "en": "Two minutes is enough for a thief to send mail or look at your photos.", "hi": "दो मिनट में भी कोई आपका मेल भेज सकता है या तस्वीरें देख सकता है।" }
+          }
+        ]
+      }
+    },
+    "explain": {
+      "id": "explain",
+      "phase": "explain",
+      "say": { "en": "Warning signs: a shared laptop, your account still open, and you are leaving. Safe choice: press the Windows key and L together to lock. When you are finished for good, sign out of every account.", "hi": "ख़तरे के निशान: साझा लैपटॉप, आपका खाता खुला हुआ, और जाने का समय। सही तरीका: Windows की और L एक साथ दबाकर लॉक कीजिए। काम पूरा हो जाए तो हर खाते से लॉग आउट कीजिए।" },
+      "interaction": {
+        "type": "continue",
+        "next": "practise"
+      }
+    },
+    "practise": {
+      "id": "practise",
+      "phase": "practise",
+      "say": { "en": "Now a cyber cafe. You finished checking your bank balance and your time is over. What will you do?", "hi": "अब एक साइबर कैफ़े। आपने बैंक का बैलेंस देख लिया और आपका समय पूरा हो गया। आप क्या करेंगे?" },
+      "hint": { "en": "Closing a window is not the same as signing out.", "hi": "विंडो बंद करना और लॉग आउट करना एक बात नहीं है।" },
+      "screen": {
+        "wallpaper": "plain",
+        "windows": [
+          {
+            "title": { "en": "Online banking - My account", "hi": "ऑनलाइन बैंकिंग - मेरा खाता" }
+          }
+        ]
+      },
+      "interaction": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "leave-open",
+            "label": { "en": "Leave the page open and go.", "hi": "पन्ना खुला छोड़कर चले जाएँ।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "No. The next person can use your bank account.", "hi": "नहीं। अगला व्यक्ति आपका बैंक खाता इस्तेमाल कर सकता है।" }
+          },
+          {
+            "id": "only-close",
+            "label": { "en": "Only close the window.", "hi": "बस विंडो बंद कर दें।" },
+            "next": "end",
+            "safe": false,
+            "feedback": { "en": "Not enough. You may still be signed in. Log out first.", "hi": "काफ़ी नहीं। हो सकता है आप अभी भी लॉग इन हों। पहले लॉग आउट कीजिए।" }
+          },
+          {
+            "id": "sign-out",
+            "label": { "en": "Log out of the bank page, then close it.", "hi": "बैंक के पन्ने से लॉग आउट करें, फिर उसे बंद करें।" },
+            "next": "end",
+            "safe": true,
+            "feedback": { "en": "Perfect! Log out first, then close.", "hi": "बिल्कुल सही! पहले लॉग आउट, फिर बंद।" }
+          }
+        ]
+      }
+    },
+    "end": {
+      "id": "end",
+      "phase": "done",
+      "say": { "en": "Well done! Log out and lock before you leave a shared computer.", "hi": "शाबाश! साझा कंप्यूटर छोड़ने से पहले लॉग आउट और लॉक कीजिए।" },
+      "interaction": {
+        "type": "end"
+      }
+    }
+  }
+}
