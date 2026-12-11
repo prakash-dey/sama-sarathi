@@ -53,3 +53,22 @@ export const SEED_FILES: Partial<Record<KnownFolder, SeedEntry[]>> = {
 
 /** Extra space around a target so the pointer ring does not touch it. */
 export const POINTER_PADDING_PX = 8;
+
+/** Learner codes shown in facilitator exports instead of names, e.g. "L-7K2Q". No 0/O/1/I so they can be read aloud. */
+export const LEARNER_CODE_PREFIX = "L-";
+export const LEARNER_CODE_LENGTH = 4;
+export const LEARNER_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+export const LEARNER_CODE_MAX_ATTEMPTS = 1000;
+
+/** Window width at or below which the Task screen uses its compact companion layout (keep in sync with styles.css). */
+export const COMPANION_MAX_WIDTH_PX = 420;
+
+/** Demo mode (F19): keyboard shortcut on the Welcome screen, and autoplay pacing. */
+export const DEMO_SHORTCUT = { key: "d", ctrl: true, shift: true } as const;
+/** How long a caption stays before the demo moves on by itself. */
+export const DEMO_ADVANCE_MS = 3500;
+/** How long the demo waits at a choice before it picks the safe option. */
+export const DEMO_CHOICE_PAUSE_MS = 3000;
+
+/** Spoken answers shorter than this are not matched against option labels (a stray "a" must not pick one). */
+export const SPOKEN_MATCH_MIN_CHARS = 4;

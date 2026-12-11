@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import { guideLexicon, scenarios, tasks } from "@saarthi/content";
+import { guideLexicon, quiz, scenarios, tasks } from "@saarthi/content";
 import { fill, localize, type Lang, type LocalizedText, type Scenario, type TaskDef } from "@saarthi/core";
 // UI chrome strings live in the app; reading them keeps the tests from retyping them.
 import { SEED_FILES } from "../../apps/desktop/src/config";
@@ -58,13 +58,97 @@ export interface LearnerSetup {
   language: Lang;
 }
 
-/** Walks the "new learner" wizard and lands on Home. */
-export async function createLearner(page: Page, setup: LearnerSetup): Promise<void> {
+export const QUIZ_QUESTION_COUNT = 10;
+export const INTRO_SLIDE_COUNT = 3;
+const ACTIVE_LEARNER_KEY = "saarthi:v1:active";
+const PROFILES_KEY = "saarthi:v1:profiles";
+const MEMORY_KEY_PREFIX = "saarthi:v1:memory:";
+
+/** Name, avatar, language: the start of the new-learner wizard, ending on the explanation slides. */
+export async function createProfile(page: Page, setup: LearnerSetup): Promise<void> {
   await page.getByTestId("new-learner").click();
   await page.getByTestId(`lang-${setup.language}`).click();
   await page.getByTestId("avatar-next").click();
   await page.getByTestId("name-input").fill(setup.name);
   await page.getByTestId("create-profile").click();
+  await expect(page.getByTestId("screen-intro")).toBeVisible();
+}
+
+/** Clicks through the three explanation slides; `consent` sets the "let my teacher see" toggle. */
+export async function walkIntro(page: Page, consent = false): Promise<void> {
+  for (let slide = 1; slide < INTRO_SLIDE_COUNT; slide++) await page.getByTestId("intro-next").click();
+  if (consent) await page.getByTestId("consent-toggle").click();
+  await page.getByTestId("intro-start").click();
+  await expect(page.getByTestId("screen-quiz")).toBeVisible();
+}
+
+/** Answers every quiz question: the correct option, or the first one. */
+export async function takeQuiz(page: Page, answer: "correct" | "first" = "first"): Promise<void> {
+  for (const question of quiz.questions) {
+    const option = answer === "correct" ? (question.options.find((candidate) => candidate.correct) ?? question.options[0]) : question.options[0];
+    if (!option) throw new Error(`Quiz question ${question.id} has no options`);
+    await page.getByTestId(`quiz-option-${option.id}`).click();
+  }
+  await expect(page.getByTestId("screen-quiz-summary")).toBeVisible();
+}
+
+/**
+ * Walks the whole first-run flow (wizard, explanation, pre-check) and leaves Saarthi in the
+ * first story, as a new learner would be.
+ */
+export async function completeFirstRun(page: Page, setup: LearnerSetup, consent = false): Promise<void> {
+  await createProfile(page, setup);
+  await walkIntro(page, consent);
+  await takeQuiz(page);
+  await page.getByTestId("quiz-continue").click();
+  await expect(page.getByTestId("screen-player")).toHaveAttribute("data-scenario", scenarios[0]?.id ?? "");
+}
+
+/** The single place tests make a learner: full first run, then back to Home so tests start from there. */
+export async function createLearner(page: Page, setup: LearnerSetup): Promise<void> {
+  await completeFirstRun(page, setup);
+  await page.getByTestId("back-scenarios").click();
+  await page.getByTestId("back-home").click();
+  await expect(page.getByTestId("screen-home")).toBeVisible();
+}
+
+/** What the app has stored in this browser: profiles and the signed-in learner's memory records. */
+export async function readStorage(page: Page): Promise<{ profiles: Record<string, unknown>[]; memory: { id: string; item: Record<string, unknown> }[]; keys: string[] }> {
+  return page.evaluate(
+    ({ activeKey, profilesKey, memoryPrefix }) => {
+      const activeId = window.localStorage.getItem(activeKey);
+      const profiles = JSON.parse(window.localStorage.getItem(profilesKey) ?? "[]");
+      const memory = activeId ? JSON.parse(window.localStorage.getItem(`${memoryPrefix}${activeId}`) ?? "[]") : [];
+      return { profiles, memory, keys: Object.keys(window.localStorage) };
+    },
+    { activeKey: ACTIVE_LEARNER_KEY, profilesKey: PROFILES_KEY, memoryPrefix: MEMORY_KEY_PREFIX },
+  );
+}
+
+/** Adds memory records for the signed-in learner straight into localStorage (then reload and pick the profile). */
+export async function seedMemory(page: Page, items: Record<string, unknown>[]): Promise<void> {
+  await page.evaluate(
+    ({ activeKey, memoryPrefix, records }) => {
+      const activeId = window.localStorage.getItem(activeKey);
+      if (!activeId) throw new Error("No signed-in learner to seed");
+      const key = `${memoryPrefix}${activeId}`;
+      const existing = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+      const added = (JSON.parse(records) as Record<string, unknown>[]).map((item, index) => ({ id: `seed-${index}`, learnerId: activeId, at: "2026-01-02T00:00:00.000Z", item }));
+      window.localStorage.setItem(key, JSON.stringify([...existing, ...added]));
+    },
+    { activeKey: ACTIVE_LEARNER_KEY, memoryPrefix: MEMORY_KEY_PREFIX, records: JSON.stringify(items) },
+  );
+}
+
+/** A passed-scenario memory item. */
+export function passedScenarioItem(scenarioId: string): Record<string, unknown> {
+  return { kind: "scenario", result: { scenarioId, attempt: 1, practisePassed: true, firstTrySafe: 1, firstTryTotal: 1, hintsUsed: 0, skipped: false } };
+}
+
+/** Reloads the app and signs the named learner back in. */
+export async function reloadAs(page: Page, name: string): Promise<void> {
+  await page.reload();
+  await page.getByTestId(`profile-${name}`).click();
   await expect(page.getByTestId("screen-home")).toBeVisible();
 }
 

@@ -2,7 +2,8 @@ import type { Lang, LearnerProfile } from "@saarthi/core";
 import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
-import { AVATAR_IDS, DEFAULT_PREFS, NAME_MAX_LENGTH, PIN_LENGTH } from "../config";
+import { AVATAR_IDS, DEFAULT_PREFS, DEMO_SHORTCUT, NAME_MAX_LENGTH, PIN_LENGTH } from "../config";
+import { generateLearnerCode } from "../lib/learner-code";
 import { hashPin, newId } from "../services/store";
 import { uiText, useT } from "../ui-strings";
 
@@ -28,6 +29,19 @@ export function Welcome() {
       setLoaded(true);
     });
   }, [store]);
+
+  // Demo mode (F19) is for facilitators and funders: a keyboard shortcut, not a button learners might press.
+  const { navigate } = app;
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey === DEMO_SHORTCUT.ctrl && event.shiftKey === DEMO_SHORTCUT.shift && event.key.toLowerCase() === DEMO_SHORTCUT.key) {
+        event.preventDefault();
+        navigate({ name: "demo" });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate]);
 
   useEffect(() => {
     say(uiText("welcomeSay"));
@@ -82,10 +96,13 @@ export function Welcome() {
       avatar,
       prefs: { ...DEFAULT_PREFS, lang },
       createdAt: new Date().toISOString(),
+      code: generateLearnerCode(new Set(profiles.map((existing) => existing.code))),
+      allowFacilitatorDetail: false,
       ...(pinHash ? { pinHash } : {}),
     };
     await store.saveProfile(profile);
-    app.signIn(profile);
+    // First run continues with the spoken explanation, then the pre-check, then story 1.
+    app.signIn(profile, { name: "intro" });
   };
 
   const remove = async (id: string) => {

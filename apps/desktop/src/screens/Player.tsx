@@ -3,7 +3,9 @@ import { scenarios } from "@saarthi/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RUKO_DURATION_MS } from "../config";
 import { useApp, type Route } from "../app-context";
+import { RukoOverlay } from "../components/RukoOverlay";
 import { SimApp } from "../components/SimApps";
+import { useStickyScreen } from "../lib/sticky-screen";
 import { playBeep } from "../services/beep";
 import { useT } from "../ui-strings";
 
@@ -42,6 +44,7 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
   const unsavedResultRef = useRef<ScenarioResult | null>(null);
   const rukoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const audioOn = learner?.prefs.audio ?? true;
+  const screen = useStickyScreen(node);
 
   const saveResult = useCallback(() => {
     const unsaved = unsavedResultRef.current;
@@ -124,16 +127,9 @@ function PlayerInner({ scenario }: { scenario: Scenario }) {
         </button>
       </div>
 
-      <SimApp app={scenario.app} screen={node.screen} />
+      <SimApp app={scenario.app} screen={screen} />
 
-      {ruko && (
-        <div className="ruko-overlay" data-testid="ruko-overlay" role="alert">
-          <div className="ruko-hand" aria-hidden="true">
-            ✋
-          </div>
-          <div className="ruko-text">{translate("ruko")}</div>
-        </div>
-      )}
+      {ruko && <RukoOverlay />}
 
       {!ruko && node.interaction.type === "continue" && (
         <button type="button" className="btn primary huge" data-testid="next-button" onClick={() => send({ type: "continue" })}>

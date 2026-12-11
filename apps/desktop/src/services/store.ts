@@ -1,4 +1,5 @@
 import type { LearnerProfile, LearnerStore, MemoryRecord } from "@saarthi/core";
+import { generateLearnerCode } from "../lib/learner-code";
 
 const PREFIX = "saarthi:v1:";
 const PROFILES_KEY = `${PREFIX}profiles`;
@@ -15,12 +16,35 @@ function readJson<T>(storage: Storage, key: string, fallback: T): T {
   }
 }
 
+/** A profile as an older build stored it: without the pseudonymous code and the facilitator-detail choice. */
+export type StoredProfile = Omit<LearnerProfile, "code" | "allowFacilitatorDetail"> & Partial<Pick<LearnerProfile, "code" | "allowFacilitatorDetail">>;
+
+/**
+ * Brings profiles from older builds up to the current shape: assigns a unique code and defaults
+ * facilitator detail to off. `migrated` lists the profiles that changed and must be saved back.
+ */
+export function migrateProfiles(stored: StoredProfile[]): { profiles: LearnerProfile[]; migrated: LearnerProfile[] } {
+  const takenCodes = new Set(stored.flatMap((profile) => (profile.code ? [profile.code] : [])));
+  const migrated: LearnerProfile[] = [];
+  const profiles = stored.map((profile): LearnerProfile => {
+    if (profile.code !== undefined && profile.allowFacilitatorDetail !== undefined) return { ...profile, code: profile.code, allowFacilitatorDetail: profile.allowFacilitatorDetail };
+    const code = profile.code ?? generateLearnerCode(takenCodes);
+    takenCodes.add(code);
+    const upgraded: LearnerProfile = { ...profile, code, allowFacilitatorDetail: profile.allowFacilitatorDetail ?? false };
+    migrated.push(upgraded);
+    return upgraded;
+  });
+  return { profiles, migrated };
+}
+
 /** LearnerStore over localStorage (browser dev build). Desktop build swaps in encrypted SQLite. */
 export class LocalLearnerStore implements LearnerStore {
   constructor(private readonly storage: Storage = window.localStorage) {}
 
   async listProfiles(): Promise<LearnerProfile[]> {
-    return readJson<LearnerProfile[]>(this.storage, PROFILES_KEY, []);
+    const { profiles, migrated } = migrateProfiles(readJson<StoredProfile[]>(this.storage, PROFILES_KEY, []));
+    if (migrated.length > 0) this.storage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+    return profiles;
   }
 
   async saveProfile(profile: LearnerProfile): Promise<void> {

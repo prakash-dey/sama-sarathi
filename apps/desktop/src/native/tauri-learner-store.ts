@@ -1,11 +1,14 @@
 import type { LearnerProfile, LearnerStore, MemoryRecord } from "@saarthi/core";
 import { invoke } from "@tauri-apps/api/core";
+import { migrateProfiles, type StoredProfile } from "../services/store";
 import { COMMANDS } from "./bridge-names";
 
 /** LearnerStore over the encrypted SQLite store in the Rust shell. */
 export class TauriLearnerStore implements LearnerStore {
-  listProfiles(): Promise<LearnerProfile[]> {
-    return invoke<LearnerProfile[]>(COMMANDS.storeListProfiles);
+  async listProfiles(): Promise<LearnerProfile[]> {
+    const { profiles, migrated } = migrateProfiles(await invoke<StoredProfile[]>(COMMANDS.storeListProfiles));
+    for (const profile of migrated) await this.saveProfile(profile);
+    return profiles;
   }
 
   saveProfile(profile: LearnerProfile): Promise<void> {

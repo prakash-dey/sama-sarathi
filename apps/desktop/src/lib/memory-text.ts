@@ -36,5 +36,7 @@ export function describeMemory(record: MemoryRecord): LocalizedText {
     }
     case "quiz":
       return uiText("memQuiz", { score: String(item.score), total: String(item.total) });
+    case "stepHelp":
+      return withTitle("memStepHelp", taskTitle(item.taskId), { step: String(item.stepIndex + 1) });
   }
 }

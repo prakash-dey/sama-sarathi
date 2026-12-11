@@ -165,6 +165,105 @@ export const STRINGS = {
   off: { en: "Off", hi: "बंद" },
   highContrast: { en: "High contrast", hi: "ज़्यादा साफ़ रंग" },
   settingsSaved: { en: "Saved", hi: "सेव हो गया" },
+  // --- WO-15: first run, quiz, simulated apps, demo mode (added as one group) ---
+  introSlideOf: { en: "${a} of ${b}", hi: "${a} / ${b}" },
+  introTitleWatch: { en: "What I watch", hi: "मैं क्या देखती हूँ" },
+  introBodyWatch: {
+    en: "When I help you with your computer, I look at the screen. You will see this eye. It means I am watching. I only look. I never change anything myself.",
+    hi: "जब मैं आपके कंप्यूटर में मदद करती हूँ, तो मैं स्क्रीन देखती हूँ। आपको यह आँख दिखेगी। इसका मतलब है कि मैं देख रही हूँ। मैं सिर्फ़ देखती हूँ, अपने आप कुछ नहीं बदलती।",
+  },
+  introTitleMemory: { en: "What I remember", hi: "मुझे क्या याद रहता है" },
+  introBodyMemory: {
+    en: "I remember your name, what you finished, and what was hard. You can see it all on the Memory page and delete anything. I never remember passwords or what you type.",
+    hi: "मुझे आपका नाम, आपके पूरे किए काम और जो मुश्किल लगा, याद रहता है। यह सब आप \"याद\" पन्ने पर देख सकते हैं और कुछ भी मिटा सकते हैं। मुझे पासवर्ड या आपका लिखा हुआ याद नहीं रहता।",
+  },
+  introTitlePause: { en: "How to pause me", hi: "मुझे कैसे रोकें" },
+  introBodyPause: {
+    en: "Press the Pause watching button any time. Then I stop looking until you press Start watching again. You are always in charge.",
+    hi: "जब चाहें \"देखना रोकें\" बटन दबाइए। तब मैं देखना बंद कर दूँगी, जब तक आप \"फिर से देखना शुरू करें\" न दबाएँ। हमेशा आप ही मालिक हैं।",
+  },
+  introEyeLabel: { en: "An eye: Saarthi is watching", hi: "एक आँख: सारथी देख रही हैं" },
+  consentLabel: { en: "Let my teacher see my detailed activity", hi: "मेरे शिक्षक को मेरी पूरी गतिविधि देखने दें" },
+  consentHint: {
+    en: "Your teacher always sees how far you have got. This lets them also see where you needed help. You can change it later in Settings.",
+    hi: "आपके शिक्षक हमेशा देख सकते हैं कि आप कहाँ तक पहुँचे। इससे वे यह भी देख सकेंगे कि आपको कहाँ मदद चाहिए थी। इसे आप बाद में सेटिंग में बदल सकते हैं।",
+  },
+  startLearning: { en: "Start", hi: "शुरू करें" },
+
+  quizPreTitle: { en: "A quick check", hi: "एक छोटी जाँच" },
+  quizPostTitle: { en: "Check again", hi: "फिर से जाँच" },
+  quizPreSay: {
+    en: "Let me see what you know. There are no marks to lose. Tap the answer you think is best.",
+    hi: "देखते हैं आपको क्या आता है। इसमें नंबर नहीं कटते। जो जवाब सबसे ठीक लगे, उसे दबाइए।",
+  },
+  quizPostSay: {
+    en: "You finished all the stories! Let us see what you know now. Tap the answer you think is best.",
+    hi: "आपने सारी कहानियाँ पूरी कर लीं! देखते हैं अब आपको क्या आता है। जो जवाब सबसे ठीक लगे, उसे दबाइए।",
+  },
+  quizQuestionOf: { en: "Question ${a} of ${b}", hi: "सवाल ${a} / ${b}" },
+  quizOptions: { en: "Answers", hi: "जवाब" },
+  quizSpeak: { en: "Say your answer", hi: "जवाब बोलिए" },
+  quizListening: { en: "Listening... tap to stop", hi: "सुन रही हूँ... रोकने के लिए दबाइए" },
+  quizNotHeard: { en: "I did not catch that. Say the number or tap an answer.", hi: "मैं समझ नहीं पाई। नंबर बोलिए या कोई जवाब दबाइए।" },
+  quizSummaryTitle: { en: "All done!", hi: "हो गया!" },
+  quizScorePre: { en: "You got ${score} of ${total}. This is just where we start.", hi: "आपके ${total} में से ${score} सही रहे। यह तो बस शुरुआत है।" },
+  quizScorePost: { en: "You got ${score} of ${total}.", hi: "आपके ${total} में से ${score} सही रहे।" },
+  quizBefore: { en: "Before the stories you got ${score} of ${total}.", hi: "कहानियों से पहले ${total} में से ${score} सही थे।" },
+  quizStartStory: { en: "Start the first story", hi: "पहली कहानी शुरू करें" },
+
+  suggestedNext: { en: "Next story: ${title}", hi: "अगली कहानी: ${title}" },
+  preCheckCta: { en: "Take the first quick check", hi: "पहली छोटी जाँच करें" },
+  postCheckCta: { en: "You finished all the stories! Check what you know now", hi: "आपने सारी कहानियाँ पूरी कीं! जाँचिए अब आपको क्या आता है" },
+  postCheckDone: { en: "Check after the stories: ${score} of ${total}", hi: "कहानियों के बाद की जाँच: ${total} में से ${score}" },
+  learnedButton: { en: "What I learned", hi: "मैंने क्या सीखा" },
+  learnedSay: { en: "These are the lessons from the stories you passed.", hi: "आपकी पास की हुई कहानियों के सबक़ ये हैं।" },
+  learnedEmpty: { en: "Pass a story to see its lesson here.", hi: "किसी कहानी में पास होइए, उसका सबक़ यहाँ दिखेगा।" },
+  memStepHelp: { en: "You needed help at step ${step}: ${task}", hi: "कदम ${step} पर आपको मदद चाहिए थी: ${task}" },
+  stopTask: { en: "Stop", hi: "बंद करें" },
+  consentSetting: { en: "Teacher can see my detailed activity", hi: "शिक्षक मेरी पूरी गतिविधि देख सकते हैं" },
+
+  verifiedBadge: { en: "Verified account", hi: "जाँचा हुआ खाता" },
+  browserSecure: { en: "Secure connection", hi: "सुरक्षित कनेक्शन" },
+  browserNotSecure: { en: "Not secure", hi: "सुरक्षित नहीं" },
+  mailAttachment: { en: "Attachment", hi: "अटैचमेंट" },
+  upiRequestTitle: { en: "Money request", hi: "पैसे की माँग" },
+  upiSendTitle: { en: "Send money", hi: "पैसे भेजें" },
+  upiRequestFrom: { en: "${payee} is asking you for money", hi: "${payee} आपसे पैसे माँग रहे हैं" },
+  upiSendTo: { en: "You are paying ${payee}", hi: "आप ${payee} को पैसे दे रहे हैं" },
+  upiApprove: { en: "Pay", hi: "भुगतान करें" },
+  upiDecline: { en: "Decline", hi: "मना करें" },
+  upiPinTitle: { en: "Enter UPI PIN", hi: "UPI पिन डालिए" },
+  upiPinPad: { en: "Number pad", hi: "नंबर पैड" },
+  aiLabel: { en: "AI", hi: "AI" },
+  aiLabelFull: { en: "Written by AI", hi: "AI ने लिखा" },
+  aiDraft: { en: "Draft", hi: "मसौदा" },
+  aiYou: { en: "You", hi: "आप" },
+  fmWarning: { en: "Warning: looks unsafe", hi: "चेतावनी: असुरक्षित लगता है" },
+  fmKindFolder: { en: "Folder", hi: "फ़ोल्डर" },
+  fmKindFile: { en: "File", hi: "फ़ाइल" },
+  fmKindApp: { en: "Program", hi: "प्रोग्राम" },
+  fmKindDrive: { en: "Drive", hi: "ड्राइव" },
+  desktopLocked: { en: "This computer is locked", hi: "यह कंप्यूटर लॉक है" },
+  desktopNotification: { en: "Notification", hi: "सूचना" },
+  desktopWindow: { en: "Window", hi: "खिड़की" },
+  fakeButton: { en: "(button on the screen)", hi: "(स्क्रीन पर बटन)" },
+  popupWarningLabel: { en: "Pop-up window", hi: "पॉप-अप खिड़की" },
+
+  demoTitle: { en: "Demo mode", hi: "डेमो मोड" },
+  demoPick: { en: "Pick the stories to play", hi: "चलाने के लिए कहानियाँ चुनिए" },
+  demoStart: { en: "Start the demo", hi: "डेमो शुरू करें" },
+  demoSelectAll: { en: "Select all", hi: "सब चुनें" },
+  demoSelectNone: { en: "Select none", hi: "कोई नहीं" },
+  demoPause: { en: "Pause", hi: "रोकें" },
+  demoResume: { en: "Play", hi: "चलाएँ" },
+  demoPaused: { en: "Paused", hi: "रुका हुआ" },
+  demoNextNode: { en: "Next", hi: "आगे" },
+  demoPreviousStory: { en: "Previous story", hi: "पिछली कहानी" },
+  demoRestart: { en: "Restart story", hi: "कहानी दोबारा" },
+  demoExit: { en: "Exit demo", hi: "डेमो से बाहर" },
+  demoKeys: { en: "Space: pause or play   Right arrow: next   Left arrow: previous story   R: restart   Esc: exit", hi: "स्पेस: रोकें/चलाएँ   दायाँ तीर: आगे   बायाँ तीर: पिछली कहानी   R: दोबारा   Esc: बाहर" },
+  demoDone: { en: "The demo is finished.", hi: "डेमो पूरा हुआ।" },
+  demoNothingPicked: { en: "Pick at least one story.", hi: "कम से कम एक कहानी चुनिए।" },
 } as const satisfies Record<string, LocalizedText>;
 
 export type UiKey = keyof typeof STRINGS;
@@ -182,3 +281,15 @@ export function useT(): TFn {
   const { lang } = useApp();
   return useCallback((key, vars = {}) => localize(uiText(key, vars), lang), [lang]);
 }
+
+/**
+ * Words a learner may say for "answer number N" (position = N - 1), per language, already in the
+ * form `normalise` produces. Hindi learners often say the English number too.
+ */
+export const SPOKEN_OPTION_NUMBERS: readonly Record<"en" | "hi", readonly string[]>[] = [
+  { en: ["1", "one", "first", "ek"], hi: ["१", "1", "एक", "पहला", "पहली", "पहले"] },
+  { en: ["2", "two", "second", "do"], hi: ["२", "2", "दो", "दूसरा", "दूसरी", "दूसरे"] },
+  { en: ["3", "three", "third", "teen"], hi: ["३", "3", "तीन", "तीसरा", "तीसरी", "तीसरे"] },
+  { en: ["4", "four", "fourth", "char"], hi: ["४", "4", "चार", "चौथा", "चौथी", "चौथे"] },
+  { en: ["5", "five", "fifth", "panch"], hi: ["५", "5", "पाँच", "पांच", "पाचवाँ", "पाँचवाँ"] },
+];
