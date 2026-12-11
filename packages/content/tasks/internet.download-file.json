@@ -4,7 +4,8 @@
   "title": { "en": "Download a file", "hi": "फ़ाइल डाउनलोड करना", "hinglish": "File download karna" },
   "aliases": {
     "en": ["download a file", "download file", "download a pdf", "save a file from internet", "file download karni hai"],
-    "hi": ["फ़ाइल डाउनलोड करना", "इंटरनेट से फ़ाइल लेना", "पीडीएफ़ डाउनलोड करना", "file download karni hai", "download kaise kare", "file download karo", "internet se file kaise le", "pdf download karni hai"]
+    "hi": ["फ़ाइल डाउनलोड करना", "इंटरनेट से फ़ाइल लेना", "पीडीएफ़ डाउनलोड करना"],
+    "hinglish": ["file download karni hai", "download kaise kare", "file download karo", "internet se file kaise le", "pdf download karni hai"]
   },
   "risky": {
     "tip": { "en": "Download only from websites you trust. Never open a file that ends in .exe unless you are sure. If a website asks you to install something, stop and ask someone you trust.", "hi": "डाउनलोड सिर्फ़ भरोसेमंद वेबसाइट से कीजिए। जब तक पक्का न हो, .exe पर ख़त्म होने वाली फ़ाइल कभी मत खोलिए। अगर वेबसाइट कुछ इंस्टॉल करने को कहे तो रुककर किसी भरोसेमंद से पूछिए।", "hinglish": "Download sirf bharosemand website se kijiye. Jab tak pakka na ho, .exe par khatam hone wali file kabhi mat kholiye. Agar website kuch install karne ko kahe toh rukkar kisi bharosemand se poochhiye." }

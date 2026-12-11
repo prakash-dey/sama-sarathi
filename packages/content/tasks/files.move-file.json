@@ -4,7 +4,8 @@
   "title": { "en": "Move a file to the Desktop", "hi": "फ़ाइल को डेस्कटॉप पर ले जाना", "hinglish": "File ko Desktop par le jaana" },
   "aliases": {
     "en": ["move a file", "move file", "move file to desktop", "cut and paste a file", "file ko move karna hai"],
-    "hi": ["फ़ाइल को दूसरी जगह ले जाना", "फ़ाइल मूव करना", "फ़ाइल काटकर चिपकाना", "file move karna hai", "file ko desktop par le jana hai", "file move karo", "file ko dusri jagah le jana hai", "cut paste kaise kare", "file ko desktop par move kaise kare"]
+    "hi": ["फ़ाइल को दूसरी जगह ले जाना", "फ़ाइल मूव करना", "फ़ाइल काटकर चिपकाना"],
+    "hinglish": ["file move karna hai", "file ko desktop par le jana hai", "file move karo", "file ko dusri jagah le jana hai", "cut paste kaise kare", "file ko desktop par move kaise kare"]
   },
   "done": { "en": "Done! ${fileName} is now on your Desktop.", "hi": "हो गया! ${fileName} अब आपके डेस्कटॉप पर है।", "hinglish": "Ho gaya! ${fileName} ab aapke Desktop par hai." },
   "supportedOs": ["windows11"],

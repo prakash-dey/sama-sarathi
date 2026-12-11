@@ -4,7 +4,8 @@
   "title": { "en": "Open a new tab", "hi": "नया टैब खोलना", "hinglish": "Naya tab kholna" },
   "aliases": {
     "en": ["open a new tab", "new tab", "open another page", "open tab in browser", "naya tab kholna hai"],
-    "hi": ["नया टैब खोलना", "नया पन्ना खोलना", "दूसरा टैब खोलना", "naya tab kholna hai", "new tab kaise khole", "naya tab kholo", "dusra page kholna hai", "ek aur tab chahiye"]
+    "hi": ["नया टैब खोलना", "नया पन्ना खोलना", "दूसरा टैब खोलना"],
+    "hinglish": ["naya tab kholna hai", "new tab kaise khole", "naya tab kholo", "dusra page kholna hai", "ek aur tab chahiye"]
   },
   "done": { "en": "Done! You opened a new tab.", "hi": "हो गया! आपने नया टैब खोल लिया।", "hinglish": "Ho gaya! Aapne naya tab khol liya." },
   "supportedOs": ["windows11"],

@@ -4,7 +4,8 @@
   "title": { "en": "Delete a file", "hi": "फ़ाइल मिटाना", "hinglish": "File delete karna" },
   "aliases": {
     "en": ["delete a file", "delete file", "remove a file", "remove file", "file kaise delete kare", "file delete karna hai"],
-    "hi": ["फ़ाइल मिटाना", "फाइल मिटाना", "फ़ाइल हटाना", "फ़ाइल डिलीट करना", "file delete karna hai", "file hatana hai", "file delete kaise kare", "file hatao", "file mitana hai", "file delete karo"]
+    "hi": ["फ़ाइल मिटाना", "फाइल मिटाना", "फ़ाइल हटाना", "फ़ाइल डिलीट करना"],
+    "hinglish": ["file delete karna hai", "file hatana hai", "file delete kaise kare", "file hatao", "file mitana hai", "file delete karo"]
   },
   "risky": {
     "tip": { "en": "Be careful. A deleted file goes to the Recycle Bin, so you can still get it back for a while. But check the file name before you delete.", "hi": "सावधान रहिए। मिटाई हुई फ़ाइल रिसाइकिल बिन में जाती है, इसलिए कुछ समय तक वापस मिल सकती है। फिर भी मिटाने से पहले फ़ाइल का नाम ज़रूर देख लीजिए।", "hinglish": "Saavdhaan rahiye. Delete ki hui file Recycle Bin mein jaati hai, isliye kuch samay tak wapas mil sakti hai. Phir bhi delete karne se pehle file ka naam zaroor dekh lijiye." }

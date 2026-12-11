@@ -4,7 +4,8 @@
   "title": { "en": "Open Paint to draw", "hi": "चित्र बनाने के लिए Paint खोलना", "hinglish": "Picture banane ke liye Paint kholna" },
   "aliases": {
     "en": ["open paint", "start paint", "i want to draw", "open drawing app", "paint kholo"],
-    "hi": ["Paint खोलना", "पेंट खोलना", "चित्र बनाना", "paint kholna hai", "drawing kaise kare", "paint kholo", "drawing banani hai", "chitra banana hai", "paint chalu karo"]
+    "hi": ["Paint खोलना", "पेंट खोलना", "चित्र बनाना"],
+    "hinglish": ["paint kholna hai", "drawing kaise kare", "paint kholo", "drawing banani hai", "chitra banana hai", "paint chalu karo"]
   },
   "done": { "en": "Done! Paint is open. Try drawing a line.", "hi": "हो गया! Paint खुल गया। एक लकीर खींचकर देखिए।", "hinglish": "Ho gaya! Paint khul gaya. Ek lakeer kheenchkar dekhiye." },
   "supportedOs": ["windows11"],

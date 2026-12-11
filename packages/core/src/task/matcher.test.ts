@@ -3,11 +3,11 @@ import type { TaskDef } from "../types";
 import { testMatcherLexicon } from "../test-fixtures";
 import { matchTask, normalise } from "./matcher";
 
-const makeTask = (id: string, en: string[], hi: string[]): TaskDef => ({
+const makeTask = (id: string, en: string[], hi: string[], hinglish?: string[]): TaskDef => ({
   id,
   category: "files",
   title: { en: id, hi: id },
-  aliases: { en, hi },
+  aliases: hinglish ? { en, hi, hinglish } : { en, hi },
   done: { en: "", hi: "" },
   steps: [],
   supportedOs: ["windows11"],
@@ -36,10 +36,18 @@ describe("matchTask", () => {
     expect(matches[0]?.taskId).toBe("files.create-folder");
     expect(matches[0]?.score).toBeGreaterThanOrEqual(0.5);
   });
-  test("Hinglish learner typing romanised Hindi prefers the hi aliases on ties", () => {
-    const tied: TaskDef[] = [makeTask("a.first", ["folder banao"], []), makeTask("b.second", [], ["folder banao"])];
-    expect(matchTask("folder banao", tied, "hinglish", testMatcherLexicon)[0]?.taskId).toBe("b.second");
-    expect(matchTask("folder banao", tied, "en", testMatcherLexicon)[0]?.taskId).toBe("a.first");
+  test("a Hinglish learner prefers hinglish aliases, then hi, then en, on ties", () => {
+    const phrase = "folder banao";
+    const inEn = makeTask("a.en", [phrase], []);
+    const inHi = makeTask("b.hi", [], [phrase]);
+    const inHinglish = makeTask("c.hinglish", [], [], [phrase]);
+    expect(matchTask(phrase, [inEn, inHi, inHinglish], "hinglish", testMatcherLexicon)[0]?.taskId).toBe("c.hinglish");
+    expect(matchTask(phrase, [inEn, inHi], "hinglish", testMatcherLexicon)[0]?.taskId).toBe("b.hi");
+    expect(matchTask(phrase, [inHi, inEn], "en", testMatcherLexicon)[0]?.taskId).toBe("a.en");
+  });
+  test("hinglish aliases match for every learner language", () => {
+    const task = makeTask("d.task", ["x"], ["y"], ["folder banao"]);
+    for (const lang of ["en", "hi", "hinglish"] as const) expect(matchTask("folder banao", [task], lang, testMatcherLexicon)[0]?.taskId).toBe("d.task");
   });
   test("Hindi with nukta variants", () => {
     const matches = matchTask("फ़ोल्डर कैसे बनाएं", tasks, "hi", testMatcherLexicon);

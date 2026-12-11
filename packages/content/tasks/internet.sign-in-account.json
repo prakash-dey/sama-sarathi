@@ -4,7 +4,8 @@
   "title": { "en": "Sign in to your email", "hi": "ईमेल में साइन इन करना", "hinglish": "Email mein sign in karna" },
   "aliases": {
     "en": ["sign in to my email", "log in to email", "login to my account", "sign in to account", "email me login karna hai"],
-    "hi": ["ईमेल में साइन इन करना", "ईमेल में लॉग इन करना", "अपने खाते में जाना", "email me login karna hai", "account me sign in kaise kare", "email mein login karo", "email me sign in kaise kare", "apne account mein login karna hai", "email kholna hai"]
+    "hi": ["ईमेल में साइन इन करना", "ईमेल में लॉग इन करना", "अपने खाते में जाना"],
+    "hinglish": ["email me login karna hai", "account me sign in kaise kare", "email mein login karo", "email me sign in kaise kare", "apne account mein login karna hai", "email kholna hai"]
   },
   "risky": {
     "tip": { "en": "Check the website address first. Never share your password or the code that comes on your phone. On a shared computer, sign out when you finish.", "hi": "पहले वेबसाइट का पता जाँचिए। अपना पासवर्ड या फ़ोन पर आया कोड किसी को मत बताइए। साझा कंप्यूटर पर काम पूरा होते ही साइन आउट कीजिए।", "hinglish": "Pehle website ka address jaanchiye. Apna password ya phone par aaya code kisi ko mat bataiye. Shared computer par kaam poora hote hi sign out kijiye." }

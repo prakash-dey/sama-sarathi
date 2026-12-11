@@ -4,7 +4,8 @@
   "title": { "en": "Write a note and save it", "hi": "नोट लिखकर सहेजना", "hinglish": "Note likhkar save" },
   "aliases": {
     "en": ["write and save a note", "save a note", "type a note and save it", "save my notepad file", "note save karna hai"],
-    "hi": ["नोट लिखकर सहेजना", "नोटपैड फ़ाइल सहेजना", "लिखा हुआ सहेजना", "note save karna hai", "notepad file save kaise kare", "note likhkar save karna hai", "notepad file save karo", "likha hua save kaise kare", "note save kaise kare"]
+    "hi": ["नोट लिखकर सहेजना", "नोटपैड फ़ाइल सहेजना", "लिखा हुआ सहेजना"],
+    "hinglish": ["note save karna hai", "notepad file save kaise kare", "note likhkar save karna hai", "notepad file save karo", "likha hua save kaise kare", "note save kaise kare"]
   },
   "done": { "en": "Well done! Your note ${noteName} is saved in Documents.", "hi": "शाबाश! आपका नोट ${noteName} दस्तावेज़ में सहेज लिया गया।", "hinglish": "Shabaash! Aapka note ${noteName} Documents mein save kiya gaya." },
   "supportedOs": ["windows11"],

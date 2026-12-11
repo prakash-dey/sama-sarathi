@@ -49,6 +49,11 @@ describe("simulated apps", () => {
     expect(screen.queryByTestId("browser-popup")).toBeNull();
   });
 
+  it("upi: the app adds the rupee sign once to a bare amount", () => {
+    show("upi", { payee: "Refund Dept", payeeId: "refund@upi", amount: "4,500", requestType: "collect" });
+    expect(screen.getByTestId("upi-amount").textContent).toBe("₹4,500");
+  });
+
   it("upi: a collect request shows the amount, the payee and the PIN pad", () => {
     show("upi", { payee: "Refund Dept", payeeId: "refund@upi", amount: "4,999", requestType: "collect", pinPrompt: true });
     expect(screen.getByTestId("upi-amount").textContent).toContain("4,999");

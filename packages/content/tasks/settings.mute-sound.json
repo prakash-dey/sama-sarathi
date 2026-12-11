@@ -4,7 +4,8 @@
   "title": { "en": "Turn the sound off", "hi": "आवाज़ बंद करना", "hinglish": "Awaaz band karna" },
   "aliases": {
     "en": ["mute the sound", "turn off sound", "mute volume", "make it silent", "awaaz band karni hai"],
-    "hi": ["आवाज़ बंद करना", "आवाज़ म्यूट करना", "कंप्यूटर शांत करना", "awaaz band karni hai", "sound mute kaise kare", "awaaz band karo", "sound mute karna hai", "volume band kaise kare", "computer ki awaaz band karni hai"]
+    "hi": ["आवाज़ बंद करना", "आवाज़ म्यूट करना", "कंप्यूटर शांत करना"],
+    "hinglish": ["awaaz band karni hai", "sound mute kaise kare", "awaaz band karo", "sound mute karna hai", "volume band kaise kare", "computer ki awaaz band karni hai"]
   },
   "done": { "en": "Done! The sound is off.", "hi": "हो गया! आवाज़ बंद है।", "hinglish": "Ho gaya! Awaaz band hai." },
   "supportedOs": ["windows11"],

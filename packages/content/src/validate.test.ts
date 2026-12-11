@@ -123,8 +123,8 @@ describe("shipped content", () => {
 
   test("every task's own aliases find that task first, with no collision", () => {
     for (const task of tasks) {
-      for (const lang of ["en", "hi"] as const) {
-        for (const alias of task.aliases[lang]) {
+      for (const lang of ["en", "hi", "hinglish"] as const) {
+        for (const alias of task.aliases[lang] ?? []) {
           const matches = matchTask(alias, tasks, lang, matcherLexicon);
           expect(matches[0]?.taskId, `"${alias}" (${task.id})`).toBe(task.id);
           const runnerUp = matches[1];
@@ -302,9 +302,26 @@ describe("setting and alias rules", () => {
     expect(problemsOf(() => loadTask(bad)).join("\n")).toContain("unsupported setting key");
   });
 
-  test("requires at least four aliases per language", () => {
+  test("requires at least four English aliases", () => {
     const bad = mutate(createFolder, { "aliases.en": ["one", "two"] });
     expect(problemsOf(() => loadTask(bad)).join("\n")).toContain("task.aliases.en");
+  });
+
+  test("requires Hinglish aliases", () => {
+    const bad = mutate(createFolder, { "aliases.hinglish": [] });
+    expect(problemsOf(() => loadTask(bad)).join("\n")).toContain("task.aliases.hinglish");
+  });
+
+  test("Hinglish aliases must be Latin script", () => {
+    const bad = mutate(createFolder, { "aliases.hinglish.0": "फ़ोल्डर बनाओ" });
+    expect(problemsOf(() => loadTask(bad)).join("\n")).toContain("Latin script");
+  });
+
+  test("every shipped task has Devanagari hi aliases and Latin hinglish aliases", () => {
+    for (const task of tasks) {
+      for (const alias of task.aliases.hi) expect(alias, task.id).toMatch(/[\u0900-\u097F]/);
+      for (const alias of task.aliases.hinglish ?? []) expect(alias, task.id).not.toMatch(/[\u0900-\u097F]/);
+    }
   });
 });
 

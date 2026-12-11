@@ -144,3 +144,33 @@ describe("rukoTarget on screens", () => {
     expect(problemsFor("file-manager", { location: "E:", items: [{ name: "a", kind: "file" }], rukoTarget: "item:b" }).join()).toContain("item with that exact name");
   });
 });
+
+describe("currency is formatted once", () => {
+  const UPI = { payee: "Shop", payeeId: "s@upi", requestType: "pay" };
+  const problemsFor = (amount: string) => {
+    const collector = new Collector();
+    checkScreen(collector, { ...UPI, amount }, "upi", "screen");
+    return collector.problems.join("\n");
+  };
+
+  test("a UPI amount is bare digits; the app adds the rupee sign", () => {
+    expect(problemsFor("4,500")).toBe("");
+    expect(problemsFor("10.50")).toBe("");
+    for (const doubled of ["Rs 4,500", "₹4,500", "Rs.10"]) expect(problemsFor(doubled), doubled).toContain("screen.amount");
+  });
+
+  test("no learner text doubles a currency marker, in any language", () => {
+    const doubled = /(₹\s*(Rs\.?|रु)|(Rs\.?|रु)\s*₹)/i;
+    const offenders: string[] = [];
+    const visit = (value: unknown, where: string): void => {
+      if (typeof value === "string") {
+        if (doubled.test(value)) offenders.push(`${where}: ${value}`);
+      } else if (Array.isArray(value)) value.forEach((item, index) => visit(item, `${where}[${index}]`));
+      else if (typeof value === "object" && value !== null) for (const [key, inner] of Object.entries(value)) visit(inner, `${where}.${key}`);
+    };
+    for (const directory of ["scenarios", "tasks", "quiz"]) {
+      for (const file of files(directory)) visit(JSON.parse(readFileSync(join(root, directory, file), "utf8")), `${directory}/${file}`);
+    }
+    expect(offenders).toEqual([]);
+  });
+});

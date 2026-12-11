@@ -92,7 +92,7 @@
         "app": "upi",
         "payee": { "en": "Prize Desk", "hi": "इनाम डेस्क", "hinglish": "Prize Desk" },
         "payeeId": "prize.desk@fakeupi",
-        "amount": "Rs 2,000",
+        "amount": "2,000",
         "requestType": "collect",
         "note": { "en": "Enter PIN to receive your lucky prize", "hi": "इनाम पाने के लिए PIN डालिए", "hinglish": "Inaam paane ke liye PIN daaliye" },
         "pinPrompt": true

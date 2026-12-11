@@ -4,7 +4,8 @@
   "title": { "en": "Open a website", "hi": "वेबसाइट खोलना", "hinglish": "Website kholna" },
   "aliases": {
     "en": ["open a website", "go to a website", "type a web address", "visit a website", "website kholni hai"],
-    "hi": ["वेबसाइट खोलना", "वेब पता लिखना", "किसी वेबसाइट पर जाना", "website kholni hai", "website par kaise jaye", "website kholo", "website par jana hai", "web address kaise likhe", "kisi website par kaise jaye"]
+    "hi": ["वेबसाइट खोलना", "वेब पता लिखना", "किसी वेबसाइट पर जाना"],
+    "hinglish": ["website kholni hai", "website par kaise jaye", "website kholo", "website par jana hai", "web address kaise likhe", "kisi website par kaise jaye"]
   },
   "done": { "en": "Done! The website is open.", "hi": "हो गया! वेबसाइट खुल गई।", "hinglish": "Ho gaya! Website khul gayi." },
   "supportedOs": ["windows11"],

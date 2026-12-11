@@ -4,7 +4,8 @@
   "title": { "en": "Search for something", "hi": "इंटरनेट पर कुछ खोजना", "hinglish": "Internet par kuch khojna" },
   "aliases": {
     "en": ["search the web", "search for something", "google something", "search on internet", "internet par search karna hai"],
-    "hi": ["इंटरनेट पर खोजना", "कुछ खोजना", "सर्च करना", "internet par search karna hai", "kuch dhundhna hai", "internet par search karo", "kuch search karna hai", "google par dhundhna hai", "internet par kaise dhundhe"]
+    "hi": ["इंटरनेट पर खोजना", "कुछ खोजना", "सर्च करना"],
+    "hinglish": ["internet par search karna hai", "kuch dhundhna hai", "internet par search karo", "kuch search karna hai", "google par dhundhna hai", "internet par kaise dhundhe"]
   },
   "done": { "en": "Done! You searched the internet.", "hi": "हो गया! आपने इंटरनेट पर खोज लिया।", "hinglish": "Ho gaya! Aapne internet par khoj liya." },
   "supportedOs": ["windows11"],

@@ -4,7 +4,8 @@
   "title": { "en": "Save a page to find it later", "hi": "पन्ने को बाद के लिए सहेजना", "hinglish": "Page ko baad ke liye save" },
   "aliases": {
     "en": ["bookmark this page", "save a page for later", "add to favorites", "save website", "page ko favourite me add karna hai"],
-    "hi": ["पन्ने को पसंदीदा में जोड़ना", "वेबसाइट सहेजना", "पन्ना बाद के लिए रखना", "page ko favourite karna hai", "website save kaise kare", "page ko bookmark karo", "page favourite mein add karo", "website baad ke liye save karni hai", "bookmark kaise kare"]
+    "hi": ["पन्ने को पसंदीदा में जोड़ना", "वेबसाइट सहेजना", "पन्ना बाद के लिए रखना"],
+    "hinglish": ["page ko favourite karna hai", "website save kaise kare", "page ko bookmark karo", "page favourite mein add karo", "website baad ke liye save karni hai", "bookmark kaise kare"]
   },
   "done": { "en": "Done! You can find this page in Favorites.", "hi": "हो गया! यह पन्ना आपको पसंदीदा में मिल जाएगा।", "hinglish": "Ho gaya! Yeh page aapko Favorites mein mil jayega." },
   "supportedOs": ["windows11"],

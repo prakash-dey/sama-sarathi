@@ -229,7 +229,12 @@ export interface TaskDef {
   category: TaskCategory;
   title: LocalizedText;
   /** Phrases learners may say to ask for this task, used by the matcher. */
-  aliases: { en: string[]; hi: string[] };
+  aliases: {
+    en: string[];
+    hi: string[];
+    /** Typed/spoken Hinglish phrasings in Latin script. */
+    hinglish?: string[];
+  };
   /** Risky tasks get an "are you sure?" moment and a safety tip first (PRD). */
   risky?: { tip: LocalizedText };
   /** Spoken when the task is done. May contain ${var}. */

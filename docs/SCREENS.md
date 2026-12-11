@@ -5,7 +5,7 @@ both follow this. The validator checks each scenario's screens against its app's
 
 **Text fields:** every text a learner reads is `Text = string | { "en": string, "hi": string }`.
 Use the `{en, hi}` form for anything in a sentence; a plain string only for things that are the same in
-both languages (phone numbers, URLs, brand-like names, amounts).
+both languages (phone numbers, URLs, brand-like names). A UPI `amount` is bare digits (`"4,500"`): the app adds the ₹ once, so content never says "Rs" or "₹".
 
 Each scenario has one `app`; every node's `screen` (optional) uses that app's shape. A node without
 `screen` keeps showing the previous screen.

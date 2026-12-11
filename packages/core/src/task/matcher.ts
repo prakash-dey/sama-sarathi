@@ -13,10 +13,14 @@ export const EXACT_MATCH_SCORE = 1.0;
 export const CONTAINED_MATCH_SCORE = 0.9;
 export const OVERLAP_MATCH_WEIGHT = 0.8;
 
-/** Aliases are stored for en and hi; Hinglish learners type romanised Hindi, which lives with the hi aliases. */
-function aliasLanguageFor(lang: Lang): "en" | "hi" {
-  return lang === "en" ? "en" : "hi";
-}
+type AliasList = "en" | "hi" | "hinglish";
+
+/** Which alias lists a learner's language consults, most specific first (a Hinglish learner: hinglish, then hi, then en). */
+const ALIAS_LIST_PRIORITY: Record<Lang, readonly AliasList[]> = {
+  en: ["en", "hinglish", "hi"],
+  hi: ["hi", "hinglish", "en"],
+  hinglish: ["hinglish", "hi", "en"],
+};
 
 export interface TaskMatch {
   taskId: string;
@@ -73,10 +77,11 @@ function scoreAlias(utterance: UtteranceView, alias: string, lexicon: MatcherLex
 interface ScoredTask {
   taskId: string;
   score: number;
-  inLang: boolean;
+  /** Position in the learner's alias-list priority of the list that gave the best score; lower wins ties. */
+  rank: number;
 }
 
-/** Best matches (up to lexicon.maxResults), score desc. Aliases of both languages count; `lang` only breaks ties. */
+/** Best matches (up to lexicon.maxResults), score desc. Aliases of every list count; `lang` only breaks ties. */
 export function matchTask(
   utterance: string,
   tasks: TaskDef[],
@@ -86,28 +91,23 @@ export function matchTask(
   const words = tokens(utterance, lexicon);
   if (words.length === 0) return [];
   const stopwords = new Set(lexicon.stopwords);
-  const preferredAliasLang = aliasLanguageFor(lang);
+  const priority = ALIAS_LIST_PRIORITY[lang];
   const view: UtteranceView = { words, contentWords: new Set(contentWords(words, stopwords)) };
   const scored: ScoredTask[] = [];
   for (const task of tasks) {
     let best = 0;
-    let bestInLang = false;
-    for (const aliasLang of ["en", "hi"] as const) {
-      for (const alias of task.aliases[aliasLang]) {
+    let bestRank = priority.length;
+    priority.forEach((aliasList, rank) => {
+      for (const alias of task.aliases[aliasList] ?? []) {
         const score = scoreAlias(view, alias, lexicon, stopwords);
-        if (score > best || (score === best && score > 0 && aliasLang === preferredAliasLang)) {
+        if (score > best || (score === best && score > 0 && rank < bestRank)) {
           best = score;
-          bestInLang = aliasLang === preferredAliasLang;
+          bestRank = rank;
         }
       }
-    }
-    if (best >= lexicon.minScore) scored.push({ taskId: task.id, score: best, inLang: bestInLang });
+    });
+    if (best >= lexicon.minScore) scored.push({ taskId: task.id, score: best, rank: bestRank });
   }
-  scored.sort(
-    (first, second) =>
-      second.score - first.score ||
-      Number(second.inLang) - Number(first.inLang) ||
-      first.taskId.localeCompare(second.taskId),
-  );
+  scored.sort((first, second) => second.score - first.score || first.rank - second.rank || first.taskId.localeCompare(second.taskId));
   return scored.slice(0, lexicon.maxResults).map(({ taskId, score }) => ({ taskId, score }));
 }

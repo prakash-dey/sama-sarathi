@@ -4,7 +4,8 @@
   "title": { "en": "Turn the volume up", "hi": "आवाज़ बढ़ाना", "hinglish": "Awaaz badhana" },
   "aliases": {
     "en": ["turn the volume up", "increase volume", "make the sound louder", "volume up", "awaaz badhani hai"],
-    "hi": ["आवाज़ बढ़ाना", "आवाज़ तेज़ करना", "वॉल्यूम बढ़ाना", "awaaz badhani hai", "volume kaise badhaye", "awaaz badhao", "volume badhana hai", "awaaz tez kaise kare", "sound zyada karna hai"]
+    "hi": ["आवाज़ बढ़ाना", "आवाज़ तेज़ करना", "वॉल्यूम बढ़ाना"],
+    "hinglish": ["awaaz badhani hai", "volume kaise badhaye", "awaaz badhao", "volume badhana hai", "awaaz tez kaise kare", "sound zyada karna hai"]
   },
   "done": { "en": "Done! The sound is louder now.", "hi": "हो गया! अब आवाज़ तेज़ है।", "hinglish": "Ho gaya! Ab awaaz tez hai." },
   "supportedOs": ["windows11"],

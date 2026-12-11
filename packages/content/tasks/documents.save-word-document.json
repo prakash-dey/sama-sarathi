@@ -4,7 +4,8 @@
   "title": { "en": "Save a Word document", "hi": "Word दस्तावेज़ सहेजना", "hinglish": "Word document save" },
   "aliases": {
     "en": ["save a word document", "save my word file", "save document", "save my letter", "word file save karna hai"],
-    "hi": ["Word दस्तावेज़ सहेजना", "वर्ड फ़ाइल सहेजना", "चिट्ठी सहेजना", "word file save karna hai", "document save kaise kare", "word document save karo", "letter save karna hai", "chitthi save kaise kare", "word file save kaise kare"]
+    "hi": ["Word दस्तावेज़ सहेजना", "वर्ड फ़ाइल सहेजना", "चिट्ठी सहेजना"],
+    "hinglish": ["word file save karna hai", "document save kaise kare", "word document save karo", "letter save karna hai", "chitthi save kaise kare", "word file save kaise kare"]
   },
   "done": { "en": "Well done! Your document ${docName} is saved in Documents.", "hi": "शाबाश! आपका दस्तावेज़ ${docName} दस्तावेज़ फ़ोल्डर में सहेज लिया गया।", "hinglish": "Shabaash! Aapka document ${docName} Documents folder mein save kiya gaya." },
   "supportedOs": ["windows11"],

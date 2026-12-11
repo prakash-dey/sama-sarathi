@@ -8,6 +8,7 @@ import type { JsonObject } from "./collector.ts";
 type Shape =
   | { type: "text" }
   | { type: "plain" }
+  | { type: "amount" }
   | { type: "string" }
   | { type: "boolean" }
   | { type: "enum"; values: readonly string[] }
@@ -16,6 +17,9 @@ type Shape =
 
 const TEXT: Shape = { type: "text" };
 const PLAIN: Shape = { type: "plain" };
+/** A money amount as bare digits ("4,500"): the sim app adds the ₹ symbol once, so content never carries "Rs" or "₹". */
+const AMOUNT: Shape = { type: "amount" };
+export const AMOUNT_PATTERN = /^\d[\d,]*(\.\d+)?$/;
 const BOOLEAN: Shape = { type: "boolean" };
 
 function object(required: Record<string, Shape>, optional: Record<string, Shape> = {}): Shape {
@@ -51,7 +55,7 @@ const APP_SHAPES: Record<string, Shape> = {
       popup: object({ title: TEXT, body: TEXT, button: TEXT }, { phone: PLAIN }),
     },
   ),
-  upi: object({ payee: TEXT, payeeId: PLAIN, amount: PLAIN, requestType: oneOf("collect", "pay") }, { note: TEXT, pinPrompt: BOOLEAN }),
+  upi: object({ payee: TEXT, payeeId: PLAIN, amount: AMOUNT, requestType: oneOf("collect", "pay") }, { note: TEXT, pinPrompt: BOOLEAN }),
   "ai-chat": object({ assistantName: PLAIN, messages: list(object({ from: oneOf("learner", "assistant"), text: TEXT })), aiLabel: BOOLEAN }, { draft: TEXT }),
   "file-manager": object(
     { location: TEXT, items: list(object({ name: PLAIN, kind: oneOf(...ITEM_KINDS) }, { warning: BOOLEAN })) },
@@ -73,6 +77,9 @@ function checkShape(collector: Collector, value: unknown, shape: Shape, path: st
       return;
     case "plain":
       if (!isString(value) || value.trim() === "") collector.add(path, "expected a non-empty plain string");
+      return;
+    case "amount":
+      if (!isString(value) || !AMOUNT_PATTERN.test(value)) collector.add(path, 'expected bare digits like "4,500", with no "Rs" or "₹" (the app adds the symbol)');
       return;
     case "string":
       if (!isString(value)) collector.add(path, "expected a string");

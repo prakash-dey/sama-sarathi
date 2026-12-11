@@ -4,7 +4,8 @@
   "title": { "en": "Open the Calculator", "hi": "कैलकुलेटर खोलना", "hinglish": "Calculator kholna" },
   "aliases": {
     "en": ["open calculator", "start calculator", "i want to add numbers", "calculate something", "calculator kholo"],
-    "hi": ["कैलकुलेटर खोलना", "हिसाब लगाना", "जोड़-घटाव करना", "calculator kholna hai", "calculator kaise khole", "calculator kholo", "hisab lagana hai", "jod ghatav karna hai", "calculator chalu karo"]
+    "hi": ["कैलकुलेटर खोलना", "हिसाब लगाना", "जोड़-घटाव करना"],
+    "hinglish": ["calculator kholna hai", "calculator kaise khole", "calculator kholo", "hisab lagana hai", "jod ghatav karna hai", "calculator chalu karo"]
   },
   "done": { "en": "Done! The Calculator is open.", "hi": "हो गया! कैलकुलेटर खुल गया।", "hinglish": "Ho gaya! Calculator khul gaya." },
   "supportedOs": ["windows11"],

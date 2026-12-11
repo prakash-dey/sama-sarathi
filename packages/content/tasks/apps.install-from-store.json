@@ -4,7 +4,8 @@
   "title": { "en": "Install an app from the Store", "hi": "स्टोर से ऐप इंस्टॉल करना", "hinglish": "Store se app install karna" },
   "aliases": {
     "en": ["install an app", "install app from store", "get a new app", "download an app", "app install karna hai"],
-    "hi": ["ऐप इंस्टॉल करना", "स्टोर से ऐप लेना", "नया ऐप लगाना", "app install karna hai", "app kaise install kare", "store se app install karo", "naya app lagana hai", "app download kaise karu", "mujhe ek app chahiye"]
+    "hi": ["ऐप इंस्टॉल करना", "स्टोर से ऐप लेना", "नया ऐप लगाना"],
+    "hinglish": ["app install karna hai", "app kaise install kare", "store se app install karo", "naya app lagana hai", "app download kaise karu", "mujhe ek app chahiye"]
   },
   "risky": {
     "tip": { "en": "Install apps only from the Microsoft Store or the maker's own website. Never install an app because a pop-up or a stranger told you to.", "hi": "ऐप सिर्फ़ Microsoft Store या बनाने वाले की अपनी वेबसाइट से इंस्टॉल कीजिए। पॉपअप या किसी अजनबी के कहने पर कभी कोई ऐप इंस्टॉल मत कीजिए।", "hinglish": "App sirf Microsoft Store ya banane wale ki apni website se install kijiye. Popup ya kisi ajnabi ke kehne par kabhi koi app install mat kijiye." }

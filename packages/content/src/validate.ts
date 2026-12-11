@@ -28,8 +28,9 @@ const TASK_ID = /^[a-z]+\.[a-z0-9-]+$/;
 
 /** Setting keys the Windows watcher can read; a `setting` check on any other key could never pass. */
 export const SETTING_KEYS = ["audio.volume", "audio.muted", "wifi.connected"];
-/** Matcher aliases per language each task needs (spoken, typed and romanised Hindi). */
-export const MIN_ALIASES_PER_LANGUAGE = 4;
+/** Matcher aliases each task needs per alias list (spoken and typed phrasings). Devanagari Hindi is shorter: Hinglish carries the romanised forms. */
+export const MIN_ALIASES_PER_LIST = { en: 4, hi: 3, hinglish: 4 } as const;
+const DEVANAGARI = /[\u0900-\u097F]/;
 export const QUIZ_QUESTION_COUNT = 10;
 export const QUIZ_OPTION_COUNT = 3;
 
@@ -204,10 +205,15 @@ export function loadTask(json: unknown): TaskDef {
 
   const aliases = collector.jsonObject(task["aliases"], "task.aliases");
   if (aliases) {
-    for (const lang of ["en", "hi"]) {
+    for (const lang of ["en", "hi", "hinglish"] as const) {
       const aliasList = aliases[lang];
-      if (!Array.isArray(aliasList) || aliasList.length < MIN_ALIASES_PER_LANGUAGE) collector.add(`task.aliases.${lang}`, `expected an array of at least ${MIN_ALIASES_PER_LANGUAGE} strings`);
-      else aliasList.forEach((alias: unknown, index: number) => { if (!nonEmpty(alias)) collector.add(`task.aliases.${lang}[${index}]`, "expected a non-empty string"); });
+      const minimum = MIN_ALIASES_PER_LIST[lang];
+      if (!Array.isArray(aliasList) || aliasList.length < minimum) collector.add(`task.aliases.${lang}`, `expected an array of at least ${minimum} strings`);
+      else
+        aliasList.forEach((alias: unknown, index: number) => {
+          if (!nonEmpty(alias)) collector.add(`task.aliases.${lang}[${index}]`, "expected a non-empty string");
+          else if (lang === "hinglish" && DEVANAGARI.test(alias)) collector.add(`task.aliases.hinglish[${index}]`, "Hinglish aliases must be in Latin script (put Devanagari in aliases.hi)");
+        });
     }
   }
 

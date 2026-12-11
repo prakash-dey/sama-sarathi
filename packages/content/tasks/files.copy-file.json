@@ -4,7 +4,8 @@
   "title": { "en": "Copy a file to the Desktop", "hi": "फ़ाइल की कॉपी डेस्कटॉप पर रखना", "hinglish": "File ki copy Desktop par rakhna" },
   "aliases": {
     "en": ["copy a file", "copy file", "make a copy of a file", "copy file to desktop", "file ki copy banani hai"],
-    "hi": ["फ़ाइल की कॉपी बनाना", "फ़ाइल कॉपी करना", "फ़ाइल की नक़ल बनाना", "file copy karna hai", "file ki copy kaise banaye", "file ki copy banao", "file copy kaise kare", "file ka copy desktop par rakhna hai", "copy paste kaise kare"]
+    "hi": ["फ़ाइल की कॉपी बनाना", "फ़ाइल कॉपी करना", "फ़ाइल की नक़ल बनाना"],
+    "hinglish": ["file copy karna hai", "file ki copy kaise banaye", "file ki copy banao", "file copy kaise kare", "file ka copy desktop par rakhna hai", "copy paste kaise kare"]
   },
   "done": { "en": "Done! A copy of ${fileName} is now on your Desktop too.", "hi": "हो गया! ${fileName} की एक कॉपी अब आपके डेस्कटॉप पर भी है।", "hinglish": "Ho gaya! ${fileName} ki ek copy ab aapke Desktop par bhi hai." },
   "supportedOs": ["windows11"],

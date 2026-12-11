@@ -4,7 +4,8 @@
   "title": { "en": "Rename a file", "hi": "फ़ाइल का नाम बदलना", "hinglish": "File ka naam badalna" },
   "aliases": {
     "en": ["rename a file", "rename file", "change file name", "change the name of a file", "file ka naam kaise badle", "file rename karna hai"],
-    "hi": ["फ़ाइल का नाम बदलना", "फाइल का नाम बदलना", "नाम बदलना", "फ़ाइल का नाम कैसे बदलें", "file ka naam badalna hai", "file ka naam badlo", "file rename kaise kare", "naam kaise badle"]
+    "hi": ["फ़ाइल का नाम बदलना", "फाइल का नाम बदलना", "नाम बदलना", "फ़ाइल का नाम कैसे बदलें"],
+    "hinglish": ["file ka naam badalna hai", "file ka naam badlo", "file rename kaise kare", "naam kaise badle"]
   },
   "done": { "en": "Done! Your file is now called ${newName}.", "hi": "हो गया! फ़ाइल का नाम अब ${newName} है।", "hinglish": "Ho gaya! File ka naam ab ${newName} hai." },
   "supportedOs": ["windows11"],

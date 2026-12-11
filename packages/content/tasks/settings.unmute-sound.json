@@ -4,7 +4,8 @@
   "title": { "en": "Turn the sound back on", "hi": "आवाज़ फिर चालू करना", "hinglish": "Awaaz phir chaalu karna" },
   "aliases": {
     "en": ["unmute the sound", "turn on sound", "unmute volume", "there is no sound", "awaaz chalu karni hai"],
-    "hi": ["आवाज़ फिर चालू करना", "आवाज़ अनम्यूट करना", "आवाज़ नहीं आ रही", "awaaz chalu karni hai", "sound nahi aa raha", "awaaz chalu karo", "sound unmute karna hai", "awaaz nahi aa rahi", "volume chalu kaise kare"]
+    "hi": ["आवाज़ फिर चालू करना", "आवाज़ अनम्यूट करना", "आवाज़ नहीं आ रही"],
+    "hinglish": ["awaaz chalu karni hai", "sound nahi aa raha", "awaaz chalu karo", "sound unmute karna hai", "awaaz nahi aa rahi", "volume chalu kaise kare"]
   },
   "done": { "en": "Done! The sound is on.", "hi": "हो गया! आवाज़ चालू है।", "hinglish": "Ho gaya! Awaaz chaalu hai." },
   "supportedOs": ["windows11"],

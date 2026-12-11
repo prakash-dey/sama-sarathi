@@ -196,12 +196,14 @@ body.high-contrast .progress-fill { background: var(--primary); }
 
 /* Companion panel: while Saarthi guides the REAL desktop the window is a narrow side panel (about 400x560). */
 @media (max-width: 420px) {
+  :root { --companion-mascot-size: 80px; }
   html { font-size: calc(16px * var(--text-scale)); }
   .app-shell { display: flex; flex-direction: column; padding-bottom: 0; min-height: 100vh; }
   .app-main { padding: 0.6rem 0.7rem 1rem; width: 100%; }
   .saarthi-dock { order: -1; position: static; height: auto; width: 100%; flex-direction: row; align-items: center; gap: 0.5rem; padding: 0.5rem 0.7rem; border-left: 0; border-bottom: 2px solid var(--line); }
-  .saarthi-mascot { width: 76px; margin: 0; }
-  .saarthi-bubble { flex: 1; max-height: 8.5rem; min-height: 3.5rem; padding: 0.5rem 3.6rem 0.5rem 1.3rem; }
+  /* flex: none, or a long caption squeezes the mascot below its minimum size */
+  .saarthi-mascot { width: var(--companion-mascot-size); min-width: var(--companion-mascot-size); flex: none; margin: 0; }
+  .saarthi-bubble { flex: 1; max-height: 45vh; min-height: 3.5rem; padding: 0.5rem 3.6rem 0.5rem 1.3rem; }
   .saarthi-bubble::after { display: none; }
   .screen-head { gap: 0.4rem; margin-bottom: 0.5rem; }
   h1 { font-size: 1.3rem; }

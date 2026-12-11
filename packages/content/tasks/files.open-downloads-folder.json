@@ -4,7 +4,8 @@
   "title": { "en": "Find your Downloads folder", "hi": "डाउनलोड फ़ोल्डर ढूँढना", "hinglish": "Downloads folder dhoondhna" },
   "aliases": {
     "en": ["open downloads folder", "find my downloads", "where did my download go", "find downloaded file", "downloads folder kholo"],
-    "hi": ["डाउनलोड फ़ोल्डर खोलना", "डाउनलोड की हुई फ़ाइल कहाँ है", "मेरे डाउनलोड कहाँ हैं", "download kahan gaya", "downloads folder kholna hai", "downloads folder kholo", "download ki hui file kahan hai", "mera download kahan gaya", "downloads kaise dekhe"]
+    "hi": ["डाउनलोड फ़ोल्डर खोलना", "डाउनलोड की हुई फ़ाइल कहाँ है", "मेरे डाउनलोड कहाँ हैं"],
+    "hinglish": ["download kahan gaya", "downloads folder kholna hai", "downloads folder kholo", "download ki hui file kahan hai", "mera download kahan gaya", "downloads kaise dekhe"]
   },
   "done": { "en": "Done! Things you download land here.", "hi": "हो गया! आपके डाउनलोड की हुई चीज़ें यहाँ आती हैं।", "hinglish": "Ho gaya! Aapke download ki hui cheezein yahan aati hain." },
   "supportedOs": ["windows11"],

@@ -25,7 +25,7 @@
       "screen": {
         "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
-        "amount": "Rs 4,500",
+        "amount": "4,500",
         "requestType": "collect",
         "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड", "hinglish": "Aapke order ka refund" }
       },
@@ -42,7 +42,7 @@
       "screen": {
         "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
-        "amount": "Rs 4,500",
+        "amount": "4,500",
         "requestType": "collect",
         "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड", "hinglish": "Aapke order ka refund" },
         "pinPrompt": true
@@ -61,7 +61,7 @@
         "rukoTarget": "pinPad",
         "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
-        "amount": "Rs 4,500",
+        "amount": "4,500",
         "requestType": "collect",
         "note": { "en": "Refund for your order", "hi": "आपके ऑर्डर का रिफ़ंड", "hinglish": "Aapke order ka refund" },
         "pinPrompt": true
@@ -111,7 +111,7 @@
       "screen": {
         "payee": { "en": "Courier Care Refund", "hi": "कूरियर केयर रिफ़ंड", "hinglish": "Courier Care Refund" },
         "payeeId": "courier.care@fakeupi",
-        "amount": "Rs 10",
+        "amount": "10",
         "requestType": "collect",
         "note": { "en": "Approve Rs 10 to get your refund of Rs 600", "hi": "600 रुपये का रिफ़ंड पाने के लिए 10 रुपये मंज़ूर कीजिए", "hinglish": "600 rupaye ka refund paane ke liye 10 rupaye manzoor kijiye" },
         "pinPrompt": true

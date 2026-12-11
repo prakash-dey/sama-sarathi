@@ -4,7 +4,8 @@
   "title": { "en": "Create a folder", "hi": "फ़ोल्डर बनाना", "hinglish": "Folder banana" },
   "aliases": {
     "en": ["create a folder", "make a folder", "new folder", "make new folder", "folder kaise banaye", "folder banana hai", "how to make a folder", "how do i create a folder"],
-    "hi": ["फ़ोल्डर बनाना", "फोल्डर बनाना", "नया फ़ोल्डर", "फ़ोल्डर कैसे बनाएँ", "फोल्डर कैसे बनाए", "folder kaise banaye", "naya folder banana hai", "folder banao", "naya folder kaise banate hain", "mujhe folder banana hai", "new folder banao"]
+    "hi": ["फ़ोल्डर बनाना", "फोल्डर बनाना", "नया फ़ोल्डर", "फ़ोल्डर कैसे बनाएँ", "फोल्डर कैसे बनाए"],
+    "hinglish": ["folder kaise banaye", "naya folder banana hai", "folder banao", "naya folder kaise banate hain", "mujhe folder banana hai", "new folder banao"]
   },
   "done": { "en": "Well done! Your ${folderName} folder is ready in Documents.", "hi": "शाबाश! आपका ${folderName} फ़ोल्डर दस्तावेज़ में तैयार है।", "hinglish": "Shabaash! Aapka ${folderName} folder Documents mein taiyaar hai." },
   "supportedOs": ["windows11"],

@@ -4,7 +4,8 @@
   "title": { "en": "Open Word", "hi": "Word खोलना", "hinglish": "Word kholna" },
   "aliases": {
     "en": ["open word", "start word", "open microsoft word", "i want to write a letter", "word kholo"],
-    "hi": ["Word खोलना", "वर्ड खोलना", "चिट्ठी लिखना", "word kholna hai", "word kaise khole", "word kholo", "letter likhna hai", "chitthi likhni hai", "word chalu karo"]
+    "hi": ["Word खोलना", "वर्ड खोलना", "चिट्ठी लिखना"],
+    "hinglish": ["word kholna hai", "word kaise khole", "word kholo", "letter likhna hai", "chitthi likhni hai", "word chalu karo"]
   },
   "done": { "en": "Done! Word is open. Click Blank document to start.", "hi": "हो गया! Word खुल गया। शुरू करने के लिए ख़ाली दस्तावेज़ पर क्लिक कीजिए।", "hinglish": "Ho gaya! Word khul gaya. Shuru karne ke liye Blank document par click kijiye." },
   "supportedOs": ["windows11"],

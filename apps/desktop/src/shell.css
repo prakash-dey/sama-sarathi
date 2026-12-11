@@ -1,6 +1,6 @@
 /* The generic practice computer: wallpaper, one window with a title bar, a taskbar. No real product's logo or font. */
 .practice-shell {
-  position: relative; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden;
+  position: relative; display: flex; flex-direction: column; border-radius: var(--radius); overflow: clip;
   border: 3px solid var(--os-wallpaper-a); background: var(--os-wallpaper-a); margin-bottom: 1rem; max-width: 48rem;
   font-family: var(--font-body); color: var(--os-ink);
 }
@@ -49,8 +49,9 @@
 }
 .ruko-spot.is-measuring { opacity: 0; }
 /* the caption lives in this strip above the window, so it never covers anything the learner must read */
-.shell-caption-strip { position: relative; height: 2.9rem; flex: none; }
-.practice-shell.is-bare .shell-caption-strip { background: var(--os-wallpaper-a); }
+/* Sticky, so a tall practice window that scrolls the page to the ring never carries the caption out of view.
+   The shell clips with overflow: clip (not hidden) because hidden would make it the sticky container. */
+.shell-caption-strip { position: sticky; top: 0; z-index: 30; height: 2.9rem; flex: none; background: var(--os-wallpaper-a); }
 .shell-bare-body { position: relative; }
 .ruko-caption {
   position: absolute; bottom: 0.45rem; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;

@@ -4,7 +4,8 @@
   "title": { "en": "Open Notepad", "hi": "नोटपैड खोलना", "hinglish": "Notepad kholna" },
   "aliases": {
     "en": ["open notepad", "start notepad", "i want to write a note", "write a note on computer", "notepad kholo"],
-    "hi": ["नोटपैड खोलना", "नोटपैड चालू करना", "कंप्यूटर पर नोट लिखना", "notepad kholna hai", "notepad kaise khole", "notepad kholo", "note likhna hai", "computer par note kaise likhu", "notepad chalu karo"]
+    "hi": ["नोटपैड खोलना", "नोटपैड चालू करना", "कंप्यूटर पर नोट लिखना"],
+    "hinglish": ["notepad kholna hai", "notepad kaise khole", "notepad kholo", "note likhna hai", "computer par note kaise likhu", "notepad chalu karo"]
   },
   "done": { "en": "Done! Notepad is open. You can type now.", "hi": "हो गया! नोटपैड खुल गया। अब आप लिख सकते हैं।", "hinglish": "Ho gaya! Notepad khul gaya. Ab aap likh sakte hain." },
   "supportedOs": ["windows11"],

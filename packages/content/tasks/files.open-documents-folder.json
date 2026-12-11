@@ -4,7 +4,8 @@
   "title": { "en": "Open your Documents folder", "hi": "दस्तावेज़ फ़ोल्डर खोलना", "hinglish": "Documents folder kholna" },
   "aliases": {
     "en": ["open documents folder", "open my documents", "where are my documents", "show my documents", "documents folder kholo"],
-    "hi": ["दस्तावेज़ फ़ोल्डर खोलना", "डॉक्यूमेंट फ़ोल्डर खोलना", "मेरे दस्तावेज़ कहाँ हैं", "documents folder kholna hai", "mere documents kahan hain", "documents folder kholo", "document folder kaise khole", "documents dikhao"]
+    "hi": ["दस्तावेज़ फ़ोल्डर खोलना", "डॉक्यूमेंट फ़ोल्डर खोलना", "मेरे दस्तावेज़ कहाँ हैं"],
+    "hinglish": ["documents folder kholna hai", "mere documents kahan hain", "documents folder kholo", "document folder kaise khole", "documents dikhao"]
   },
   "done": { "en": "Done! This is your Documents folder.", "hi": "हो गया! यह आपका दस्तावेज़ फ़ोल्डर है।", "hinglish": "Ho gaya! Yeh aapka Documents folder hai." },
   "supportedOs": ["windows11"],

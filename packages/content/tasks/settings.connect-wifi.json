@@ -4,7 +4,8 @@
   "title": { "en": "Connect to Wi-Fi", "hi": "वाई-फ़ाई से जुड़ना", "hinglish": "Wi-Fi se judna" },
   "aliases": {
     "en": ["connect to wifi", "connect to wi-fi", "join a wifi network", "internet is not working", "wifi se judna hai"],
-    "hi": ["वाई-फ़ाई से जुड़ना", "वाईफ़ाई चालू करना", "इंटरनेट नहीं चल रहा", "wifi se judna hai", "wifi connect kaise kare", "wifi se connect karo", "wifi kaise lagaye", "internet nahi chal raha", "wifi chalu karna hai"]
+    "hi": ["वाई-फ़ाई से जुड़ना", "वाईफ़ाई चालू करना", "इंटरनेट नहीं चल रहा"],
+    "hinglish": ["wifi se judna hai", "wifi connect kaise kare", "wifi se connect karo", "wifi kaise lagaye", "internet nahi chal raha", "wifi chalu karna hai"]
   },
   "done": { "en": "Done! You are connected to Wi-Fi.", "hi": "हो गया! आप वाई-फ़ाई से जुड़ गए।", "hinglish": "Ho gaya! Aap Wi-Fi se jud gaye." },
   "supportedOs": ["windows11"],

@@ -4,7 +4,8 @@
   "title": { "en": "Check that a website is safe", "hi": "वेबसाइट सुरक्षित है या नहीं जाँचना", "hinglish": "Website surakshit hai ya nahi jaanchna" },
   "aliases": {
     "en": ["is this website safe", "check website is safe", "check the padlock", "how do i know a site is real", "website safe hai ya nahi"],
-    "hi": ["वेबसाइट सुरक्षित है या नहीं", "ताला का निशान देखना", "असली वेबसाइट कैसे पहचानें", "website safe hai ya nahi", "padlock kaise dekhe", "website safe hai kya", "website asli hai ya nakli", "taala ka nishaan kaise dekhe", "website ki jaanch kaise kare"]
+    "hi": ["वेबसाइट सुरक्षित है या नहीं", "ताला का निशान देखना", "असली वेबसाइट कैसे पहचानें"],
+    "hinglish": ["website safe hai ya nahi", "padlock kaise dekhe", "website safe hai kya", "website asli hai ya nakli", "taala ka nishaan kaise dekhe", "website ki jaanch kaise kare"]
   },
   "done": { "en": "Done! You know how to check a website.", "hi": "हो गया! अब आपको वेबसाइट जाँचना आ गया।", "hinglish": "Ho gaya! Ab aapko website jaanchna aa gaya." },
   "supportedOs": ["windows11"],

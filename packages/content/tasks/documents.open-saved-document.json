@@ -4,7 +4,8 @@
   "title": { "en": "Open a saved file", "hi": "सहेजी हुई फ़ाइल खोलना", "hinglish": "Saved hui file kholna" },
   "aliases": {
     "en": ["open a saved file", "open my file", "open a document", "find my saved document", "meri file kholni hai"],
-    "hi": ["सहेजी हुई फ़ाइल खोलना", "अपनी फ़ाइल खोलना", "दस्तावेज़ खोलना", "meri file kholni hai", "saved file kaise khole", "meri saved file kholo", "apni file kholni hai", "document kholna hai", "save ki hui file kahan hai"]
+    "hi": ["सहेजी हुई फ़ाइल खोलना", "अपनी फ़ाइल खोलना", "दस्तावेज़ खोलना"],
+    "hinglish": ["meri file kholni hai", "saved file kaise khole", "meri saved file kholo", "apni file kholni hai", "document kholna hai", "save ki hui file kahan hai"]
   },
   "done": { "en": "Done! ${fileName} is open.", "hi": "हो गया! ${fileName} खुल गई।", "hinglish": "Ho gaya! ${fileName} khul gayi." },
   "supportedOs": ["windows11"],

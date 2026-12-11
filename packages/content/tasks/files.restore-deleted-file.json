@@ -4,7 +4,8 @@
   "title": { "en": "Get back a deleted file", "hi": "मिटाई हुई फ़ाइल वापस लाना", "hinglish": "Delete ki hui file wapas laana" },
   "aliases": {
     "en": ["restore a deleted file", "get back a deleted file", "recover deleted file", "open recycle bin", "deleted file wapas lana hai"],
-    "hi": ["मिटाई हुई फ़ाइल वापस लाना", "डिलीट की हुई फ़ाइल वापस लाना", "रीसायकल बिन खोलना", "deleted file wapas chahiye", "recycle bin kholna hai", "delete ki hui file wapas chahiye", "deleted file wapas kaise laye", "recycle bin kholo", "file galti se delete ho gayi"]
+    "hi": ["मिटाई हुई फ़ाइल वापस लाना", "डिलीट की हुई फ़ाइल वापस लाना", "रीसायकल बिन खोलना"],
+    "hinglish": ["deleted file wapas chahiye", "recycle bin kholna hai", "delete ki hui file wapas chahiye", "deleted file wapas kaise laye", "recycle bin kholo", "file galti se delete ho gayi"]
   },
   "done": { "en": "Done! The file is back in its old place.", "hi": "हो गया! फ़ाइल अपनी पुरानी जगह पर वापस आ गई।", "hinglish": "Ho gaya! File apni purani jagah par wapas aa gayi." },
   "supportedOs": ["windows11"],

@@ -4,7 +4,8 @@
   "title": { "en": "Print a page", "hi": "पन्ना प्रिंट करना", "hinglish": "Page print karna" },
   "aliases": {
     "en": ["print a page", "print a document", "print my file", "how to print", "print karna hai"],
-    "hi": ["पन्ना प्रिंट करना", "दस्तावेज़ प्रिंट करना", "प्रिंट कैसे करें", "print kaise kare", "print nikalna hai", "page print karna hai", "document ka print kaise nikale", "file print karo"]
+    "hi": ["पन्ना प्रिंट करना", "दस्तावेज़ प्रिंट करना", "प्रिंट कैसे करें"],
+    "hinglish": ["print kaise kare", "print nikalna hai", "page print karna hai", "document ka print kaise nikale", "file print karo"]
   },
   "done": { "en": "Done! Your page should be coming out of the printer.", "hi": "हो गया! आपका पन्ना प्रिंटर से निकलना चाहिए।", "hinglish": "Ho gaya! Aapka page printer se nikalna chahiye." },
   "supportedOs": ["windows11"],

@@ -4,7 +4,8 @@
   "title": { "en": "Open the internet", "hi": "इंटरनेट खोलना", "hinglish": "Internet kholna" },
   "aliases": {
     "en": ["open the internet", "open browser", "open edge", "start internet", "internet kholo"],
-    "hi": ["इंटरनेट खोलना", "ब्राउज़र खोलना", "एज खोलना", "internet kholna hai", "browser kaise khole", "internet kholo", "browser kholo", "edge kholo", "internet chalu karo"]
+    "hi": ["इंटरनेट खोलना", "ब्राउज़र खोलना", "एज खोलना"],
+    "hinglish": ["internet kholna hai", "browser kaise khole", "internet kholo", "browser kholo", "edge kholo", "internet chalu karo"]
   },
   "done": { "en": "Done! The internet is open.", "hi": "हो गया! इंटरनेट खुल गया।", "hinglish": "Ho gaya! Internet khul gaya." },
   "supportedOs": ["windows11"],
