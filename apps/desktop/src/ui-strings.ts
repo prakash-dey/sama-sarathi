@@ -282,13 +282,13 @@ export const STRINGS = {
   demoNothingPicked: { en: "Pick at least one story.", hi: "कम से कम एक कहानी चुनिए।", hinglish: "Kam se kam ek kahaani chuniye." },
 
   // ==== WO-19: practice desktop shell and in-context Ruko (new strings carry all three languages) ====
-  appPay: { en: "Pay", hi: "भुगतान", hinglish: "Pay" },
+  appPay: { en: "Pay", hi: "भुगतान", hinglish: "Payment" },
   appAiChat: { en: "AI chat", hi: "AI चैट", hinglish: "AI chat" },
   appFiles: { en: "Files", hi: "फ़ाइलें", hinglish: "Files" },
   appDesktop: { en: "Desktop", hi: "डेस्कटॉप", hinglish: "Desktop" },
   taskbarLabel: { en: "Taskbar", hi: "टास्कबार", hinglish: "Taskbar" },
-  privacyChip: { en: "All on this laptop", hi: "सब कुछ इसी लैपटॉप पर", hinglish: "Sab kuch isi laptop par" },
-  rukoCaption: { en: "Stop. Do not touch.", hi: "रुको। मत छूना।", hinglish: "Ruko. Mat chhuo." },
+  privacyChip: { en: "All on this laptop", hi: "सब कुछ इसी लैपटॉप पर", hinglish: "Sab kuch is laptop par" },
+  rukoCaption: { en: "Stop. Do not touch.", hi: "रुको। मत छूना।", hinglish: "Ruko. Mat karna." },
 } as const satisfies Record<string, LocalizedText>;
 
 export type UiKey = keyof typeof STRINGS;
