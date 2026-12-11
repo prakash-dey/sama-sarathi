@@ -44,6 +44,13 @@ export const STRINGS = {
   stepAvatar: { en: "Step 2 of 3", hi: "भाग 2 / 3" },
   stepName: { en: "Step 3 of 3", hi: "भाग 3 / 3" },
 
+  practiceInstead: { en: "Practise instead", hi: "इसके बजाय अभ्यास करें" },
+  warningLearnerStoreUnreadable: {
+    en: "I could not open the saved learner data on this computer. It has been kept safely aside. Please ask your facilitator. You can start again for now.",
+    hi: "इस कंप्यूटर पर सेव किया हुआ डेटा मैं खोल नहीं पाई। उसे सुरक्षित अलग रख दिया गया है। कृपया अपने सहायक से कहिए। अभी आप नए सिरे से शुरू कर सकते हैं।",
+  },
+  usbSourceLabel: { en: "USB drive", hi: "यूएसबी ड्राइव" },
+
   hello: { en: "Namaste ${name}!", hi: "नमस्ते ${name}!" },
   lastMadeFolder: { en: "Last time you made a folder called ${name}.", hi: "पिछली बार आपने ${name} नाम का फ़ोल्डर बनाया था।" },
   lastDid: { en: "Last time you did: ${task}.", hi: "पिछली बार आपने किया: ${task}।" },

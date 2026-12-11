@@ -83,7 +83,7 @@ commands it needs (Tauri capabilities). Windows code is compile-checked in CI wi
 |---|-----------|--------|
 | M1 | Walking skeleton: contracts, scenario engine, task-guide engine, mock adapter, sample content, UI shell (profiles, home, scenarios, player, task helper, memory page), e2e | done |
 | M2 | All 17 scenarios as content; simulated apps (mail, browser, chat, UPI, files, AI chat); quizzes | |
-| M3 | Tauri shell + encrypted SQLite store + Windows 11 adapter (Rust) + overlay pointer | in progress |
+| M3 | Tauri shell + encrypted SQLite store + Windows 11 adapter (Rust) + overlay pointer | done in code; Windows field test pending |
 | M4 | Speech: Piper TTS, whisper.cpp STT, push-to-talk; local LLM matcher (post Phase 0 benchmark) | |
 | M1u | Update system: pack format, verification, update manager, pack CLI | done |
 | M5 | Facilitator view, export, demo mode, installer; shell-side USB/online sources wired to M1u | |

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-store-append-memory"
+description = "Enables the store_append_memory command without any pre-configured scope."
+commands.allow = ["store_append_memory"]
+
+[[permission]]
+identifier = "deny-store-append-memory"
+description = "Denies the store_append_memory command without any pre-configured scope."
+commands.deny = ["store_append_memory"]

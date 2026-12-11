@@ -13,6 +13,8 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 | 2026-12-11 | Learner store: plain SQLite + AES-256-GCM per JSON record (pure Rust), not SQLCipher | SQLCipher needs OpenSSL builds on Windows; pure-Rust crypto keeps one simple installer. Row ids/learner ids stay plaintext for indexing (random ids, not personal) | Security review |
 | 2026-12-11 | DB key protected by Windows DPAPI (current user) | No password for learners to remember; key never stored in clear on Windows | Shared Windows accounts in centres: all learners share one OS user, so DPAPI protects against other machines/users, not other learners — PIN + app-level profiles do that |
 | 2026-12-11 | Windows checks: UI Automation for generic UI, Shell COM for Explorer folder/selection | Explorer's folder path and selection are exact through IShellWindows/IFolderView; UIA labels are localised | Test on Hindi Windows |
+| 2026-12-11 | Shell commands are allow-listed twice: `build.rs` app manifest + per-window capabilities; main window gets only event listen/unlisten and our commands, pointer window only event listen; no http/shell/fs plugins | Webview must not reach the network or disk | — |
+| 2026-12-11 | Startup warnings are kept by the shell until the UI takes them (`app_take_warnings`) as well as emitted as "app-warning" | The event fires before the webview is listening | — |
 
 ## Open questions for the product owner
 - Access to the `sama-learning-os` demo repo, to port its 17 stories and HTML/CSS.
@@ -30,3 +32,6 @@ Judgment calls made while the product owner was unavailable. Each can be revisit
 - Follow-up (reviewer, M3): reject Windows reserved names (CON, NUL, COM1…) in pack paths.
 - CI needs `gcc-mingw-w64-x86-64` for the Windows cross-check (rusqlite builds bundled SQLite C code).
 - Known limit (reviewer, M3): one hung UIA/COM call on the Windows watcher's single STA thread delays later checks (each answers "unknown" after 2 s) until it returns. Revisit if field tests show hangs.
+- Backlog (reviewer, M3): style the Task screen's compact companion panel (400x560) for real-desktop guiding.
+- Backlog (reviewer, M3): content is still bundled at build time; load scenarios/tasks from FsPackStore.active_content_dir() so installed content packs take effect (needed before the first content update ships).
+- Pilot gate (reviewer, M3): run crates/saarthi-system/WINDOWS-TESTING.md on a real Windows 11 laptop in English and Hindi; build the NSIS installer per docs/BUILDING.md.

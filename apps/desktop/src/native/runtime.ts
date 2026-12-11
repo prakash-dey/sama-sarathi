@@ -1,0 +1,74 @@
+import { localize, type LearnerStore } from "@saarthi/core";
+import { MockAdapter } from "@saarthi/platform";
+import { listen } from "@tauri-apps/api/event";
+import { invoke } from "@tauri-apps/api/core";
+import { DEFAULT_LANG } from "../config";
+import { LocalLearnerStore } from "../services/store";
+import { uiText } from "../ui-strings";
+import { COMMANDS, EVENTS, type AppWarningCode } from "./bridge-names";
+import type { CompanionWindow, NativeRuntime, PointerPresenter, WarningFeed } from "./ports";
+import { TauriAdapter } from "./tauri-adapter";
+import { TauriLearnerStore } from "./tauri-learner-store";
+import { TauriPackStore } from "./tauri-pack-store";
+import { TauriCompanion, TauriPointer } from "./tauri-pointer";
+import { UsbUpdateSource } from "./usb-update-source";
+
+/** Tauri injects this into every webview it creates; plain browsers do not have it. */
+export function isNativeShell(): boolean {
+  return "__TAURI_INTERNALS__" in window;
+}
+
+/** The browser build points with the in-page ring and never resizes anything. */
+const inPagePointer: PointerPresenter = { point: async () => undefined };
+const noCompanion: CompanionWindow = { enter: async () => undefined, leave: async () => undefined };
+const noWarnings: WarningFeed = { take: async () => [], subscribe: () => () => undefined };
+
+/** Browser / test runtime: mock desktop, localStorage store, nothing native. */
+export function createBrowserRuntime(store: LearnerStore = new LocalLearnerStore()): NativeRuntime {
+  return {
+    adapter: new MockAdapter({ os: "windows11" }),
+    store,
+    packStore: null,
+    updateSources: async () => [],
+    pointer: inPagePointer,
+    companion: noCompanion,
+    warnings: noWarnings,
+    guidesRealDesktop: false,
+  };
+}
+
+function createTauriWarningFeed(): WarningFeed {
+  return {
+    take: () => invoke<AppWarningCode[]>(COMMANDS.takeWarnings),
+    subscribe(listener) {
+      let unsubscribed = false;
+      let stopListening: (() => void) | null = null;
+      void listen<AppWarningCode>(EVENTS.appWarning, (message) => listener(message.payload)).then((unlisten) => {
+        if (unsubscribed) unlisten();
+        else stopListening = unlisten;
+      });
+      return () => {
+        unsubscribed = true;
+        stopListening?.();
+      };
+    },
+  };
+}
+
+async function createNativeRuntime(): Promise<NativeRuntime> {
+  const usbLabel = localize(uiText("usbSourceLabel"), DEFAULT_LANG);
+  return {
+    adapter: await TauriAdapter.create(),
+    store: new TauriLearnerStore(),
+    packStore: new TauriPackStore(),
+    updateSources: async () => [new UsbUpdateSource(usbLabel)],
+    pointer: new TauriPointer(),
+    companion: new TauriCompanion(),
+    warnings: createTauriWarningFeed(),
+    guidesRealDesktop: true,
+  };
+}
+
+export function createRuntime(): Promise<NativeRuntime> {
+  return isNativeShell() ? createNativeRuntime() : Promise.resolve(createBrowserRuntime());
+}

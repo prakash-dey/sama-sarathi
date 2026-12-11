@@ -1,6 +1,10 @@
 import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord } from "@saarthi/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { uiText, type UiKey } from "./ui-strings";
 import { SPEAKING_MS_MAX, SPEAKING_MS_PADDING, SPEAKING_MS_PER_CHAR, DEFAULT_PREFS } from "./config";
+import { createBrowserRuntime } from "./native/runtime";
+import type { NativeRuntime } from "./native/ports";
+import type { AppWarningCode } from "./native/bridge-names";
 import { newId, setActiveLearnerId } from "./services/store";
 import type { Speaker } from "./services/speech";
 
@@ -23,6 +27,8 @@ export interface AppApi {
   route: Route;
   navigate(route: Route): void;
   store: LearnerStore;
+  /** Native bridge (real desktop adapter, pointer overlay, companion window), or browser stand-ins. */
+  runtime: NativeRuntime;
   learner: LearnerProfile | null;
   /** Language of the signed-in learner, or the welcome-screen choice. */
   lang: Lang;
@@ -52,15 +58,24 @@ export function useApp(): AppApi {
   return api;
 }
 
+/** Words for each startup problem the shell can report. */
+const WARNING_TEXT: Record<AppWarningCode, UiKey> = {
+  "learner-store-unreadable": "warningLearnerStoreUnreadable",
+};
+
 export interface AppProviderProps {
   store: LearnerStore;
+  /** Defaults to the browser runtime (practice desktop only). */
+  runtime?: NativeRuntime;
   speaker: Speaker;
   initialRoute?: Route;
   initialLearner?: LearnerProfile;
   children: ReactNode;
 }
 
-export function AppProvider({ store, speaker, initialRoute, initialLearner, children }: AppProviderProps) {
+export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute, initialLearner, children }: AppProviderProps) {
+  const [fallbackRuntime] = useState(() => createBrowserRuntime(store));
+  const runtime = runtimeProp ?? fallbackRuntime;
   const [route, navigate] = useState<Route>(initialRoute ?? { name: "welcome" });
   const [learner, setLearner] = useState<LearnerProfile | null>(initialLearner ?? null);
   const [guestLang, setGuestLang] = useState<Lang>(DEFAULT_PREFS.lang);
@@ -190,12 +205,28 @@ export function AppProvider({ store, speaker, initialRoute, initialLearner, chil
     [learner, store],
   );
 
+  // Startup problems from the shell are spoken by Saarthi. A warning can arrive both ways
+  // (event and the "take" call), so each code is shown once.
+  const sayRef = useRef(say);
+  sayRef.current = say;
+  useEffect(() => {
+    const shown = new Set<AppWarningCode>();
+    const show = (code: AppWarningCode) => {
+      if (shown.has(code)) return;
+      shown.add(code);
+      sayRef.current(uiText(WARNING_TEXT[code]));
+    };
+    const unsubscribe = runtime.warnings.subscribe(show);
+    void runtime.warnings.take().then((codes) => codes.forEach(show));
+    return unsubscribe;
+  }, [runtime]);
+
   const api = useMemo<AppApi>(
     () => ({
-      route, navigate, store, learner, lang, setGuestLang, signIn, signOut, updatePrefs, memory, remember,
+      route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, memory, remember,
       rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker,
     }),
-    [route, store, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker],
+    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-system-evaluate"
+description = "Enables the system_evaluate command without any pre-configured scope."
+commands.allow = ["system_evaluate"]
+
+[[permission]]
+identifier = "deny-system-evaluate"
+description = "Denies the system_evaluate command without any pre-configured scope."
+commands.deny = ["system_evaluate"]

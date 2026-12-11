@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-packs-schedule-app-install"
+description = "Enables the packs_schedule_app_install command without any pre-configured scope."
+commands.allow = ["packs_schedule_app_install"]
+
+[[permission]]
+identifier = "deny-packs-schedule-app-install"
+description = "Denies the packs_schedule_app_install command without any pre-configured scope."
+commands.deny = ["packs_schedule_app_install"]

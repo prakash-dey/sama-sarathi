@@ -1,0 +1,2 @@
+/* The overlay window is transparent: nothing but the ring may paint. */
+html, body, #root { margin: 0; background: transparent; overflow: hidden; height: 100%; }

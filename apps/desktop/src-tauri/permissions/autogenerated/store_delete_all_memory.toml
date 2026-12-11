@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-store-delete-all-memory"
+description = "Enables the store_delete_all_memory command without any pre-configured scope."
+commands.allow = ["store_delete_all_memory"]
+
+[[permission]]
+identifier = "deny-store-delete-all-memory"
+description = "Denies the store_delete_all_memory command without any pre-configured scope."
+commands.deny = ["store_delete_all_memory"]

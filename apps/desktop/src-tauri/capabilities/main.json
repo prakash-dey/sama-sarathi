@@ -1,0 +1,35 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Main window: event listening and the Saarthi commands only. No http, shell or fs.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-app-take-warnings",
+    "allow-system-os",
+    "allow-system-evaluate",
+    "allow-system-locate",
+    "allow-store-list-profiles",
+    "allow-store-save-profile",
+    "allow-store-delete-profile",
+    "allow-store-append-memory",
+    "allow-store-list-memory",
+    "allow-store-delete-memory",
+    "allow-store-delete-all-memory",
+    "allow-packs-versions",
+    "allow-packs-begin-staging",
+    "allow-packs-write-staged",
+    "allow-packs-commit-content",
+    "allow-packs-discard-staging",
+    "allow-packs-rollback-content",
+    "allow-packs-schedule-app-install",
+    "allow-usb-list-packs",
+    "allow-usb-read-file",
+    "allow-pointer-show",
+    "allow-pointer-hide",
+    "allow-companion-mode"
+  ]
+}

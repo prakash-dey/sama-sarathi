@@ -5,6 +5,15 @@
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run --passWithNoTests" },
-  "dependencies": { "@saarthi/core": "workspace:*" }
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@saarthi/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@saarthi/updates": "workspace:*",
+    "@types/node": "^22.20.8"
+  }
 }

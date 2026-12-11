@@ -1,9 +1,10 @@
 import { resolveStep, localize, type LocalizedText, type ScreenRect, type TaskDef, type TaskEffect, type TaskRunResult, type TaskRunState, type UiTarget } from "@saarthi/core";
 import { guideLexicon, tasks } from "@saarthi/content";
 import { TaskDriver } from "@saarthi/platform";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../app-context";
 import { POINTER_POLL_MS, TICK_INTERVAL_MS } from "../config";
+import { PointerRing } from "../components/PointerRing";
 import { PracticeDesktop, createPracticeAdapter } from "../components/PracticeDesktop";
 import { PausableAdapter } from "../services/pausable";
 import { uiText, useT } from "../ui-strings";
@@ -33,7 +34,10 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   appRef.current = app;
 
   const [mock] = useState(() => createPracticeAdapter());
-  const [pausable] = useState(() => new PausableAdapter(mock));
+  // Real desktop first when the shell can guide it; the learner may switch to the safe practice desktop.
+  const [practice, setPractice] = useState(!app.runtime.guidesRealDesktop);
+  const { runtime } = app;
+  const pausable = useMemo(() => new PausableAdapter(practice ? mock : runtime.adapter), [practice, mock, runtime]);
   const driverRef = useRef<TaskDriver | null>(null);
   const [snap, setSnap] = useState<Pick<TaskRunState, "stepIndex" | "status">>({ stepIndex: 0, status: "running" });
   const [offTrack, setOffTrack] = useState<LocalizedText | null>(null);
@@ -45,8 +49,12 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   // A resumed task says so once, just before its first step is spoken.
   const resumePending = useRef(startStepIndex > 0);
 
-  // Run the task: driver + 1 s tick.
+  // Run the task: driver + 1 s tick. Restarts from step 1 when the learner switches to practice.
   useEffect(() => {
+    setFinished(null);
+    setOffTrack(null);
+    setTarget(null);
+    savedStep.current = -1;
     const syncSnap = () => {
       const current = driverRef.current;
       if (!current) return;
@@ -125,6 +133,28 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
     };
   }, [target, paused, lang, pausable]);
 
+  // Real tasks: shrink to a side panel so the learner can use other apps; restore when done or leaving.
+  const companionActive = !practice && !finished;
+  useEffect(() => {
+    if (!companionActive) return;
+    void runtime.companion.enter().catch((error: unknown) => console.warn("companion mode failed", error));
+    return () => {
+      void runtime.companion.leave().catch((error: unknown) => console.warn("leaving companion mode failed", error));
+    };
+  }, [companionActive, runtime]);
+
+  // Real tasks: the ring lives in the overlay window, not on this page.
+  const overlayRect = paused ? null : rect;
+  useEffect(() => {
+    void runtime.pointer.point(practice ? null : overlayRect).catch((error: unknown) => console.warn("pointer failed", error));
+  }, [practice, overlayRect, runtime]);
+  useEffect(
+    () => () => {
+      void runtime.pointer.point(null).catch(() => undefined);
+    },
+    [runtime],
+  );
+
   const togglePause = () => {
     const next = !paused;
     pausable.paused = next;
@@ -166,6 +196,11 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
             {paused ? `▶ ${translate("resume")}` : `⏸ ${translate("pause")}`}
           </button>
         </div>
+        {running && !practice && (
+          <button type="button" className="btn small" data-testid="practice-instead" onClick={() => setPractice(true)}>
+            {translate("practiceInstead")}
+          </button>
+        )}
         {running && (
           <button type="button" className="btn small" data-testid="task-help" onClick={() => driver?.send({ type: "hint", at: Date.now() })}>
             💡 {translate("help")}
@@ -226,16 +261,9 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
         </div>
       )}
 
-      <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} />
+      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} />}
 
-      {rect && !paused && (
-        <div
-          className="pointer"
-          data-testid="pointer"
-          aria-hidden="true"
-          style={{ left: rect.x - 8, top: rect.y - 8, width: rect.width + 16, height: rect.height + 16 }}
-        />
-      )}
+      {practice && overlayRect && <PointerRing rect={overlayRect} />}
     </section>
   );
 }

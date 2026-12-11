@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-packs-commit-content"
+description = "Enables the packs_commit_content command without any pre-configured scope."
+commands.allow = ["packs_commit_content"]
+
+[[permission]]
+identifier = "deny-packs-commit-content"
+description = "Denies the packs_commit_content command without any pre-configured scope."
+commands.deny = ["packs_commit_content"]

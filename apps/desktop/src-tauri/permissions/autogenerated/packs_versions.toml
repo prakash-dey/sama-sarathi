@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-packs-versions"
+description = "Enables the packs_versions command without any pre-configured scope."
+commands.allow = ["packs_versions"]
+
+[[permission]]
+identifier = "deny-packs-versions"
+description = "Denies the packs_versions command without any pre-configured scope."
+commands.deny = ["packs_versions"]

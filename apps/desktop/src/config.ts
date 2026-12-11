@@ -50,3 +50,6 @@ export const SEED_FILES: Partial<Record<KnownFolder, SeedEntry[]>> = {
   downloads: [],
   pictures: [],
 };
+
+/** Extra space around a target so the pointer ring does not touch it. */
+export const POINTER_PADDING_PX = 8;

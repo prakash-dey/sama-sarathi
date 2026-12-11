@@ -9,9 +9,14 @@
     "typecheck": "pnpm -r typecheck",
     "validate:content": "pnpm --filter @saarthi/content validate",
     "check:offline": "node scripts/check-no-network.mjs",
-    "ci": "pnpm run typecheck && pnpm lint && pnpm test && pnpm validate:content && pnpm check:offline && pnpm test:e2e",
+    "ci": "pnpm run typecheck && pnpm lint && pnpm test && pnpm validate:content && pnpm check:offline && pnpm rust:test && pnpm rust:lint && pnpm rust:windows-check && pnpm desktop:self-test && pnpm test:e2e",
     "lint": "eslint packages apps scripts e2e",
-    "test:e2e": "pnpm --filter @saarthi/e2e test:e2e"
+    "test:e2e": "pnpm --filter @saarthi/e2e test:e2e",
+    "tauri": "pnpm --filter @saarthi/desktop tauri",
+    "rust:test": "cargo test --workspace",
+    "rust:lint": "cargo clippy --workspace --all-targets -- -D warnings",
+    "rust:windows-check": "cargo check --workspace --target x86_64-pc-windows-gnu",
+    "desktop:self-test": "cargo run -q -p saarthi-desktop -- --self-test"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
