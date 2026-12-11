@@ -67,6 +67,7 @@
       "say": { "en": "Ruko! You are about to walk away. What do you notice?", "hi": "रुको! अब उठकर जाने का समय है। आपको क्या दिखता है?", "hinglish": "Ruko! Ab uthkar jaane ka samay hai. Aapko kya dikhta hai?" },
       "hint": { "en": "Think: what can a stranger do if your email stays open?", "hi": "सोचिए: अगर आपका ईमेल खुला रहा तो अजनबी क्या कर सकता है?", "hinglish": "Sochiye: agar aapka email khula raha toh ajnabi kya kar sakta hai?" },
       "screen": {
+        "rukoTarget": "window:0",
         "wallpaper": "default",
         "windows": [
           {

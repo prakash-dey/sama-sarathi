@@ -6,6 +6,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
+import { Collector } from "./collector.ts";
+import { checkScreen } from "./screens.ts";
 import { loadGuideLexicon, loadHinglishSpeechLexicon, loadMatcherLexicon, loadQuiz, loadScenario, loadTask } from "./validate.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -120,5 +122,25 @@ describe("on-screen labels stay in English in Hinglish text", () => {
       }
     }
     expect(problems).toEqual([]);
+  });
+});
+
+describe("rukoTarget on screens", () => {
+  const MAIL = { from: "A", fromAddress: "a@b.example", subject: "S", body: "B", link: { text: "Go", href: "http://x.example" } };
+  const problemsFor = (app: string, screen: Record<string, unknown>) => {
+    const collector = new Collector();
+    checkScreen(collector, screen, app, "screen");
+    return collector.problems;
+  };
+  test("accepts targets the screen really has", () => {
+    expect(problemsFor("mail", { ...MAIL, rukoTarget: "link" })).toEqual([]);
+    expect(problemsFor("mail", { ...MAIL, rukoTarget: "sender" })).toEqual([]);
+    expect(problemsFor("file-manager", { location: "E:", items: [{ name: "a.exe", kind: "app" }], rukoTarget: "item:a.exe" })).toEqual([]);
+  });
+  test("rejects unknown parts, missing things and bad indexes", () => {
+    expect(problemsFor("mail", { ...MAIL, rukoTarget: "pinPad" }).join()).toContain("not a valid target");
+    expect(problemsFor("mail", { ...MAIL, rukoTarget: "attachment" }).join()).toContain("needs an attachment");
+    expect(problemsFor("chat", { contact: "X", messages: [{ from: "contact", text: "hi" }], rukoTarget: "message:3" }).join()).toContain("valid message number");
+    expect(problemsFor("file-manager", { location: "E:", items: [{ name: "a", kind: "file" }], rukoTarget: "item:b" }).join()).toContain("item with that exact name");
   });
 });

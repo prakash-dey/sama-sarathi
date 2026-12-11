@@ -38,6 +38,12 @@ test("bank OTP story: ruko, unsafe then safe, badge, progress persists", async (
   await page.getByTestId("next-button").click();
   await page.getByTestId("next-button").click();
   await expect(page.getByTestId("ruko-overlay")).toBeVisible();
+  // The caption must not cover anything inside the practice window.
+  const captionBox = await page.getByTestId("ruko-caption").boundingBox();
+  const windowBox = await page.getByTestId("shell-window").boundingBox();
+  expect(captionBox).not.toBeNull();
+  expect(windowBox).not.toBeNull();
+  expect((captionBox?.y ?? 0) + (captionBox?.height ?? 0)).toBeLessThanOrEqual(windowBox?.y ?? 0);
   await expect(page.getByTestId("options")).toBeHidden();
   await expect(page.getByTestId("ruko-overlay")).toBeHidden();
   await expect(page.getByTestId("options")).toBeVisible();

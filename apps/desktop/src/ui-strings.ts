@@ -22,7 +22,6 @@ export const STRINGS = {
   replay: { en: "Say it again", hi: "फिर से सुनाओ", hinglish: "Phir se sunao" },
   saarthiSays: { en: "Saarthi says", hi: "सारथी कहती हैं", hinglish: "Saarthi kehti hain" },
   langName: { en: "English", hi: "हिन्दी", hinglish: "Hinglish" },
-  switchLang: { en: "हिन्दी", hi: "English", hinglish: "English" },
 
   welcomeTitle: { en: "Who is learning today?", hi: "आज कौन सीख रहा है?", hinglish: "Aaj kaun seekh raha hai?" },
   welcomeSay: { en: "Namaste! I am Saarthi. Who is learning today?", hi: "नमस्ते! मैं सारथी हूँ। आज कौन सीख रहा है?", hinglish: "Namaste! Main Saarthi hoon. Aaj kaun seekh raha hai?" },
@@ -96,7 +95,6 @@ export const STRINGS = {
   lockedSay: { en: "Finish the earlier stories first.", hi: "पहले वाली कहानियाँ पूरी कीजिए।", hinglish: "Pehle wali kahaaniyaan poori kijiye." },
   storyNumber: { en: "Story ${n}", hi: "कहानी ${n}", hinglish: "Kahaani ${n}" },
 
-  ruko: { en: "Ruko!", hi: "रुको!", hinglish: "Ruko!" },
   hint: { en: "Hint", hi: "इशारा", hinglish: "Ishaara" },
   retry: { en: "Try this part again", hi: "यह हिस्सा फिर करें", hinglish: "Yeh hissa phir karein" },
   skip: { en: "Skip", hi: "छोड़ें", hinglish: "Chhodein" },
@@ -282,13 +280,13 @@ export const STRINGS = {
   demoNothingPicked: { en: "Pick at least one story.", hi: "कम से कम एक कहानी चुनिए।", hinglish: "Kam se kam ek kahaani chuniye." },
 
   // ==== WO-19: practice desktop shell and in-context Ruko (new strings carry all three languages) ====
-  appPay: { en: "Pay", hi: "भुगतान", hinglish: "Payment" },
+  appPay: { en: "Pay", hi: "भुगतान", hinglish: "Pay" },
   appAiChat: { en: "AI chat", hi: "AI चैट", hinglish: "AI chat" },
   appFiles: { en: "Files", hi: "फ़ाइलें", hinglish: "Files" },
   appDesktop: { en: "Desktop", hi: "डेस्कटॉप", hinglish: "Desktop" },
   taskbarLabel: { en: "Taskbar", hi: "टास्कबार", hinglish: "Taskbar" },
-  privacyChip: { en: "All on this laptop", hi: "सब कुछ इसी लैपटॉप पर", hinglish: "Sab kuch is laptop par" },
-  rukoCaption: { en: "Stop. Do not touch.", hi: "रुको। मत छूना।", hinglish: "Ruko. Mat karna." },
+  privacyChip: { en: "All on this laptop", hi: "सब कुछ इसी लैपटॉप पर", hinglish: "Sab kuch isi laptop par" },
+  rukoCaption: { en: "Stop. Do not touch.", hi: "रुको। मत छूना।", hinglish: "Ruko. Mat chhuo." },
 } as const satisfies Record<string, LocalizedText>;
 
 export type UiKey = keyof typeof STRINGS;

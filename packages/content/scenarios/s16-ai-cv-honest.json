@@ -67,6 +67,7 @@
       "say": { "en": "Ruko! Before you send this CV, what do you notice?", "hi": "रुको! यह सी.वी. भेजने से पहले, आपको क्या दिखता है?", "hinglish": "Ruko! Yeh CV bhejne se pehle, aapko kya dikhta hai?" },
       "hint": { "en": "You worked 2 years in a shop. Does it say that?", "hi": "आपने 2 साल दुकान में काम किया। क्या ऐसा लिखा है?", "hinglish": "Aapne 2 saal dukaan mein kaam kiya. Kya aisa likha hai?" },
       "screen": {
+        "rukoTarget": "message:1",
         "assistantName": "Sathi AI",
         "messages": [
           {

@@ -69,6 +69,7 @@
       "say": { "en": "Ruko! Before you tap Post, what do you notice?", "hi": "रुको! पोस्ट दबाने से पहले, आपको क्या दिखता है?", "hinglish": "Ruko! Post dabaane se pehle, aapko kya dikhta hai?" },
       "hint": { "en": "Think about who reads a public post and what they learn about your home.", "hi": "सोचिए कि सार्वजनिक पोस्ट कौन पढ़ता है और घर के बारे में क्या जान लेता है।", "hinglish": "Sochiye ki public post kaun padhta hai aur ghar ke baare mein kya jaan leta hai." },
       "screen": {
+        "rukoTarget": "body",
         "url": "https://social.example.com/new-post",
         "title": { "en": "New post", "hi": "नई पोस्ट", "hinglish": "Nayi post" },
         "secure": true,

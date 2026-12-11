@@ -22,3 +22,20 @@ Each scenario has one `app`; every node's `screen` (optional) uses that app's sh
 
 The capstone (#17) may use `desktop` and switch apps per node by putting `"app": "<app>"` inside `screen`
 (the only place a node may override the scenario app).
+
+## Ruko target (`rukoTarget`)
+
+Any screen may carry `rukoTarget: string`. On a node with `interaction.ruko: true` the UI draws a pulsing ring round that
+element (and the "Ruko" caption outside the window). Without it the app falls back to a fixed rule, listed last. The
+validator rejects a target the screen does not have (e.g. `link` on a mail without a link).
+Counting is from 0. Sim apps mark the element with the attribute `data-ruko-target`.
+
+| app | valid `rukoTarget` values | fallback rule |
+|-----|---------------------------|---------------|
+| `chat` | `contact` (the header), `message:<n>`, `attachment` (the message that carries one) | the message with an attachment, else the last one from the contact |
+| `mail` | `sender`, `subject`, `body`, `link`, `attachment` | link, else attachment, else sender |
+| `browser` | `address`, `body`, `field:<n>`, `button`, `popup` | popup, else the first secret field, else the button, else the address |
+| `upi` | `payee`, `amount`, `actions` (collect requests only), `pinPad` (needs `pinPrompt`) | pin pad, else actions, else amount |
+| `ai-chat` | `draft`, `message:<n>` | the draft, else the last learner message |
+| `file-manager` | `item:<name>` (exact item name), `dialog` | the first item with `warning`, else the dialog, else the first item |
+| `desktop` | `notification`, `lock`, `window:<n>` | notification, else lock, else window 0 |

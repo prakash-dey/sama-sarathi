@@ -17,6 +17,8 @@ import {
 export interface DriverHooks {
   /** UI speaks / points / shows off-track / completion. runCheck effects are never forwarded. */
   onEffect(effect: TaskEffect): void;
+  /** Called with true when a check of the screen starts and false when its answer is back (the UI can show "thinking"). */
+  onCheckingChange?(checking: boolean): void;
 }
 
 export interface DriverOptions {
@@ -76,6 +78,11 @@ export class TaskDriver {
       hintsUsed: 0,
       status: "running",
     };
+  }
+
+  /** True while a check of the screen is waiting for its answer. */
+  get isChecking(): boolean {
+    return this.inFlight;
   }
 
   get state(): TaskRunState {
@@ -150,6 +157,7 @@ export class TaskDriver {
     if (this.suppressRun) return;
     this.inFlight = true;
     this.dirty = false;
+    this.hooks.onCheckingChange?.(true);
     const stepIndex = this.current.stepIndex;
     this.adapter.evaluate(request.check, request.checkContext).then(
       (result) => this.onResult(stepIndex, result),
@@ -159,6 +167,7 @@ export class TaskDriver {
 
   private onResult(stepIndexAtDispatch: number, result: CheckResult): void {
     this.inFlight = false;
+    this.hooks.onCheckingChange?.(false);
     if (!this.active) return;
     if (stepIndexAtDispatch !== this.current.stepIndex) {
       // Stale: the step moved on while we were asking. Re-check the current step if something is pending.

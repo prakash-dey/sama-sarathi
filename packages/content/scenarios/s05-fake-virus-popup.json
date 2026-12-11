@@ -65,6 +65,7 @@
       "say": { "en": "Ruko! Do not call. What do you notice about this box?", "hi": "रुको! फ़ोन मत कीजिए। इस डिब्बे में आपको क्या अजीब लगता है?", "hinglish": "Ruko! Phone mat kijiye. Is dabbe mein aapko kya ajeeb lagta hai?" },
       "hint": { "en": "Does a real virus checker show a phone number and a timer?", "hi": "क्या असली वायरस जाँचने वाला फ़ोन नंबर और टाइमर दिखाता है?", "hinglish": "Kya asli virus jaanchne wala phone number aur timer dikhata hai?" },
       "screen": {
+        "rukoTarget": "popup",
         "url": "http://news-today-live.example/story",
         "title": { "en": "Today's news", "hi": "आज की ख़बर", "hinglish": "Aaj ki khabar" },
         "secure": false,

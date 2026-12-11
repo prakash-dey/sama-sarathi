@@ -1,23 +1,8 @@
+import { MOOD_MOUTHS } from "../lib/mascot-shapes";
 import type { MascotMood } from "../lib/mascot-mood";
 
 /** The dome is a 300 x 210 box with elliptical top corners; every other shape is placed inside it. */
 const DOME_PATH = "M0 210 L0 88.2 A150 88.2 0 0 1 300 88.2 L300 210 Z";
-
-/** The mouth is a U-shaped stroke; each mood picks one of these shapes. */
-const MOUTH_SMILE = "M134 56 L134 61.5 Q134 67 139.5 67 L152.5 67 Q158 67 158 61.5 L158 56";
-const MOUTH_SMALL = "M139 58 L139 60.6 Q139 63 143.5 63 L148.5 63 Q153 63 153 60.6 L153 58";
-const MOUTH_FLAT = "M135 63.5 L135 63.5 Q135 63.5 140 63.5 L152 63.5 Q157 63.5 157 63.5 L157 63.5";
-const MOUTH_WIDE = "M130 54 L130 62 Q130 70 139 70 L153 70 Q162 70 162 62 L162 54";
-
-export const MOOD_MOUTHS: Record<MascotMood, string> = {
-  idle: MOUTH_SMILE,
-  listening: MOUTH_SMALL,
-  thinking: MOUTH_FLAT,
-  speaking: MOUTH_WIDE,
-  celebrating: MOUTH_WIDE,
-  concerned: MOUTH_SMALL,
-  sleeping: MOUTH_SMALL,
-};
 
 const EYE_CENTRES_X = [122.5, 170.5] as const;
 const EYE_Y = 38.5;
@@ -47,7 +32,7 @@ interface MascotProps {
 export function Mascot({ mood, className }: MascotProps) {
   return (
     <div className={`mascot${className ? ` ${className}` : ""}`} data-testid="mascot" data-mood={mood}>
-      <svg viewBox="-24 -46 348 282" aria-hidden="true" focusable="false">
+      <svg viewBox="-24 -30 348 262" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="mascot-halo" cx="50%" cy="56%" r="52%">
             <stop offset="0%" className="mascot-halo-core" />
@@ -73,6 +58,8 @@ export function Mascot({ mood, className }: MascotProps) {
               </g>
             ))}
             {/* flat bars replace the eyes while thinking */}
+            {/* worried brows, raised at the inner ends, only while concerned */}
+            <path className="mascot-brows" d="M113 29 L130 23 M180 29 L163 23" fill="none" strokeWidth="3.5" strokeLinecap="round" />
             <g className="mascot-bars">
               <rect x="114" y="36" width="17" height="5" rx="2.5" />
               <rect x="162" y="36" width="17" height="5" rx="2.5" />

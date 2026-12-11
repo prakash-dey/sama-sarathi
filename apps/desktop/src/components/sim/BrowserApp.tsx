@@ -1,4 +1,4 @@
-import { RUKO_TARGET_PROPS } from "../../lib/shell-apps";
+import { rukoMarker } from "../../lib/ruko-target";
 import { useT } from "../../ui-strings";
 import { Icon } from "../icons";
 import { readList, readRecord, readText } from "../../lib/screen-props";
@@ -19,13 +19,12 @@ export function BrowserApp({ screen }: SimAppProps) {
   const body = text(screen["body"]);
   const fields = readList(screen["fields"]);
   const secretIndex = fields.findIndex((rawField) => readRecord(rawField)["secret"] === true);
-  // Ring the scam pop-up if there is one, else the secret field, else the button, else the address bar.
-  const rukoPart = hasPopup ? "popup" : secretIndex >= 0 ? "secret" : button !== "" ? "button" : "address";
-  const rukoOn = (part: string) => (part === rukoPart ? RUKO_TARGET_PROPS : {});
+  // Ring the scam pop-up if there is one, else the first secret field, else the button, else the address bar.
+  const markRuko = rukoMarker(screen, hasPopup ? "popup" : secretIndex >= 0 ? `field:${secretIndex}` : button !== "" ? "button" : "address");
   return (
     <div className={`sim browser${hasPopup ? " has-popup" : ""}`} data-testid="sim-browser">
       <div className="browser-bar">
-        <div className="address" data-testid="browser-url" {...rukoOn("address")}>
+        <div className="address" data-testid="browser-url" {...markRuko("address")}>
           <span className={`lock ${secure ? "secure" : "insecure"}`} data-testid="browser-lock" data-secure={String(secure)} role="img" aria-label={secure ? translate("browserSecure") : translate("browserNotSecure")}>
             <Icon name={secure ? "lock" : "warning"} size={1} />
           </span>{" "}
@@ -35,7 +34,7 @@ export function BrowserApp({ screen }: SimAppProps) {
       <div className="browser-page">
         <h3>{text(screen["title"])}</h3>
         {body !== "" && (
-          <p className="page-body" data-testid="browser-body">
+          <p className="page-body" data-testid="browser-body" {...markRuko("body")}>
             {body}
           </p>
         )}
@@ -44,7 +43,7 @@ export function BrowserApp({ screen }: SimAppProps) {
           const secret = field["secret"] === true;
           const value = readText(field["value"]);
           return (
-            <div key={index} className="page-field" {...(index === secretIndex ? rukoOn("secret") : {})}>
+            <div key={index} className="page-field" {...markRuko("field", index)}>
               <span className="page-label">{text(field["label"])}</span>
               <span className="page-input" data-testid="browser-field">
                 {secret ? (value === "" ? translate("secretField") : "•".repeat(Math.min(value.length, HIDDEN_DOTS_MAX))) : value}
@@ -53,13 +52,13 @@ export function BrowserApp({ screen }: SimAppProps) {
           );
         })}
         {button !== "" && (
-          <FakeButton tone="primary" testId="browser-button" rukoTarget={rukoPart === "button"}>
+          <FakeButton tone="primary" testId="browser-button" rukoTarget={Object.keys(markRuko("button")).length > 0}>
             {button}
           </FakeButton>
         )}
       </div>
       {hasPopup && (
-        <div className="scam-popup" data-testid="browser-popup" role="img" aria-label={translate("popupWarningLabel")} {...rukoOn("popup")}>
+        <div className="scam-popup" data-testid="browser-popup" role="img" aria-label={translate("popupWarningLabel")} {...markRuko("popup")}>
           <div className="scam-popup-title">
             <Icon name="warning" /> {text(popup["title"])}
           </div>

@@ -1,4 +1,4 @@
-import { RUKO_TARGET_PROPS } from "../../lib/shell-apps";
+import { rukoMarker } from "../../lib/ruko-target";
 import { useT, type UiKey } from "../../ui-strings";
 import { Icon, type IconName } from "../icons";
 import { readList, readRecord, readText } from "../../lib/screen-props";
@@ -16,7 +16,8 @@ export function FileManagerApp({ screen }: SimAppProps) {
   const items = readList(screen["items"]);
   // Ring the first item marked with a warning, else the dialog, else the first item.
   const warningIndex = items.findIndex((rawItem) => readRecord(rawItem)["warning"] === true);
-  const riskyIndex = warningIndex >= 0 ? warningIndex : hasDialog ? -1 : 0;
+  const fallbackTarget = warningIndex >= 0 ? `item:${readText(readRecord(items[warningIndex])["name"])}` : hasDialog ? "dialog" : `item:${readText(readRecord(items[0])["name"])}`;
+  const markRuko = rukoMarker(screen, fallbackTarget);
   return (
     <div className="sim files" data-testid="sim-files">
       <div className="files-bar">
@@ -28,7 +29,7 @@ export function FileManagerApp({ screen }: SimAppProps) {
           const kind = readText(item["kind"]) in KIND_ICONS ? readText(item["kind"]) : DEFAULT_KIND;
           const warning = item["warning"] === true;
           return (
-            <li key={index} className={`fm-item${warning ? " warn" : ""}`} data-testid="fm-item" data-kind={kind} {...(index === riskyIndex ? RUKO_TARGET_PROPS : {})}>
+            <li key={index} className={`fm-item${warning ? " warn" : ""}`} data-testid="fm-item" data-kind={kind} {...markRuko("item", readText(item["name"]))}>
               <span className="fm-icon">
                 <Icon name={KIND_ICONS[kind] ?? "file"} size={2.4} />
                 {warning && (
@@ -44,7 +45,7 @@ export function FileManagerApp({ screen }: SimAppProps) {
         })}
       </ul>
       {hasDialog && (
-        <div className="fm-dialog" data-testid="fm-dialog" role="img" aria-label={text(dialog["title"])} {...(warningIndex < 0 ? RUKO_TARGET_PROPS : {})}>
+        <div className="fm-dialog" data-testid="fm-dialog" role="img" aria-label={text(dialog["title"])} {...markRuko("dialog")}>
           <strong className="fm-dialog-title">{text(dialog["title"])}</strong>
           <p>{text(dialog["body"])}</p>
         </div>

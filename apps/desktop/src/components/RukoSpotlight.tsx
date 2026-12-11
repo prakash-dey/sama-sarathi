@@ -1,8 +1,12 @@
-import { useLayoutEffect, useState, type RefObject } from "react";
-import { RUKO_CAPTION_HEIGHT_PX, RUKO_RING_PADDING_PX } from "../config";
+import { useEffect, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
+import { RUKO_RING_PADDING_PX } from "../config";
 import { RUKO_TARGET_ATTRIBUTE } from "../lib/shell-apps";
 import { useT } from "../ui-strings";
 import { Icon } from "./icons";
+
+/** Half the widest caption, so a caption aimed near an edge of the strip stays inside it. */
+const CAPTION_EDGE_REM = 7.5;
 
 interface SpotlightBox {
   top: number;
@@ -32,42 +36,44 @@ export function measureSpotlight(container: HTMLElement): SpotlightBox {
   return { top, left, width: right - left, height: bottom - top };
 }
 
-/** Where the caption goes: below the ring when there is room (so it never hides the text above), else above, else inside. */
-export function captionPlacement(box: SpotlightBox, containerHeight: number): "above" | "below" | "inside" {
-  if (box.height >= containerHeight * 0.9) return "inside";
-  if (containerHeight - (box.top + box.height) >= RUKO_CAPTION_HEIGHT_PX) return "below";
-  return box.top >= RUKO_CAPTION_HEIGHT_PX ? "above" : "inside";
-}
-
 /**
- * Ruko, in context: a pulsing pink ring around the risky element (or the whole practice window) and a
- * short "Ruko" caption. The page stays visible; nothing covers the choices.
+ * Ruko, in context: a pulsing pink ring round the risky element (or the whole practice window). The "Ruko"
+ * caption is drawn in the strip above the window, outside it, so it never covers anything the learner reads;
+ * a small pointer under the caption aims at the ring's horizontal centre.
  */
-export function RukoSpotlight({ containerRef }: { containerRef: RefObject<HTMLElement> }) {
+export function RukoSpotlight({ containerRef, captionHostRef }: { containerRef: RefObject<HTMLElement>; captionHostRef: RefObject<HTMLElement> }) {
   const translate = useT();
   const [box, setBox] = useState<SpotlightBox | null>(null);
-  const [containerHeight, setContainerHeight] = useState(0);
+  const [pointerX, setPointerX] = useState<number | null>(null);
 
-  useLayoutEffect(() => {
+  // A passive effect, so the parent window and the caption strip have their refs even when mounted together with Ruko.
+  useEffect(() => {
     const container = containerRef.current;
+    const host = captionHostRef.current;
     if (!container) return;
     const place = () => {
-      setBox(measureSpotlight(container));
-      setContainerHeight(container.getBoundingClientRect().height);
+      const found = measureSpotlight(container);
+      setBox(found);
+      if (host) setPointerX(container.getBoundingClientRect().left - host.getBoundingClientRect().left + found.left + found.width / 2);
     };
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [containerRef]);
+  }, [containerRef, captionHostRef]);
 
   const style = box ? { top: box.top, left: box.left, width: box.width, height: box.height } : undefined;
-  const placement = box ? captionPlacement(box, containerHeight) : "inside";
+  const captionHost = captionHostRef.current;
   return (
-    <div className={`ruko-spot${box ? "" : " is-measuring"}`} data-testid="ruko-overlay" data-placement={placement} role="alert" style={style}>
-      <span className="ruko-caption" data-testid="ruko-caption">
-        <Icon name="stopHand" size={1.3} />
-        <span>{translate("rukoCaption")}</span>
-      </span>
-    </div>
+    <>
+      <div className={`ruko-spot${box ? "" : " is-measuring"}`} data-testid="ruko-overlay" role="alert" style={style} />
+      {captionHost &&
+        createPortal(
+          <span className="ruko-caption" data-testid="ruko-caption" style={pointerX === null ? undefined : { left: `clamp(${CAPTION_EDGE_REM}rem, ${pointerX}px, calc(100% - ${CAPTION_EDGE_REM}rem))` }}>
+            <Icon name="stopHand" size={1.3} />
+            <span>{translate("rukoCaption")}</span>
+          </span>,
+          captionHost,
+        )}
+    </>
   );
 }

@@ -44,6 +44,8 @@ describe("Ruko spotlight", () => {
     show("mail", MAIL, true);
     expect(screen.getByTestId("ruko-overlay").getAttribute("role")).toBe("alert");
     expect(screen.getByTestId("ruko-caption").textContent).toContain("Stop");
+    // The caption sits outside the window, so it can never cover what the learner reads.
+    expect(screen.getByTestId("shell-window").contains(screen.getByTestId("ruko-caption"))).toBe(false);
   });
   it("marks the risky element in each app: the link in mail, the popup in a browser, the warned file", () => {
     show("mail", MAIL);

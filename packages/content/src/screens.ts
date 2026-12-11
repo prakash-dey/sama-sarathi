@@ -32,7 +32,7 @@ const ATTACHMENT_KINDS = ["image", "audio", "video", "file"];
 const ITEM_KINDS = ["folder", "file", "app", "drive"];
 const WALLPAPERS = ["default", "plain"];
 
-export const SCREEN_SHAPES: Record<string, Shape> = {
+const APP_SHAPES: Record<string, Shape> = {
   chat: object(
     {
       contact: TEXT,
@@ -59,6 +59,12 @@ export const SCREEN_SHAPES: Record<string, Shape> = {
   ),
   desktop: object({}, { wallpaper: oneOf(...WALLPAPERS), notification: object({ app: TEXT, title: TEXT, body: TEXT }), lockScreen: BOOLEAN, windows: list(object({ title: TEXT })) }),
 };
+
+/** Every app's screen may name the element a Ruko spotlight rings (checked against the screen by `checkRukoTarget`). */
+export const RUKO_TARGET_KEY = "rukoTarget";
+export const SCREEN_SHAPES: Record<string, Shape> = Object.fromEntries(
+  Object.entries(APP_SHAPES).map(([app, shape]) => [app, shape.type === "object" ? { ...shape, optional: { ...shape.optional, [RUKO_TARGET_KEY]: PLAIN } } : shape]),
+);
 
 function checkShape(collector: Collector, value: unknown, shape: Shape, path: string, ignoreKeys: readonly string[] = []): void {
   switch (shape.type) {
@@ -117,4 +123,74 @@ export function checkScreen(collector: Collector, screen: JsonObject, scenarioAp
   }
   const shape = typeof app === "string" ? SCREEN_SHAPES[app] : undefined;
   if (shape?.type === "object") checkObjectShape(collector, screen, shape, path, ["app"]);
+  const target = screen[RUKO_TARGET_KEY];
+  if (isString(target) && typeof app === "string") checkRukoTarget(collector, screen, app, target, `${path}.${RUKO_TARGET_KEY}`);
+}
+
+const ARGUMENT_SEPARATOR = ":";
+
+function listOf(value: unknown): unknown[] {
+  return Array.isArray(value) ? value : [];
+}
+function hasText(value: unknown): boolean {
+  return value !== undefined && value !== null && value !== "";
+}
+function asObject(value: unknown): JsonObject {
+  return isJsonObject(value) ? value : {};
+}
+
+/**
+ * Whether one `rukoTarget` value names something that is really on this screen.
+ * Plain parts need the thing to exist; `message:<n>`, `field:<n>`, `window:<n>` need a valid index; `item:<name>` needs an item of that name.
+ */
+function targetProblem(screen: JsonObject, app: string, part: string, argument: string): string | null {
+  const index = Number(argument);
+  const indexIn = (list: unknown[]) => Number.isInteger(index) && argument !== "" && index >= 0 && index < list.length;
+  const present = (what: boolean, needs: string) => (what ? null : `needs ${needs} on this screen`);
+  switch (app) {
+    case "chat":
+      if (part === "contact" && argument === "") return null;
+      if (part === "attachment" && argument === "") return present(listOf(screen["messages"]).some((message) => hasText(asObject(asObject(message)["attachment"])["kind"])), "a message with an attachment");
+      if (part === "message") return indexIn(listOf(screen["messages"])) ? null : "message:<n> needs a valid message number (counting from 0)";
+      break;
+    case "mail":
+      if (argument === "" && ["sender", "subject", "body"].includes(part)) return null;
+      if (part === "link" && argument === "") return present(hasText(asObject(screen["link"])["text"]), "a link");
+      if (part === "attachment" && argument === "") return present(hasText(asObject(screen["attachment"])["name"]), "an attachment");
+      break;
+    case "browser":
+      if (part === "address" && argument === "") return null;
+      if (part === "body" && argument === "") return present(hasText(screen["body"]), "a body");
+      if (part === "button" && argument === "") return present(hasText(screen["button"]), "a button");
+      if (part === "popup" && argument === "") return present(hasText(asObject(screen["popup"])["title"]), "a popup");
+      if (part === "field") return indexIn(listOf(screen["fields"])) ? null : "field:<n> needs a valid field number (counting from 0)";
+      break;
+    case "upi":
+      if (argument === "" && ["payee", "amount"].includes(part)) return null;
+      if (part === "actions" && argument === "") return present(screen["requestType"] === "collect", "a collect request");
+      if (part === "pinPad" && argument === "") return present(screen["pinPrompt"] === true, "pinPrompt: true");
+      break;
+    case "ai-chat":
+      if (part === "draft" && argument === "") return present(hasText(screen["draft"]), "a draft");
+      if (part === "message") return indexIn(listOf(screen["messages"])) ? null : "message:<n> needs a valid message number (counting from 0)";
+      break;
+    case "file-manager":
+      if (part === "dialog" && argument === "") return present(hasText(asObject(screen["dialog"])["title"]), "a dialog");
+      if (part === "item") return listOf(screen["items"]).some((item) => asObject(item)["name"] === argument) ? null : "item:<name> needs an item with that exact name";
+      break;
+    case "desktop":
+      if (part === "notification" && argument === "") return present(hasText(asObject(screen["notification"])["title"]), "a notification");
+      if (part === "lock" && argument === "") return present(screen["lockScreen"] === true, "lockScreen: true");
+      if (part === "window") return indexIn(listOf(screen["windows"])) ? null : "window:<n> needs a valid window number (counting from 0)";
+      break;
+  }
+  return `"${part}${argument === "" ? "" : ARGUMENT_SEPARATOR + argument}" is not a valid target for the ${app} app (see docs/SCREENS.md)`;
+}
+
+export function checkRukoTarget(collector: Collector, screen: JsonObject, app: string, target: string, path: string): void {
+  const separatorAt = target.indexOf(ARGUMENT_SEPARATOR);
+  const part = separatorAt < 0 ? target : target.slice(0, separatorAt);
+  const argument = separatorAt < 0 ? "" : target.slice(separatorAt + 1);
+  const problem = targetProblem(screen, app, part, argument);
+  if (problem) collector.add(path, problem);
 }

@@ -254,3 +254,25 @@ describe("TaskDriver stale results", () => {
     expect(pending).toHaveLength(2); // failed, nothing changed: no further evaluate
   });
 });
+
+describe("TaskDriver checking state", () => {
+  test("reports when a check starts and when its answer is back", async () => {
+    const pending: { resolve: (result: CheckResult) => void }[] = [];
+    const adapter: SystemAdapter = {
+      os: "windows11",
+      evaluate: () => new Promise<CheckResult>((resolve) => pending.push({ resolve })),
+      locate: async (): Promise<ScreenRect | null> => null,
+      subscribe: () => () => undefined,
+    };
+    const changes: boolean[] = [];
+    const driver = new TaskDriver(task, adapter, { onEffect: () => undefined, onCheckingChange: (checking) => changes.push(checking) }, { lexicon });
+    expect(driver.isChecking).toBe(false);
+    driver.start();
+    expect(driver.isChecking).toBe(true);
+    expect(changes).toEqual([true]);
+    pending[0]?.resolve({ status: "fail" });
+    await flush();
+    expect(driver.isChecking).toBe(false);
+    expect(changes).toEqual([true, false]);
+  });
+});

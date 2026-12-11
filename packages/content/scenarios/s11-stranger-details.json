@@ -69,6 +69,7 @@
       "say": { "en": "Ruko! Do not reply yet. What do you notice?", "hi": "रुको! अभी जवाब मत दीजिए। आपको क्या दिखता है?", "hinglish": "Ruko! Abhi jawab mat dijiye. Aapko kya dikhta hai?" },
       "hint": { "en": "A real friend does not ask you to keep secrets from your family.", "hi": "सच्चा दोस्त आपसे घरवालों से राज़ छिपाने को नहीं कहता।", "hinglish": "Sachcha dost aapse gharwalon se raaz chhipaane ko nahi kehta." },
       "screen": {
+        "rukoTarget": "message:0",
         "contact": "Rahul (game friend)",
         "contactNumber": "+91 7X XXX XX218",
         "verified": false,

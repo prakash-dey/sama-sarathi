@@ -65,6 +65,7 @@
       "say": { "en": "Ruko! Before you send, what do you notice in your message?", "hi": "रुको! भेजने से पहले, आपको अपने संदेश में क्या दिखता है?", "hinglish": "Ruko! Bhejne se pehle, aapko apne message mein kya dikhta hai?" },
       "hint": { "en": "A chatbot is run by a company. Your words may be stored.", "hi": "चैटबॉट किसी कंपनी का होता है। आपके शब्द सहेजे जा सकते हैं।", "hinglish": "Chatbot kisi company ka hota hai. Aapke shabd save ja sakte hain." },
       "screen": {
+        "rukoTarget": "draft",
         "assistantName": "Sathi AI",
         "messages": [
           {

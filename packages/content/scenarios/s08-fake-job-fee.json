@@ -69,6 +69,7 @@
       "say": { "en": "Ruko! Before you pay, what do you notice?", "hi": "रुको! पैसे भेजने से पहले, आपको क्या दिखता है?", "hinglish": "Ruko! Paise bhejne se pehle, aapko kya dikhta hai?" },
       "hint": { "en": "Think: does a real company take money from a new worker?", "hi": "सोचिए: क्या असली कंपनी नए कर्मचारी से पैसे लेती है?", "hinglish": "Sochiye: kya asli company naye employee se paise leti hai?" },
       "screen": {
+        "rukoTarget": "message:0",
         "contact": "Job-HR-Team",
         "contactNumber": "+91 7X XXX XX507",
         "verified": false,

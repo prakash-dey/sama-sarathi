@@ -79,6 +79,7 @@
       "say": { "en": "Ruko! Before you open anything, what do you notice?", "hi": "रुको! कुछ भी खोलने से पहले, आपको क्या दिखता है?", "hinglish": "Ruko! Kuch bhi kholne se pehle, aapko kya dikhta hai?" },
       "hint": { "en": "Your friend may not know there is a hidden program on the pen drive.", "hi": "आपके दोस्त को शायद पता ही न हो कि पेन ड्राइव में एक छिपा प्रोग्राम है।", "hinglish": "Aapke dost ko shayad pata hi na ho ki pen drive mein ek chhipa program hai." },
       "screen": {
+        "rukoTarget": "item:Holiday-photo.jpg.exe",
         "location": { "en": "This PC > Pen drive (E:)", "hi": "यह पीसी > पेन ड्राइव (E:)", "hinglish": "This PC > Pen drive (E:)" },
         "items": [
           {

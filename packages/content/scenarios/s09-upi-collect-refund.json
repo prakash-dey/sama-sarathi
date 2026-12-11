@@ -58,6 +58,7 @@
       "say": { "en": "Ruko! Do not enter the PIN yet. What do you notice?", "hi": "रुको! अभी PIN मत डालिए। आपको क्या दिखता है?", "hinglish": "Ruko! Abhi PIN mat daaliye. Aapko kya dikhta hai?" },
       "hint": { "en": "This is a collect request. A collect request takes money out of your account.", "hi": "यह माँगने का अनुरोध है। माँगने का अनुरोध आपके खाते से पैसे निकालता है।", "hinglish": "Yeh maangne ka request hai. Maangne ka request aapke account se paise nikaalta hai." },
       "screen": {
+        "rukoTarget": "pinPad",
         "payee": { "en": "Sunita Refund Desk", "hi": "सुनीता रिफ़ंड डेस्क", "hinglish": "Sunita Refund Desk" },
         "payeeId": "sunita.refund@fakeupi",
         "amount": "Rs 4,500",

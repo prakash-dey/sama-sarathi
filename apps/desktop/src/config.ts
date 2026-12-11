@@ -139,9 +139,7 @@ export const VOICE_PACK_ID = "saarthi-voice";
 
 // --- Practice desktop look and in-context Ruko (WO-19) -----------------------------------------
 
-/** Space a Ruko caption needs above the ringed element; with less room it goes below. */
-export const RUKO_CAPTION_HEIGHT_PX = 56;
 /** Gap between a ringed element and its Ruko ring. */
 export const RUKO_RING_PADDING_PX = 6;
-/** How long the mascot keeps its "thinking" face after the practice desktop changes and Saarthi checks it again. */
-export const THINKING_HOLD_MS = 700;
+/** A check of the screen must take this long before the mascot shows its "thinking" face (quick checks would only flicker). */
+export const CHECK_THINKING_DELAY_MS = 300;

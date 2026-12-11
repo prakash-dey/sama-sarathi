@@ -65,13 +65,17 @@ function WindowControls() {
 export function SimShell({ kind, ruko, children }: SimShellProps) {
   const translate = useT();
   const windowBodyRef = useRef<HTMLDivElement>(null);
+  const captionHostRef = useRef<HTMLDivElement>(null);
   const app: ShellApp = kind ? SHELL_APPS[kind] : NEUTRAL_SHELL_APP;
   const framed = kind !== "desktop";
   if (!framed) {
     return (
-      <div className="practice-shell is-bare" data-testid="practice-shell" data-app={kind ?? "neutral"} ref={windowBodyRef}>
-        {children}
-        {ruko && <RukoSpotlight containerRef={windowBodyRef} />}
+      <div className="practice-shell is-bare" data-testid="practice-shell" data-app={kind ?? "neutral"}>
+        <div className="shell-caption-strip" ref={captionHostRef} />
+        <div className="shell-bare-body" ref={windowBodyRef}>
+          {children}
+          {ruko && <RukoSpotlight containerRef={windowBodyRef} captionHostRef={captionHostRef} />}
+        </div>
       </div>
     );
   }
@@ -79,6 +83,7 @@ export function SimShell({ kind, ruko, children }: SimShellProps) {
     <div className="practice-shell" data-testid="practice-shell" data-app={kind ?? "neutral"} aria-label={translate("practiceDesktop")}>
       <div className="shell-wallpaper" aria-hidden="true" />
       <div className="shell-stage">
+        <div className="shell-caption-strip" ref={captionHostRef} />
         <div className="shell-window" data-testid="shell-window">
           <div className="shell-titlebar" data-testid="shell-titlebar">
             <Icon name={app.icon} size={1} />
@@ -89,7 +94,7 @@ export function SimShell({ kind, ruko, children }: SimShellProps) {
           </div>
           <div className="shell-window-body" ref={windowBodyRef}>
             {children}
-            {ruko && <RukoSpotlight containerRef={windowBodyRef} />}
+            {ruko && <RukoSpotlight containerRef={windowBodyRef} captionHostRef={captionHostRef} />}
           </div>
         </div>
       </div>

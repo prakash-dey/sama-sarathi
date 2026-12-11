@@ -2,7 +2,7 @@ import { resolveStep, localize, type LocalizedText, type MemoryItem, type Screen
 import { TaskDriver } from "@saarthi/platform";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../app-context";
-import { POINTER_POLL_MS, THINKING_HOLD_MS, TICK_INTERVAL_MS } from "../config";
+import { POINTER_POLL_MS, CHECK_THINKING_DELAY_MS, TICK_INTERVAL_MS } from "../config";
 import { Icon } from "../components/icons";
 import { useScreenMood } from "../lib/mascot-context";
 import { taskMood } from "../lib/mascot-mood";
@@ -49,7 +49,7 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
   const [paused, setPaused] = useState(false);
   const [target, setTarget] = useState<UiTarget | null>(null);
   const [rect, setRect] = useState<ScreenRect | null>(null);
-  // Saarthi "thinks" for a moment each time the practice desktop changes and she looks at it again.
+  // Saarthi shows her "thinking" face while a check of the screen is really taking a while.
   const [checking, setChecking] = useState(false);
   const checkingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savedStep = useRef(-1);
@@ -116,7 +116,12 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
       }
       syncSnap();
     };
-    const driver = new TaskDriver(task, pausable, { onEffect }, { lang, lexicon: guideLexicon, startStepIndex });
+    const onCheckingChange = (isChecking: boolean) => {
+      if (checkingTimer.current) clearTimeout(checkingTimer.current);
+      checkingTimer.current = isChecking ? setTimeout(() => setChecking(true), CHECK_THINKING_DELAY_MS) : null;
+      if (!isChecking) setChecking(false);
+    };
+    const driver = new TaskDriver(task, pausable, { onEffect, onCheckingChange }, { lang, lexicon: guideLexicon, startStepIndex });
     driverRef.current = driver;
     driver.start();
     syncSnap();
@@ -172,11 +177,6 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
     [runtime],
   );
 
-  const showChecking = () => {
-    setChecking(true);
-    if (checkingTimer.current) clearTimeout(checkingTimer.current);
-    checkingTimer.current = setTimeout(() => setChecking(false), THINKING_HOLD_MS);
-  };
   useEffect(
     () => () => {
       if (checkingTimer.current) clearTimeout(checkingTimer.current);
@@ -319,10 +319,7 @@ function TaskInner({ task, startStepIndex }: { task: TaskDef; startStepIndex: nu
         </div>
       )}
 
-      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => {
-          driverRef.current?.tick();
-          showChecking();
-        }} {...(resumeChecks ? { resumeChecks } : {})} />}
+      {practice && <PracticeDesktop adapter={mock} onElementsChanged={() => driverRef.current?.tick()} {...(resumeChecks ? { resumeChecks } : {})} />}
 
       {practice && overlayRect && <PointerRing rect={overlayRect} />}
     </section>

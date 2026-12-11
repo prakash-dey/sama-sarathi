@@ -1,4 +1,4 @@
-import { RUKO_TARGET_PROPS } from "../../lib/shell-apps";
+import { rukoMarker } from "../../lib/ruko-target";
 import { useT } from "../../ui-strings";
 import { Icon, type IconName } from "../icons";
 import { lastIndexWhere, readList, readRecord, readText } from "../../lib/screen-props";
@@ -6,13 +6,6 @@ import { useScreenText, type SimAppProps } from "./shared";
 
 const ATTACHMENT_ICONS: Record<string, IconName> = { image: "image", audio: "audio", video: "video", file: "attachment" };
 const DEFAULT_ATTACHMENT_ICON: IconName = "attachment";
-
-/** The message a Ruko spotlight rings: the one with an attachment, else the latest from the contact. */
-function riskyMessageIndex(messages: unknown[]): number {
-  const withAttachment = lastIndexWhere(messages, (message) => readText(readRecord(readRecord(message)["attachment"])["kind"]) !== "");
-  if (withAttachment >= 0) return withAttachment;
-  return lastIndexWhere(messages, (message) => readText(readRecord(message)["from"]) !== "me");
-}
 
 /** A messaging app in the style of the common phone chat apps (no real logos). */
 export function ChatApp({ screen }: SimAppProps) {
@@ -22,10 +15,13 @@ export function ChatApp({ screen }: SimAppProps) {
   const contactNumber = readText(screen["contactNumber"]);
   const verified = screen["verified"] === true;
   const messages = readList(screen["messages"]);
-  const riskyIndex = riskyMessageIndex(messages);
+  const attachmentIndex = lastIndexWhere(messages, (message) => readText(readRecord(readRecord(message)["attachment"])["kind"]) !== "");
+  const lastFromContact = lastIndexWhere(messages, (message) => readText(readRecord(message)["from"]) !== "me");
+  // Ring the message with an attachment, else the latest from the contact.
+  const markRuko = rukoMarker(screen, `message:${attachmentIndex >= 0 ? attachmentIndex : lastFromContact}`, { attachment: `message:${attachmentIndex}` });
   return (
     <div className="sim phone" data-testid="sim-chat">
-      <div className="phone-bar">
+      <div className="phone-bar" {...markRuko("contact")}>
         <span className="phone-dot" aria-hidden="true" />
         <span className="phone-who">
           <strong data-testid="chat-contact">
@@ -50,7 +46,7 @@ export function ChatApp({ screen }: SimAppProps) {
           const attachment = readRecord(message["attachment"]);
           const attachmentKind = readText(attachment["kind"]);
           return (
-            <div key={index} className={`bubble ${mine ? "mine" : "theirs"}`} data-testid="chat-message" {...(index === riskyIndex ? RUKO_TARGET_PROPS : {})}>
+            <div key={index} className={`bubble ${mine ? "mine" : "theirs"}`} data-testid="chat-message" {...markRuko("message", index)}>
               {attachmentKind !== "" && (
                 <div className={`chat-attachment ${attachmentKind}`} data-testid="chat-attachment" data-kind={attachmentKind}>
                   <span className="attachment-icon">

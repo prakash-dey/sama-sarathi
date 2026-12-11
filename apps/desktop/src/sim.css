@@ -31,6 +31,7 @@
 .mail-subject { margin: 0.6rem 0 0.2rem; }
 .mail-address { color: var(--sim-danger); font-weight: 700; margin-top: 0; }
 .mail-link-row, .mail-attachment { padding: 0 1rem; }
+.mail-sender { padding: 0; }
 .mail-attachment { border-top: 1px dashed var(--sim-line); padding-top: 0.6rem; padding-bottom: 0.6rem; }
 .fake-link { color: var(--sim-link); text-decoration: underline; font-weight: 700; margin-right: 0.8rem; }
 .link-url { color: var(--sim-muted); font-size: 0.85rem; word-break: break-all; }

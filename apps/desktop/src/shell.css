@@ -9,7 +9,7 @@
   position: absolute; inset: 0;
   background: radial-gradient(circle at 22% 28%, var(--os-wallpaper-glow) 0, transparent 42%), linear-gradient(140deg, var(--os-wallpaper-a), var(--os-wallpaper-b));
 }
-.shell-stage { position: relative; flex: 1; padding: 1.1rem 1.3rem 0.9rem; min-height: 17rem; }
+.shell-stage { position: relative; flex: 1; padding: 0 1.3rem 0.9rem; min-height: 17rem; }
 .shell-window {
   position: relative; display: flex; flex-direction: column; background: var(--os-surface); border-radius: 12px;
   box-shadow: var(--shadow-lift); overflow: hidden; border: 1px solid var(--os-line);
@@ -48,14 +48,18 @@
   box-shadow: var(--shadow-ring); animation: ruko-pulse 0.9s ease-in-out infinite;
 }
 .ruko-spot.is-measuring { opacity: 0; }
+/* the caption lives in this strip above the window, so it never covers anything the learner must read */
+.shell-caption-strip { position: relative; height: 2.9rem; flex: none; }
+.practice-shell.is-bare .shell-caption-strip { background: var(--os-wallpaper-a); }
+.shell-bare-body { position: relative; }
 .ruko-caption {
-  position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
-  padding: 0.35rem 0.9rem; border-radius: var(--radius-pill); background: var(--pink-ink); color: var(--white); font-family: var(--font-display);
-  font-weight: 800; font-size: 1.05rem; box-shadow: var(--shadow-soft);
+  position: absolute; bottom: 0.45rem; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+  padding: 0.3rem 0.9rem; border-radius: var(--radius-pill); background: var(--pink-ink); color: var(--white); font-family: var(--font-display);
+  font-weight: 800; font-size: 1.05rem; box-shadow: var(--shadow-soft); max-width: 100%;
 }
-.ruko-spot[data-placement="above"] .ruko-caption { bottom: calc(100% + 8px); }
-.ruko-spot[data-placement="below"] .ruko-caption { top: calc(100% + 8px); }
-.ruko-spot[data-placement="inside"] .ruko-caption { top: 0.7rem; }
+.ruko-caption::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: var(--pink-ink); transform: translateX(-50%) rotate(45deg);
+}
 @keyframes ruko-pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--danger-ring) 20%, transparent); } }
 
 /* the file-explorer practice desktop (guided tasks) */

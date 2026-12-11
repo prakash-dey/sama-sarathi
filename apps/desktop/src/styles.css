@@ -47,7 +47,7 @@ strong, b { font-weight: 600; }
 }
 .saarthi-caption { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.38; }
 .replay-btn { position: absolute; top: 0.4rem; right: 0.4rem; }
-.saarthi-mascot { width: 210px; margin-top: 0.8rem; }
+.saarthi-mascot { width: 210px; margin-top: -0.2rem; }
 
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 1fr; padding-bottom: 12rem; }

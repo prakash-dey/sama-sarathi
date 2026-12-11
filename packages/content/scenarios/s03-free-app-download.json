@@ -57,6 +57,7 @@
       "say": { "en": "Ruko! Do not click Download yet. What do you notice about this website?", "hi": "रुको! अभी डाउनलोड मत दबाइए। इस वेबसाइट में आपको क्या अजीब लगता है?", "hinglish": "Ruko! Abhi Download mat dabaiye. Is website mein aapko kya ajeeb lagta hai?" },
       "hint": { "en": "Look for the padlock and the name of the website. Do you know it?", "hi": "ताला का निशान और वेबसाइट का नाम देखिए। क्या आप इसे जानते हैं?", "hinglish": "Taala ka nishaan aur website ka naam dekhiye. Kya aap ise jaante hain?" },
       "screen": {
+        "rukoTarget": "address",
         "url": "http://free-photo-editor-download.example",
         "title": { "en": "Free Photo Editor - 100% FREE!", "hi": "फ़्री फ़ोटो एडिटर - 100% मुफ़्त!", "hinglish": "Free Photo Editor - 100% FREE!" },
         "secure": false,

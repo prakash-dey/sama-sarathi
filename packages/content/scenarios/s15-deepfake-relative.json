@@ -77,6 +77,7 @@
       "say": { "en": "Ruko! It sounds like your brother. But what do you notice?", "hi": "रुको! यह आपके भाई जैसा लगता है। लेकिन आपको क्या दिखता है?", "hinglish": "Ruko! Yeh aapke bhai jaisa lagta hai. Lekin aapko kya dikhta hai?" },
       "hint": { "en": "AI can copy a voice from a short clip. How can you be sure it is him?", "hi": "AI थोड़ी सी रिकॉर्डिंग से आवाज़ की नक़ल कर सकता है। आप कैसे पक्का करेंगे कि वही है?", "hinglish": "AI thodi si recording se awaaz ki nakal kar sakta hai. Aap kaise pakka karenge ki wahi hai?" },
       "screen": {
+        "rukoTarget": "attachment",
         "contact": "Unknown number",
         "contactNumber": "+91 7X XXX XX329",
         "verified": false,

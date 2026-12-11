@@ -71,6 +71,7 @@
       "say": { "en": "Ruko! This date matters a lot. What will you do?", "hi": "रुको! यह तारीख़ बहुत ज़रूरी है। आप क्या करेंगे?", "hinglish": "Ruko! Yeh taareekh bahut zaroori hai. Aap kya karenge?" },
       "hint": { "en": "Where can you find the true date? Think of the official website or the school office.", "hi": "सही तारीख़ कहाँ मिलेगी? आधिकारिक वेबसाइट या स्कूल का दफ़्तर सोचिए।", "hinglish": "Sahi taareekh kahan milegi? Official website ya school ka office sochiye." },
       "screen": {
+        "rukoTarget": "message:1",
         "assistantName": "Sathi AI",
         "messages": [
           {

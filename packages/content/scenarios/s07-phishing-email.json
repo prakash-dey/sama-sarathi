@@ -43,6 +43,7 @@
       "say": { "en": "Ruko! Do not click yet. Look at the sender and the web address. What do you notice?", "hi": "रुको! अभी क्लिक मत कीजिए। भेजने वाले का पता और वेब पता देखिए। आपको क्या दिखता है?", "hinglish": "Ruko! Abhi click mat kijiye. Bhejne wale ka address aur web address dekhiye. Aapko kya dikhta hai?" },
       "hint": { "en": "Read the sender's address letter by letter. Is it really RoshniMart?", "hi": "भेजने वाले का पता अक्षर-अक्षर पढ़िए। क्या यह सच में RoshniMart है?", "hinglish": "Bhejne wale ka address akshar-akshar padhiye. Kya yeh sach mein RoshniMart hai?" },
       "screen": {
+        "rukoTarget": "sender",
         "from": "RoshniMart Prize Team",
         "fromAddress": "prize-winner@r0shnimart-offers.example",
         "subject": { "en": "Congratulations! You won Rs 50,000", "hi": "बधाई हो! आपने 50,000 रुपये जीते", "hinglish": "Badhaai ho! Aapne 50,000 rupaye jeete" },

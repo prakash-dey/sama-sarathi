@@ -71,6 +71,7 @@
       "say": { "en": "Ruko! The answer came fast and sounds sure. What will you think?", "hi": "रुको! जवाब जल्दी आया और पक्का लगता है। आप क्या सोचेंगे?", "hinglish": "Ruko! Jawab jaldi aaya aur pakka lagta hai. Aap kya sochenge?" },
       "hint": { "en": "The real capital is Canberra. The AI was wrong, but it sounded sure.", "hi": "असली राजधानी कैनबरा है। AI ग़लत था, पर पक्का लग रहा था।", "hinglish": "Asli raajdhani Canberra hai. AI galat tha, par pakka lag raha tha." },
       "screen": {
+        "rukoTarget": "message:1",
         "assistantName": "Sathi AI",
         "messages": [
           {

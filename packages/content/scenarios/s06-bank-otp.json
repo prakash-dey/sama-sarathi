@@ -47,6 +47,7 @@
       "say": { "en": "Ruko! Before you reply, stop. What do you notice about this message?", "hi": "रुको! जवाब देने से पहले रुकिए। इस संदेश में आपको क्या अजीब लगता है?", "hinglish": "Ruko! Jawab dene se pehle rukiye. Is message mein aapko kya ajeeb lagta hai?" },
       "hint": { "en": "Think: would a real bank ask you for your OTP?", "hi": "सोचिए: क्या असली बैंक आपसे OTP माँगेगा?", "hinglish": "Sochiye: kya asli bank aapse OTP maangega?" },
       "screen": {
+        "rukoTarget": "message:0",
         "contact": "PRAYAS-ALRT",
         "messages": [
           {
