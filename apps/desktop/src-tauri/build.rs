@@ -26,6 +26,18 @@ const APP_COMMANDS: &[&str] = &[
     "pointer_show",
     "pointer_hide",
     "companion_mode",
+    "speech_status",
+    "speech_speak",
+    "speech_stop",
+    "speech_listen_start",
+    "speech_listen_stop",
+    "speech_listen_level",
+    "voice_packs_versions",
+    "voice_packs_begin_staging",
+    "voice_packs_write_staged",
+    "voice_packs_commit_content",
+    "voice_packs_discard_staging",
+    "voice_packs_rollback_content",
 ];
 
 fn main() {

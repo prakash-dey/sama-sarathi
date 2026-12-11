@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useApp } from "../app-context";
 import { Avatar } from "../components/Avatars";
 import { TOTAL_SCENARIOS } from "../curriculum";
+import { useTranscriptHandler } from "../services/speech-hooks";
 import { uiText, useT } from "../ui-strings";
 
 /** Plain-language "last time" line from the most recent finished task. */
@@ -40,9 +41,8 @@ export function Home() {
     // Greet when the screen opens, or when memory first loads (last-time line appears).
   }, [name, last?.en]);
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const text = question.trim();
+  const ask = (rawText: string) => {
+    const text = rawText.trim();
     if (text === "") return;
     const best = matchTask(text, tasks, lang, matcherLexicon)[0];
     if (best) {
@@ -53,6 +53,17 @@ export function Home() {
     app.say(uiText("dontKnowTask"));
     void app.remember({ kind: "question", text });
   };
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    ask(question);
+  };
+
+  // What the learner says with the talk button is handled exactly like typed text.
+  useTranscriptHandler((transcript) => {
+    setQuestion(transcript.text);
+    ask(transcript.text);
+  });
 
   return (
     <section className="screen" data-testid="screen-home">

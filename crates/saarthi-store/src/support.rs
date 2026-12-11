@@ -65,7 +65,7 @@ pub(crate) fn sync_directory(directory: &Path) {
 /// Resolve `relative_path` (POSIX style, as written in pack manifests) under `base_directory`,
 /// rejecting anything that could escape it: empty paths or segments, `.`/`..`, absolute paths,
 /// backslashes, drive letters (`:`) and NUL.
-pub(crate) fn safe_join(base_directory: &Path, relative_path: &str) -> Result<PathBuf, StoreError> {
+pub fn safe_join(base_directory: &Path, relative_path: &str) -> Result<PathBuf, StoreError> {
     if relative_path.is_empty() {
         return Err(invalid_error("path is empty"));
     }

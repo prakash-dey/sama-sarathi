@@ -16,4 +16,5 @@ pub use key::DpapiKeyProtector;
 pub use learner_store::SqliteLearnerStore;
 pub use pack_store::{FsPackStore, PendingAppInstall};
 pub use pack_types::{InstalledVersions, PackFile, PackKind, PackManifest};
+pub use support::safe_join;
 pub use usb_source::{removable_drive_roots, UsbPackSource};

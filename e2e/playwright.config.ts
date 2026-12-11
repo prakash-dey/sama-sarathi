@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PREVIEW_PORT = 4173;
+const DEFAULT_PREVIEW_PORT = 4173;
+// Parallel worktrees on one machine each pick their own port via E2E_PORT.
+const PREVIEW_PORT = Number(process.env["E2E_PORT"] ?? DEFAULT_PREVIEW_PORT);
 const BASE_URL = `http://localhost:${PREVIEW_PORT}`;
 const SERVER_START_TIMEOUT_MS = 120_000;
 const VIEWPORT = { width: 1366, height: 768 };

@@ -3,7 +3,7 @@ import { App } from "./App";
 import { AppProvider } from "./app-context";
 import { configureUpdates } from "./native/update-service";
 import { createRuntime } from "./native/runtime";
-import { WebSpeechSpeaker } from "./services/speech";
+import { SpeechOutputSpeaker } from "./services/speech-output";
 import "./styles.css";
 
 const container = document.getElementById("root");
@@ -14,7 +14,7 @@ const runtime = await createRuntime();
 configureUpdates(runtime);
 
 createRoot(container).render(
-  <AppProvider store={runtime.store} runtime={runtime} speaker={new WebSpeechSpeaker()}>
+  <AppProvider store={runtime.store} runtime={runtime} speaker={new SpeechOutputSpeaker(runtime.speechOutput)}>
     <App />
   </AppProvider>,
 );

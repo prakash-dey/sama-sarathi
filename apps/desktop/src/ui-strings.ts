@@ -49,6 +49,11 @@ export const STRINGS = {
     en: "I could not open the saved learner data on this computer. It has been kept safely aside. Please ask your facilitator. You can start again for now.",
     hi: "इस कंप्यूटर पर सेव किया हुआ डेटा मैं खोल नहीं पाई। उसे सुरक्षित अलग रख दिया गया है। कृपया अपने सहायक से कहिए। अभी आप नए सिरे से शुरू कर सकते हैं।",
   },
+  talkHold: { en: "Hold and speak", hi: "दबाए रखिए और बोलिए" },
+  talkListening: { en: "Listening...", hi: "सुन रही हूँ..." },
+  talkWorking: { en: "Understanding...", hi: "समझ रही हूँ..." },
+  talkNotHeard: { en: "I did not catch that. Please hold the button and try again.", hi: "मैं सुन नहीं पाई। कृपया बटन दबाए रखकर फिर बोलिए।" },
+  talkFailed: { en: "I could not listen just now. You can type instead.", hi: "अभी मैं सुन नहीं पा रही। आप टाइप कर सकते हैं।" },
   usbSourceLabel: { en: "USB drive", hi: "यूएसबी ड्राइव" },
 
   hello: { en: "Namaste ${name}!", hi: "नमस्ते ${name}!" },

@@ -44,7 +44,14 @@ fn run_in(directory: &Path) -> Result<(), String> {
     let packs = crate::usb::list_packs(&removable_drive_roots()).map_err(|error| format!("list usb packs: {error}"))?;
     println!("usb packs found: {}", packs.len());
     state.pack_store.versions().map_err(|error| format!("pack versions: {error}"))?;
-    Ok(())
+    check_speech_is_off_without_sidecars(&state)
+}
+
+/// CI has no Piper/whisper/voice pack: speech must say so instead of failing.
+fn check_speech_is_off_without_sidecars(state: &AppState) -> Result<(), String> {
+    let availability = state.speech.availability();
+    expect(availability.tts_languages.is_empty() && !availability.stt_available, "speech reports unavailable without sidecars")?;
+    expect(state.speech.listen_start(Lang::En).is_err(), "listening is refused without a speech model")
 }
 
 fn check_learner_store(state: &AppState) -> Result<(), String> {

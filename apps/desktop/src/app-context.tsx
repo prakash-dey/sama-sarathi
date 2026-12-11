@@ -1,4 +1,4 @@
-import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord } from "@saarthi/core";
+import { localize, type Lang, type LearnerPrefs, type LearnerProfile, type LearnerStore, type LocalizedText, type MemoryItem, type MemoryRecord, type Transcript } from "@saarthi/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { uiText, type UiKey } from "./ui-strings";
 import { SPEAKING_MS_MAX, SPEAKING_MS_PADDING, SPEAKING_MS_PER_CHAR, DEFAULT_PREFS } from "./config";
@@ -48,6 +48,14 @@ export interface AppApi {
   speaking: boolean;
   replay(): void;
   speaker: Speaker;
+  /**
+   * Talk button (F3) plumbing. A screen registers a handler while it is shown (see
+   * `useTranscriptHandler`); the button delivers what the learner said to the newest one.
+   * Returns the unregister function.
+   */
+  registerTranscriptHandler(handler: (transcript: Transcript) => void): () => void;
+  /** Called by the talk button. Returns false when no screen is listening. */
+  deliverTranscript(transcript: Transcript): boolean;
 }
 
 const Ctx = createContext<AppApi | null>(null);
@@ -221,12 +229,25 @@ export function AppProvider({ store, runtime: runtimeProp, speaker, initialRoute
     return unsubscribe;
   }, [runtime]);
 
+  const transcriptHandlers = useRef<((transcript: Transcript) => void)[]>([]);
+  const registerTranscriptHandler = useCallback((handler: (transcript: Transcript) => void) => {
+    transcriptHandlers.current.push(handler);
+    return () => {
+      transcriptHandlers.current = transcriptHandlers.current.filter((registered) => registered !== handler);
+    };
+  }, []);
+  const deliverTranscript = useCallback((transcript: Transcript) => {
+    const newest = transcriptHandlers.current.at(-1);
+    newest?.(transcript);
+    return newest !== undefined;
+  }, []);
+
   const api = useMemo<AppApi>(
     () => ({
       route, navigate, store, runtime, learner, lang, setGuestLang, signIn, signOut, updatePrefs, memory, remember,
-      rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker,
+      rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, registerTranscriptHandler, deliverTranscript,
     }),
-    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker],
+    [route, store, runtime, learner, lang, signIn, signOut, updatePrefs, memory, remember, rememberLastSession, forget, forgetAll, say, caption, speaking, replay, speaker, registerTranscriptHandler, deliverTranscript],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

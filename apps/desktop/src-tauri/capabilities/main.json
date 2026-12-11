@@ -30,6 +30,18 @@
     "allow-usb-read-file",
     "allow-pointer-show",
     "allow-pointer-hide",
-    "allow-companion-mode"
+    "allow-companion-mode",
+    "allow-speech-status",
+    "allow-speech-speak",
+    "allow-speech-stop",
+    "allow-speech-listen-start",
+    "allow-speech-listen-stop",
+    "allow-speech-listen-level",
+    "allow-voice-packs-versions",
+    "allow-voice-packs-begin-staging",
+    "allow-voice-packs-write-staged",
+    "allow-voice-packs-commit-content",
+    "allow-voice-packs-discard-staging",
+    "allow-voice-packs-rollback-content"
   ]
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-speech-listen-level"
+description = "Enables the speech_listen_level command without any pre-configured scope."
+commands.allow = ["speech_listen_level"]
+
+[[permission]]
+identifier = "deny-speech-listen-level"
+description = "Denies the speech_listen_level command without any pre-configured scope."
+commands.deny = ["speech_listen_level"]

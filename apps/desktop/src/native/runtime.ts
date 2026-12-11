@@ -3,10 +3,14 @@ import { MockAdapter } from "@saarthi/platform";
 import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 import { DEFAULT_LANG } from "../config";
+import { WebSpeechSpeaker } from "../services/speech";
+import { UnavailableSpeechInput } from "../services/speech-input";
+import { SpeakerSpeechOutput } from "../services/speech-output";
 import { LocalLearnerStore } from "../services/store";
 import { uiText } from "../ui-strings";
 import { COMMANDS, EVENTS, type AppWarningCode } from "./bridge-names";
 import type { CompanionWindow, NativeRuntime, PointerPresenter, WarningFeed } from "./ports";
+import { NativeSpeechInput, NativeSpeechOutput } from "./native-speech";
 import { TauriAdapter } from "./tauri-adapter";
 import { TauriLearnerStore } from "./tauri-learner-store";
 import { TauriPackStore } from "./tauri-pack-store";
@@ -33,6 +37,9 @@ export function createBrowserRuntime(store: LearnerStore = new LocalLearnerStore
     pointer: inPagePointer,
     companion: noCompanion,
     warnings: noWarnings,
+    speechOutput: new SpeakerSpeechOutput(new WebSpeechSpeaker()),
+    speechInput: new UnavailableSpeechInput(),
+    voicePackStore: null,
     guidesRealDesktop: false,
   };
 }
@@ -65,6 +72,9 @@ async function createNativeRuntime(): Promise<NativeRuntime> {
     pointer: new TauriPointer(),
     companion: new TauriCompanion(),
     warnings: createTauriWarningFeed(),
+    speechOutput: new NativeSpeechOutput(new SpeakerSpeechOutput(new WebSpeechSpeaker())),
+    speechInput: await NativeSpeechInput.create(),
+    voicePackStore: TauriPackStore.forVoicePacks(),
     guidesRealDesktop: true,
   };
 }

@@ -19,6 +19,9 @@ export const SPEAKING_MS_PER_CHAR = 70;
 export const SPEAKING_MS_PADDING = 400;
 export const SPEAKING_MS_MAX = 12000;
 
+/** How often the talk button reads the microphone level while the learner is speaking. */
+export const TALK_LEVEL_POLL_MS = 100;
+
 export const VOICE_RATES = [0.75, 1, 1.25] as const;
 export const TEXT_SCALES = [1, 1.25, 1.5] as const;
 
